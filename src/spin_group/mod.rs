@@ -43,6 +43,8 @@ use crate::mathfunc::{Mat3I, Vec3};
 pub mod collinear;
 pub mod database;
 pub mod identification;
+#[allow(dead_code)] // S1 core; wired into public identification in the next stage
+mod standardization;
 pub use collinear::{
     CollinearAction, CollinearMoments, CollinearOrder, CollinearSpinGroup,
     detect_collinear_spin_group, validate_collinear_spin_group,
