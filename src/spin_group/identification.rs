@@ -400,7 +400,9 @@ fn signature_operations(signature: &Signature) -> Vec<SpinSpaceGroupOperation> {
 /// primitive cell of a centred lattice can still be genuinely ambiguous about a
 /// spin-translation type, and the caller should use a conventional cell to
 /// distinguish it.  The bounded fallback search can take seconds on large or
-/// symmetrically ambiguous inputs; it fails closed rather than guessing.
+/// symmetrically ambiguous inputs; it fails closed rather than guessing.  The
+/// spatial-projection standardization uses a fixed `1e-5` symprec; the caller's
+/// tolerance controls the signature/frame comparison, not that standardization.
 ///
 /// The anti-unitary kind is not part of the quotient signature: both kinds of a
 /// spatial operation carry the same channel sign.  Fractional translations are

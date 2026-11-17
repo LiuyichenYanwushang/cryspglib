@@ -15,7 +15,7 @@
 开发期继续用路径依赖即可：
 
 ```toml
-cryspglib = { path = "../cryspglib", version = "0.2.1", optional = true, default-features = false }
+cryspglib = { path = "../cryspglib", version = "0.3.0", optional = true, default-features = false }
 ```
 
 cryspglib 分支验收并发布/推送后，改为固定的 git revision 或 crates.io 版本；不要使用未验收的

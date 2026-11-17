@@ -127,7 +127,7 @@ pub use spin::{TensorParity, TimeReversalPolicy};
 // Version constants
 // ---------------------------------------------------------------------------
 /// Library version.
-pub const VERSION: &str = "0.2.1";
+pub const VERSION: &str = "0.3.0";
 
 // ---------------------------------------------------------------------------
 // Error codes

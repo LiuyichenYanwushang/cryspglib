@@ -1,8 +1,10 @@
 # 无 SOC 自旋群：共线有限群、SSG 数据库与一般胞识别
 
-本模块独立于磁空间群（MSG）：不复用、也不写回 `SymmetryOp.time_reversal`、旧磁操作搜索或
-MSG 数据库。自旋通道是独立的 `CollinearAction`（`Preserve`/`Swap`），反幺正性是独立的
-`OperationKind`；两者不可互换。共线情形只需要一个有符号标量序参量，不需要有向磁轴。
+本模块的**分类层**独立于磁空间群（MSG）：不复用、也不写回 `SymmetryOp.time_reversal`、
+旧磁操作搜索或 MSG 数据库编号。一般胞识别只借用普通 Type-I 空间群路径来标准化输入的
+空间投影；最终编号来自钉死的共线 SSG 记录与通道签名，不是 MSG 编号。自旋通道是独立的
+`CollinearAction`（`Preserve`/`Swap`），反幺正性是独立的 `OperationKind`；两者不可互换。
+共线情形只需要一个有符号标量序参量，不需要有向磁轴。
 
 当前版本实现**共线**部分；共面、非共面接口保留但未实现。旧 `collinear_spin` 模块已从公共
 API 删除，作为新模块的内部引擎保留；公开入口统一在 `cryspglib::spin_group` 下。
@@ -144,7 +146,8 @@ assert_eq!(identification.international_symbol(), "P_a1m1m1m∞m1");
   自旋平移折叠掉。标准胞、shear/origin 变换、2×2×2 超胞、bcc/fcc 的常规胞与相应的
   Preserve-only 原胞描述均已覆盖；原胞描述若丢失了中心化平移的自旋部分，可能天然存在多个
   自旋平移扩展，此时请用常规胞区分。一般胞回退搜索（原点/有限 normalizer）有界，但在
-  大记录或对称性接近简并的输入上可能需要数秒。
+  大记录或对称性接近简并的输入上可能需要数秒。空间投影标准化使用固定的
+  `1e-5` symprec，与调用者传入的分数平移容差独立；后者只控制签名/帧比较。
 - **无有向轴**：共线自旋空间在非相对论极限与实空间解耦；全局自旋旋转不改变编号。有限签名只用
   `(空间操作, 通道)`，`kind` 不进入签名（同一空间操作的幺正/反幺正伴带同一通道）。
 - 比较容差：分数平移默认 `DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE = 1e-8`，可用
