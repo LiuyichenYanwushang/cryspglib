@@ -22,6 +22,50 @@ that say "按 `CLAUDE.md` 跑基线" refer to this same file.
 > 本节原始基准：`00d85ef`（2026-09-24；本轮性能改动尚未提交）。当前风险与待办
 > 见 §3。
 
+### 一般胞共线 SSG 识别（2026-11-18；feat/spin-group-general-cell）
+
+用户要求做破坏性 API 变更：标准胞精确 API 只留作 test 用，默认公共入口改为一般胞识别。
+分支从 `b8c2606` 建立，最终代码/文档提交 `67686c6`（本账本提交在其后；未 push；旧 `feat/spin-group` 已删除）。
+
+- **S1 `88507a1`/`de049e0`**：私有 `standardization.rs`。空间投影送普通 MSG Type-I 辨识，
+  采用 `x_std=T x_in+shift`、`R_std=T R_in T^-1`、`t_std=shift-R_std shift+T t_in`；
+  通道从不映射成 MSG time reversal；记录 frame 用合成不变度规，1,421 条全部可标准化。
+  独立复核 `target/spin-group-general-s1-review.md` PASS(bounded)，指出 L0/type-II 投影折叠、
+  原胞中心化扩展与残余 gauge；独立测试 `src/spin_group/standardization/independent_tests.rs`（11 项）。
+- **S2 `4971464`/`682989b`**：私有 `frame_matching.rs`。把输入直接复合到每条记录自己的
+  frame，不压缩记录本身；先 exact phase，再按需做 origin gauge（RREF 有理候选）、
+  Preserve-only 平移陪集扩展（`det<1`）和 proper signed-permutation normalizer 搜索。
+  全部 1,421 条在自 frame 识别；独立复核 `target/spin-group-general-s2-review.md` 初判
+  FAIL(bounded)，F1 大记录 origin 假阴性与 F2 调用者 tolerance 被忽略已在 `682989b` 修复，
+  17 项 frame 测试（含 reviewer 11 项）通过；残余 F3–F6 见
+  `target/spin-group-general-s2-followup.md`。
+- **S3 `1b03579`/`0a16cbb`**：默认公共 API 改为
+  `identify_collinear_spin_space_group(&Crystal, &CollinearSpinGroup)` 及 tolerance 变体；
+  旧标准胞 `identify_collinear_standard_cell*` 与 raw `identify_collinear_signature*`
+  仅在 Cargo feature `test-utils` 下暴露，四个旧 integration 测试文件加
+  `#![cfg(feature = "test-utils")]`。新增默认 `tests/spin_group_general_identification.rs`（6 项）
+  和 reviewer 独立文件 `tests/spin_group_general_identification_independent.rs`（默认 11 项，
+  feature 12 项）。Crate version 升到 `0.3.0`。S3 独立复核
+  `target/spin-group-general-s3-review.md` PASS(bounded)；F1/F2 文档与命令、F3–F8 已在
+  `0a16cbb` 关闭，见 `target/spin-group-general-s3-followup.md`。
+- **S4 最终证据**：HEAD `67686c6`（默认）与同 HEAD `--features test-utils` 各跑全量
+  all-targets，均 exit 0：默认 **90 result 段、1,192 passed / 0 failed / 4 历史忽略**，日志
+  `target/battery-general-final-default.log`，SHA-256 `033d3a6bf5f63a0bd0211b349620c9396b52fe4ec7b0ccf836fc55a49ebc986a`；
+  feature **90 段、1,232 passed / 0 failed / 4 历史忽略**，日志
+  `target/battery-general-final-feature.log`，SHA-256 `db241ca962b0ffd9e71c1766cb51801aed7f017709a88c3f94b4ebb20638ab5c`。
+  doctest 32/0；默认与 feature 严格 clippy `-D warnings`、包 fmt 通过。S4 独立复核首轮
+  `target/spin-group-general-s4-review.md` 为 FAIL(bounded，仅 release/docs/metadata)；
+  `67686c6` 修复 VERSION/依赖 0.3.0、MSG 独立性措辞、stub、固定 standardization symprec 文档，
+  见 `target/spin-group-general-s4-followup.md`。reviewer 写的
+  `tests/spin_group_general_final_acceptance.rs` 17/0（默认与 feature），其完整默认统计为
+  1,175+17、feature 为 1,215+17。
+- 已文档化的边界：有限原点/proper signed-permutation normalizer，不是任意 affine normalizer；
+  中心化原胞缺失平移只按 Preserve 提升（type-II 自旋平移应用常规胞区分）；部分横向反平移
+  超胞会显式 `NoExactMatch`；回退搜索有界但大输入可达数秒；标准化 symprec 固定 1e-5；
+  `Ambiguous` 是防御性分支。所有不支持情形 fail closed，不静默返回错误编号。
+- Rustb 迁移指南和 `docs/spin-group.md` 已改用 `&crystal,&group` 入口；共面/非共面、
+  一般 setting 归一化、SU(2) 相位、轨道 sewing/H 投影仍不在范围。未 push，未删除其它项目。
+
 ### 自旋群数据库与共线识别（2026-11-11；feat/spin-group）
 
 用户目标缩减为只完成共线部分；共面/非共面推迟。新公共层 `src/spin_group/` 独立于 MSG：
