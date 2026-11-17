@@ -22,7 +22,6 @@ use crate::mathfunc::{
 };
 
 const STANDARDIZATION_SYMPREC: f64 = 1e-5;
-const MATCH_TOLERANCE: f64 = 1e-6;
 
 /// Result of matching a general-frame collinear signature against the pinned
 /// database.
@@ -50,10 +49,14 @@ fn translations_close(left: Vec3, right: Vec3, tolerance: f64) -> bool {
     })
 }
 
-fn operations_close(left: &SpinSpaceGroupOperation, right: &SpinSpaceGroupOperation) -> bool {
+fn operations_close(
+    left: &SpinSpaceGroupOperation,
+    right: &SpinSpaceGroupOperation,
+    tolerance: f64,
+) -> bool {
     left.rotation == right.rotation
         && left.channel == right.channel
-        && translations_close(left.translation, right.translation, MATCH_TOLERANCE)
+        && translations_close(left.translation, right.translation, tolerance)
 }
 
 fn transform_affine(
@@ -98,12 +101,13 @@ fn transform_affine(
 /// that cell, so the candidate is rejected instead of merged.
 fn collapse_operations(
     operations: &[SpinSpaceGroupOperation],
+    tolerance: f64,
 ) -> Option<Vec<SpinSpaceGroupOperation>> {
     let mut collapsed: Vec<SpinSpaceGroupOperation> = Vec::new();
     for operation in operations {
         if let Some(existing) = collapsed
             .iter()
-            .find(|existing| operations_close(existing, operation))
+            .find(|existing| operations_close(existing, operation, tolerance))
         {
             if existing.channel != operation.channel {
                 return None;
@@ -118,6 +122,7 @@ fn collapse_operations(
 fn expand_by_record_translations(
     transformed: &[SpinSpaceGroupOperation],
     record: &SpinSpaceGroupRecord,
+    tolerance: f64,
 ) -> Option<Vec<SpinSpaceGroupOperation>> {
     let identity: Mat3I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
     let translations: Vec<SpinSpaceGroupOperation> = record
@@ -160,9 +165,9 @@ fn expand_by_record_translations(
                 };
                 if !expanded
                     .iter()
-                    .any(|existing| operations_close(existing, &candidate))
+                    .any(|existing| operations_close(existing, &candidate, tolerance))
                     && !additions.iter().any(|existing: &SpinSpaceGroupOperation| {
-                        operations_close(existing, &candidate)
+                        operations_close(existing, &candidate, tolerance)
                     })
                 {
                     additions.push(candidate);
@@ -174,12 +179,13 @@ fn expand_by_record_translations(
         }
         expanded.extend(additions);
     }
-    collapse_operations(&expanded)
+    collapse_operations(&expanded, tolerance)
 }
 
 fn signatures_match(
     transformed: &[SpinSpaceGroupOperation],
     record: &SpinSpaceGroupRecord,
+    tolerance: f64,
 ) -> bool {
     if transformed.len() != record.operations.len() {
         return false;
@@ -191,40 +197,7 @@ fn signatures_match(
             if used[index] {
                 continue;
             }
-            if operations_close(operation, candidate) {
-                used[index] = true;
-                found = true;
-                break;
-            }
-        }
-        if !found {
-            return false;
-        }
-    }
-    true
-}
-
-fn spatial_signatures_match(
-    transformed: &[SpinSpaceGroupOperation],
-    record: &SpinSpaceGroupRecord,
-) -> bool {
-    if transformed.len() != record.operations.len() {
-        return false;
-    }
-    let mut used = vec![false; record.operations.len()];
-    for operation in transformed {
-        let mut found = false;
-        for (index, candidate) in record.operations.iter().enumerate() {
-            if used[index] {
-                continue;
-            }
-            if operation.rotation == candidate.rotation
-                && translations_close(
-                    operation.translation,
-                    candidate.translation,
-                    MATCH_TOLERANCE,
-                )
-            {
+            if operations_close(operation, candidate, tolerance) {
                 used[index] = true;
                 found = true;
                 break;
@@ -556,10 +529,10 @@ fn match_with_origin_gauge(
             Ok(shifted) => shifted,
             Err(_) => continue,
         };
-        let Some(collapsed) = collapse_operations(&shifted) else {
+        let Some(collapsed) = collapse_operations(&shifted, symprec) else {
             continue;
         };
-        if signatures_match(&collapsed, record) {
+        if signatures_match(&collapsed, record, symprec) {
             return true;
         }
     }
@@ -624,10 +597,10 @@ pub(crate) fn match_signature(
         }
         let (tmat, shift) = compose_to_record(input_transform, *record_transform, tolerance)?;
         let transformed = transform_affine(operations, &tmat, &shift, tolerance)?;
-        let Some(collapsed) = collapse_operations(&transformed) else {
+        let Some(collapsed) = collapse_operations(&transformed, tolerance) else {
             continue;
         };
-        if signatures_match(&collapsed, record) {
+        if signatures_match(&collapsed, record, tolerance) {
             exact_matches.push(record);
         } else {
             fallback_candidates.push((record, mat_get_determinant_d3(&tmat).abs(), collapsed));
@@ -640,14 +613,16 @@ pub(crate) fn match_signature(
     let mut matches: Vec<&'static SpinSpaceGroupRecord> = Vec::new();
     for (record, determinant, collapsed) in fallback_candidates {
         let expanded = if determinant < 0.99 {
-            expand_by_record_translations(&collapsed, record)
+            expand_by_record_translations(&collapsed, record, tolerance)
         } else {
             None
         };
         if expanded
             .as_deref()
-            .is_some_and(|expanded| signatures_match(expanded, record))
-            || match_with_normalizer(&collapsed, record, tolerance)
+            .is_some_and(|expanded| signatures_match(expanded, record, tolerance))
+            || match_with_origin_gauge(&collapsed, record, tolerance)
+            || (record.operations.len() <= 128
+                && match_with_normalizer(&collapsed, record, tolerance))
         {
             matches.push(record);
         }
