@@ -1,14 +1,14 @@
 //! Identification of a detected collinear spin group against the pinned
 //! collinear spin-space-group database.
 //!
-//! The identification is deliberately restricted to the **standard-cell
-//! exact** case: the input operation data must already be expressed in the
-//! database record's basis (`G0` or `L0`) and conventional cell.  No basis or
-//! supercell search is performed here.  A frame change that genuinely changes
-//! the operation data produces
-//! [`SpinSpaceGroupIdentificationError::NoExactMatch`] rather than a silently
-//! guessed number.  Origin choices are a gauge: if they leave the operation
-//! data unchanged, they still identify the same record.
+//! The public identification entry point takes the [`Crystal`] and the detected
+//! [`CollinearSpinGroup`].  It standardizes the spatial projection of the input
+//! cell, maps the input directly into each candidate database record's frame
+//! and matches the full quotient signature there.  The record's stored basis is
+//! never shrunk, so type-II / `L0` spin translations remain visible.  The
+//! standard-cell exact matcher and the raw-signature entry points are retained
+//! only behind the `test-utils` Cargo feature; they are not part of the normal
+//! public API.
 //!
 //! The collinear order parameter is a signed scalar.  Its finite quotient is
 //! fixed by the spatial operation and the channel sign; the full spin-only
@@ -18,19 +18,22 @@
 //! Consequently no oriented magnetic axis is needed and a global spin rotation
 //! of the magnetic structure does not change the identified number.
 //!
-//! Fractional translations are compared with [`DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE`]
-//! (or an explicit tolerance through the `*_with_tolerance` entry points);
-//! rotations and channel signs are compared exactly.
+//! Fractional translations are compared with the caller's tolerance in
+//! `(0, MAX_COLLINEAR_IDENTIFICATION_TOLERANCE]`; rotations and channel signs
+//! are compared exactly.
 
+#[cfg(any(test, feature = "test-utils"))]
 use std::collections::HashMap;
+#[cfg(any(test, feature = "test-utils"))]
 use std::sync::OnceLock;
 
 use super::collinear::CollinearAction;
-use super::database::{
-    SpinSpaceGroupNumber, SpinSpaceGroupOperation, SpinSpaceGroupRecord,
-    collinear_spin_space_groups,
-};
+#[cfg(any(test, feature = "test-utils"))]
+use super::database::collinear_spin_space_groups;
+use super::database::{SpinSpaceGroupNumber, SpinSpaceGroupOperation, SpinSpaceGroupRecord};
+use super::frame_matching::{FrameMatchError, match_signature};
 use super::{CollinearSpinGroup, Mat3I, Vec3};
+use crate::Crystal;
 
 /// Default fractional-translation tolerance for standard-cell exact
 /// identification.
@@ -87,13 +90,19 @@ pub enum SpinSpaceGroupIdentificationError {
     /// `(0, MAX_COLLINEAR_IDENTIFICATION_TOLERANCE]`.
     #[error("invalid identification tolerance {tolerance}")]
     InvalidTolerance { tolerance: f64 },
-    /// No pinned record matches the signature in the input frame.
+    /// The spatial projection could not be standardized (for example a
+    /// singular or pathological input cell).  Standardization is a prerequisite
+    /// of the general-frame search, not an identification result.
+    #[error("failed to standardize the input cell for collinear SSG identification: {message}")]
+    StandardizationFailed { message: String },
+    /// No pinned record matches the signature, including after the
+    /// general-cell frame, origin and translation-coset fallbacks.
     ///
-    /// This is the explicit refusal for genuinely non-standard cells,
-    /// settings, supercells and structures not covered by the pinned database.
+    /// This is the explicit refusal for structures not covered by the pinned
+    /// database or for affine descriptions outside the supported frame search.
     #[error(
-        "no pinned collinear spin-space group matches this signature in the database standard cell; \
-         the input cell/setting may be non-standard or the group is not in the pinned release"
+        "no pinned collinear spin-space group matches this general-cell signature; \
+         the input may be outside the pinned release or require an unsupported affine normalizer"
     )]
     NoExactMatch,
     /// More than one pinned record matches.  The current release has unique
@@ -167,6 +176,7 @@ fn translations_close(left: Vec3, right: Vec3, tolerance: f64) -> bool {
     })
 }
 
+#[cfg(any(test, feature = "test-utils"))]
 fn channel_sign(channel: CollinearAction) -> i64 {
     match channel {
         CollinearAction::Preserve => 1,
@@ -234,6 +244,7 @@ impl Signature {
         })
     }
 
+    #[cfg(any(test, feature = "test-utils"))]
     fn exact_key(&self) -> Vec<i64> {
         let mut key = Vec::with_capacity(13 * self.operations.len());
         for operation in &self.operations {
@@ -245,6 +256,7 @@ impl Signature {
         key
     }
 
+    #[cfg(any(test, feature = "test-utils"))]
     fn matches_record(&self, record: &SpinSpaceGroupRecord, tolerance: f64) -> bool {
         if record.operations.len() != self.operations.len() {
             return false;
@@ -275,8 +287,10 @@ impl Signature {
     }
 }
 
+#[cfg(any(test, feature = "test-utils"))]
 type ExactIndex = HashMap<Vec<i64>, Vec<&'static SpinSpaceGroupRecord>>;
 
+#[cfg(any(test, feature = "test-utils"))]
 fn record_signature(record: &SpinSpaceGroupRecord) -> Signature {
     let mut operations: Vec<_> = record
         .operations
@@ -291,6 +305,7 @@ fn record_signature(record: &SpinSpaceGroupRecord) -> Signature {
     Signature { operations }
 }
 
+#[cfg(any(test, feature = "test-utils"))]
 fn exact_index() -> &'static ExactIndex {
     static INDEX: OnceLock<ExactIndex> = OnceLock::new();
     INDEX.get_or_init(|| {
@@ -303,6 +318,7 @@ fn exact_index() -> &'static ExactIndex {
     })
 }
 
+#[cfg(any(test, feature = "test-utils"))]
 fn identify_signature(
     signature: &Signature,
     tolerance: f64,
@@ -324,6 +340,7 @@ fn identify_signature(
     resolve_matches(matches)
 }
 
+#[cfg(any(test, feature = "test-utils"))]
 fn resolve_matches(
     matches: Vec<&'static SpinSpaceGroupRecord>,
 ) -> Result<CollinearSsgIdentification, SpinSpaceGroupIdentificationError> {
@@ -339,28 +356,95 @@ fn resolve_matches(
     }
 }
 
-/// Identify a detected collinear spin group against the pinned database.
+fn frame_match_to_identification(
+    matched: super::frame_matching::FrameMatch,
+) -> CollinearSsgIdentification {
+    CollinearSsgIdentification {
+        number: matched.number,
+        record: matched.record,
+    }
+}
+
+fn map_frame_error(error: FrameMatchError) -> SpinSpaceGroupIdentificationError {
+    match error {
+        FrameMatchError::Standardization(error) => {
+            SpinSpaceGroupIdentificationError::StandardizationFailed {
+                message: error.to_string(),
+            }
+        }
+        FrameMatchError::NoExactMatch => SpinSpaceGroupIdentificationError::NoExactMatch,
+        FrameMatchError::Ambiguous { identifiers } => {
+            SpinSpaceGroupIdentificationError::Ambiguous { identifiers }
+        }
+    }
+}
+
+fn signature_operations(signature: &Signature) -> Vec<SpinSpaceGroupOperation> {
+    signature
+        .operations
+        .iter()
+        .map(|operation| SpinSpaceGroupOperation {
+            rotation: operation.rotation,
+            translation: operation.translation,
+            channel: operation.channel,
+        })
+        .collect()
+}
+
+/// Identify a detected collinear spin group in its crystal cell.
 ///
-/// The input group must describe a crystal already expressed in the database
-/// record's standard cell and basis; otherwise
-/// [`SpinSpaceGroupIdentificationError::NoExactMatch`] is returned.  The
-/// anti-unitary kind is not part of the quotient signature: for the same
-/// spatial operation both kinds carry the same channel sign.  Fractional
-/// translations are compared with
-/// [`DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE`]; use
+/// The crystal may use a non-standard cell or setting: the routine composes
+/// the input and database-record frame maps, matches the full quotient
+/// signature in the record frame, and searches finite origin/normalizer gauges.
+/// Supercells and primitive descriptions of centred lattices are handled when
+/// the missing translations are spin-preserving; a primitive cell of a centred
+/// lattice can still be genuinely ambiguous about a spin-translation type, and
+/// the caller should use a conventional cell to distinguish it.
+///
+/// The anti-unitary kind is not part of the quotient signature: both kinds of a
+/// spatial operation carry the same channel sign.  Fractional translations are
+/// compared with [`DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE`]; use
 /// [`identify_collinear_spin_space_group_with_tolerance`] to override it.
 pub fn identify_collinear_spin_space_group(
+    crystal: &Crystal,
     group: &CollinearSpinGroup,
 ) -> Result<CollinearSsgIdentification, SpinSpaceGroupIdentificationError> {
     identify_collinear_spin_space_group_with_tolerance(
+        crystal,
         group,
         DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE,
     )
 }
 
-/// Identify a detected collinear spin group with an explicit fractional
-/// translation tolerance.
+/// Identify a detected collinear spin group in its crystal cell with an
+/// explicit fractional-translation tolerance.
 pub fn identify_collinear_spin_space_group_with_tolerance(
+    crystal: &Crystal,
+    group: &CollinearSpinGroup,
+    tolerance: f64,
+) -> Result<CollinearSsgIdentification, SpinSpaceGroupIdentificationError> {
+    validate_tolerance(tolerance)?;
+    let signature = Signature::from_group(group, tolerance)?;
+    let operations = signature_operations(&signature);
+    match_signature(&crystal.lattice(), &operations, tolerance)
+        .map(frame_match_to_identification)
+        .map_err(map_frame_error)
+}
+
+/// Standard-cell exact identification retained only for `test-utils`.
+#[cfg(feature = "test-utils")]
+pub fn identify_collinear_standard_cell(
+    group: &CollinearSpinGroup,
+) -> Result<CollinearSsgIdentification, SpinSpaceGroupIdentificationError> {
+    identify_collinear_standard_cell_with_tolerance(
+        group,
+        DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE,
+    )
+}
+
+/// Standard-cell exact identification with an explicit tolerance, test-only.
+#[cfg(feature = "test-utils")]
+pub fn identify_collinear_standard_cell_with_tolerance(
     group: &CollinearSpinGroup,
     tolerance: f64,
 ) -> Result<CollinearSsgIdentification, SpinSpaceGroupIdentificationError> {
@@ -376,6 +460,7 @@ pub fn identify_collinear_spin_space_group_with_tolerance(
 /// rather than a detected [`CollinearSpinGroup`].  The standard-cell exact
 /// restriction and the error semantics are the same as
 /// [`identify_collinear_spin_space_group`].
+#[cfg(feature = "test-utils")]
 pub fn identify_collinear_signature(
     operations: &[SpinSpaceGroupOperation],
 ) -> Result<CollinearSsgIdentification, SpinSpaceGroupIdentificationError> {
@@ -387,6 +472,7 @@ pub fn identify_collinear_signature(
 
 /// Identify a quotient signature with an explicit fractional-translation
 /// tolerance.
+#[cfg(feature = "test-utils")]
 pub fn identify_collinear_signature_with_tolerance(
     operations: &[SpinSpaceGroupOperation],
     tolerance: f64,

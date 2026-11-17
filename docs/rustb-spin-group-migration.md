@@ -186,12 +186,15 @@ pub use cryspglib::spin_group::{
 若 Rustb 需要诊断/记录磁性结构的自旋空间群编号，可调用：
 
 ```rust
-let identification = cryspglib::spin_group::identify_collinear_spin_space_group(&group)?;
+let identification =
+    cryspglib::spin_group::identify_collinear_spin_space_group(&crystal, &group)?;
 println!("{}", identification.identifier()); // 例如 221.221.1.1.L
 ```
 
-这是**标准胞精确**入口：输入晶体必须已经用数据库记录的基（`G0` 或 `L0`）和常规胞描述；
-非标准胞返回 `NoExactMatch`。它不影响 pair 投影，pair 层不需要它。
+这是**一般胞**入口：可直接接收原胞、非标准 setting、shear/origin 变换或超胞。实现不会把
+数据库记录的 `L0`/type-II 自旋平移折叠掉；若原胞描述本身丢失了中心化平移的自旋部分，
+可能返回 `Ambiguous`，此时应使用常规胞。标准胞精确匹配器和原始签名入口只在 Cargo feature
+`test-utils` 下提供。该 API 不影响 pair 投影，pair 层不需要它。
 
 ## 7. 边界提醒
 

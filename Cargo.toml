@@ -23,4 +23,5 @@ num-complex = "0.4"
 rayon = "1.10"
 
 [features]
+test-utils = []  # standard-cell exact matcher and raw-signature tests only
 debug-corep = []  # enable verbose Wigner test diagnostics (eprintln!)

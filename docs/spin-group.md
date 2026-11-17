@@ -114,7 +114,7 @@ t_g + W_g t_h = t_p + q(g,h) + ε(g,h)
 - 生成器 `scripts/generate_ssg_collinear_data.py` 只读 `target/` 下的钉死导出；生成文件
   `src/spin_group/database/ssg_collinear_data.rs` 提交入库，数据来源与 SHA 写在其头部。
 
-## 共线 SSG 识别（标准胞精确）
+## 共线 SSG 识别（一般胞）
 
 ```rust
 use cryspglib::Crystal;
@@ -133,28 +133,33 @@ let group = detect_collinear_spin_group(
     CollinearMoments::Signed(&[2., -2.]),
     SpinTolerances::default(),
 )?;
-let identification = identify_collinear_spin_space_group(&group)?;
+let identification = identify_collinear_spin_space_group(&crystal, &group)?;
 assert_eq!(identification.identifier(), "47.47.2.1.L");
 assert_eq!(identification.international_symbol(), "P_a1m1m1m∞m1");
 # Ok::<(), Box<dyn std::error::Error>>(())
 ```
 
-- **标准胞精确**：输入必须已经用数据库记录的基（`G0` 或 `L0`）和常规胞描述；不做 basis/origin/
-  supercell 搜索。改变操作数据的非标准描述返回 `NoExactMatch`；只改变规范原点、不改变操作数据
-  的变换仍识别同一编号。
+- **一般胞**：入口同时接收 `Crystal` 与检测到的 `CollinearSpinGroup`。它先把空间投影标准化，
+  再把输入直接映射到每条数据库记录自己的 frame（`G0` 或 `L0`），因此不会把 type-II/L0 的
+  自旋平移折叠掉。标准胞、shear/origin 变换、2×2×2 超胞、bcc/fcc 的常规胞与相应的
+  Preserve-only 原胞描述均已覆盖；原胞描述若丢失了中心化平移的自旋部分，可能天然存在多个
+  自旋平移扩展，此时请用常规胞区分。
 - **无有向轴**：共线自旋空间在非相对论极限与实空间解耦；全局自旋旋转不改变编号。有限签名只用
   `(空间操作, 通道)`，`kind` 不进入签名（同一空间操作的幺正/反幺正伴带同一通道）。
 - 比较容差：分数平移默认 `DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE = 1e-8`，可用
-  `identify_collinear_spin_space_group_with_tolerance` /
-  `identify_collinear_signature_with_tolerance` 显式覆盖，但上限是
+  `identify_collinear_spin_space_group_with_tolerance` 显式覆盖，但上限是
   `MAX_COLLINEAR_IDENTIFICATION_TOLERANCE = 1e-2`；旋转与通道精确比较。显式容差只用于
   吸收浮点噪声，必须远小于最小不同分数平移间隔（当前 release 为 `1/3`），不得用来合并真实
   不同的操作。
-- 低层入口 `identify_collinear_signature(&[SpinSpaceGroupOperation])` 可直接匹配商签名。
+- 标准胞精确匹配器、`identify_collinear_standard_cell*` 与原始签名入口
+  `identify_collinear_signature*` 仅通过 Cargo feature `test-utils` 暴露，供测试与回归使用；
+  默认公共 API 不包含它们。
 - 错误：`EmptyGroup`、`InconsistentChannel`、`NonFiniteTranslation`、`InvalidTolerance`、
-  `NoExactMatch`（非标准胞/不在钉死 release）、`Ambiguous`（防御性；当前 release 签名唯一）。
-- 边界：没有 `NeedsStandardization`/一般 setting 归一化；需要非标准胞识别时先做 basis/origin
-  变换，或等待后续 setting 搜索。共面/非共面编号未实现。
+  `StandardizationFailed`、`NoExactMatch`（超出支持的一般胞搜索/不在钉死 release）、
+  `Ambiguous`（多个记录或原胞描述无法区分自旋平移类型）。
+- 边界：一般 affine normalizer 只搜索有限的原点移位与 proper signed-permutation 子集；任意
+  basis normalizer 或横向反平移超胞等未覆盖情形会显式返回 `NoExactMatch`，不会静默猜测。
+  共面/非共面编号未实现。
 
 ## 数据来源与许可
 
@@ -167,7 +172,8 @@ Xiao et al., PRX 14, 031037 (2024) 的 1,421 共线 SSG。生成的 Rust 表只�
 
 Rust 验收覆盖：数据表计数/唯一性/来源 SHA、伪签名负控制、全部 1,421 条签名自识别、
 共线 FM/AFM/C4 altermagnet、bcc/fcc 中心化群、skew-cell 数值案例、全局自旋旋转与原点规范、
-容差边界、非标准胞拒绝、
+标准/非标准胞、shear/origin/超胞、bcc/fcc 常规胞与原胞、容差边界、
+
 完整群律与映射残差。每阶段另有独立子代理编写的 Rust 测试入库。
 
 ```bash

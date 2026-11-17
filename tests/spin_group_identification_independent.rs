@@ -1,3 +1,5 @@
+#![cfg(feature = "test-utils")]
+
 //! Independent review tests for the S2 standard-cell collinear
 //! spin-space-group identification layer.
 //!
@@ -38,7 +40,7 @@ use cryspglib::spin_group::database::{
 use cryspglib::spin_group::{
     CollinearAction, CollinearMoments, CollinearSpinGroup, CollinearSsgIdentification,
     SpinGroupKind, SpinSpaceGroupIdentificationError, SpinTolerances, detect_collinear_spin_group,
-    identify_collinear_signature, identify_collinear_spin_space_group,
+    identify_collinear_signature, identify_collinear_standard_cell,
 };
 
 const CUBIC: [[f64; 3]; 3] = [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]];
@@ -695,7 +697,7 @@ fn cubic_ferromagnet_identifies_the_pm3m_type_i_record() {
             canonical(&constructed),
             "detected quotient signature for moment {direction:?}"
         );
-        assert_identifies_to(identify_collinear_spin_space_group(&group), "221.221.1.1.L");
+        assert_identifies_to(identify_collinear_standard_cell(&group), "221.221.1.1.L");
         assert_eq!(
             group.len(),
             2 * expected.operations.len(),
@@ -705,10 +707,7 @@ fn cubic_ferromagnet_identifies_the_pm3m_type_i_record() {
 
     // Caller-signed scalar input describes the same ferromagnet.
     let signed = detect(&crystal, CollinearMoments::Signed(&[2.0]));
-    assert_identifies_to(
-        identify_collinear_spin_space_group(&signed),
-        "221.221.1.1.L",
-    );
+    assert_identifies_to(identify_collinear_standard_cell(&signed), "221.221.1.1.L");
     assert_eq!(
         canonical(&quotient_signature(&signed)),
         canonical(&constructed)
@@ -738,7 +737,7 @@ fn orthorhombic_two_atom_afm_identifies_the_pinned_type_ii_record() {
             canonical(&constructed),
             "detected quotient signature for signed moments {moments:?}"
         );
-        assert_identifies_to(identify_collinear_spin_space_group(&group), "47.47.2.1.L");
+        assert_identifies_to(identify_collinear_standard_cell(&group), "47.47.2.1.L");
         assert_eq!(
             group.len(),
             2 * expected.operations.len(),
@@ -755,7 +754,7 @@ fn orthorhombic_two_atom_afm_identifies_the_pinned_type_ii_record() {
         canonical(&quotient_signature(&rotated)),
         canonical(&constructed)
     );
-    assert_identifies_to(identify_collinear_spin_space_group(&rotated), "47.47.2.1.L");
+    assert_identifies_to(identify_collinear_standard_cell(&rotated), "47.47.2.1.L");
 
     assert_identifies_to(identify(&constructed), "47.47.2.1.L");
 }
@@ -798,7 +797,7 @@ fn pm3m_coupling_records_are_distinguished_by_the_channel_character() {
             canonical(&expected_signature),
             "{identifier} quotient signature"
         );
-        assert_identifies_to(identify_collinear_spin_space_group(&group), identifier);
+        assert_identifies_to(identify_collinear_standard_cell(&group), identifier);
     }
 }
 
@@ -813,10 +812,7 @@ fn centered_cubic_ferromagnets_keep_the_centering_translations() {
         canonical(&quotient_signature(&i_group)),
         canonical(&centered_cubic_ferromagnet_signature(&i_centering))
     );
-    assert_identifies_to(
-        identify_collinear_spin_space_group(&i_group),
-        "229.229.1.1.L",
-    );
+    assert_identifies_to(identify_collinear_standard_cell(&i_group), "229.229.1.1.L");
 
     let f_centering = [
         ZERO_TRANSLATION,
@@ -832,10 +828,7 @@ fn centered_cubic_ferromagnets_keep_the_centering_translations() {
         canonical(&quotient_signature(&f_group)),
         canonical(&centered_cubic_ferromagnet_signature(&f_centering))
     );
-    assert_identifies_to(
-        identify_collinear_spin_space_group(&f_group),
-        "225.225.1.1.L",
-    );
+    assert_identifies_to(identify_collinear_standard_cell(&f_group), "225.225.1.1.L");
 }
 
 #[test]
@@ -846,13 +839,13 @@ fn nonstandard_cells_are_refused_not_guessed() {
     let shifted = Crystal::new(CUBIC, vec![[0.25, 0.125, 0.0625]], vec![26]).unwrap();
     let shifted_group = detect(&shifted, CollinearMoments::Vectors(&[[0., 0., 1.]]));
     assert_eq!(shifted_group.len(), 96);
-    assert_no_exact_match(identify_collinear_spin_space_group(&shifted_group));
+    assert_no_exact_match(identify_collinear_standard_cell(&shifted_group));
 
     // A half-lattice origin shift is still a nonstandard origin choice.
     let half_shifted = Crystal::new(CUBIC, vec![HALF_A], vec![26]).unwrap();
     let half_group = detect(&half_shifted, CollinearMoments::Vectors(&[[0., 0., 1.]]));
     assert_eq!(half_group.len(), 96);
-    assert_no_exact_match(identify_collinear_spin_space_group(&half_group));
+    assert_no_exact_match(identify_collinear_standard_cell(&half_group));
 
     // The same pure origin choice on the orthorhombic antiferromagnet.
     let shift = [0.1, 0.2, 0.3];
@@ -860,7 +853,7 @@ fn nonstandard_cells_are_refused_not_guessed() {
     let shifted_afm = Crystal::new(ORTHORHOMBIC, shifted_positions, vec![26, 26]).unwrap();
     let shifted_afm_group = detect(&shifted_afm, CollinearMoments::Signed(&[-2., 2.]));
     assert_eq!(shifted_afm_group.len(), 32);
-    assert_no_exact_match(identify_collinear_spin_space_group(&shifted_afm_group));
+    assert_no_exact_match(identify_collinear_standard_cell(&shifted_afm_group));
 
     // A genuine 2x1x1 supercell description of the simple-cubic ferromagnet
     // (two basis atoms) is not the database standard cell either.
@@ -875,7 +868,7 @@ fn nonstandard_cells_are_refused_not_guessed() {
         CollinearMoments::Vectors(&[[0., 0., 1.], [0., 0., 1.]]),
     );
     assert_eq!(supercell_group.len(), 64);
-    assert_no_exact_match(identify_collinear_spin_space_group(&supercell_group));
+    assert_no_exact_match(identify_collinear_standard_cell(&supercell_group));
 }
 
 #[test]
@@ -1003,7 +996,7 @@ fn origin_choices_that_preserve_the_operation_data_still_identify() {
         canonical(&quotient_signature(&group)),
         canonical(&cubic_ferromagnet_signature())
     );
-    assert_identifies_to(identify_collinear_spin_space_group(&group), "221.221.1.1.L");
+    assert_identifies_to(identify_collinear_standard_cell(&group), "221.221.1.1.L");
 
     // The corresponding half-cell shift of the L0 frame of the orthorhombic
     // antiferromagnet (`s = (1/2, 0, 0)`) also leaves `s - W s` integral.
@@ -1014,7 +1007,7 @@ fn origin_choices_that_preserve_the_operation_data_still_identify() {
     )
     .unwrap();
     let group = detect(&crystal, CollinearMoments::Signed(&[-2., 2.]));
-    assert_identifies_to(identify_collinear_spin_space_group(&group), "47.47.2.1.L");
+    assert_identifies_to(identify_collinear_standard_cell(&group), "47.47.2.1.L");
 }
 
 #[test]

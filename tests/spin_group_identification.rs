@@ -1,3 +1,5 @@
+#![cfg(feature = "test-utils")]
+
 //! End-to-end tests for standard-cell exact collinear spin-space-group
 //! identification.
 
@@ -8,7 +10,7 @@ use cryspglib::spin_group::database::{
 use cryspglib::spin_group::{
     CollinearAction, CollinearMoments, SpinSpaceGroupIdentificationError, SpinTolerances,
     detect_collinear_spin_group, identify_collinear_signature,
-    identify_collinear_signature_with_tolerance, identify_collinear_spin_space_group,
+    identify_collinear_signature_with_tolerance, identify_collinear_standard_cell,
 };
 
 const CUBIC: [[f64; 3]; 3] = [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]];
@@ -39,7 +41,7 @@ fn detect(
 fn cubic_ferromagnet_identifies_the_pm3m_type_i_record() {
     let crystal = cubic_ferromagnet([0., 0., 1.]);
     let group = detect(&crystal, CollinearMoments::Vectors(&[[0., 0., 1.]]));
-    let identification = identify_collinear_spin_space_group(&group).unwrap();
+    let identification = identify_collinear_standard_cell(&group).unwrap();
     assert_eq!(identification.identifier(), "221.221.1.1.L");
     assert_eq!(identification.number.g0(), 221);
     assert_eq!(identification.record.group_type, "typeI");
@@ -53,7 +55,7 @@ fn cubic_ferromagnet_identifies_the_pm3m_type_i_record() {
 fn signed_scalar_ferromagnet_identifies_the_same_record() {
     let crystal = cubic_ferromagnet([0., 0., 1.]);
     let group = detect(&crystal, CollinearMoments::Signed(&[2.0]));
-    let identification = identify_collinear_spin_space_group(&group).unwrap();
+    let identification = identify_collinear_standard_cell(&group).unwrap();
     assert_eq!(identification.identifier(), "221.221.1.1.L");
 }
 
@@ -61,7 +63,7 @@ fn signed_scalar_ferromagnet_identifies_the_same_record() {
 fn global_spin_rotation_does_not_change_the_number() {
     let crystal = cubic_ferromagnet([1., 1., 1.]);
     let group = detect(&crystal, CollinearMoments::Vectors(&[[1., 1., 1.]]));
-    let identification = identify_collinear_spin_space_group(&group).unwrap();
+    let identification = identify_collinear_standard_cell(&group).unwrap();
     assert_eq!(identification.identifier(), "221.221.1.1.L");
 }
 
@@ -72,7 +74,7 @@ fn shifted_origin_is_explicitly_refused() {
         .with_magnetic(vec![[0., 0., 1.]])
         .unwrap();
     let group = detect(&crystal, CollinearMoments::Vectors(&[[0., 0., 1.]]));
-    let error = identify_collinear_spin_space_group(&group).unwrap_err();
+    let error = identify_collinear_standard_cell(&group).unwrap_err();
     assert!(matches!(
         error,
         SpinSpaceGroupIdentificationError::NoExactMatch
@@ -83,7 +85,7 @@ fn shifted_origin_is_explicitly_refused() {
 fn orthorhombic_afm_identifies_a_pinned_record() {
     let crystal = orthorhombic_afm();
     let group = detect(&crystal, CollinearMoments::Signed(&[2., -2.]));
-    let identification = identify_collinear_spin_space_group(&group).unwrap();
+    let identification = identify_collinear_standard_cell(&group).unwrap();
     assert_eq!(identification.identifier(), "47.47.2.1.L");
     assert_eq!(identification.number.g0(), 47);
     assert_eq!(identification.number.l0(), 47);

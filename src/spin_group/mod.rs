@@ -42,10 +42,8 @@ use crate::mathfunc::{Mat3I, Vec3};
 
 pub mod collinear;
 pub mod database;
-#[allow(dead_code)] // S2 prototype; wired into the public identification entry in S3
 mod frame_matching;
 pub mod identification;
-#[allow(dead_code)] // S1 core; wired into public identification in the next stage
 mod standardization;
 pub use collinear::{
     CollinearAction, CollinearMoments, CollinearOrder, CollinearSpinGroup,
@@ -54,8 +52,12 @@ pub use collinear::{
 pub use identification::{
     CollinearSsgIdentification, DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE,
     MAX_COLLINEAR_IDENTIFICATION_TOLERANCE, SpinSpaceGroupIdentificationError,
-    identify_collinear_signature, identify_collinear_signature_with_tolerance,
     identify_collinear_spin_space_group, identify_collinear_spin_space_group_with_tolerance,
+};
+#[cfg(feature = "test-utils")]
+pub use identification::{
+    identify_collinear_signature, identify_collinear_signature_with_tolerance,
+    identify_collinear_standard_cell, identify_collinear_standard_cell_with_tolerance,
 };
 
 /// Independent tolerances for spin-group structure/moment checks.

@@ -1,3 +1,5 @@
+#![cfg(feature = "test-utils")]
+
 //! Independent regression tests for the S3 cut-over that retired the public
 //! `cryspglib::collinear_spin` API.
 //!
@@ -38,8 +40,8 @@ use cryspglib::spin_group::database::{
 use cryspglib::spin_group::{
     CollinearAction, CollinearMoments, CollinearSpinGroup, SpinGroupError, SpinGroupKind,
     SpinOperation, SpinSpaceGroupIdentificationError, SpinTolerances, detect_collinear_spin_group,
-    identify_collinear_signature, identify_collinear_spin_space_group,
-    identify_collinear_spin_space_group_with_tolerance, validate_collinear_spin_group,
+    identify_collinear_signature, identify_collinear_standard_cell,
+    identify_collinear_standard_cell_with_tolerance, validate_collinear_spin_group,
 };
 use cryspglib::{Crystal, OperationKind};
 
@@ -1313,7 +1315,7 @@ fn standard_cell_identification_fixture_and_negative_controls() {
         .with_magnetic(vec![[0., 0., 2.], [0., 0., -2.]])
         .unwrap();
     let group = detect(&crystal, CollinearMoments::Signed(&[2., -2.]));
-    let identification = identify_collinear_spin_space_group(&group).unwrap();
+    let identification = identify_collinear_standard_cell(&group).unwrap();
     assert_eq!(identification.identifier(), "47.47.2.1.L");
     assert_eq!(identification.international_symbol(), "P_a1m1m1m∞m1");
     assert_eq!(identification.number.g0(), 47);
@@ -1346,7 +1348,7 @@ fn standard_cell_identification_fixture_and_negative_controls() {
     ] {
         let rotated = detect(&cubic_ferromagnet(), moments);
         assert_eq!(
-            identify_collinear_spin_space_group(&rotated)
+            identify_collinear_standard_cell(&rotated)
                 .unwrap()
                 .identifier(),
             "221.221.1.1.L"
@@ -1355,7 +1357,7 @@ fn standard_cell_identification_fixture_and_negative_controls() {
     let shifted_origin = Crystal::new(CUBIC, vec![[1., 0., 0.]], vec![26]).unwrap();
     let shifted = detect(&shifted_origin, CollinearMoments::Signed(&[2.]));
     assert_eq!(
-        identify_collinear_spin_space_group(&shifted)
+        identify_collinear_standard_cell(&shifted)
             .unwrap()
             .identifier(),
         "221.221.1.1.L"
@@ -1371,7 +1373,7 @@ fn standard_cell_identification_fixture_and_negative_controls() {
     .unwrap();
     let supercell_group = detect(&supercell, CollinearMoments::Signed(&[2., -2., 2., -2.]));
     assert!(matches!(
-        identify_collinear_spin_space_group(&supercell_group),
+        identify_collinear_standard_cell(&supercell_group),
         Err(SpinSpaceGroupIdentificationError::NoExactMatch)
     ));
 
@@ -1379,7 +1381,7 @@ fn standard_cell_identification_fixture_and_negative_controls() {
     let shifted_atom = Crystal::new(CUBIC, vec![[0.1, 0.1, 0.1]], vec![26]).unwrap();
     let shifted_atom_group = detect(&shifted_atom, CollinearMoments::Signed(&[2.]));
     assert!(matches!(
-        identify_collinear_spin_space_group(&shifted_atom_group),
+        identify_collinear_standard_cell(&shifted_atom_group),
         Err(SpinSpaceGroupIdentificationError::NoExactMatch)
     ));
 
@@ -1423,7 +1425,7 @@ fn standard_cell_identification_fixture_and_negative_controls() {
     ));
     for tolerance in [0.0, -1.0, f64::NAN, f64::INFINITY, 0.5] {
         assert!(matches!(
-            identify_collinear_spin_space_group_with_tolerance(&group, tolerance),
+            identify_collinear_standard_cell_with_tolerance(&group, tolerance),
             Err(SpinSpaceGroupIdentificationError::InvalidTolerance { .. })
         ));
     }

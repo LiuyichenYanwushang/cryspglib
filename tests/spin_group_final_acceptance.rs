@@ -1,3 +1,5 @@
+#![cfg(feature = "test-utils")]
+
 //! Final independent acceptance tests for the collinear spin-group work.
 //!
 //! These tests were written by the final acceptance reviewer against the
@@ -42,7 +44,7 @@ use cryspglib::spin_group::{
     DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE, SpinGroupError, SpinGroupKind, SpinOperation,
     SpinSpaceGroupIdentificationError, SpinTolerances, detect_collinear_spin_group,
     identify_collinear_signature, identify_collinear_signature_with_tolerance,
-    identify_collinear_spin_space_group, identify_collinear_spin_space_group_with_tolerance,
+    identify_collinear_standard_cell, identify_collinear_standard_cell_with_tolerance,
     validate_collinear_spin_group,
 };
 
@@ -712,7 +714,7 @@ fn cubic_ferromagnet_detects_and_identifies_full_group() {
         OperationKind::Unitary
     );
 
-    let identification = identify_collinear_spin_space_group(&group).unwrap();
+    let identification = identify_collinear_standard_cell(&group).unwrap();
     assert_eq!(identification.identifier(), "221.221.1.1.L");
     assert_eq!(identification.number.g0(), 221);
     assert_eq!(identification.number.l0(), 221);
@@ -725,14 +727,14 @@ fn cubic_ferromagnet_detects_and_identifies_full_group() {
     for direction in [[0., 0., 1.], [1., 1., 1.], [1., 2., 3.]] {
         let rotated = cubic_ferromagnet(direction);
         let rotated_group = detect(&rotated, CollinearMoments::Vectors(&[direction]));
-        let id = identify_collinear_spin_space_group(&rotated_group).unwrap();
+        let id = identify_collinear_standard_cell(&rotated_group).unwrap();
         assert_eq!(id.identifier(), "221.221.1.1.L");
     }
     let signed = cubic_ferromagnet([0., 0., 1.]);
     let signed_group = detect(&signed, CollinearMoments::Signed(&[2.]));
     assert_eq!(signed_group.len(), group.len());
     assert_eq!(
-        identify_collinear_spin_space_group(&signed_group)
+        identify_collinear_standard_cell(&signed_group)
             .unwrap()
             .identifier(),
         "221.221.1.1.L"
@@ -782,7 +784,7 @@ fn orthorhombic_afm_detects_and_identifies_full_group() {
         OperationKind::Unitary
     );
 
-    let identification = identify_collinear_spin_space_group(&group).unwrap();
+    let identification = identify_collinear_standard_cell(&group).unwrap();
     assert_eq!(identification.identifier(), "47.47.2.1.L");
     assert!(std::ptr::eq(identification.record, pinned));
 }
@@ -848,7 +850,7 @@ fn c4_altermagnet_detects_and_identifies_full_group() {
         .is_some()
     );
 
-    let identification = identify_collinear_spin_space_group(&group).unwrap();
+    let identification = identify_collinear_standard_cell(&group).unwrap();
     assert_eq!(identification.identifier(), "123.47.1.1.L");
     assert!(std::ptr::eq(identification.record, pinned));
 }
@@ -912,18 +914,18 @@ fn identification_tolerance_and_negative_controls() {
     let group = detect(&crystal, CollinearMoments::Signed(&[2.]));
     for tolerance in [0.0, f64::NAN, 0.5] {
         assert!(matches!(
-            identify_collinear_spin_space_group_with_tolerance(&group, tolerance),
+            identify_collinear_standard_cell_with_tolerance(&group, tolerance),
             Err(SpinSpaceGroupIdentificationError::InvalidTolerance { .. })
         ));
     }
     assert_eq!(
-        identify_collinear_spin_space_group_with_tolerance(
+        identify_collinear_standard_cell_with_tolerance(
             &group,
             DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE
         )
         .unwrap()
         .identifier(),
-        identify_collinear_spin_space_group(&group)
+        identify_collinear_standard_cell(&group)
             .unwrap()
             .identifier()
     );
@@ -998,7 +1000,7 @@ fn identification_tolerance_and_negative_controls() {
         .unwrap();
     let shifted_group = detect(&shifted_origin, CollinearMoments::Vectors(&[[0., 0., 1.]]));
     assert!(matches!(
-        identify_collinear_spin_space_group(&shifted_group),
+        identify_collinear_standard_cell(&shifted_group),
         Err(SpinSpaceGroupIdentificationError::NoExactMatch)
     ));
 
@@ -1007,13 +1009,13 @@ fn identification_tolerance_and_negative_controls() {
     let ortho_group = detect(&orthorhombic_afm(), CollinearMoments::Signed(&[2., -2.]));
     let c4_group = detect(&c4_altermagnet(), CollinearMoments::Signed(&[2., -2., 0.]));
     let ids = [
-        identify_collinear_spin_space_group(&group)
+        identify_collinear_standard_cell(&group)
             .unwrap()
             .identifier(),
-        identify_collinear_spin_space_group(&ortho_group)
+        identify_collinear_standard_cell(&ortho_group)
             .unwrap()
             .identifier(),
-        identify_collinear_spin_space_group(&c4_group)
+        identify_collinear_standard_cell(&c4_group)
             .unwrap()
             .identifier(),
     ];
@@ -1043,7 +1045,7 @@ fn docs_spin_group_identification_example_values() {
     )
     .unwrap();
     assert_eq!(group.kind(), SpinGroupKind::Collinear);
-    let identification = identify_collinear_spin_space_group(&group).unwrap();
+    let identification = identify_collinear_standard_cell(&group).unwrap();
     assert_eq!(identification.identifier(), "47.47.2.1.L");
     assert_eq!(identification.international_symbol(), "P_a1m1m1m∞m1");
 
@@ -1117,7 +1119,7 @@ fn cross_cutting_full_group_validation_and_kind_independence() {
         assert_eq!(count_kind(&validated, true), pinned.operations.len());
         signature_matches_record(&validated, pinned);
         assert_eq!(
-            identify_collinear_spin_space_group(&validated)
+            identify_collinear_standard_cell(&validated)
                 .unwrap()
                 .identifier(),
             identifier

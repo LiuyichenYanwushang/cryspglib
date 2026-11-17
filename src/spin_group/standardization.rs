@@ -22,13 +22,15 @@ use std::collections::BTreeSet;
 use super::database::SpinSpaceGroupOperation;
 use crate::SymError;
 use crate::magnetic_spacegroup::identify_magnetic_space_group_type;
+use crate::mathfunc::{Mat3, Mat3I, Vec3, mat_get_invariant_lattice};
+#[cfg(test)]
 use crate::mathfunc::{
-    Mat3, Mat3I, Vec3, mat_cast_matrix_3i_to_3d, mat_dmod1, mat_get_invariant_lattice,
-    mat_inverse_matrix_d3, mat_multiply_matrix_d3, mat_multiply_matrix_vector_d3,
-    mat_multiply_matrix_vector_id3, mat_nint,
+    mat_cast_matrix_3i_to_3d, mat_dmod1, mat_inverse_matrix_d3, mat_multiply_matrix_d3,
+    mat_multiply_matrix_vector_d3, mat_multiply_matrix_vector_id3, mat_nint,
 };
 use crate::symmetry::MagneticSymmetry;
 
+#[cfg(test)]
 const TRANSFORM_EPSILON: f64 = 1e-6;
 
 /// Affine map from the input frame to the framework selected by the ordinary
@@ -36,6 +38,7 @@ const TRANSFORM_EPSILON: f64 = 1e-6;
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct StandardizationTransform {
     /// Hall number selected by the ordinary space-group standardization.
+    #[cfg_attr(not(test), allow(dead_code))]
     pub(crate) hall_number: usize,
     /// Space-group number of the standardized spatial projection.
     pub(crate) spacegroup_number: usize,
@@ -97,6 +100,7 @@ fn operation_key(rotation: Mat3I, translation: Vec3) -> ([i32; 9], [i64; 3]) {
     )
 }
 
+#[cfg(test)]
 fn transform_operation(
     operation: &SpinSpaceGroupOperation,
     tmat: &Mat3,
@@ -160,6 +164,7 @@ pub(crate) fn standardization_transform(
 /// Apply a standardization transform to a quotient signature.  Distinct input
 /// operations may collapse when the target cell is smaller than the input cell;
 /// the caller decides whether such a collapse is acceptable for its comparison.
+#[cfg(test)]
 pub(crate) fn transform_operations(
     operations: &[SpinSpaceGroupOperation],
     transform: StandardizationTransform,
