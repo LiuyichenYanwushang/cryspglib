@@ -42,6 +42,8 @@ use crate::mathfunc::{Mat3I, Vec3};
 
 pub mod collinear;
 pub mod database;
+#[allow(dead_code)] // S2 prototype; wired into the public identification entry in S3
+mod frame_matching;
 pub mod identification;
 #[allow(dead_code)] // S1 core; wired into public identification in the next stage
 mod standardization;
