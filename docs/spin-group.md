@@ -1,4 +1,4 @@
-# 无 SOC 自旋群：共线有限群、SSG 数据库与标准胞识别
+# 无 SOC 自旋群：共线有限群、SSG 数据库与一般胞识别
 
 本模块独立于磁空间群（MSG）：不复用、也不写回 `SymmetryOp.time_reversal`、旧磁操作搜索或
 MSG 数据库。自旋通道是独立的 `CollinearAction`（`Preserve`/`Swap`），反幺正性是独立的
@@ -143,7 +143,8 @@ assert_eq!(identification.international_symbol(), "P_a1m1m1m∞m1");
   再把输入直接映射到每条数据库记录自己的 frame（`G0` 或 `L0`），因此不会把 type-II/L0 的
   自旋平移折叠掉。标准胞、shear/origin 变换、2×2×2 超胞、bcc/fcc 的常规胞与相应的
   Preserve-only 原胞描述均已覆盖；原胞描述若丢失了中心化平移的自旋部分，可能天然存在多个
-  自旋平移扩展，此时请用常规胞区分。
+  自旋平移扩展，此时请用常规胞区分。一般胞回退搜索（原点/有限 normalizer）有界，但在
+  大记录或对称性接近简并的输入上可能需要数秒。
 - **无有向轴**：共线自旋空间在非相对论极限与实空间解耦；全局自旋旋转不改变编号。有限签名只用
   `(空间操作, 通道)`，`kind` 不进入签名（同一空间操作的幺正/反幺正伴带同一通道）。
 - 比较容差：分数平移默认 `DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE = 1e-8`，可用
@@ -155,8 +156,8 @@ assert_eq!(identification.international_symbol(), "P_a1m1m1m∞m1");
   `identify_collinear_signature*` 仅通过 Cargo feature `test-utils` 暴露，供测试与回归使用；
   默认公共 API 不包含它们。
 - 错误：`EmptyGroup`、`InconsistentChannel`、`NonFiniteTranslation`、`InvalidTolerance`、
-  `StandardizationFailed`、`NoExactMatch`（超出支持的一般胞搜索/不在钉死 release）、
-  `Ambiguous`（多个记录或原胞描述无法区分自旋平移类型）。
+  `StandardizationFailed`、`NoExactMatch`（超出支持的一般胞搜索/不在钉死 release，或原胞描述无法区分自旋平移类型）、
+  `Ambiguous`（多个记录同时匹配时；防御性分支，正常输入通常先得到明确拒绝）。
 - 边界：一般 affine normalizer 只搜索有限的原点移位与 proper signed-permutation 子集；任意
   basis normalizer 或横向反平移超胞等未覆盖情形会显式返回 `NoExactMatch`，不会静默猜测。
   共面/非共面编号未实现。
@@ -172,15 +173,19 @@ Xiao et al., PRX 14, 031037 (2024) 的 1,421 共线 SSG。生成的 Rust 表只�
 
 Rust 验收覆盖：数据表计数/唯一性/来源 SHA、伪签名负控制、全部 1,421 条签名自识别、
 共线 FM/AFM/C4 altermagnet、bcc/fcc 中心化群、skew-cell 数值案例、全局自旋旋转与原点规范、
-标准/非标准胞、shear/origin/超胞、bcc/fcc 常规胞与原胞、容差边界、
-
-完整群律与映射残差。每阶段另有独立子代理编写的 Rust 测试入库。
+标准/非标准胞、shear/origin/超胞、bcc/fcc 常规胞与原胞、容差边界、完整群律与映射残差。
+每阶段另有独立子代理编写的 Rust 测试入库。
 
 ```bash
 cargo test -p cryspglib --test spin_group_database
 cargo test -p cryspglib --test spin_group_database_independent
-cargo test -p cryspglib --test spin_group_identification
-cargo test -p cryspglib --test spin_group_identification_independent
 cargo test -p cryspglib --test spin_group_collinear
+cargo test -p cryspglib --test spin_group_general_identification
+cargo test -p cryspglib --test spin_group_general_identification_independent
+cargo test -p cryspglib --features test-utils --test spin_group_identification
+cargo test -p cryspglib --features test-utils --test spin_group_identification_independent
+cargo test -p cryspglib --features test-utils --test spin_group_cutover_independent
+cargo test -p cryspglib --features test-utils --test spin_group_final_acceptance
 cargo clippy -p cryspglib --all-targets -- -D warnings
+cargo clippy -p cryspglib --all-targets --features test-utils -- -D warnings
 ```

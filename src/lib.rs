@@ -55,7 +55,7 @@
 //! | [`MagneticSymmetry`] | 磁空间群分析结果，实现 `Display` trait |
 //! | [`spin_group::CollinearSpinGroup`] | 独立于 MSG 的无 SOC 共线完整有限群（幺正 + 反幺正）及原子映射证书 |
 //! | [`spin_group::database::SpinSpaceGroupNumber`] | 钉死的共线 SSG 编号 `G0.L0.k_index.map_index.L` |
-//! | [`spin_group::identify_collinear_spin_space_group`] | 标准胞精确的共线 SSG 识别 |
+//! | [`spin_group::identify_collinear_spin_space_group`] | 一般胞的共线 SSG 识别（晶体 + 检测群） |
 //! | [`MagneticSpaceGroupType`] | 磁空间群类型，支持返回 `Result` 的 `.from_uni()` 和 `.classify()` |
 //! | [`SpaceGroupType`] | 空间群类型信息，支持 `.from_hall()` |
 //! | [`IrMesh`] | 不可约 k 点网格 |

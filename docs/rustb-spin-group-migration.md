@@ -193,7 +193,7 @@ println!("{}", identification.identifier()); // 例如 221.221.1.1.L
 
 这是**一般胞**入口：可直接接收原胞、非标准 setting、shear/origin 变换或超胞。实现不会把
 数据库记录的 `L0`/type-II 自旋平移折叠掉；若原胞描述本身丢失了中心化平移的自旋部分，
-可能返回 `Ambiguous`，此时应使用常规胞。标准胞精确匹配器和原始签名入口只在 Cargo feature
+可能返回 `NoExactMatch` 或 `Ambiguous`，此时应使用常规胞。标准胞精确匹配器和原始签名入口只在 Cargo feature
 `test-utils` 下提供。该 API 不影响 pair 投影，pair 层不需要它。
 
 ## 7. 边界提醒

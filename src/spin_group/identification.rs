@@ -35,8 +35,7 @@ use super::frame_matching::{FrameMatchError, match_signature};
 use super::{CollinearSpinGroup, Mat3I, Vec3};
 use crate::Crystal;
 
-/// Default fractional-translation tolerance for standard-cell exact
-/// identification.
+/// Default fractional-translation tolerance for collinear SSG identification.
 pub const DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE: f64 = 1e-8;
 
 /// Largest accepted explicit fractional-translation tolerance.
@@ -71,8 +70,7 @@ impl CollinearSsgIdentification {
     }
 }
 
-/// Failure modes of standard-cell exact collinear spin-space-group
-/// identification.
+/// Failure modes of collinear spin-space-group identification.
 #[derive(Debug, thiserror::Error)]
 pub enum SpinSpaceGroupIdentificationError {
     /// The detected group has no operations.
@@ -393,13 +391,16 @@ fn signature_operations(signature: &Signature) -> Vec<SpinSpaceGroupOperation> {
 
 /// Identify a detected collinear spin group in its crystal cell.
 ///
-/// The crystal may use a non-standard cell or setting: the routine composes
-/// the input and database-record frame maps, matches the full quotient
-/// signature in the record frame, and searches finite origin/normalizer gauges.
-/// Supercells and primitive descriptions of centred lattices are handled when
-/// the missing translations are spin-preserving; a primitive cell of a centred
-/// lattice can still be genuinely ambiguous about a spin-translation type, and
-/// the caller should use a conventional cell to distinguish it.
+/// The crystal supplies the standardization lattice; the group signature
+/// determines the record.  Pass the crystal from which `group` was detected.
+/// The routine composes the input and database-record frame maps, matches the
+/// full quotient signature in the record frame, and searches finite
+/// origin/normalizer gauges.  Supercells and primitive descriptions of centred
+/// lattices are handled when the missing translations are spin-preserving; a
+/// primitive cell of a centred lattice can still be genuinely ambiguous about a
+/// spin-translation type, and the caller should use a conventional cell to
+/// distinguish it.  The bounded fallback search can take seconds on large or
+/// symmetrically ambiguous inputs; it fails closed rather than guessing.
 ///
 /// The anti-unitary kind is not part of the quotient signature: both kinds of a
 /// spatial operation carry the same channel sign.  Fractional translations are
@@ -455,11 +456,13 @@ pub fn identify_collinear_standard_cell_with_tolerance(
 
 /// Identify a quotient signature directly.
 ///
-/// This is the lower-level entry point for consumers that already hold a
-/// spatial-operation/channel signature (for example a pinned database record)
-/// rather than a detected [`CollinearSpinGroup`].  The standard-cell exact
-/// restriction and the error semantics are the same as
-/// [`identify_collinear_spin_space_group`].
+/// This is the lower-level test/consumer entry point for a pre-built
+/// spatial-operation/channel signature (for example a pinned database record).
+/// It keeps the old **standard-cell exact** semantics: no crystal is supplied,
+/// no frame/origin/supercell search is performed, and non-standard descriptions
+/// return [`SpinSpaceGroupIdentificationError::NoExactMatch`].  It is available
+/// only with the `test-utils` feature; use
+/// [`identify_collinear_spin_space_group`] for general cells.
 #[cfg(feature = "test-utils")]
 pub fn identify_collinear_signature(
     operations: &[SpinSpaceGroupOperation],
