@@ -5,17 +5,18 @@
 //! U1UA1/U2UA2, V1VA1/V2VA2 and W1WA1/W2WA2. They have transverse offsets
 //! (0,0), (1/2,1/2), (0,1/2), (1/2,0), respectively, and C2 point sign +1/-1.
 //! SG5 adds the four C-centered LD1LE1/LD2LE2 and U1UA1/U2UA2 sources,
-//! with offsets (0,0,0) and (0,0,1/2), respectively.
-//! Each has ONE actual scalar CIR (LD1/2, U1/2, V1/2, W1/2), not a stored
-//! partner row. Its physical carrier pairs that CIR at +k with its derived
+//! with offsets (0,0,0) and (0,0,1/2), respectively. SG25–27 add 16 scalar
+//! gamma lines each: LD, Q, G and H with four point characters apiece.
+//! Each has one actual scalar CIR, not a stored partner row. Its physical carrier pairs that CIR at +k with its derived
 //! conjugate at -k, including the entire offset and point sign. Both component
 //! arms enter one common folding, block solve and full character reconstruction.
 //! Assigning dimension two to the +k table would instead describe two copies of
 //! the same CIR and gives wrong translation/screw characters.
 //!
-//! At b in (1/2)Z for SG3/4, or integer b for SG5, the conjugate parent stars
-//! coincide; the two component identities are retained. This is NOT spatial
-//! little-group enhancement: both little groups are C2 for every b. In SG4 the half-beta screw characters are distinct +/-i,
+//! At b in (1/2)Z (integer b for SG5), the conjugate parent stars coincide;
+//! the two component identities are retained. The little co-group is constant
+//! along each line: C2 for SG3–5 and C2v for SG25–27. In SG4 half-beta screw
+//! characters, and in SG26–27 half-gamma nonsymmorphic characters, are distinct +/-i,
 //! and the full labelled parent period is TWO rather than one. SG5 has both
 //! momentum and labelled-character period TWO: a unit shift changes the
 //! centering character, not the C2 point sign.
@@ -33,6 +34,9 @@
 
 use super::*;
 use crate::irrep::w_little_characters_data::LittleOperation;
+
+#[path = "subduction_physical_line/orthorhombic.rs"]
+mod orthorhombic;
 
 /// An immutable, independently audited physical line source.
 ///
@@ -101,9 +105,11 @@ impl PhysicalLineSource {
     /// P2 has period one; the P21 screw forces period two and swaps the two
     /// native source labels after a unit parameter shift. SG5 C-centering also
     /// forces period two, but a unit shift is NOT a point-sign/source swap.
+    /// SG25 has period one; SG26/27 have period two and a unit shift permutes
+    /// the four named characters within each affine line.
     pub fn parent_character_period(&self) -> Rat {
         Rat::new(
-            if matches!(self.parent_sg(), 4 | 5) {
+            if matches!(self.parent_sg(), 4 | 5 | 26 | 27) {
                 2
             } else {
                 1
@@ -480,11 +486,12 @@ static SOURCES: &[PhysicalLineSource] = &[
 ];
 
 /// Look up an explicitly certified physical line by its exact PIR label.
-/// The SG3, SG4 and SG5 scalar beta cohorts retain distinct PIR/CIR namespaces,
+/// The SG3–5 beta and SG25–27 gamma cohorts retain distinct PIR/CIR namespaces,
 /// their full affine offsets and native point signs.
 pub fn physical_line_source(parent_sg: u8, label: &str) -> Option<&'static PhysicalLineSource> {
     SOURCES
         .iter()
+        .chain(orthorhombic::SOURCES)
         .find(|s| s.parent_sg() == parent_sg && s.label == label)
 }
 
@@ -734,7 +741,7 @@ pub fn subduce_physical_line_with_embedding<'a>(
 
 /// The exact complex-character content of the restricted physical pair.
 ///
-/// Both components are scalar for every registered P2/P21/C2 source. A momentum
+/// Both components are scalar for every registered physical line. A momentum
 /// collision is not necessarily equality of their characters on the whole
 /// subgroup: an SG4 child screw can distinguish them even after collision.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -755,7 +762,7 @@ pub struct PhysicalLineBoundary {
     /// Content at this point, not the content of an adjacent open interval.
     pub kind: PhysicalLineKind,
     /// Whether the two momenta also coincide modulo the *parent* reciprocal lattice.
-    /// This is not a change of the parent's little co-group (always C2 here).
+    /// This is not a change of the parent's little co-group.
     pub parent_conjugate_stars_coincide: bool,
 }
 
@@ -790,7 +797,7 @@ impl<'a> PhysicalLinePartition<'a> {
     pub const fn source(&self) -> &'static PhysicalLineSource {
         self.source
     }
-    /// Positive generator of parent momentum collisions: SG3/4 have 1/2, SG5 has 1.
+    /// Positive generator of parent momentum collisions: 1/2 except in SG5 (1).
     pub const fn parent_collision_step(&self) -> Rat {
         self.parent_collision_step
     }
@@ -855,15 +862,15 @@ impl<'a> PhysicalLinePartition<'a> {
     }
 }
 
-/// Partition any certified P2/P21/C2 scalar physical pair over its full parent period.
+/// Partition a certified scalar physical pair over its full parent period.
 ///
-/// Here D±({R|t})=epsilon(R) exp(±2πi(k0.t+b t_y)), epsilon(R) in {1,-1}.
-/// The same real point sign cancels when comparing the two characters. Since
-/// 2k0.t is integral, the offset cancels too (not from their values). Every subgroup
-/// rotation fixes y. Thus each restricted component is already a scalar irrep.
-/// Child momenta coincide iff 2b e_y is in L_H*, computed with the existing exact
-/// lattice-coordinate step solver. The full characters coincide only if, in
-/// addition, 2b t_y is integral for every coset representative. Intersecting
+/// Let v be the line direction (e_y for SG3–5, e_z for SG25–27). The two
+/// characters are epsilon(R) exp(±2πi(k0.t+b v.t)), epsilon(R) in {1,-1}.
+/// The real point sign and integral 2k0.t cancel in the comparison, not in
+/// the actual characters. Every parent rotation fixes v, and each restricted
+/// component is scalar. Child momenta coincide iff 2b v is in L_H*, computed
+/// with the exact lattice-coordinate step solver. The full characters coincide
+/// only if, in addition, 2b v.t is integral for every coset representative. Intersecting
 /// these exact cyclic subgroups of Q gives all point cells and multiplicities.
 /// No little-group enhancement, fake parent rotation for conjugation, sampled
 /// completeness argument, or single-CIR ParameterKind is used.
@@ -897,10 +904,11 @@ pub fn partition_physical_line_with_embedding<'a>(
     use super::super::line_domain as domain;
     validate_line_context(subgroup, embedding, source.seed)?;
     let period = source.parent_character_period();
-    // Certified P2/P21/C2 sources have real scalar point coefficients and
-    // half-reciprocal transverse k0. The translations below cancel k0 from
-    // BOTH comparison equations; SG5 has only a z offset and integral z.
-    // This is not a general affine congruence solver.
+    // Only registered axial lines with real point coefficients and transverse
+    // half-reciprocal offsets are admitted. The translation checks below also
+    // ensure 2k0.t is integral on the non-translation representatives.
+    let sg = source.parent_sg();
+    let axis = if matches!(sg, 25..=27) { 2 } else { 1 };
     let direction = line_direction(source.seed)?;
     let difference = direction.checked_add(&direction)?;
     let parent_reciprocal = embedding.parent_lattice().reciprocal()?;
@@ -941,33 +949,31 @@ pub fn partition_physical_line_with_embedding<'a>(
             .ok_or_else(missing_step)?;
     let mut character_equivalence_step = momentum_collision_step;
     for operation in embedding.representatives() {
-        // y is an additive homomorphism on these twofold subgroups. Translations
-        // and one representative of each point class test the entire group.
-        let y = operation.translation.get(1);
-        let certified_translation = if source.parent_sg() == 5 {
+        // Axial translation is additive; lattice translations plus these
+        // representatives test the whole restricted character.
+        let axial = operation.translation.get(axis);
+        let certified_translation = if sg == 5 {
             embedding
                 .parent_lattice()
                 .contains(&operation.translation)?
         } else {
-            operation.translation.get(0).denominator() == 1
-                && operation.translation.get(2).denominator() == 1
-                && period.numerator() % y.denominator() == 0
+            (0..3).all(|i| i == axis || operation.translation.get(i).denominator() == 1)
+                && period.numerator() % axial.denominator() == 0
         };
         if !certified_translation {
             return Err(SubductionError::DomainCensusInconsistent {
-                reason: if source.parent_sg() == 3 {
-                    "physical P2 character must have parameter period one"
-                } else if source.parent_sg() == 4 {
-                    "physical P21 requires integer transverse and half-integer axial translations"
-                } else {
-                    "physical C2 requires C-centered parent translations"
+                reason: match sg {
+                    3 => "physical P2 character must have parameter period one",
+                    4 => "physical P21 requires integer transverse and half-integer axial translations",
+                    5 => "physical C2 requires C-centered parent translations",
+                    _ => "orthorhombic physical lines require integral transverse translations and their certified axial period",
                 },
             }
             .into());
         }
         let constraints = Vec3R::new([
             Rat::ONE.checked_div(character_equivalence_step)?,
-            y.checked_add(y)?,
+            axial.checked_add(axial)?,
             Rat::ZERO,
         ]);
         character_equivalence_step =

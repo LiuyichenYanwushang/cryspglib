@@ -11,6 +11,10 @@ use cryspglib::irrep::w_little_characters_data::{
 };
 use cryspglib::irrep::{LabelConvention as L, isotropy, line_monodromy, query};
 use num_complex::Complex64 as C;
+
+#[path = "physical_line_subduction/orthorhombic.rs"]
+mod orthorhombic;
+
 const I: [[i32; 3]; 3] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 const C2: [[i32; 3]; 3] = [[-1, 0, 0], [0, 1, 0], [0, 0, -1]];
 fn r(n: i128, d: i128) -> Rat {
@@ -166,7 +170,6 @@ fn verify_native(report: &PhysicalLineSubduction<'_>, irnumber: u32) -> usize {
             SubductionComponent::RealificationConjugate { irnumber: cir }
         ]
     );
-    let e = report.embedding();
     let b = *report.parameter();
     assert_eq!(
         report.wave_vectors(),
@@ -187,6 +190,15 @@ fn verify_native(report: &PhysicalLineSubduction<'_>, irnumber: u32) -> usize {
             b.checked_mul(r(2, 1)).unwrap().denominator() == 1
         }
     );
+    verify_native_matrix(report, |b, op| native_phase(irnumber, b, op)).0
+}
+
+fn verify_native_matrix(
+    report: &PhysicalLineSubduction<'_>,
+    native: impl Fn(Rat, &ExactSeitz) -> C,
+) -> (usize, [(usize, usize); 2]) {
+    let e = report.embedding();
+    let b = *report.parameter();
     let (source, reconstructed) = report.reconstruction();
     assert_eq!(source.len(), 27 * e.representatives().len());
     for ((op, a), v) in report
@@ -195,7 +207,7 @@ fn verify_native(report: &PhysicalLineSubduction<'_>, irnumber: u32) -> usize {
         .zip(source)
         .zip(reconstructed)
     {
-        let z = native_phase(irnumber, b, op);
+        let z = native(b, op);
         near(*a, z + z.conj());
         near(*v, *a);
     }
@@ -255,7 +267,7 @@ fn verify_native(report: &PhysicalLineSubduction<'_>, irnumber: u32) -> usize {
             .position(|(bi, ti, m)| {
                 *m > 0
                     && operations.iter().all(|(p, h)| {
-                        let z = native_phase(irnumber, b, p);
+                        let z = native(b, p);
                         let z = if conjugate { z.conj() } else { z };
                         (report.blocks()[*bi].target_character(*ti, h).unwrap() - z).norm() < 1e-9
                     })
@@ -271,8 +283,8 @@ fn verify_native(report: &PhysicalLineSubduction<'_>, irnumber: u32) -> usize {
         [C::new(s, 0.0), C::new(0.0, -s)],
     ];
     for (p, h) in &operations {
-        let z = native_phase(irnumber, b, p);
-        let native = [[z.re, z.im], [-z.im, z.re]];
+        let z = native(b, p);
+        let expected = [[z.re, z.im], [-z.im, z.re]];
         let mut matrix = [[C::new(0.0, 0.0); 2]; 2];
         for (column, (bi, ti)) in u.iter().zip(&assigned) {
             let value = report.blocks()[*bi].target_character(*ti, h).unwrap();
@@ -284,17 +296,17 @@ fn verify_native(report: &PhysicalLineSubduction<'_>, irnumber: u32) -> usize {
         }
         for row in 0..2 {
             for col in 0..2 {
-                near(matrix[row][col], C::new(native[row][col], 0.0));
+                near(matrix[row][col], C::new(expected[row][col], 0.0));
             }
         }
         // Check the native group law on a nontrivial translated partner too.
         let q = &operations[(operations.len() / 2 + 1) % operations.len()].0;
         near(
-            native_phase(irnumber, b, p) * native_phase(irnumber, b, q),
-            native_phase(irnumber, b, &p.compose(q).unwrap()),
+            native(b, p) * native(b, q),
+            native(b, &p.compose(q).unwrap()),
         );
     }
-    operations.len()
+    (operations.len(), assigned.try_into().unwrap())
 }
 
 #[test]

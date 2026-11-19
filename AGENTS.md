@@ -22,6 +22,30 @@ that say "按 `CLAUDE.md` 跑基线" refer to this same file.
 > 本节原始基准：`00d85ef`（2026-09-24；本轮性能改动尚未提交）。当前风险与待办
 > 见 §3。
 
+### 正交 γ 标量物理线（P4 / R63，2026-11-20；基线 aeb694c）
+
+[实现](<src/irrep/subduction_physical_line/orthorhombic.rs>)接入 SG25–27 各 16 条 LD/Q/G/H 物理配对，共 48 条。
+保留原始 PIR 与实际单一 CIR 身份，参数沿 e_z，保留四类横向偏置；原始 irtranslation 等于 Seitz 平移，
+共享字符核继续使用完整 t。母群动量周期都是 1，具名字符周期分别为 1、2、2；
+SG26/27 的 b+1 按含轴向半平移的操作翻转点符号而置换具名来源。W73 和高层路由未改。
+
+[独立端点证明](<target/r63-endpoint-report.md>)覆盖 80 个固定上下文和 1,280 个同母群配对（含 960 个跨族配对）。
+56,576 个精确臂方程的 37,440 次候选根出现全在切点，4,480 个开区间没有固定目标命中。
+[夹具](<tests/physical_orthorhombic_line_boundaries.tsv>)核验 5,760 个闭点及 11,520 个有序目标身份；
+1,184 个不等价字符对保留正确的 constituent 顺序。[最终复核](<target/r63-final-delta.md>)通过。
+新回归覆盖 20,480 次限制和 662,400 个完整矩阵；[最终库 A/B](<target/r63-lead-legacy-final-cmp.txt.gz>)
+与旧库逐字节匹配 280 份分区和 2,800 份完整分导结果。
+
+发布版默认 1,194/0、test-utils 1,234/0（各 4 个历史忽略，分别 90 个 harness）；doctest 各 32/0，
+debug 公开 25/0、模块 2/0，四组严格 Clippy、fmt/diff 与原始档案核对通过。普通 366,260 次完整分导、
+W73 的 5,756 行及[普通/磁四八线程整表](<target/r63-battery-v7-fullfield.txt.gz>)与旧基线一致。
+单核串行，运行 DATA512MiB；大测试编译与 lint 切到 DATA5120MiB，其余编译 4096MiB，保留失败回执。
+SG4 原始重验仅资源读数不同，科学字段完全相同。测试日志和表即时校验压缩；[193 件执行产物](<target/r63-accepted-binary-archive-v2.json>)
+由 3,500,633,136 字节压为 335,489,663 字节，逐成员复验后仅清理[清单原件](<target/r63-binary-cleanup-v2.json>)。
+
+原 5,444 缺口已接 **68 条**，余 **5,376**，不与 W73 混计。其余连续族、磁非 Γ、P5–P7 尚未完成。
+按用户指令 R63 收尾后停止，未开始 R64，未推送、部署或修改其它项目。
+
 ### 一般胞共线 SSG 识别（2026-11-18；feat/spin-group-general-cell）
 
 用户要求做破坏性 API 变更：标准胞精确 API 只留作 test 用，默认公共入口改为一般胞识别。
