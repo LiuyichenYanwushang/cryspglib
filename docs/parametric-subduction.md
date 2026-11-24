@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–15
+## Archive-driven source path: SG2–24
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -142,6 +142,20 @@ the repository root without retaining an uncompressed fixture:
 	gzip -dc tests/parametric_c2h_witnesses.tsv.gz > "$r64_witness"
 	R64_PARAMETRIC_WITNESSES="$r64_witness" cargo test -p cryspglib --release --lib \
 	  replay_packed_boundary_witnesses -- --ignored --nocapture --test-threads=1
+
+SG16–24 add 192 ordinary continuous PIRs: 142 lines, 41 planes and nine
+volumes. The [compressed 222 fixture](<../tests/parametric_222_witnesses.tsv.gz>)
+uses the same replay format and covers 54,120 exact witnesses in 5,260
+source/embedding pairs. Use the command above with this fixture instead.
+The [affine boundary certificate](<../target/r64-222-geometry-review.md>)
+independently checks that all support signatures are covered.
+The independent [raw trace certificate](<../target/r64-222-oracle-proof.md>)
+checks the signed monomial action and Seitz phase, including P, C, F and I
+primitive lattices and the frozen cyclic settings. For example, SG16 PIR352
+at β=1/4 in embedding 295 reaches the two-dimensional SG17 CIR450. On an
+I-centered child, a negative-momentum star can be a distinct conjugate of a
+fixed raw PIR constituent while retaining the same CIR source number. Do not
+replace it with an anonymous row or invent a second CIR number.
 
 The private SG48 PIR1868 phase test checks a native Seitz row with
 ρ≠τ (native trace +2, incorrect full-t trace −2), rejects a nonlattice
