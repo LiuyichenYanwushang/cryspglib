@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–9
+## Archive-driven source path: SG2–15
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -118,6 +118,30 @@ The [SG8/9 fixture](<../tests/parametric_sg89_witnesses.tsv>) has 2,134 exact
 witness rows in the half-open axis boxes, including 1,752 named parameter
 points and 2,480 named CIR terms. Its anonymous C2 entries are checked by
 character in the reduced-lift gauge, not by anonymous index.
+
+The [59 remaining ordinary continuous PIRs of SG10–15](<../target/r64-c2h-geometry-review.md>) use the same API.
+They include 35 lines, 18 planes and six volumes. Unlike the mirror-only
+cases, inversion and the twofold can act together on a folded fiber. A
+commuting pair of rotations can have opposite Seitz product phases at the
+folded momentum; the resulting order-four little co-group has one two-dimensional
+projective irrep rather than four scalars. For example, SG10 PIR171 at β=1/4
+in embedding 149 restricts to SG11 CIR243 with multiplicity one. The actual
+embedded translation is essential: a parent twofold lift can carry a unit
+translation even when its archive section has no translation.
+
+The [compressed SG10–15 fixture](<../tests/parametric_c2h_witnesses.tsv.gz>)
+has 14,164 witnesses across 1,652 source/embedding pairs, including 22,226
+positive named terms. Its extra columns pin each star's CIR and multiplicity
+multiset and the dimension of each **full star**, not just the little irrep.
+The optional Rust replay checks these and the individual fiber characters
+at the aligned section and on a mixed signed translation. To replay it from
+the repository root without retaining an uncompressed fixture:
+
+	r64_witness=$(mktemp target/r64-c2h.XXXXXX)
+	trap 'rm -- "${r64_witness:?}"' EXIT
+	gzip -dc tests/parametric_c2h_witnesses.tsv.gz > "$r64_witness"
+	R64_PARAMETRIC_WITNESSES="$r64_witness" cargo test -p cryspglib --release --lib \
+	  replay_packed_boundary_witnesses -- --ignored --nocapture --test-threads=1
 
 The private SG48 PIR1868 phase test checks a native Seitz row with
 ρ≠τ (native trace +2, incorrect full-t trace −2), rejects a nonlattice

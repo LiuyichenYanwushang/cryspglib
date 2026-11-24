@@ -155,25 +155,126 @@ fn fiber_list(mut groups: Vec<Vec<usize>>) -> String {
         .join("+")
 }
 
+// Evaluate the packed reference section on each child fiber rather than
+// inferring its character from the (possibly cancelling) full-star trace.
+fn check_fiber_characters(
+    source: &packed::PackedSource<'_>,
+    embedding: &SubgroupEmbedding,
+    report: &ArchiveRestriction,
+    line: &str,
+) -> usize {
+    use crate::irrep::subduction::{Mat3R, SUBDUCTION_TOLERANCE};
+    let mut seen = std::collections::HashSet::new();
+    let shifted = Vec3R::from_ints([-3, 2, -4]);
+    let parent_shifted = embedding
+        .transform()
+        .matrix()
+        .checked_mul_vector(&shifted)
+        .unwrap();
+    let mut comparisons = 0;
+    assert_eq!(report.direct.len(), report.operations.len());
+    assert_eq!(report.reconstructed.len(), report.operations.len());
+    for parent in &report.operations {
+        if !seen.insert(parent.rotation()) {
+            continue;
+        }
+        let raw = embedding.transform().unmap_operation(parent).unwrap();
+        let align = embedding.child_shift();
+        let child_t = raw
+            .translation()
+            .checked_add(
+                &Mat3R::from_ints(raw.rotation())
+                    .checked_mul_vector(align)
+                    .unwrap(),
+            )
+            .unwrap()
+            .checked_sub(align)
+            .unwrap();
+        let op = source
+            .operations
+            .iter()
+            .find(|op| op.rotation == parent.rotation())
+            .unwrap();
+        let tau = vector(&op.tau).unwrap();
+        let rho = vector(&op.irtranslation).unwrap();
+        for (parent_delta, child_delta) in
+            [(Vec3R::zero(), Vec3R::zero()), (parent_shifted, shifted)]
+        {
+            let translation = parent
+                .translation()
+                .checked_add(&parent_delta)
+                .unwrap()
+                .checked_sub(&tau)
+                .unwrap();
+            assert!(
+                embedding.parent_lattice().contains(&translation).unwrap(),
+                "{line}"
+            );
+            let exponent = translation.checked_add(&rho).unwrap();
+            let g = ExactSeitz::new(raw.rotation(), child_t.checked_add(&child_delta).unwrap());
+            for block in &report.blocks {
+                for point in block.points() {
+                    let expected: Complex64 = point
+                        .arm_indices()
+                        .iter()
+                        .map(|&slot| {
+                            let [re, im] = op.traces[slot / 2];
+                            let value = Complex64::new(
+                                coeff(re),
+                                if slot % 2 == 0 { coeff(im) } else { -coeff(im) },
+                            );
+                            value * bloch_phase(&report.arms[slot], &exponent).unwrap()
+                        })
+                        .sum();
+                    let actual: Complex64 = block
+                        .targets()
+                        .iter()
+                        .enumerate()
+                        .map(|(i, t)| {
+                            f64::from(t.multiplicity)
+                                * block.target_little_character(i, point.q(), &g).unwrap()
+                        })
+                        .sum();
+                    assert!(
+                        (actual - expected).norm() <= SUBDUCTION_TOLERANCE,
+                        "{line}: q={:?} {g:?}: {actual} != {expected}",
+                        point.q()
+                    );
+                    comparisons += 1;
+                }
+            }
+        }
+    }
+    assert_eq!(seen.len() * 27, report.operations.len(), "{line}");
+    comparisons
+}
+
 #[test]
-#[ignore = "geometry witness replay; provide R64_PARAMETRIC_WITNESSES TSV"]
+#[ignore = "boundary witness replay; provide R64_PARAMETRIC_WITNESSES TSV"]
 fn replay_packed_boundary_witnesses() {
     use std::io::{BufRead, BufReader};
 
     let path = std::env::var_os("R64_PARAMETRIC_WITNESSES").expect("witness TSV path");
     let mut lines = BufReader::new(std::fs::File::open(path).unwrap()).lines();
-    assert_eq!(
-        lines.next().unwrap().unwrap(),
-        "parent_sg\tpir\tordinal\tchild_sg\talpha\tbeta\tgamma\tcodim\tparent_fibers\tchild_stars"
-    );
+    const HEADER: &str =
+        "parent_sg\tpir\tordinal\tchild_sg\talpha\tbeta\tgamma\tcodim\tparent_fibers\tchild_stars";
+    let header = lines.next().unwrap().unwrap();
+    let extra = match header.strip_prefix(HEADER) {
+        Some("") => 0,
+        Some("\tCIR:multiplicity") => 1,
+        Some("\tCIR:multiplicity\tterm_dimensions") => 2,
+        _ => panic!("invalid witness header"),
+    };
     let catalogue = packed::Catalogue::embedded().unwrap();
     let mut contexts = BTreeMap::new();
     let mut counts = BTreeMap::<u8, ([usize; 4], std::collections::BTreeSet<(u32, usize)>)>::new();
     let mut loaded = None;
+    let (mut comparisons, mut operation_rows, mut named_terms, mut public) = (0, 0, 0, 0);
     for line in lines {
         let line = line.unwrap();
         let row = line.split('\t').collect::<Vec<_>>();
-        let &[sg, pir, ordinal, child, a, b, c, rank, parent, expected] = row.as_slice() else {
+        assert_eq!(row.len(), 10 + extra);
+        let &[sg, pir, ordinal, child, a, b, c, rank, parent, expected, ..] = row.as_slice() else {
             panic!("bad witness: {line}");
         };
         let (sg, pir, ordinal, child, rank) = (
@@ -215,8 +316,25 @@ fn replay_packed_boundary_witnesses() {
             let (n, d) = s.split_once('/').unwrap_or((s, "1"));
             Rat::new(n.parse().unwrap(), d.parse().unwrap()).unwrap()
         }));
-        let report = restrict_archive(record, embedding, input(source, &ops), point)
-            .unwrap_or_else(|e| panic!("{line}: {e:?}"));
+        let report = if let Some(registered) = parametric_source(sg, pir) {
+            public += 1;
+            subduce_parametric_with_embedding(record, embedding, registered, point)
+                .map(|r| r.restriction)
+        } else {
+            restrict_archive(record, embedding, input(source, &ops), point)
+        }
+        .unwrap_or_else(|e| panic!("{line}: {e:?}"));
+        assert_eq!(
+            report
+                .blocks
+                .iter()
+                .map(FullStarBlock::block_dimension)
+                .sum::<u32>(),
+            u32::from(source.dimension),
+            "{line}"
+        );
+        comparisons += check_fiber_characters(source, embedding, &report, &line);
+        operation_rows += report.operations.len();
         let parent_rec = embedding.parent_lattice().reciprocal().unwrap();
         let mut fibers: Vec<(Vec3R, Vec<usize>)> = Vec::new();
         for (i, k) in report.arms.iter().enumerate() {
@@ -249,27 +367,80 @@ fn replay_packed_boundary_witnesses() {
                         .map(|p| p.arm_indices().to_vec())
                         .collect(),
                 );
+                let mut terms = block
+                    .targets()
+                    .iter()
+                    .map(|t| {
+                        (
+                            t.irnumber.unwrap_or(0),
+                            t.multiplicity,
+                            if extra == 2 {
+                                usize::from(t.dimension) * block.star_size()
+                            } else {
+                                0
+                            },
+                        )
+                    })
+                    .collect::<Vec<_>>();
+                terms.sort_unstable();
                 (
                     start,
                     format!("{}{order}:{fibers}", if named { 'N' } else { 'U' }),
+                    terms,
                 )
             })
             .collect::<Vec<_>>();
         found.sort_unstable();
         assert_eq!(
             found
-                .into_iter()
-                .map(|(_, s)| s)
+                .iter()
+                .map(|(_, s, _)| s.as_str())
                 .collect::<Vec<_>>()
                 .join(";"),
             expected,
             "{line}"
         );
+        if extra != 0 {
+            let expected: Vec<_> = row[10].split(';').collect();
+            assert_eq!(found.len(), expected.len(), "{line}");
+            let dimensions: Vec<_> = if extra == 2 {
+                row[11].split(';').collect()
+            } else {
+                vec![""; found.len()]
+            };
+            assert_eq!(found.len(), dimensions.len(), "{line}");
+            for ((_, _, actual), (terms, dims)) in
+                found.iter().zip(expected.into_iter().zip(dimensions))
+            {
+                let dims = if extra == 2 {
+                    dims.split(',')
+                        .map(|s| s.parse::<usize>().unwrap())
+                        .collect::<Vec<_>>()
+                } else {
+                    vec![0; actual.len()]
+                };
+                assert_eq!(dims.len(), terms.split(',').count(), "{line}");
+                let mut expected = terms
+                    .split(',')
+                    .zip(dims)
+                    .map(|(s, d)| {
+                        let (id, m) = s.split_once(':').unwrap();
+                        (id.parse::<u32>().unwrap(), m.parse::<u32>().unwrap(), d)
+                    })
+                    .collect::<Vec<_>>();
+                expected.sort_unstable();
+                assert_eq!(*actual, expected, "{line}");
+                named_terms += actual.iter().filter(|(id, _, _)| *id != 0).count();
+            }
+        }
         let (by_rank, pairs) = counts.entry(sg).or_default();
         by_rank[rank] += 1;
         pairs.insert((pir, ordinal));
     }
     assert!(!counts.is_empty());
+    println!(
+        "boundary replay: {operation_rows} reconstructed operation rows, {comparisons} mixed/section fiber checks, {named_terms} named terms checked, {public} public restrictions"
+    );
     for (sg, (by_rank, pairs)) in counts {
         println!(
             "boundary replay SG{sg}: {} pairs, by codimension {by_rank:?}",
