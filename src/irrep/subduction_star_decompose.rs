@@ -1819,6 +1819,8 @@ enum ArmCharacterSource<'a> {
     RealifiedLine(&'a physical_line::RealifiedLineSource<'a>),
     /// A continued pair of P1 translation eigencharacters.
     TranslationPair(&'a parametric::TranslationPair),
+    /// Signed traces projected from an archived physical representation.
+    Archive(&'a parametric::ArchiveArmSource<'a>),
 }
 
 impl ArmCharacterSource<'_> {
@@ -1828,6 +1830,7 @@ impl ArmCharacterSource<'_> {
             Self::Line(source) => source.q_block_dimension(arm_indices),
             Self::RealifiedLine(source) => source.q_block_dimension(arm_indices),
             Self::TranslationPair(source) => source.dimension(arm_indices),
+            Self::Archive(source) => source.dimension(arm_indices),
         }
     }
 
@@ -1841,6 +1844,7 @@ impl ArmCharacterSource<'_> {
             Self::Line(source) => source.q_block_character(arm_indices, operation),
             Self::RealifiedLine(source) => source.q_block_character(arm_indices, operation),
             Self::TranslationPair(source) => source.character(arm_indices, operation),
+            Self::Archive(source) => source.character(arm_indices.iter().copied(), operation),
         }
     }
 
@@ -1856,6 +1860,7 @@ impl ArmCharacterSource<'_> {
             Self::Cir(star) => Ok(star.character(operation)?),
             Self::RealifiedLine(source) => Ok(source.full_character(operation)?),
             Self::TranslationPair(source) => Ok(source.character(&[0, 1], operation)?),
+            Self::Archive(source) => Ok(source.full_character(operation)?),
             Self::Line(source) => {
                 let mut value = Complex64::new(0.0, 0.0);
                 for index in 0..source.arms.len() {

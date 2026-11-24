@@ -175,3 +175,159 @@ fn p1_volume_follows_checked_setting_and_rejects_stale_context() {
     assert!(classify_p1_volume_with_embedding(&p2, &embedding, &p).is_err());
     assert!(subduce_p1_volume_with_embedding(&p2, &embedding, p).is_err());
 }
+
+#[test]
+fn native_affine_sources_restrict_in_all_low_group_contexts() {
+    use cryspglib::irrep::query;
+    use cryspglib::irrep::subduction::star::decompose::parametric::{
+        parametric_source, subduce_parametric_with_embedding,
+    };
+    let identity = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+    let mut contexts = [0; 2];
+    let mut calls = 0;
+    for (sg, pir, label, rank) in [
+        (2, 26, "GP1", 3),
+        (3, 51, "F1", 2),
+        (3, 52, "G1", 2),
+        (3, 53, "GP1GQ1", 3),
+    ] {
+        let source = parametric_source(sg, pir).unwrap();
+        assert_eq!(
+            (
+                source.parent_sg(),
+                source.pir_irnumber(),
+                source.label(),
+                source.rank()
+            ),
+            (sg, pir, label, rank)
+        );
+        for owner in query::irreps_of(sg).iter().filter(|r| !r.spinor) {
+            for record in isotropy::isotropy_subgroups(sg, owner.ml, LabelConvention::Cdml).unwrap()
+            {
+                if pir == 26 || pir == 51 {
+                    contexts[(sg - 2) as usize] += 1;
+                }
+                let embedding = SubgroupEmbedding::from_isotropy_subgroup(&record).unwrap();
+                // Exact quarter strata, plus generic and negative/mixed parameters.
+                for [a, b, c] in (0..4)
+                    .flat_map(|a| {
+                        (0..4).flat_map(move |b| (0..4).map(move |c| [2 * a, 2 * b, 2 * c]))
+                    })
+                    .chain([[1, 3, 5], [-2, 1, -5], [-2, 4, 1], [7, 2, -9]])
+                {
+                    let params = k([a, b, c], 8);
+                    let b1 = match pir {
+                        51 => 0,
+                        52 => 4,
+                        _ => b,
+                    };
+                    let mut arms = vec![[a, b1, c], [-a, -b1, -c]];
+                    if pir == 53 {
+                        arms.extend([[-a, b, -c], [a, -b, c]]);
+                    }
+                    let result =
+                        subduce_parametric_with_embedding(&record, &embedding, source, params)
+                            .unwrap_or_else(|err| {
+                                panic!(
+                                    "SG{sg} PIR{pir} ordinal {} {params:?}: {err:#?}",
+                                    record.ordinal
+                                )
+                            });
+                    assert_eq!(
+                        result.parent_arms(),
+                        arms.iter().map(|&v| k(v, 8)).collect::<Vec<_>>()
+                    );
+                    let mut seen = result
+                        .blocks()
+                        .iter()
+                        .flat_map(|blk| blk.points())
+                        .flat_map(|point| point.arm_indices().iter().copied())
+                        .collect::<Vec<_>>();
+                    seen.sort_unstable();
+                    assert_eq!(seen, (0..arms.len()).collect::<Vec<_>>());
+                    assert_eq!(
+                        result
+                            .blocks()
+                            .iter()
+                            .map(|b| b.block_dimension())
+                            .sum::<u32>(),
+                        arms.len() as u32
+                    );
+                    let (trace, reconstruct) = result.reconstruction();
+                    for ((operation, got), rebuilt) in result
+                        .verification_operations()
+                        .iter()
+                        .zip(trace)
+                        .zip(reconstruct)
+                    {
+                        // Native inversion/C2 permutes the signed slots. Only a pure
+                        // translation has diagonal contributions, including at a collision.
+                        let expected: f64 = if operation.rotation() == identity {
+                            arms.iter()
+                                .map(|v| {
+                                    let num: i128 = v
+                                        .iter()
+                                        .zip(operation.translation().as_array())
+                                        .map(|(n, t)| {
+                                            assert_eq!(t.denominator(), 1);
+                                            n * t.numerator()
+                                        })
+                                        .sum();
+                                    (std::f64::consts::TAU * num.rem_euclid(8) as f64 / 8.0).cos()
+                                })
+                                .sum()
+                        } else {
+                            0.0
+                        };
+                        assert!((*got - Complex64::new(expected, 0.0)).norm() < 1e-12);
+                        assert!((*rebuilt - Complex64::new(expected, 0.0)).norm() < 1e-12);
+                    }
+                    calls += 1;
+                }
+            }
+        }
+    }
+    assert_eq!(contexts, [16, 16]);
+    assert_eq!(calls, 4352);
+}
+
+#[test]
+fn centered_volume_retains_two_full_arms_of_named_target() {
+    use cryspglib::irrep::subduction::star::decompose::parametric::{
+        parametric_source, subduce_parametric_with_embedding,
+    };
+    let record = cryspglib::irrep::query::irreps_of(3)
+        .iter()
+        .filter(|r| !r.spinor)
+        .flat_map(|r| isotropy::isotropy_subgroups(3, r.ml, LabelConvention::Cdml).unwrap())
+        .find(|r| r.ordinal == 30)
+        .unwrap();
+    let embedding = SubgroupEmbedding::from_isotropy_subgroup(&record).unwrap();
+    for (z, label, id) in [(0, "V1", 89), (2, "L1", 90)] {
+        let result = subduce_parametric_with_embedding(
+            &record,
+            &embedding,
+            parametric_source(3, 53).unwrap(),
+            k([1, 1, z], 4),
+        )
+        .unwrap();
+        let [block] = result.blocks() else {
+            panic!("expected one star")
+        };
+        let [term] = block.targets() else {
+            panic!("expected one target")
+        };
+        assert_eq!((block.star_size(), block.block_dimension()), (2, 4));
+        let mut arms = block
+            .points()
+            .iter()
+            .map(|p| p.arm_indices())
+            .collect::<Vec<_>>();
+        arms.sort_unstable();
+        assert_eq!(arms, vec![&[0, 1], &[2, 3]]);
+        assert_eq!(
+            (term.ml, term.irnumber, term.dimension, term.multiplicity),
+            (Some(label), Some(id), 1, 2)
+        );
+    }
+}

@@ -1,9 +1,13 @@
 //! Continuous ordinary subduction in a fixed verified embedding.
 //!
-//! The first source is SG1 PIR 9 (GP1GQ1): a scalar translation character
-//! and its conjugate. Coinciding momentum classes never discard either copy.
+//! These entry points continue an explicit native PIR; they do not replace it
+//! with a different fixed parent representation when momenta coincide.
 
 use super::super::fold_wave_vector;
+use super::{Mat3I, Rat, SubductionError, strict_sg_hall_ops};
+
+#[path = "subduction_parametric_data.rs"]
+mod archive_data;
 use super::{
     ArmCharacterSource, Complex64, ExactSeitz, FoldArm, FullStarBlock, FullStarError,
     IDENTITY_ROTATION, IsotropySubgroup, Lattice, StarError, SubgroupEmbedding, Vec3R, bloch_phase,
@@ -186,6 +190,317 @@ pub fn subduce_p1_volume_with_embedding<'a>(
         blocks,
         operations,
         parent_characters,
+        reconstructed,
+    })
+}
+
+/// Failure to restrict a continuous native PIR.
+#[derive(Debug, Clone, PartialEq, thiserror::Error)]
+pub enum ParametricSubductionError {
+    /// Native continuous PIR operation rows do not bind to the parent data Hall frame.
+    #[error("SG {sg} PIR {irnumber} is not in the parent data Hall frame")]
+    FrameMismatch {
+        /// Archive parent space group.
+        sg: u8,
+        /// Physical archive record number.
+        irnumber: u32,
+    },
+    /// Geometry, arithmetic, target construction, or decomposition failure.
+    #[error(transparent)]
+    FullStar(#[from] FullStarError),
+}
+
+impl From<SubductionError> for ParametricSubductionError {
+    fn from(error: SubductionError) -> Self {
+        FullStarError::from(error).into()
+    }
+}
+impl From<StarError> for ParametricSubductionError {
+    fn from(error: StarError) -> Self {
+        FullStarError::from(error).into()
+    }
+}
+
+type RationalVector = [[i16; 2]; 3];
+type Trace = [[i16; 4]; 2];
+
+#[derive(Debug)]
+struct ArchiveOperation {
+    rotation: Mat3I,
+    tau: RationalVector,
+    irtranslation: RationalVector,
+    traces: &'static [Trace],
+}
+
+/// Immutable continuous physical representation from the native PIR archive.
+#[derive(Debug)]
+pub struct ParametricSource {
+    sg: u8,
+    pir: u32,
+    label: &'static str,
+    rank: u8,
+    sign_width: u8,
+    /// Native arm order, each affine arm stored as (offset, α, β, γ).
+    affine: &'static [[RationalVector; 4]],
+    operations: &'static [ArchiveOperation],
+}
+
+impl ParametricSource {
+    /// Parent space-group number.
+    pub const fn parent_sg(&self) -> u8 {
+        self.sg
+    }
+    /// Physical archive number (not a CIR number).
+    pub const fn pir_irnumber(&self) -> u32 {
+        self.pir
+    }
+    /// Exact native label.
+    pub const fn label(&self) -> &'static str {
+        self.label
+    }
+    /// Number of independent reciprocal-space coordinates.
+    pub const fn rank(&self) -> u8 {
+        self.rank
+    }
+}
+
+/// Look up one explicitly shipped native continuous PIR by archive identity.
+pub fn parametric_source(parent_sg: u8, pir_irnumber: u32) -> Option<&'static ParametricSource> {
+    archive_data::SOURCES
+        .binary_search_by_key(&(parent_sg, pir_irnumber), |s| (s.sg, s.pir))
+        .ok()
+        .map(|i| &archive_data::SOURCES[i])
+}
+
+fn vector(data: &RationalVector) -> Result<Vec3R, SubductionError> {
+    let [x, y, z] = *data;
+    let decode = |[n, d]: [i16; 2]| Rat::new(i128::from(n), i128::from(d));
+    Ok(Vec3R::new([decode(x)?, decode(y)?, decode(z)?]))
+}
+
+fn wave_vector(arm: &[RationalVector; 4], parameters: &Vec3R) -> Result<Vec3R, SubductionError> {
+    let mut v = *vector(&arm[0])?.as_array();
+    for (slope, &parameter) in arm[1..].iter().zip(parameters.as_array()) {
+        for (sum, &coefficient) in v.iter_mut().zip(vector(slope)?.as_array()) {
+            *sum = sum.checked_add(coefficient.checked_mul(parameter)?)?;
+        }
+    }
+    Ok(Vec3R::new(v))
+}
+
+fn coeff([a, b, c, d]: [i16; 4]) -> f64 {
+    (f64::from(a)
+        + f64::from(b) * std::f64::consts::SQRT_2
+        + f64::from(c) * 3.0_f64.sqrt()
+        + f64::from(d) * 6.0_f64.sqrt())
+        / 8.0
+}
+
+pub(super) struct ArchiveArmSource<'a> {
+    source: &'static ParametricSource,
+    lattice: &'a Lattice,
+    arms: &'a [Vec3R],
+    translations: Vec<(Vec3R, Vec3R)>,
+}
+
+impl<'a> ArchiveArmSource<'a> {
+    fn new(
+        source: &'static ParametricSource,
+        lattice: &'a Lattice,
+        arms: &'a [Vec3R],
+    ) -> Result<Self, ParametricSubductionError> {
+        let translations = source
+            .operations
+            .iter()
+            .map(|op| Ok((vector(&op.tau)?, vector(&op.irtranslation)?)))
+            .collect::<Result<Vec<_>, SubductionError>>()?;
+        let hall = strict_sg_hall_ops(source.sg)?;
+        let mut seen = vec![false; source.operations.len()];
+        let mismatch = || ParametricSubductionError::FrameMismatch {
+            sg: source.sg,
+            irnumber: source.pir,
+        };
+        for op in hall.operations {
+            let mut rows = source
+                .operations
+                .iter()
+                .enumerate()
+                .filter(|(_, row)| row.rotation == op.rotation());
+            let Some((i, _)) = rows.next() else {
+                return Err(mismatch());
+            };
+            if rows.next().is_some() || !lattice.same_mod(op.translation(), &translations[i].0)? {
+                return Err(mismatch());
+            }
+            seen[i] = true;
+        }
+        if seen.contains(&false) {
+            return Err(mismatch());
+        }
+        Ok(Self {
+            source,
+            lattice,
+            arms,
+            translations,
+        })
+    }
+
+    pub(super) fn dimension(&self, indices: &[usize]) -> Result<u32, StarError> {
+        if let Some(&index) = indices.iter().find(|&&i| i >= self.arms.len()) {
+            return Err(StarError::UnknownArmIndex {
+                index,
+                arms: self.arms.len(),
+            });
+        }
+        Ok(indices.len() as u32 * u32::from(self.source.sign_width))
+    }
+
+    pub(super) fn full_character(&self, operation: &ExactSeitz) -> Result<Complex64, StarError> {
+        self.character(0..self.arms.len(), operation)
+    }
+
+    pub(super) fn character(
+        &self,
+        indices: impl IntoIterator<Item = usize>,
+        operation: &ExactSeitz,
+    ) -> Result<Complex64, StarError> {
+        let invalid = || StarError::OperationNotInParentGroup { sg: self.source.sg };
+        let row = self
+            .source
+            .operations
+            .iter()
+            .position(|op| op.rotation == operation.rotation())
+            .ok_or_else(invalid)?;
+        let (tau, irtranslation) = &self.translations[row];
+        let dt = operation.translation().checked_sub(tau)?;
+        if !self.lattice.contains(&dt)? {
+            return Err(invalid());
+        }
+        let delta = dt.checked_add(irtranslation)?;
+        let mut total = Complex64::new(0.0, 0.0);
+        for i in indices {
+            let k = self.arms.get(i).ok_or(StarError::UnknownArmIndex {
+                index: i,
+                arms: self.arms.len(),
+            })?;
+            let [re, im] = self.source.operations[row].traces[i / 2];
+            // A zero trace contributes exactly zero, also when arm permutations
+            // specialize to equal momenta. Do not evaluate an unused phase.
+            if re == [0; 4] && im == [0; 4] {
+                continue;
+            }
+            let c = Complex64::new(coeff(re), coeff(im));
+            total += (if i % 2 == 0 { c } else { c.conj() }) * bloch_phase(k, &delta)?;
+        }
+        Ok(total)
+    }
+}
+
+/// Continuation and restriction of one archive PIR at exact parameters.
+#[derive(Debug)]
+pub struct ParametricSubduction<'a> {
+    source: &'static ParametricSource,
+    subgroup: &'a IsotropySubgroup,
+    embedding: &'a SubgroupEmbedding,
+    parameters: Vec3R,
+    arms: Vec<Vec3R>,
+    blocks: Vec<FullStarBlock>,
+    operations: Vec<ExactSeitz>,
+    direct: Vec<Complex64>,
+    reconstructed: Vec<Complex64>,
+}
+
+impl<'a> ParametricSubduction<'a> {
+    /// Source identity, independent of the fixed subgroup record.
+    pub const fn source(&self) -> &'static ParametricSource {
+        self.source
+    }
+    /// The fixed subgroup context.
+    pub const fn subgroup(&self) -> &'a IsotropySubgroup {
+        self.subgroup
+    }
+    /// The verified subgroup embedding.
+    pub const fn embedding(&self) -> &'a SubgroupEmbedding {
+        self.embedding
+    }
+    /// Native archive parameters (α, β, γ), including unused slots.
+    pub const fn parameters(&self) -> &Vec3R {
+        &self.parameters
+    }
+    /// Unreduced signed momenta in native arm order, + then − per raw slot.
+    pub fn parent_arms(&self) -> &[Vec3R] {
+        &self.arms
+    }
+    /// Solver blocks; their arm indices refer to parent_arms().
+    pub fn blocks(&self) -> &[FullStarBlock] {
+        &self.blocks
+    }
+    /// Translated subgroup verification operations in the parent frame.
+    pub fn verification_operations(&self) -> &[ExactSeitz] {
+        &self.operations
+    }
+    /// Direct native character and reconstructed child character, respectively.
+    pub fn reconstruction(&self) -> (&[Complex64], &[Complex64]) {
+        (&self.direct, &self.reconstructed)
+    }
+}
+
+/// Restrict an archived physical carrier using the existing child-star solver.
+///
+/// The parameter vector is in native slots, not an already evaluated k point.
+/// Equal momenta retain all indexed arm copies. If the child solver cannot
+/// certify a complete target basis, its original error is propagated.
+pub fn subduce_parametric_with_embedding<'a>(
+    subgroup: &'a IsotropySubgroup,
+    embedding: &'a SubgroupEmbedding,
+    source: &'static ParametricSource,
+    parameters: Vec3R,
+) -> Result<ParametricSubduction<'a>, ParametricSubductionError> {
+    validate_record_and_embedding(subgroup, embedding)?;
+    if source.sg != embedding.parent_sg() {
+        return Err(StarError::EmbeddingParentMismatch {
+            star_parent_sg: source.sg,
+            embedding_parent_sg: embedding.parent_sg(),
+        }
+        .into());
+    }
+    let mut arms = Vec::with_capacity(2 * source.affine.len());
+    for arm in source.affine {
+        let k = wave_vector(arm, &parameters)?;
+        arms.extend([k, k.checked_neg()?]);
+    }
+    let native = ArchiveArmSource::new(source, embedding.parent_lattice(), &arms)?;
+    let evaluator = ArmCharacterSource::Archive(&native);
+    let folded_inputs = arms
+        .iter()
+        .map(|&wave_vector| FoldArm {
+            wave_vector,
+            dimension: usize::from(source.sign_width),
+        })
+        .collect::<Vec<_>>();
+    let folded = fold_arms(embedding, source.sg, &folded_inputs)?;
+    let child_cell = Lattice::new(exact_primitive_basis(embedding.subgroup_sg())?)?;
+    let child_reciprocal = child_cell.reciprocal()?;
+    let blocks = folded
+        .iter()
+        .map(|star| build_block(embedding, &evaluator, star, &child_cell, &child_reciprocal))
+        .collect::<Result<Vec<_>, _>>()?;
+    let expected = arms.len() as u32 * u32::from(source.sign_width);
+    let found = blocks.iter().map(FullStarBlock::block_dimension).sum();
+    if found != expected {
+        return Err(FullStarError::TotalDimensionMismatch { expected, found }.into());
+    }
+    let operations = verification_operations(embedding)?;
+    let (direct, reconstructed) = reconstruct_on(embedding, &evaluator, &blocks, &operations)?;
+    Ok(ParametricSubduction {
+        source,
+        subgroup,
+        embedding,
+        parameters,
+        arms,
+        blocks,
+        operations,
+        direct,
         reconstructed,
     })
 }
