@@ -18,10 +18,6 @@ mod packed;
 mod audit;
 
 #[cfg(test)]
-#[path = "subduction_parametric_phase_fixture.rs"]
-mod phase_fixture;
-
-#[cfg(test)]
 #[path = "subduction_parametric_hex_fixture.rs"]
 mod hex_fixture;
 use super::{
@@ -569,8 +565,7 @@ fn restrict_archive(
 #[cfg(test)]
 #[test]
 fn native_sg48_uses_archive_phase_and_both_complex_signs() {
-    let source = &phase_fixture::SOURCES[0];
-    assert!(parametric_source(48, 1868).is_none(), "source-only fixture");
+    let source = parametric_source(48, 1868).expect("certified native PIR1868");
     let parent = Lattice::new(exact_primitive_basis(48).unwrap()).unwrap();
     let p = Vec3R::new([Rat::ZERO, Rat::new(1, 4).unwrap(), Rat::ZERO]);
     let k = wave_vector(&source.affine[0], &p).unwrap();

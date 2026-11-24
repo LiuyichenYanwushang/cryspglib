@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–46
+## Archive-driven source path: SG2–49
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -189,10 +189,24 @@ parameter shifts. A child can have extra collisions absent in the parent:
 SG35 PIR1261 at β=1/2 in embedding 785 reaches the two-dimensional SG28
 CIR992 even though the two signed parent momenta remain distinct.
 
-The private SG48 PIR1868 phase test checks a native Seitz row with
-ρ≠τ (native trace +2, incorrect full-t trace −2), rejects a nonlattice
-translated input, and checks both complex signs on a row with coefficient i.
-SG48 is not registered by this source-only regression.
+SG47–49 add 153 continuous PIRs: 114 lines, 36 planes and three volumes.
+The [first mmm fixture](<../tests/parametric_mmm_47_49_witnesses.tsv.gz>)
+covers 71,996 exact witnesses across 8,884 source/embedding pairs in 172
+verified contexts. The [independent boundary proof](<../target/r64-mmm1-geometry-review.md>)
+checks that the witnesses exhaust the affine support signatures.
+For an order-eight elementary abelian little co-group,
+a nonzero alternating commutator form has a one-dimensional radical. Its
+two projective characters have little dimension two and differ by the
+central sign; neither can be replaced by the unique two-dimensional row of
+a twisted order-four group. For example, SG48 PIR1832 at β=1/2 in
+embedding 1153 restricts only to CIR1994, not its opposite-sign partner
+CIR1995. The [raw archive certificate](<../target/r64-mmm1-oracle-certificate.md>)
+checks both radical branches against the actual child sections.
+
+The SG48 PIR1868 phase regression now uses the public registry. It checks
+a native row with ρ≠τ (native trace +2, incorrect full-t trace −2), rejects
+a nonlattice translated input, and checks both complex signs on a row with
+coefficient i.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
