@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–49
+## Archive-driven source path: SG2–55
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -207,6 +207,17 @@ The SG48 PIR1868 phase regression now uses the public registry. It checks
 a native row with ρ≠τ (native trace +2, incorrect full-t trace −2), rejects
 a nonlattice translated input, and checks both complex signs on a row with
 coefficient i.
+
+SG50–55 add 256 continuous PIRs: 184 lines, 66 planes and six volumes.
+The [SG50–55 fixture](<../tests/parametric_mmm_50_55_witnesses.tsv.gz>) covers
+118,140 exact witnesses across 13,020 source/embedding pairs in 304 verified
+contexts. The [independent boundary proof](<../target/r64-mmm2-geometry-review.md>)
+checks all affine support signatures. SG50 has 258 archive operation rows with ρ≠τ. The difference comes
+from a native origin shift, but must not be discarded while keeping the raw
+matrix entries: evaluate each nonzero projected trace at the unreduced signed
+arm with the full phase translation t−τ+ρ. For example, SG50 PIR1992
+at β=1/2 in embedding 1261 restricts to CIR2154, not the opposite-sign
+CIR2155. See the [raw phase certificate](<../target/r64-mmm2-oracle-certificate.md>).
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
