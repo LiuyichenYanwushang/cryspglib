@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–24
+## Archive-driven source path: SG2–27
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -156,6 +156,18 @@ at β=1/4 in embedding 295 reaches the two-dimensional SG17 CIR450. On an
 I-centered child, a negative-momentum star can be a distinct conjugate of a
 fixed raw PIR constituent while retaining the same CIR source number. Do not
 replace it with an anonymous row or invent a second CIR number.
+
+SG25–27 add the other 75 continuous PIRs: 42 lines, 30 planes and three
+volumes. The 48 previously supported γ-line PIRs keep their original path;
+the two catalogues are disjoint by (space group, original PIR number).
+The [compressed mm2 fixture](<../tests/parametric_mm2_25_27_witnesses.tsv.gz>)
+contains 17,840 exact witnesses for 2,016 source/embedding pairs. Its
+[affine boundary certificate](<../target/r64-mm2-geometry-review.md>)
+also proves character and cocycle constancy in the unwrapped gauge. For example,
+SG25 PIR709 at β=1/4 in embedding 543 restricts to the two-dimensional
+SG28 CIR992. The little co-group can acquire a nontrivial projective factor
+after folding even when the parent has a symmorphic section. Preserve all
+embedded translation phases instead of inferring them from the rotation alone.
 
 The private SG48 PIR1868 phase test checks a native Seitz row with
 ρ≠τ (native trace +2, incorrect full-t trace −2), rejects a nonlattice
