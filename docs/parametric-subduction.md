@@ -113,9 +113,14 @@ Regenerate and verify from the repository root (NumPy/SymPy are offline only):
       --witnesses src/irrep/subduction_catalogue_finite_witnesses.tsv
 
 The [compact PIR data](<../src/irrep/subduction_parametric_packed.bin>) and
-[packer](<../scripts/pack_parametric_irreps.py>) are audit-only. Decoding the
-5,376 original remaining identities does not register or certify any new
-source/embedding pair.
+[packer](<../scripts/pack_parametric_irreps.py>) are audit-only. The decoded
+records use the same restriction kernel as the public static registry. The
+opt-in [corpus test](<../src/irrep/subduction_parametric_audit.rs>) ran all
+5,376 sources at two exact parameter vectors in one verified embedding per
+parent space group: 10,752 successful restrictions, with all signed arm
+indices and dimensions accounted for. The test prints the embedding ordinal
+and retains any errors. It does not prove coverage of other embeddings or
+parameter strata and does not register any new sources.
 
 In tests, SG191/PIR8744 and SG194/PIR8942 on the generic c axis give six unnamed
 C6v targets with dimensions 1,1,1,1,2,2 and the corresponding regular

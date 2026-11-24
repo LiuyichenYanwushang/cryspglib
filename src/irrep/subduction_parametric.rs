@@ -14,6 +14,10 @@ mod archive_data;
 mod packed;
 
 #[cfg(test)]
+#[path = "subduction_parametric_audit.rs"]
+mod audit;
+
+#[cfg(test)]
 #[path = "subduction_parametric_phase_fixture.rs"]
 mod phase_fixture;
 
@@ -243,11 +247,11 @@ type RationalVector = [[i16; 2]; 3];
 type Trace = [[i16; 4]; 2];
 
 #[derive(Debug)]
-struct ArchiveOperation {
+struct ArchiveOperation<'a> {
     rotation: Mat3I,
     tau: RationalVector,
     irtranslation: RationalVector,
-    traces: &'static [Trace],
+    traces: &'a [Trace],
 }
 
 /// Immutable continuous physical representation from the native PIR archive.
@@ -260,7 +264,29 @@ pub struct ParametricSource {
     sign_width: u8,
     /// Native arm order, each affine arm stored as (offset, α, β, γ).
     affine: &'static [[RationalVector; 4]],
-    operations: &'static [ArchiveOperation],
+    operations: &'static [ArchiveOperation<'static>],
+}
+
+/// Solver input shared by the static registry and the packed-corpus audit.
+#[derive(Clone, Copy)]
+struct ArchiveInput<'a> {
+    sg: u8,
+    pir: u32,
+    sign_width: u8,
+    affine: &'a [[RationalVector; 4]],
+    operations: &'a [ArchiveOperation<'a>],
+}
+
+impl From<&'static ParametricSource> for ArchiveInput<'static> {
+    fn from(s: &'static ParametricSource) -> Self {
+        Self {
+            sg: s.sg,
+            pir: s.pir,
+            sign_width: s.sign_width,
+            affine: s.affine,
+            operations: s.operations,
+        }
+    }
 }
 
 impl ParametricSource {
@@ -315,7 +341,7 @@ fn coeff([a, b, c, d]: [i16; 4]) -> f64 {
 }
 
 pub(super) struct ArchiveArmSource<'a> {
-    source: &'static ParametricSource,
+    source: ArchiveInput<'a>,
     lattice: &'a Lattice,
     arms: &'a [Vec3R],
     translations: Vec<(Vec3R, Vec3R)>,
@@ -323,7 +349,7 @@ pub(super) struct ArchiveArmSource<'a> {
 
 impl<'a> ArchiveArmSource<'a> {
     fn new(
-        source: &'static ParametricSource,
+        source: ArchiveInput<'a>,
         lattice: &'a Lattice,
         arms: &'a [Vec3R],
     ) -> Result<Self, ParametricSubductionError> {
@@ -421,6 +447,11 @@ pub struct ParametricSubduction<'a> {
     subgroup: &'a IsotropySubgroup,
     embedding: &'a SubgroupEmbedding,
     parameters: Vec3R,
+    restriction: ArchiveRestriction,
+}
+
+#[derive(Debug)]
+struct ArchiveRestriction {
     arms: Vec<Vec3R>,
     blocks: Vec<FullStarBlock>,
     operations: Vec<ExactSeitz>,
@@ -447,19 +478,19 @@ impl<'a> ParametricSubduction<'a> {
     }
     /// Unreduced signed momenta in native arm order, + then − per raw slot.
     pub fn parent_arms(&self) -> &[Vec3R] {
-        &self.arms
+        &self.restriction.arms
     }
     /// Solver blocks; their arm indices refer to parent_arms().
     pub fn blocks(&self) -> &[FullStarBlock] {
-        &self.blocks
+        &self.restriction.blocks
     }
     /// Translated subgroup verification operations in the parent frame.
     pub fn verification_operations(&self) -> &[ExactSeitz] {
-        &self.operations
+        &self.restriction.operations
     }
     /// Direct native character and reconstructed child character, respectively.
     pub fn reconstruction(&self) -> (&[Complex64], &[Complex64]) {
-        (&self.direct, &self.reconstructed)
+        (&self.restriction.direct, &self.restriction.reconstructed)
     }
 }
 
@@ -474,6 +505,22 @@ pub fn subduce_parametric_with_embedding<'a>(
     source: &'static ParametricSource,
     parameters: Vec3R,
 ) -> Result<ParametricSubduction<'a>, ParametricSubductionError> {
+    let restriction = restrict_archive(subgroup, embedding, source.into(), parameters)?;
+    Ok(ParametricSubduction {
+        source,
+        subgroup,
+        embedding,
+        parameters,
+        restriction,
+    })
+}
+
+fn restrict_archive(
+    subgroup: &IsotropySubgroup,
+    embedding: &SubgroupEmbedding,
+    source: ArchiveInput<'_>,
+    parameters: Vec3R,
+) -> Result<ArchiveRestriction, ParametricSubductionError> {
     validate_record_and_embedding(subgroup, embedding)?;
     if source.sg != embedding.parent_sg() {
         return Err(StarError::EmbeddingParentMismatch {
@@ -510,11 +557,7 @@ pub fn subduce_parametric_with_embedding<'a>(
     }
     let operations = verification_operations(embedding)?;
     let (direct, reconstructed) = reconstruct_on(embedding, &evaluator, &blocks, &operations)?;
-    Ok(ParametricSubduction {
-        source,
-        subgroup,
-        embedding,
-        parameters,
+    Ok(ArchiveRestriction {
         arms,
         blocks,
         operations,
@@ -532,7 +575,7 @@ fn native_sg48_uses_archive_phase_and_both_complex_signs() {
     let p = Vec3R::new([Rat::ZERO, Rat::new(1, 4).unwrap(), Rat::ZERO]);
     let k = wave_vector(&source.affine[0], &p).unwrap();
     let arms = [k, k.checked_neg().unwrap()];
-    let native = ArchiveArmSource::new(source, &parent, &arms).unwrap();
+    let native = ArchiveArmSource::new(source.into(), &parent, &arms).unwrap();
     let op = &source.operations[2];
     assert_eq!(op.rotation, [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]);
     let tau = vector(&op.tau).unwrap();
