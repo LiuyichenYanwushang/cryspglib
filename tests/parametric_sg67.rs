@@ -60,6 +60,27 @@ fn native(sg: u8, pir: u32, p: [Rat; 3]) -> (Vec3R, u32, i32) {
     (Vec3R::new(v), width, mirror)
 }
 
+fn mirror_source(sg: u8, pir: u32, p: [Rat; 3]) -> (Vec<Vec3R>, u32, i32, u8, &'static str) {
+    let [a, b, c] = p;
+    let z = Rat::ZERO;
+    let (coordinates, m, eta, rank, label) = match (sg, pir) {
+        (6, 117) | (7, 138) | (8, 153) | (9, 166) => (p, 1, 0, 3, "GP1GQ1"),
+        (8, 141) | (9, 156) => ([z, b, z], 1, 0, 1, "LD1"),
+        (8, 150) => ([z, b, rat("1/2")], 1, 0, 1, "U1"),
+        (9, 163) => ([z, b, rat("1/2")], 2, 0, 1, "U1U1"),
+        (8, 151) | (9, 164) => ([a, z, c], 1, 1, 2, "B1BA1"),
+        (8, 152) | (9, 165) => ([a, z, c], 1, -1, 2, "B2BA2"),
+        _ => panic!("outside mirror cohort"),
+    };
+    let k = Vec3R::new(coordinates);
+    let mut arms = vec![k, k.checked_neg().unwrap()];
+    if rank == 3 {
+        let mk = Vec3R::new([a, b.checked_neg().unwrap(), c]);
+        arms.extend([mk, mk.checked_neg().unwrap()]);
+    }
+    (arms, m, eta, rank, label)
+}
+
 fn check_identity(t: &FullStarTarget) {
     let Some(id) = t.irnumber else {
         assert!(matches!(
@@ -393,13 +414,99 @@ fn fiber_string(mut fibers: Vec<Vec<usize>>) -> String {
 
 #[test]
 fn sg67_gp_volumes_replay_exact_strata_and_characters() {
+    replay_mirror_cohort(
+        include_str!("parametric_sg67_volume_witnesses.tsv"),
+        6,
+        [[16, 36, 88, 240], [12, 28, 64, 176]],
+        [28, 28, 416, 704, 32_130, 64, 0],
+    );
+}
+
+#[test]
+fn sg89_centered_sources_replay_exact_strata_and_characters() {
+    replay_mirror_cohort(
+        include_str!("parametric_sg89_witnesses.tsv"),
+        8,
+        [[70, 120, 288, 576], [60, 108, 400, 512]],
+        [26, 130, 1752, 2480, 88_128, 208, 128],
+    );
+}
+
+#[test]
+fn sg9_glide_on_centered_reciprocal_and_phase_walls() {
+    let r = record(9, 108);
+    let h = SubgroupEmbedding::from_isotropy_subgroup(&r).unwrap();
+    let source = parametric_source(9, 164).unwrap();
+    for (p, id) in [
+        (["0", "0", "0"], 162),
+        (["1", "0", "0"], 165),
+        (["0", "0", "1"], 163),
+        (["2", "0", "2"], 162),
+    ] {
+        let report =
+            subduce_parametric_with_embedding(&r, &h, source, Vec3R::new(p.map(rat))).unwrap();
+        let [b] = report.blocks() else {
+            panic!("expected named fold");
+        };
+        let [t] = b.targets() else {
+            panic!("expected one term");
+        };
+        assert_eq!((t.irnumber, t.multiplicity), (Some(id), 2));
+    }
+    let tau = Vec3R::new([Rat::ZERO, Rat::ZERO, rat("1/2")]);
+    let glide = ExactSeitz::new(M, tau);
+    let seam = Rat::new(1, 1 << 80).unwrap();
+    for (c, signs) in [
+        (Rat::ONE.checked_sub(seam).unwrap(), [1., -1.]),
+        (Rat::ONE, [-1., -1.]),
+        (Rat::ONE.checked_add(seam).unwrap(), [-1., 1.]),
+    ] {
+        let report = subduce_parametric_with_embedding(
+            &r,
+            &h,
+            source,
+            Vec3R::new([rat("1/7"), Rat::ZERO, c]),
+        )
+        .unwrap();
+        assert_eq!(report.blocks().len(), 2);
+        for b in report.blocks() {
+            let [i] = b.points()[0].arm_indices() else {
+                panic!("unexpected collision");
+            };
+            assert_eq!(b.targets().len(), 1);
+            assert_eq!(b.targets()[0].irnumber, None);
+            let arm = report.parent_arms()[*i];
+            let frac = |x: Rat| {
+                Rat::new(x.numerator().rem_euclid(x.denominator()), x.denominator()).unwrap()
+            };
+            let half = rat("1/2");
+            let x = frac(arm.get(0).checked_mul(half).unwrap());
+            let y = frac(arm.get(0).checked_mul(half).unwrap().checked_neg().unwrap());
+            let q = Vec3R::new([
+                x.checked_sub(y).unwrap(),
+                x.checked_add(y).unwrap(),
+                frac(arm.get(2)),
+            ]);
+            assert_eq!(*b.stored_k(), q);
+            let value = b.target_little_character(0, b.q(), &glide).unwrap();
+            close(value, phase(&arm, &tau));
+            close(value / phase(&q, &tau), Complex64::new(signs[*i], 0.));
+        }
+    }
+}
+
+fn replay_mirror_cohort(
+    fixture: &str,
+    first: u8,
+    rank_counts: [[usize; 4]; 2],
+    counts: [usize; 7],
+) {
     let mut contexts = BTreeMap::new();
+    let mut pairs = BTreeSet::new();
     let mut ranks = [[0; 4]; 2];
-    let (mut named_parameters, mut terms, mut operations, mut centered) = (0, 0, 0, 0);
-    for row in include_str!("parametric_sg67_volume_witnesses.tsv")
-        .lines()
-        .skip(1)
-    {
+    let (mut named_parameters, mut terms, mut operations, mut centered, mut mixed) =
+        (0, 0, 0, 0, 0);
+    for row in fixture.lines().skip(1) {
         let cols = row.split('\t').collect::<Vec<_>>();
         let &[sg, pir, ord, child, a, b, c, codim, parent, stars, expected] = cols.as_slice()
         else {
@@ -412,17 +519,16 @@ fn sg67_gp_volumes_replay_exact_strata_and_characters() {
             child.parse::<u8>().unwrap(),
             codim.parse::<usize>().unwrap(),
         );
-        assert!(matches!((sg, pir), (6, 117) | (7, 138)));
-        ranks[usize::from(sg - 6)][rank] += 1;
+        ranks[usize::from(sg - first)][rank] += 1;
+        pairs.insert((sg, pir, ord));
         let (record, h) = contexts.entry((sg, ord)).or_insert_with(|| {
             let r = record(sg, ord);
             let h = SubgroupEmbedding::from_isotropy_subgroup(&r).unwrap();
             (r, h)
         });
         assert_eq!(h.subgroup_sg(), child);
-        let k = Vec3R::new([rat(a), rat(b), rat(c)]);
-        let mk = Vec3R::new([k.get(0), k.get(1).checked_neg().unwrap(), k.get(2)]);
-        let arms = [k, k.checked_neg().unwrap(), mk, mk.checked_neg().unwrap()];
+        let p = [rat(a), rat(b), rat(c)];
+        let (arms, slot_width, mirror, source_rank, label) = mirror_source(sg, pir, p);
         let source = parametric_source(sg, pir).unwrap();
         assert_eq!(
             (
@@ -431,9 +537,9 @@ fn sg67_gp_volumes_replay_exact_strata_and_characters() {
                 source.rank(),
                 source.label()
             ),
-            (sg, pir, 3, "GP1GQ1")
+            (sg, pir, source_rank, label)
         );
-        let report = subduce_parametric_with_embedding(record, h, source, k)
+        let report = subduce_parametric_with_embedding(record, h, source, Vec3R::new(p))
             .unwrap_or_else(|e| panic!("{row}: {e:?}"));
         assert_eq!(report.parent_arms(), arms);
         let rp = h.parent_lattice().reciprocal().unwrap();
@@ -453,6 +559,7 @@ fn sg67_gp_volumes_replay_exact_strata_and_characters() {
         );
         let mut shape = Vec::new();
         let mut hit = false;
+        let mut unnamed = false;
         for block in report.blocks() {
             let fibers = block
                 .points()
@@ -465,19 +572,25 @@ fn sg67_gp_volumes_replay_exact_strata_and_characters() {
             } else {
                 2
             };
-            let width = fibers[0].len();
+            let width = slot_width * fibers[0].len() as u32;
+            assert_eq!(block.block_dimension(), width * fibers.len() as u32);
             assert_eq!(
-                block.block_dimension(),
-                fibers.iter().map(Vec::len).sum::<usize>() as u32
+                block.targets().iter().map(|t| t.multiplicity).sum::<u32>(),
+                width
             );
-            assert_eq!(block.targets().len(), order);
+            if mirror == 0 {
+                assert_eq!(block.targets().len(), order);
+            }
             let named = block.targets()[0].irnumber.is_some();
             hit |= named;
+            unnamed |= !named;
             let mut identities = Vec::new();
-            for t in block.targets() {
+            for (i, t) in block.targets().iter().enumerate() {
                 assert_eq!(t.sg, child);
                 assert_eq!(t.dimension, 1);
-                assert_eq!(t.multiplicity as usize * order, width);
+                if mirror == 0 {
+                    assert_eq!(t.multiplicity * order as u32, width);
+                }
                 assert_eq!(t.irnumber.is_some(), named);
                 check_identity(t);
                 if named && fibers.len() == 2 {
@@ -492,10 +605,32 @@ fn sg67_gp_volumes_replay_exact_strata_and_characters() {
                     assert_eq!((t.multiplicity, block.block_dimension()), (2, 4));
                     centered += 1;
                 }
-                identities.push((t.irnumber.unwrap_or(0), t.multiplicity));
+                let id = if first == 8 && !named && order == 2 {
+                    let glide = ExactSeitz::new(
+                        M,
+                        Vec3R::new([
+                            Rat::ZERO,
+                            Rat::ZERO,
+                            if child == 7 || child == 9 {
+                                rat("1/2")
+                            } else {
+                                Rat::ZERO
+                            },
+                        ]),
+                    );
+                    let value = block.target_little_character(i, block.q(), &glide).unwrap()
+                        / phase(block.stored_k(), glide.translation());
+                    let sign = if value.re > 0. { 1. } else { -1. };
+                    close(value, Complex64::new(sign, 0.));
+                    if sign > 0. { -1 } else { -2 }
+                } else {
+                    i32::try_from(t.irnumber.unwrap_or(0)).unwrap()
+                };
+                identities.push((id, t.multiplicity));
             }
             terms += if named { identities.len() } else { 0 };
-            identities.sort_unstable();
+            // The oracle lists normalized + then −, otherwise ascending CIR.
+            identities.sort_unstable_by_key(|&(id, m)| (id.abs(), m));
             shape.push((
                 start,
                 format!(
@@ -530,6 +665,7 @@ fn sg67_gp_volumes_replay_exact_strata_and_characters() {
             "{row}"
         );
         named_parameters += usize::from(hit);
+        mixed += usize::from(hit && unnamed);
         let (direct, rebuilt) = report.reconstruction();
         let count = if child == 1 { 27 } else { 54 };
         assert_eq!(
@@ -541,15 +677,16 @@ fn sg67_gp_volumes_replay_exact_strata_and_characters() {
             (count, count, count)
         );
         let check_row = |g: &ExactSeitz, g_child: &ExactSeitz, slots: &[usize]| -> Complex64 {
-            assert!(matches!(g.rotation(), E | M));
-            if g_child.rotation() == E {
-                slots
-                    .iter()
-                    .map(|&i| phase(&arms[i], g.translation()))
-                    .sum()
-            } else {
-                Complex64::ZERO
-            }
+            let coeff = match g.rotation() {
+                E => f64::from(slot_width),
+                M => f64::from(mirror),
+                _ => panic!("{row}"),
+            };
+            assert_eq!(g_child.rotation() == E, g.rotation() == E);
+            slots
+                .iter()
+                .map(|&i| coeff * phase(&arms[i], g.translation()))
+                .sum()
         };
         let mut translated = [false; 2];
         for ((g, &actual), &out) in report
@@ -559,7 +696,8 @@ fn sg67_gp_volumes_replay_exact_strata_and_characters() {
             .zip(rebuilt)
         {
             let child_op = child_hall_operation(h, g);
-            let expected = check_row(g, &child_op, &[0, 1, 2, 3]);
+            let slots = [0, 1, 2, 3];
+            let expected = check_row(g, &child_op, &slots[..arms.len()]);
             close(actual, expected);
             close(out, expected);
             let check_fibers = |parent: &ExactSeitz, child_op: &ExactSeitz| {
@@ -597,7 +735,11 @@ fn sg67_gp_volumes_replay_exact_strata_and_characters() {
             let kind = usize::from(child_op.rotation() != E);
             if !std::mem::replace(&mut translated[kind], true) {
                 // Use a mixed signed translation outside the library's 0/1/2 cube.
-                let delta = Vec3R::from_ints([-3, 2, -4]);
+                let delta = if matches!(child, 8 | 9) {
+                    Vec3R::new([rat("-5/2"), rat("5/2"), rat("-4")])
+                } else {
+                    Vec3R::from_ints([-3, 2, -4])
+                };
                 let parent_delta = h.transform().matrix().checked_mul_vector(&delta).unwrap();
                 let lift = ExactSeitz::new(
                     g.rotation(),
@@ -612,13 +754,23 @@ fn sg67_gp_volumes_replay_exact_strata_and_characters() {
             operations += 1;
         }
     }
-    assert_eq!(contexts.len(), 28);
-    assert_eq!(ranks, [[16, 36, 88, 240], [12, 28, 64, 176]]);
+    assert_eq!(ranks, rank_counts);
     assert_eq!(
-        (named_parameters, terms, operations, centered),
-        (416, 704, 32_130, 64)
+        [
+            contexts.len(),
+            pairs.len(),
+            named_parameters,
+            terms,
+            operations,
+            centered,
+            mixed
+        ],
+        counts
     );
     println!(
-        "660 rank-three witnesses in 28 embeddings, {named_parameters} named parameters, {terms} named terms, {operations} verification operations"
+        "SG{first}/{}: {} witnesses in {} pairs, {named_parameters} named parameters, {terms} named terms, {operations} operations, {centered} centered two-arm stars, {mixed} mixed named/unnamed restrictions",
+        first + 1,
+        ranks.iter().flatten().sum::<usize>(),
+        pairs.len()
     );
 }

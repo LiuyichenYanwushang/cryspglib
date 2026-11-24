@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–7
+## Archive-driven source path: SG2–9
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -21,7 +21,9 @@ its embedding and the exact native parameter vector to
 | 5/92 | GP1GQ1 | (α,β,γ), (−α,β,−γ) | 4 |
 | 6/95,110–112; 7/120,131–133 | LD1, U1, V1, W1 (7/131–132 are U1U1 and V1V1) | (x₀,β,z₀), offsets (0,0), (1/2,1/2), (0,1/2), (1/2,0) | 2 (dimension 2 each for 7/131–132) |
 | 6/113–116; 7/134–137 | F1FA1, F2FA2, G1GA1, G2GA2 | (α,y₀,γ), y₀=0 for F, 1/2 for G | 2 |
-| 6/117; 7/138 | GP1GQ1 | (α,β,γ), (α,−β,γ) | 4 |
+| 6/117; 7/138; 8/153; 9/166 | GP1GQ1 | (α,β,γ), (α,−β,γ) | 4 |
+| 8/141,150; 9/156,163 | LD1, U1 (9/163 is U1U1) | (0,β,z₀), z₀=0 for LD, 1/2 for U | 2 (dimension 2 each for 9/163) |
+| 8/151–152; 9/164–165 | B1BA1, B2BA2 | (α,0,γ) | 2 |
 
 Output includes both signs of each arm, including coincident copies. A slot is
 not a claim of a separate CIR. The archive carries its original Seitz
@@ -101,6 +103,21 @@ replays 660 geometric strata witnesses, including 416 named parameters,
 704 CIR terms and 64 centered two-point named stars. It checks 32,130
 verification operations and adds mixed signed translations outside the
 built-in verification cube.
+
+The [SG8/9 certificate](<../target/r64-sg89-review.md>) covers all 130
+source/embedding pairs for these ten sources. Their centered parent reciprocal
+lattice requires integer coordinates with even x+y. For the two general
+volumes this gives a coupled period: the rectangular box with side lengths
+(2,2,1) covers it twice. In a centered child, an ordinary V1/L1 CIR can span
+two distinct fibers; a primitive SG1 child can instead have just one of the
+two inverse pairs folded and named. SG9 PIR163 keeps two copies of each of
+the opposite glide roots at a fold. SG9 glide planes have γ period 2 even
+where momentum alone repeats after 1.
+
+The [SG8/9 fixture](<../tests/parametric_sg89_witnesses.tsv>) has 2,134 exact
+witness rows in the half-open axis boxes, including 1,752 named parameter
+points and 2,480 named CIR terms. Its anonymous C2 entries are checked by
+character in the reduced-lift gauge, not by anonymous index.
 
 The private SG48 PIR1868 phase test checks a native Seitz row with
 ρ≠τ (native trace +2, incorrect full-t trace −2), rejects a nonlattice
