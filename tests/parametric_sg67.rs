@@ -101,6 +101,21 @@ fn check_identity(t: &FullStarTarget) {
     }
 }
 
+fn child_hall_operation(h: &SubgroupEmbedding, parent: &ExactSeitz) -> ExactSeitz {
+    let raw = h.transform().unmap_operation(parent).unwrap();
+    let shift = h.child_shift();
+    let rotated = Mat3R::from_ints(raw.rotation())
+        .checked_mul_vector(shift)
+        .unwrap();
+    let t = raw
+        .translation()
+        .checked_add(&rotated)
+        .unwrap()
+        .checked_sub(shift)
+        .unwrap();
+    ExactSeitz::new(raw.rotation(), t)
+}
+
 #[test]
 fn sg67_exact_boundaries_and_native_characters() {
     let mut contexts = BTreeMap::new();
@@ -242,18 +257,7 @@ fn sg67_exact_boundaries_and_native_characters() {
             };
             close(actual, expected(&[0, 1]));
             close(out, expected(&[0, 1]));
-            let raw = h.transform().unmap_operation(g).unwrap();
-            let shift = h.child_shift();
-            let rotated = Mat3R::from_ints(raw.rotation())
-                .checked_mul_vector(shift)
-                .unwrap();
-            let t = raw
-                .translation()
-                .checked_add(&rotated)
-                .unwrap()
-                .checked_sub(shift)
-                .unwrap();
-            let g_child = ExactSeitz::new(raw.rotation(), t);
+            let g_child = child_hall_operation(h, g);
             for block in r.blocks() {
                 for point in block.points() {
                     let character = block
@@ -293,7 +297,6 @@ fn sg67_exact_boundaries_and_native_characters() {
         (pairs.len(), contexts.len(), knots, open, terms),
         (224, 28, 1120, 224, 1520)
     );
-    assert!(parametric_source(6, 117).is_none() && parametric_source(7, 138).is_none());
     assert_eq!(operations, 63_504);
     println!("224 pairs, {knots} knots, {open} open, {terms} named terms, {operations} operations");
 }
@@ -372,4 +375,250 @@ fn sg7_glide_phase_period_and_reduced_lift() {
             (1, 1, Some(expected), 2)
         );
     }
+}
+
+fn fiber_string(mut fibers: Vec<Vec<usize>>) -> String {
+    fibers.sort_unstable();
+    fibers
+        .iter()
+        .map(|g| {
+            g.iter()
+                .map(|i| i.to_string())
+                .collect::<Vec<_>>()
+                .join(",")
+        })
+        .collect::<Vec<_>>()
+        .join("+")
+}
+
+#[test]
+fn sg67_gp_volumes_replay_exact_strata_and_characters() {
+    let mut contexts = BTreeMap::new();
+    let mut ranks = [[0; 4]; 2];
+    let (mut named_parameters, mut terms, mut operations, mut centered) = (0, 0, 0, 0);
+    for row in include_str!("parametric_sg67_volume_witnesses.tsv")
+        .lines()
+        .skip(1)
+    {
+        let cols = row.split('\t').collect::<Vec<_>>();
+        let &[sg, pir, ord, child, a, b, c, codim, parent, stars, expected] = cols.as_slice()
+        else {
+            panic!("{row}");
+        };
+        let (sg, pir, ord, child, rank) = (
+            sg.parse::<u8>().unwrap(),
+            pir.parse::<u32>().unwrap(),
+            ord.parse::<usize>().unwrap(),
+            child.parse::<u8>().unwrap(),
+            codim.parse::<usize>().unwrap(),
+        );
+        assert!(matches!((sg, pir), (6, 117) | (7, 138)));
+        ranks[usize::from(sg - 6)][rank] += 1;
+        let (record, h) = contexts.entry((sg, ord)).or_insert_with(|| {
+            let r = record(sg, ord);
+            let h = SubgroupEmbedding::from_isotropy_subgroup(&r).unwrap();
+            (r, h)
+        });
+        assert_eq!(h.subgroup_sg(), child);
+        let k = Vec3R::new([rat(a), rat(b), rat(c)]);
+        let mk = Vec3R::new([k.get(0), k.get(1).checked_neg().unwrap(), k.get(2)]);
+        let arms = [k, k.checked_neg().unwrap(), mk, mk.checked_neg().unwrap()];
+        let source = parametric_source(sg, pir).unwrap();
+        assert_eq!(
+            (
+                source.parent_sg(),
+                source.pir_irnumber(),
+                source.rank(),
+                source.label()
+            ),
+            (sg, pir, 3, "GP1GQ1")
+        );
+        let report = subduce_parametric_with_embedding(record, h, source, k)
+            .unwrap_or_else(|e| panic!("{row}: {e:?}"));
+        assert_eq!(report.parent_arms(), arms);
+        let rp = h.parent_lattice().reciprocal().unwrap();
+        let mut pf: Vec<(Vec3R, Vec<usize>)> = Vec::new();
+        for (i, k) in arms.iter().enumerate() {
+            let reduced = rp.reduce(k).unwrap().representative;
+            if let Some((_, group)) = pf.iter_mut().find(|(p, _)| *p == reduced) {
+                group.push(i);
+            } else {
+                pf.push((reduced, vec![i]));
+            }
+        }
+        assert_eq!(
+            fiber_string(pf.into_iter().map(|(_, g)| g).collect()),
+            parent,
+            "{row}"
+        );
+        let mut shape = Vec::new();
+        let mut hit = false;
+        for block in report.blocks() {
+            let fibers = block
+                .points()
+                .iter()
+                .map(|p| p.arm_indices().to_vec())
+                .collect::<Vec<_>>();
+            let start = *fibers.iter().flatten().min().unwrap();
+            let order = if child == 1 || fibers.len() == 2 {
+                1
+            } else {
+                2
+            };
+            let width = fibers[0].len();
+            assert_eq!(
+                block.block_dimension(),
+                fibers.iter().map(Vec::len).sum::<usize>() as u32
+            );
+            assert_eq!(block.targets().len(), order);
+            let named = block.targets()[0].irnumber.is_some();
+            hit |= named;
+            let mut identities = Vec::new();
+            for t in block.targets() {
+                assert_eq!(t.sg, child);
+                assert_eq!(t.dimension, 1);
+                assert_eq!(t.multiplicity as usize * order, width);
+                assert_eq!(t.irnumber.is_some(), named);
+                check_identity(t);
+                if named && fibers.len() == 2 {
+                    assert!(matches!(child, 8 | 9));
+                    assert_eq!(t.component, SubductionComponent::Ordinary);
+                    assert!(matches!(t.ml, Some("V1" | "L1")));
+                    let owner = query::irreps_of(child)
+                        .iter()
+                        .find(|r| !r.spinor && Some(r.ml) == t.row_ml)
+                        .unwrap();
+                    assert_eq!(owner.dim, 2);
+                    assert_eq!((t.multiplicity, block.block_dimension()), (2, 4));
+                    centered += 1;
+                }
+                identities.push((t.irnumber.unwrap_or(0), t.multiplicity));
+            }
+            terms += if named { identities.len() } else { 0 };
+            identities.sort_unstable();
+            shape.push((
+                start,
+                format!(
+                    "{}{order}:{}",
+                    if named { 'N' } else { 'U' },
+                    fiber_string(fibers)
+                ),
+                identities
+                    .into_iter()
+                    .map(|(i, m)| format!("{i}:{m}"))
+                    .collect::<Vec<_>>()
+                    .join(","),
+            ));
+        }
+        shape.sort_unstable();
+        assert_eq!(
+            shape
+                .iter()
+                .map(|(_, s, _)| s.as_str())
+                .collect::<Vec<_>>()
+                .join(";"),
+            stars,
+            "{row}"
+        );
+        assert_eq!(
+            shape
+                .iter()
+                .map(|(_, _, t)| t.as_str())
+                .collect::<Vec<_>>()
+                .join(";"),
+            expected,
+            "{row}"
+        );
+        named_parameters += usize::from(hit);
+        let (direct, rebuilt) = report.reconstruction();
+        let count = if child == 1 { 27 } else { 54 };
+        assert_eq!(
+            (
+                report.verification_operations().len(),
+                direct.len(),
+                rebuilt.len()
+            ),
+            (count, count, count)
+        );
+        let check_row = |g: &ExactSeitz, g_child: &ExactSeitz, slots: &[usize]| -> Complex64 {
+            assert!(matches!(g.rotation(), E | M));
+            if g_child.rotation() == E {
+                slots
+                    .iter()
+                    .map(|&i| phase(&arms[i], g.translation()))
+                    .sum()
+            } else {
+                Complex64::ZERO
+            }
+        };
+        let mut translated = [false; 2];
+        for ((g, &actual), &out) in report
+            .verification_operations()
+            .iter()
+            .zip(direct)
+            .zip(rebuilt)
+        {
+            let child_op = child_hall_operation(h, g);
+            let expected = check_row(g, &child_op, &[0, 1, 2, 3]);
+            close(actual, expected);
+            close(out, expected);
+            let check_fibers = |parent: &ExactSeitz, child_op: &ExactSeitz| {
+                for block in report.blocks() {
+                    for point in block.points() {
+                        let values = block
+                            .targets()
+                            .iter()
+                            .enumerate()
+                            .map(|(i, t)| {
+                                (
+                                    block
+                                        .target_little_character(i, point.q(), child_op)
+                                        .unwrap(),
+                                    t.multiplicity,
+                                )
+                            })
+                            .collect::<Vec<_>>();
+                        close(
+                            values.iter().map(|(v, m)| *v * f64::from(*m)).sum(),
+                            check_row(parent, child_op, point.arm_indices()),
+                        );
+                        if child_op.rotation() != E && values.len() == 2 {
+                            let sq = child_op.compose(child_op).unwrap();
+                            close(
+                                values[0].0 * values[0].0,
+                                phase(point.q(), sq.translation()),
+                            );
+                            close(values[0].0, -values[1].0);
+                        }
+                    }
+                }
+            };
+            check_fibers(g, &child_op);
+            let kind = usize::from(child_op.rotation() != E);
+            if !std::mem::replace(&mut translated[kind], true) {
+                // Use a mixed signed translation outside the library's 0/1/2 cube.
+                let delta = Vec3R::from_ints([-3, 2, -4]);
+                let parent_delta = h.transform().matrix().checked_mul_vector(&delta).unwrap();
+                let lift = ExactSeitz::new(
+                    g.rotation(),
+                    g.translation().checked_add(&parent_delta).unwrap(),
+                );
+                let child_lift = ExactSeitz::new(
+                    child_op.rotation(),
+                    child_op.translation().checked_add(&delta).unwrap(),
+                );
+                check_fibers(&lift, &child_lift);
+            }
+            operations += 1;
+        }
+    }
+    assert_eq!(contexts.len(), 28);
+    assert_eq!(ranks, [[16, 36, 88, 240], [12, 28, 64, 176]]);
+    assert_eq!(
+        (named_parameters, terms, operations, centered),
+        (416, 704, 32_130, 64)
+    );
+    println!(
+        "660 rank-three witnesses in 28 embeddings, {named_parameters} named parameters, {terms} named terms, {operations} verification operations"
+    );
 }

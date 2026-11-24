@@ -21,6 +21,7 @@ its embedding and the exact native parameter vector to
 | 5/92 | GP1GQ1 | (α,β,γ), (−α,β,−γ) | 4 |
 | 6/95,110–112; 7/120,131–133 | LD1, U1, V1, W1 (7/131–132 are U1U1 and V1V1) | (x₀,β,z₀), offsets (0,0), (1/2,1/2), (0,1/2), (1/2,0) | 2 (dimension 2 each for 7/131–132) |
 | 6/113–116; 7/134–137 | F1FA1, F2FA2, G1GA1, G2GA2 | (α,y₀,γ), y₀=0 for F, 1/2 for G | 2 |
+| 6/117; 7/138 | GP1GQ1 | (α,β,γ), (α,−β,γ) | 4 |
 
 Output includes both signs of each arm, including coincident copies. A slot is
 not a claim of a separate CIR. The archive carries its original Seitz
@@ -80,8 +81,26 @@ For example, at self-embedding ordinal 82, PIR134 gives 2×CIR122 at Γ
 and 2×CIR123 at γ=1 with α=0. The unsigned target geometry alone cannot
 establish this change. The [public regression](<../tests/parametric_sg67.rs>)
 checks all named points and one open witness per pair, including 1,520 named
-CIR terms and 63,504 translated operations. SG6/PIR117 and SG7/PIR138
-(rank-three volumes) are not registered.
+CIR terms and 63,504 translated operations.
+
+The SG6/7 general volumes carry four width-one slots in order
+`(k, −k, Mk, −Mk)`, with `M` the mirror reversing β. A mirror or glide swaps
+slots 0↔2 and 1↔3 before applying its phase; its trace is zero even when
+several slots coincide. Let `L = D Tᵀ`, where the rows of `D` are the
+child’s primitive direct basis. The six slot pairs give just three collision
+conditions: `2 L(0,β,0)`, `2 L(α,0,γ)`, and `2 L k` lie in ℤ³.
+Their solution sets are respectively sheets, lines and points. At a
+mirror-fixed fiber the scalar roots of the glide square occur in opposite
+pairs, while a two-point star has trivial little co-group and retains its
+full orbit. On an SG8/9 centered child this distinction preserves the two
+arms of the ordinary V1/L1 CIRs.
+
+The [independent volume proof](<../target/r64-sg67-volume-review.md>) covers
+all 28 embeddings. The public [volume fixture](<../tests/parametric_sg67_volume_witnesses.tsv>)
+replays 660 geometric strata witnesses, including 416 named parameters,
+704 CIR terms and 64 centered two-point named stars. It checks 32,130
+verification operations and adds mixed signed translations outside the
+built-in verification cube.
 
 The private SG48 PIR1868 phase test checks a native Seitz row with
 ρ≠τ (native trace +2, incorrect full-t trace −2), rejects a nonlattice
