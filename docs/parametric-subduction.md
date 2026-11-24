@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–68
+## Archive-driven source path: SG2–74
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -238,6 +238,15 @@ primitive reciprocal coordinates couple the first two conventional indices.
 SG68 has 168 archive rows with ρ≠τ. Dropping the difference can corrupt the
 full trace even when the projected multiplicities are unchanged; checking
 only a list of overlaps does not certify the restriction.
+
+SG69–74 add 147 continuous PIRs: 105 lines, 36 planes and six volumes.
+The [SG69–74 fixture](<../tests/parametric_mmm_69_74_witnesses.tsv.gz>) covers
+153,128 exact witnesses for 9,560 source/embedding pairs in 390 verified
+contexts. The [independent boundary proof](<../target/r64-mmm5-geometry-review.md>)
+checks the coupled F- and I-centered congruences in the actual primitive
+reciprocal lattice. SG70 has 154 raw operation rows with ρ≠τ. Setting ρ=τ
+breaks the native matrix law even on tested stars where the trace happens
+to stay the same.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
