@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–62
+## Archive-driven source path: SG2–68
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -228,6 +228,16 @@ different native irtranslation and Seitz translation. This difference can
 change the restriction without changing any momentum: at zero parameters
 SG59 PIR2651 in embedding 1705 gives two copies of CIR2863; dropping ρ−τ
 reverses the sign on the radical and selects the other 2D branch.
+
+SG63–68 add 183 continuous PIRs: 131 lines, 46 planes and six volumes.
+The [SG63–68 fixture](<../tests/parametric_mmm_63_68_witnesses.tsv.gz>) covers
+112,860 exact witnesses for 10,404 source/embedding pairs in 340 verified
+contexts. The [independent boundary proof](<../target/r64-mmm4-geometry-review.md>)
+checks the complete affine support in the actual Hall frames. C-centered
+primitive reciprocal coordinates couple the first two conventional indices.
+SG68 has 168 archive rows with ρ≠τ. Dropping the difference can corrupt the
+full trace even when the projected multiplicities are unchanged; checking
+only a list of overlaps does not certify the restriction.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
