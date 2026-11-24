@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–5
+## Archive-driven source path: SG2–7
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -19,6 +19,8 @@ its embedding and the exact native parameter vector to
 | 4/76 | GP1GQ1 | (α,β,γ), (−α,β,−γ) | 4 |
 | 5/91 | B1 | (α,0,γ) | 2 |
 | 5/92 | GP1GQ1 | (α,β,γ), (−α,β,−γ) | 4 |
+| 6/95,110–112; 7/120,131–133 | LD1, U1, V1, W1 (7/131–132 are U1U1 and V1V1) | (x₀,β,z₀), offsets (0,0), (1/2,1/2), (0,1/2), (1/2,0) | 2 (dimension 2 each for 7/131–132) |
+| 6/113–116; 7/134–137 | F1FA1, F2FA2, G1GA1, G2GA2 | (α,y₀,γ), y₀=0 for F, 1/2 for G | 2 |
 
 Output includes both signs of each arm, including coincident copies. A slot is
 not a claim of a separate CIR. The archive carries its original Seitz
@@ -64,6 +66,22 @@ For SG5 PIR92 restricted to the SG1 geometry at ordinal 58, parameter
 (1/4,1/4,0) collapses slots 0 and 1 to Y1/CIR7 with multiplicity two;
 slots 2 and 3 remain distinct and unnamed. Testing a single sign pair is
 not sufficient to classify both: each difference uses the actual lattice.
+
+The SG6/7 [boundary proof](<../target/r64-sg67-promotion-review.md>) covers
+all 224 source/context pairs for these 16 lines and planes. In the labeled
+phase-period box, all 1,120 child collisions reach a named target; no other
+points do. Away from them, a mirror or glide exchanges the line slots but
+fixes both plane slots. In a folded line the two mirror/glide eigenvalues
+are opposite square roots of the actual squared translation, each with the
+slot width as multiplicity. A plane retains its raw sign on each slot times
+the Bloch phase on the actual embedded operation. For SG7 planes, γ+1
+preserves momentum but changes the native glide sign; γ+2 restores it.
+For example, at self-embedding ordinal 82, PIR134 gives 2×CIR122 at Γ
+and 2×CIR123 at γ=1 with α=0. The unsigned target geometry alone cannot
+establish this change. The [public regression](<../tests/parametric_sg67.rs>)
+checks all named points and one open witness per pair, including 1,520 named
+CIR terms and 63,504 translated operations. SG6/PIR117 and SG7/PIR138
+(rank-three volumes) are not registered.
 
 The private SG48 PIR1868 phase test checks a native Seitz row with
 ρ≠τ (native trace +2, incorrect full-t trace −2), rejects a nonlattice
