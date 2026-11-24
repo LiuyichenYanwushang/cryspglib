@@ -94,10 +94,28 @@ and the reconstructed physical character are still checked by the existing solve
 
 The [offline certifier](<../scripts/certify_twisted_little_characters.py>) uses
 NumPy to propose rows and exact cyclotomic arithmetic to certify them, including
-primitive central idempotents and eigenvalue multiplicities. Regenerate or verify
-the compiled witness tables with Python 3 and the offline NumPy/SymPy environment:
+primitive central idempotents and eigenvalue multiplicities. The catalogue now
+covers 247 distinct keys from all 230 strict ordinary Hall frames. The
+[enumerator](<../scripts/enumerate_finite_target_keys.py>) bounds all possible
+integer windings of each rotation on the primitive reciprocal unit cube. For
+every active event set, its intersection flat is reached by at most three
+rank increases. Exact clipping and a rational relative-interior witness avoid
+including any noncontaining event in the key. This covers the event signatures,
+not the connected components of their complements. The offline enumeration
+is independently checked against a dense grid, and the runtime test verifies
+every one of the 1,775 frame/key pairs.
 
-	scripts/generate_finite_target_data.py scripts/finite_target_sg194_axis.json scripts/finite_target_sg194_a.json --verify src/irrep/subduction_catalogue_finite_data.rs
+Regenerate and verify from the repository root (NumPy/SymPy are offline only):
+
+    python3 -B scripts/enumerate_finite_target_keys.py --output target/hall-keys.json.gz
+    OPENBLAS_NUM_THREADS=1 python3 -B scripts/generate_finite_target_data.py \
+      --census target/hall-keys.json.gz --verify src/irrep/subduction_catalogue_finite_data.rs \
+      --witnesses src/irrep/subduction_catalogue_finite_witnesses.tsv
+
+The [compact PIR data](<../src/irrep/subduction_parametric_packed.bin>) and
+[packer](<../scripts/pack_parametric_irreps.py>) are audit-only. Decoding the
+5,376 original remaining identities does not register or certify any new
+source/embedding pair.
 
 In tests, SG191/PIR8744 and SG194/PIR8942 on the generic c axis give six unnamed
 C6v targets with dimensions 1,1,1,1,2,2 and the corresponding regular

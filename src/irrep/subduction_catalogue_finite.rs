@@ -116,3 +116,66 @@ pub(in super::super) fn finite_projective_targets(
     }
     Ok(targets)
 }
+
+#[cfg(test)]
+#[test]
+fn all_hall_strata_match_compiled_runtime_keys() {
+    use super::{exact_primitive_basis, strict_sg_hall_ops};
+    let mut seen = std::collections::BTreeSet::new();
+    for line in include_str!("subduction_catalogue_finite_witnesses.tsv")
+        .lines()
+        .skip(1)
+    {
+        let row = line
+            .split_ascii_whitespace()
+            .map(|v| v.parse::<i128>().unwrap())
+            .collect::<Vec<_>>();
+        let &[sg, hall, index, a, b, c, d, e, f] = row.as_slice() else {
+            panic!("invalid witness {line}");
+        };
+        let sg = u8::try_from(sg).unwrap();
+        let index = usize::try_from(index).unwrap();
+        let q = Vec3R::new([
+            Rat::new(a, b).unwrap(),
+            Rat::new(c, d).unwrap(),
+            Rat::new(e, f).unwrap(),
+        ]);
+        let reciprocal = Lattice::new(exact_primitive_basis(sg).unwrap())
+            .unwrap()
+            .reciprocal()
+            .unwrap();
+        assert_eq!(
+            strict_sg_hall_ops(sg).unwrap().hall,
+            usize::try_from(hall).unwrap()
+        );
+        assert_eq!(q, reciprocal.reduce(&q).unwrap().representative, "SG{sg}");
+        let g = little_co_group(sg, &q, &reciprocal).unwrap();
+        let (_, key) = finite_key(&g).unwrap();
+        assert_eq!(key, data::TABLES[index].key, "SG{sg} q={q:?}");
+        assert!(seen.insert((sg, index)));
+        let targets = finite_projective_targets(sg, &q, &reciprocal).unwrap();
+        assert_eq!(
+            targets
+                .iter()
+                .map(|t| usize::from(t.dimension).pow(2))
+                .sum::<usize>(),
+            g.order()
+        );
+    }
+    assert_eq!(seen.len(), 1775);
+    assert_eq!(
+        seen.iter()
+            .map(|(sg, _)| *sg)
+            .collect::<std::collections::BTreeSet<_>>()
+            .len(),
+        230
+    );
+    assert_eq!(
+        seen.iter()
+            .map(|(_, i)| *i)
+            .collect::<std::collections::BTreeSet<_>>()
+            .len(),
+        data::TABLES.len()
+    );
+    assert_eq!(data::TABLES.len(), 247);
+}

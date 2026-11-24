@@ -10,6 +10,10 @@ use super::{Mat3I, Rat, SubductionError, strict_sg_hall_ops};
 mod archive_data;
 
 #[cfg(test)]
+#[path = "subduction_parametric_packed.rs"]
+mod packed;
+
+#[cfg(test)]
 #[path = "subduction_parametric_phase_fixture.rs"]
 mod phase_fixture;
 

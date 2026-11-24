@@ -3,6 +3,5310 @@ use super::{Character, Table};
 
 #[rustfmt::skip]
 pub(super) static TABLES: &[Table] = &[
+    // n=1; ordered key SHA-256 96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7
+    Table {
+        key: &[
+            [0, 0],
+        ],
+        root_modulus: 1,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0],
+            },
+        ],
+    },
+    // n=2; ordered key SHA-256 d4591cb6ac4aec034ec1ffa1cabfbeab608a54a1d4de06bde427fe7ff7ff7e47
+    Table {
+        key: &[
+            [0, 0], [1, 0],
+            [1, 0], [0, 0],
+        ],
+        root_modulus: 2,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1],
+            },
+        ],
+    },
+    // n=3; ordered key SHA-256 a5314bfac4d03acbcee0ba278c6a240952aa50d53e3bece060b361e2d8bea5de
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0],
+            [1, 0], [2, 0], [0, 0],
+            [2, 0], [0, 0], [1, 0],
+        ],
+        root_modulus: 3,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 1],
+            },
+        ],
+    },
+    // n=3; ordered key SHA-256 4d234dba1691527d152ba721987aee3677489b857d33b47518d1f88a08083351
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0],
+            [1, 0], [2, 1], [0, 2],
+            [2, 0], [0, 2], [1, 1],
+        ],
+        root_modulus: 3,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0],
+            },
+        ],
+    },
+    // n=3; ordered key SHA-256 5bfccd330742b1b23793ca458feac96eaa3fb384e31d60345f8e0a698b2a064b
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0],
+            [1, 0], [2, 2], [0, 1],
+            [2, 0], [0, 1], [1, 2],
+        ],
+        root_modulus: 3,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 58d0f36b08873f16ede3be11a7f4999a8ca59548ec1f63f67cbf1a8bcbb438d9
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 2,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 0],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 93cc9f10f6b3e105610354440e41d97dd15b4d7c448cee470ed031c8a943b970
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0],
+            [2, 0], [3, 0], [0, 2], [1, 2],
+            [3, 0], [2, 0], [1, 2], [0, 2],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 1, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 3, 1],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 7d2080b110696bd9546cbb283757c813fc64db2ba737ca8c42e5e42fb20025f1
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0],
+            [2, 0], [3, 0], [1, 0], [0, 0],
+            [3, 0], [2, 0], [0, 0], [1, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 1, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 3, 1],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 0273072827602fc23b13c665811307703456d1265f6d659185a655923c3a8084
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0],
+            [2, 0], [3, 0], [1, 2], [0, 2],
+            [3, 0], [2, 0], [0, 2], [1, 2],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 7275bf062c1c58f308deddefbce61d1019635cd9cb2ca2947a0f453f0c302d70
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0],
+            [2, 0], [3, 2], [0, 0], [1, 2],
+            [3, 0], [2, 2], [1, 0], [0, 2],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 1f25a9fee088e353a3e04f2f8e075180c29ef4d3297b5312874ab661506eb045
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0],
+            [2, 0], [3, 2], [0, 2], [1, 0],
+            [3, 0], [2, 2], [1, 2], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 d4b652a73f1f079ea238609cdadedf1b18706b9ad9136a7064b7653b0c2adb4c
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 1], [2, 3],
+            [2, 0], [3, 1], [1, 2], [0, 1],
+            [3, 0], [2, 3], [0, 1], [1, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 3],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 910f987bb3ec8eb4920b1fa03a8846246bc4f86e6dd60cd0b8c1e4e47e7655a5
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 1], [2, 3],
+            [2, 0], [3, 3], [0, 2], [1, 3],
+            [3, 0], [2, 1], [1, 1], [0, 2],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 4c1da6800bdbbfb8651ec9999f51def4bdfc23b1d0d2761c3c79f067fce27a54
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 2], [2, 2],
+            [2, 0], [3, 0], [0, 0], [1, 0],
+            [3, 0], [2, 0], [1, 2], [0, 2],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 73dfe2320432a797a0d6de279139cb9bd08b6fc02ab33e5c5d9f82664166ef7b
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 2], [2, 2],
+            [2, 0], [3, 0], [0, 2], [1, 2],
+            [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 5e275aa12009fc824c8f6ff36a1cf962b6dd8865b6ae9989b1ed5e3c580ccb82
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 2], [2, 2],
+            [2, 0], [3, 2], [0, 0], [1, 2],
+            [3, 0], [2, 2], [1, 2], [0, 0],
+        ],
+        root_modulus: 2,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 1],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 35de9536df29ebff664d9b10f4357b73e09506e7ea592e32831d3144d6792432
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 2], [2, 2],
+            [2, 0], [3, 2], [0, 2], [1, 0],
+            [3, 0], [2, 2], [1, 0], [0, 2],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 3, 3],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 310e4428c23ee17bac1f85c8b546eb46b623aba2c52ac673d04db4f9e697003d
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 2], [2, 2],
+            [2, 0], [3, 2], [1, 0], [0, 2],
+            [3, 0], [2, 2], [0, 2], [1, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 3, 3],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 b43201b2cd2f0ca457676b0de7fd09bde0ffb03139d8ad8b734023ae249fcd09
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 3], [2, 1],
+            [2, 0], [3, 1], [0, 2], [1, 1],
+            [3, 0], [2, 3], [1, 3], [0, 2],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 19360c809af24d98b4b8e08a2aae4ffee65ce75831e34ce0774af7b3507137ce
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 0], [3, 3], [2, 1],
+            [2, 0], [3, 3], [1, 2], [0, 3],
+            [3, 0], [2, 1], [0, 3], [1, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 1],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 128e3ea0a561ec2cac9f309207fe69c90b229fd8159e26f1b3f80af0a2241f4f
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 2], [3, 0], [2, 2],
+            [2, 0], [3, 0], [0, 0], [1, 0],
+            [3, 0], [2, 2], [1, 0], [0, 2],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 de59af9fdb329dbe8e67a72cb99e3a72acc86fbb3a11a9b0578e7bc6e2480c8c
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 2], [3, 0], [2, 2],
+            [2, 0], [3, 0], [0, 2], [1, 2],
+            [3, 0], [2, 2], [1, 2], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 2],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 d5e2cc8c7b15048a82dfe69094a2ab4256c806438e22e45ffdb41462c5063295
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 2], [3, 0], [2, 2],
+            [2, 0], [3, 2], [0, 0], [1, 2],
+            [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 1440b2d9cfdbf0fe59dad090fb5153bc357b709b79cef9ae12b970412b611672
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 2], [3, 1], [2, 1],
+            [2, 0], [3, 1], [1, 1], [0, 2],
+            [3, 0], [2, 1], [0, 2], [1, 1],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 0],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 da27fdb88c56adc3a01a6c1008c4d8a521cee94bf90b3e6c0e39e4f0c55947cc
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 2], [3, 1], [2, 1],
+            [2, 0], [3, 3], [0, 2], [1, 3],
+            [3, 0], [2, 3], [1, 1], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 0251c1a0effbe1cb6dfc33f7771a0fc95c8d4b9ff4aea25f470fafa64e8be80a
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 2], [3, 2], [2, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0],
+            [3, 0], [2, 2], [1, 2], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 354ec9be241d02e6ab810b2fcf43ca993e3a8df2a8f55acb14b8fd2ac546875e
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 2], [3, 2], [2, 0],
+            [2, 0], [3, 0], [0, 2], [1, 2],
+            [3, 0], [2, 2], [1, 0], [0, 2],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 ae1b37c0b4b729ab48110170b86d83dcfdf2cd61369c68cf91c8b4cda9fff1a7
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 2], [3, 2], [2, 0],
+            [2, 0], [3, 2], [0, 0], [1, 2],
+            [3, 0], [2, 0], [1, 2], [0, 2],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 3],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 234a5349e84d74c9b9512b9a03356d4b96c445f140b681d06baf57518912e11f
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 2], [3, 2], [2, 0],
+            [2, 0], [3, 2], [0, 2], [1, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 3, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 1, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 ad7894b799893c5d62ac81130a75f3695a0cde3085d68081a0eae744bc9e8573
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 2], [3, 3], [2, 3],
+            [2, 0], [3, 1], [0, 2], [1, 1],
+            [3, 0], [2, 1], [1, 3], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 fb3f8c9042c3efbd44ec65579c4fcbffbe25125ba3fa0734ce082acd475c1fa6
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [0, 2], [3, 3], [2, 3],
+            [2, 0], [3, 3], [1, 3], [0, 2],
+            [3, 0], [2, 3], [0, 2], [1, 3],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 3],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 a06e743783d099ecc51964067e5e6406e479b1241ae49e90a41042626faaf40b
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [2, 0], [3, 0], [0, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0],
+            [3, 0], [0, 0], [1, 0], [2, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 fb746d9891dbd25577ea77057a4f979e8fbcc29eb555b68967bf41d2030cd62c
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [2, 0], [3, 2], [0, 2],
+            [2, 0], [3, 2], [0, 0], [1, 2],
+            [3, 0], [0, 2], [1, 2], [2, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 3],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 2deb1e918e27dc20447d37127cabd271d335c0ec854247dbe16db878ff9507fc
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [2, 1], [3, 0], [0, 3],
+            [2, 0], [3, 0], [0, 2], [1, 2],
+            [3, 0], [0, 3], [1, 2], [2, 3],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 3, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 1, 0],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 a51fe87d7ca5ae3d9799ad6aadb6d8411484145c734004127104ff40cf7f8f56
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [2, 2], [3, 0], [0, 2],
+            [2, 0], [3, 0], [0, 0], [1, 0],
+            [3, 0], [0, 2], [1, 0], [2, 2],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3],
+            },
+        ],
+    },
+    // n=4; ordered key SHA-256 841ce86c0463754370b7794f268cb742ff78627bb76fdd942fbe3a12e6fbfbe9
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0],
+            [1, 0], [2, 3], [3, 0], [0, 1],
+            [2, 0], [3, 0], [0, 2], [1, 2],
+            [3, 0], [0, 1], [1, 2], [2, 1],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 1, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 2],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 b90cb555c9f85411988ae6997dfab2bcfc74e160ef5a6c4b9d60683f0d3bb9a2
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0],
+            [3, 0], [2, 0], [5, 0], [4, 0], [1, 0], [0, 0],
+            [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 4, 4],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 4, 4, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 5, 4, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 4, 1, 2, 5],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 b010f7c5a4fb881ba4e6f736a547d1a487eddb6a57f371e20659bb6c0cce4422
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 0], [4, 0], [5, 0], [2, 0], [3, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 0], [4, 0],
+            [3, 0], [2, 0], [5, 0], [4, 0], [0, 0], [1, 0],
+            [4, 0], [5, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 3, 0, 3, 2, 4, 2, 4, 0, 3],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 907525d67334c21082fcace422116f984ffff32ba842650343b611aeb6989324
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 0], [4, 0], [5, 0], [2, 0], [3, 0],
+            [2, 0], [3, 0], [5, 0], [4, 0], [1, 0], [0, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [5, 0], [4, 0], [0, 0], [1, 0], [3, 0], [2, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 3, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 3, 2, 4, 0, 3, 0, 3, 2, 4],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 8498a828dc2d56894c2559f1133012dbccfef81a88ef4d8315cb3ea337377a02
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 0], [4, 0], [5, 0], [2, 0], [3, 0],
+            [2, 0], [3, 2], [5, 0], [4, 2], [1, 2], [0, 0],
+            [3, 0], [2, 4], [1, 0], [0, 4], [5, 4], [4, 0],
+            [4, 0], [5, 2], [3, 0], [2, 2], [0, 2], [1, 0],
+            [5, 0], [4, 4], [0, 0], [1, 4], [3, 4], [2, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 4, 2, 4, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 4, 5, 1, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 3, 0, 2, 2, 5, 1, 4, 0, 4],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 6e75011ae439afc314069b744e246664c532620e0b8ece1b52aa98e40d469ed3
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 0], [4, 0], [5, 0], [2, 0], [3, 0],
+            [2, 0], [3, 4], [5, 0], [4, 4], [1, 4], [0, 0],
+            [3, 0], [2, 2], [1, 0], [0, 2], [5, 2], [4, 0],
+            [4, 0], [5, 4], [3, 0], [2, 4], [0, 4], [1, 0],
+            [5, 0], [4, 2], [0, 0], [1, 2], [3, 2], [2, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 4, 2, 4],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1, 5, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 3, 0, 4, 1, 4, 2, 5, 0, 2],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 f0d94afd4005f4cdd7fdf80e1a825a32d378cf59aab5bd7047ad52081089bbb6
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 0], [4, 3], [5, 3], [2, 3], [3, 3],
+            [2, 0], [3, 0], [5, 0], [4, 0], [1, 3], [0, 3],
+            [3, 0], [2, 0], [1, 0], [0, 0], [5, 3], [4, 3],
+            [4, 0], [5, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [5, 0], [4, 0], [0, 3], [1, 3], [3, 3], [2, 3],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 3, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 3, 1, 5, 0, 3, 0, 3, 2, 4],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 0d486eeeabe09978aebe69745cee0d5bbed04090bf92f803ac070de79476a43b
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 0], [5, 0], [4, 0], [3, 0], [2, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 0], [4, 0],
+            [3, 0], [2, 0], [4, 0], [5, 0], [1, 0], [0, 0],
+            [4, 0], [5, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [5, 0], [4, 0], [1, 0], [0, 0], [2, 0], [3, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 3, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 3, 0, 3, 2, 4, 0, 3, 2, 4],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 98ead3e58dc92881cea320c5125c92c9cb7ce178f70e56f488b798cc631362ba
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 0], [5, 0], [4, 0], [3, 0], [2, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 3, 2, 4, 0, 3, 2, 4, 0, 3],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 716a83a1eb7eb2c491663b6e4217cfe05de212a9490dcb3e735f6b08651704ea
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 0], [5, 3], [4, 0], [3, 0], [2, 3],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 3], [4, 3],
+            [3, 0], [2, 0], [4, 0], [5, 3], [1, 0], [0, 3],
+            [4, 0], [5, 3], [3, 0], [2, 0], [0, 0], [1, 3],
+            [5, 0], [4, 3], [1, 3], [0, 3], [2, 3], [3, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 3, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 3, 0, 3, 2, 4, 0, 3, 1, 5],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 0c9f9b6de8cd3c741556c36dd89beb0f51d28e37a25c0f62c288f1b444d4e4d6
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 2], [4, 0], [5, 2], [2, 2], [3, 0],
+            [2, 0], [3, 0], [5, 0], [4, 0], [1, 0], [0, 0],
+            [3, 0], [2, 2], [1, 0], [0, 2], [5, 2], [4, 0],
+            [4, 0], [5, 2], [3, 0], [2, 2], [0, 2], [1, 0],
+            [5, 0], [4, 0], [0, 0], [1, 0], [3, 0], [2, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 4, 0, 4, 4, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 4, 2, 4, 1, 4, 1, 4, 2, 4],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 cab123c7dad707d62af33e8f27f55f86a2a7c647d1e73ca1b4b3ce2d0cb50f25
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 2], [4, 2], [5, 0], [2, 0], [3, 2],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 0], [4, 0],
+            [3, 0], [2, 2], [5, 2], [4, 0], [0, 0], [1, 2],
+            [4, 0], [5, 4], [1, 4], [0, 0], [3, 0], [2, 4],
+            [5, 0], [4, 4], [3, 4], [2, 0], [1, 0], [0, 4],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 3, 4, 2, 5],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 4, 0, 4, 2, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 4, 0, 3, 0, 2, 0, 4, 2, 5],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 499e5cbb6287b13df0c8637a3148e9d6f3e9837cbec9563f7e9321d79ecd129c
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 2], [4, 2], [5, 0], [2, 0], [3, 2],
+            [2, 0], [3, 2], [0, 2], [1, 0], [5, 0], [4, 2],
+            [3, 0], [2, 0], [5, 0], [4, 0], [0, 0], [1, 0],
+            [4, 0], [5, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [5, 0], [4, 2], [3, 2], [2, 0], [1, 0], [0, 2],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 0, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 4, 4, 0, 0, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 4, 1, 4, 2, 4, 2, 4, 1, 4],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 b0ccf1f9c661f9f51d2fb0b61f988f1f95171c5564ef801f20e6b239b37827af
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 2], [4, 2], [5, 2], [2, 0], [3, 0],
+            [2, 0], [3, 4], [0, 0], [1, 2], [5, 0], [4, 0],
+            [3, 0], [2, 4], [5, 4], [4, 4], [0, 2], [1, 4],
+            [4, 0], [5, 4], [1, 4], [0, 2], [3, 4], [2, 4],
+            [5, 0], [4, 4], [3, 2], [2, 2], [1, 0], [0, 4],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 3, 0, 2, 5],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 4, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 4, 0, 3, 2, 4, 0, 4, 2, 5],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 cc1739f39d97360aa6b9046916e9c6a7841ff5a76425f011a141b0b85056131a
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 2], [4, 2], [5, 4], [2, 0], [3, 4],
+            [2, 0], [3, 0], [5, 2], [4, 2], [1, 4], [0, 4],
+            [3, 0], [2, 2], [1, 0], [0, 2], [5, 2], [4, 0],
+            [4, 0], [5, 2], [3, 4], [2, 0], [0, 4], [1, 2],
+            [5, 0], [4, 0], [0, 4], [1, 4], [3, 2], [2, 2],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 5, 4],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 4, 0, 4, 2, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 4, 2, 4, 1, 4, 2, 5, 0, 2],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 700b4718ff5fa220c7b9c19d3665e311e9e5da3bce5f82490345045d9d5e00a3
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 2], [5, 2], [4, 0], [3, 2], [2, 0],
+            [2, 0], [3, 2], [0, 2], [1, 0], [5, 2], [4, 0],
+            [3, 0], [2, 0], [4, 0], [5, 0], [1, 0], [0, 0],
+            [4, 0], [5, 2], [3, 2], [2, 0], [0, 2], [1, 0],
+            [5, 0], [4, 0], [1, 0], [0, 0], [2, 0], [3, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 0, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 4, 4, 0, 4, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 4, 1, 4, 2, 4, 1, 4, 2, 4],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 2c5142358393eaae37e2eaaa3d13853e04c48a5fdc1d3ed8714706d6d1ae6ac3
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 2], [5, 2], [4, 0], [3, 2], [2, 0],
+            [2, 0], [3, 4], [0, 4], [1, 0], [5, 4], [4, 0],
+            [3, 0], [2, 4], [4, 4], [5, 0], [1, 4], [0, 0],
+            [4, 0], [5, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [5, 0], [4, 2], [1, 2], [0, 0], [2, 2], [3, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 5, 2, 3, 4],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 4, 2, 2, 0, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 4, 2, 5, 0, 4, 0, 3, 0, 2],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 2292ca7d24c60278c2f2bdd60fb53405280a760847434d0c93e95d9e51ea041c
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 2], [5, 2], [4, 2], [3, 0], [2, 0],
+            [2, 0], [3, 4], [0, 4], [1, 0], [5, 2], [4, 2],
+            [3, 0], [2, 4], [4, 0], [5, 0], [1, 2], [0, 0],
+            [4, 0], [5, 4], [3, 4], [2, 4], [0, 2], [1, 4],
+            [5, 0], [4, 4], [1, 2], [0, 0], [2, 0], [3, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 5, 2, 1, 4],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 4, 2, 2, 4, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 4, 2, 5, 0, 4, 1, 4, 0, 2],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 a604ef926b52a64f9d552b40ed1b7867aed1795da3b849582f453e42bda0cd98
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 4], [4, 4], [5, 0], [2, 0], [3, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 0], [4, 0],
+            [3, 0], [2, 4], [5, 4], [4, 0], [0, 0], [1, 4],
+            [4, 0], [5, 2], [1, 2], [0, 0], [3, 0], [2, 2],
+            [5, 0], [4, 2], [3, 2], [2, 0], [1, 0], [0, 2],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 4, 4],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 5, 3, 2, 4, 1],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 5, 0, 3, 0, 4, 0, 2, 1, 4],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 f9269c39970fed0ed211e58a548e0f65282baea03753f9b90e2cabb077f1fcfa
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 4], [4, 4], [5, 2], [2, 0], [3, 2],
+            [2, 0], [3, 0], [5, 4], [4, 4], [1, 2], [0, 2],
+            [3, 0], [2, 4], [1, 0], [0, 4], [5, 4], [4, 0],
+            [4, 0], [5, 4], [3, 2], [2, 0], [0, 2], [1, 4],
+            [5, 0], [4, 0], [0, 2], [1, 2], [3, 4], [2, 4],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 4, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 5, 0, 5, 1, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 5, 2, 4, 2, 5, 1, 4, 0, 4],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 713610910e7122f9c5b2bf59f766b08cb8cb0151ef6a639f133563b0a7d4d482
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 4], [4, 4], [5, 4], [2, 0], [3, 0],
+            [2, 0], [3, 2], [0, 0], [1, 4], [5, 0], [4, 0],
+            [3, 0], [2, 2], [5, 2], [4, 2], [0, 4], [1, 2],
+            [4, 0], [5, 2], [1, 2], [0, 4], [3, 2], [2, 2],
+            [5, 0], [4, 2], [3, 4], [2, 4], [1, 0], [0, 2],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 0, 4, 4],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 5, 3, 0, 4, 1],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 5, 0, 3, 2, 4, 0, 2, 1, 4],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 703c9fec4fb8f94c446cdc23a0688e67869e01a356cbd70f6f579eb9a7d89041
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 4], [5, 4], [4, 0], [3, 4], [2, 0],
+            [2, 0], [3, 2], [0, 2], [1, 0], [5, 2], [4, 0],
+            [3, 0], [2, 2], [4, 2], [5, 0], [1, 2], [0, 0],
+            [4, 0], [5, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [5, 0], [4, 4], [1, 4], [0, 0], [2, 4], [3, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 4, 4, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 5, 1, 4, 3, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 5, 1, 4, 0, 2, 0, 3, 0, 4],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 7741fdd59c3ec9ebec8e37502fd2d3556c611e0695ebe127db2bf1207e7bbfc7
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [0, 4], [5, 4], [4, 4], [3, 0], [2, 0],
+            [2, 0], [3, 2], [0, 2], [1, 0], [5, 4], [4, 4],
+            [3, 0], [2, 2], [4, 0], [5, 0], [1, 4], [0, 0],
+            [4, 0], [5, 2], [3, 2], [2, 2], [0, 4], [1, 2],
+            [5, 0], [4, 2], [1, 4], [0, 0], [2, 0], [3, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 4, 4, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 5, 1, 4, 5, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 5, 1, 4, 0, 2, 2, 5, 0, 4],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 862ac14f751868fac5e39050cafbd966c3a39affcaa9fb3d90ea1395c487f99b
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [2, 0], [0, 0], [5, 0], [3, 0], [4, 0],
+            [2, 0], [0, 0], [1, 0], [4, 0], [5, 0], [3, 0],
+            [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0],
+            [4, 0], [5, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [5, 0], [3, 0], [4, 0], [1, 0], [2, 0], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 3, 3, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 4, 2, 4, 0, 3, 0, 3, 0, 3],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 07598ade72790c31d5e0ef4b7fe1822702bfd2acb58a91a0433cc3a85aea5e15
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [2, 0], [0, 3], [5, 0], [3, 3], [4, 0],
+            [2, 0], [0, 3], [1, 3], [4, 0], [5, 3], [3, 3],
+            [3, 0], [4, 3], [5, 3], [0, 0], [1, 3], [2, 3],
+            [4, 0], [5, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [5, 0], [3, 0], [4, 3], [1, 0], [2, 3], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 0, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 3, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 5, 2, 4, 0, 3, 0, 3, 0, 3],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 55301ce21054015c89a87aa615b11c4786a0aa79241989e8f12c381b42d4d098
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [2, 0], [0, 3], [5, 3], [3, 0], [4, 0],
+            [2, 0], [0, 3], [1, 3], [4, 3], [5, 3], [3, 0],
+            [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0],
+            [4, 0], [5, 0], [3, 3], [2, 3], [0, 0], [1, 0],
+            [5, 0], [3, 3], [4, 3], [1, 3], [2, 3], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 0, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 5, 2, 4, 0, 3, 0, 3, 0, 3],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 f45bdce902c524507a73e2d1069bcc32332f867944d4de702f7d6c4c8f1ca452
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0],
+            [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0],
+            [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3, 4, 5],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 4, 0, 2, 4],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 4, 2, 0, 4, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 5, 4, 3, 2, 1],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 06e09dc226c0c20f711c2bcefbd70332adc8be0648e78f0d2173df82e5e55759
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [2, 3], [0, 3], [5, 0], [3, 3], [4, 3],
+            [2, 0], [0, 3], [1, 0], [4, 0], [5, 0], [3, 3],
+            [3, 0], [4, 3], [5, 3], [0, 0], [1, 3], [2, 3],
+            [4, 0], [5, 3], [3, 0], [2, 0], [0, 0], [1, 3],
+            [5, 0], [3, 0], [4, 0], [1, 0], [2, 0], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 0, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 4, 1, 5, 0, 3, 0, 3, 0, 3],
+            },
+        ],
+    },
+    // n=6; ordered key SHA-256 f3440c6f2fb962e4b418ad741dcbe56e065f48ae8078d065d639ecd015810dbd
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [1, 0], [2, 3], [0, 3], [5, 3], [3, 3], [4, 0],
+            [2, 0], [0, 3], [1, 0], [4, 0], [5, 3], [3, 0],
+            [3, 0], [4, 3], [5, 0], [0, 0], [1, 3], [2, 0],
+            [4, 0], [5, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [5, 0], [3, 3], [4, 3], [1, 3], [2, 3], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 0, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 0, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 4, 1, 5, 0, 3, 0, 3, 0, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 7ee74828406b21126c574ddee1632b9caf6f1d62bd55c5235989bcd06e747587
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 2,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 1, 1, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1, 0, 0, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1, 1, 1, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 0, 1, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 1, 0, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 0, 0, 1, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 0, 1, 0, 0, 1],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 0fcac29c4069ed62203fd131ef6ce063386a1b7e6b9e3f189e18b3898a0e455f
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 4], [1, 4], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 4], [0, 4], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 4], [3, 4], [0, 4], [1, 4],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 4], [2, 4], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 1, 1, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 3, 3, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 1, 1, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 3, 3, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 1, 3, 1, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 3, 1, 3, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 1, 3, 3, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 3, 1, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 e33f66f925ca3e5226b062948ed5dca491666e9198078405b0b039cfd3ba3c4f
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 4], [1, 4], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 4], [0, 4], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 4], [3, 4], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 4], [4, 4], [3, 4], [2, 4], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 efbbf69998877b1c933aa02406ff5b166e29c2b49e7c3a6f9ffb140560a35551
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 4], [6, 4], [5, 4], [4, 4],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 4], [3, 4], [0, 4], [1, 4],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 4], [2, 4], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 2, 0, 2, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 0, 2, 0, 2, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 3822829108d8c446fb4bacb9ace6aa17c4ddda513b8417b415d80c7b872ff689
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 4], [6, 4], [5, 4], [4, 4],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 4], [1, 4], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 4], [0, 4], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 f833d3ff7386746a869c840037b0d15f8475237d6bbf938156296fef7bd5ca1f
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 0], [6, 0], [5, 4], [4, 4],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 0], [1, 0], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 0], [0, 0], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 e1c28c8c1c6acfd447a2c8f705a3910438126b157c6fe4bbf44429eeba31eaf8
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 4], [7, 4], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 4], [6, 4], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 4], [1, 4], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 4], [0, 4], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 0], [3, 0], [0, 4], [1, 4],
+            [7, 0], [6, 0], [5, 4], [4, 4], [3, 0], [2, 0], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 3ab68fbceec3a6b1d1d1a3e971117607bfad6dcbe7ec2ebef9ea1db7faf1aba3
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 4], [7, 4], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 4], [6, 4], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 4], [1, 4], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 4], [0, 4], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1, 1, 1, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1, 3, 3, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 1, 1, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 3, 3, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 1, 3, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 1, 3, 3, 1, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 3, 1, 1, 3, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 3, 1, 3, 1, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 41cab9ff62790b7e44461a747ebecb6f050562b856abd0c595ab8a6dce9152ee
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1, 2, 2, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 2, 2, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 1, 3, 2, 0, 3, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 3, 1, 2, 0, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 c1ea7ff0df7bce5bb5940a256531afb06b25be7f90c7ce2da36e3ea8e9286f3c
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 4], [6, 4], [5, 4], [4, 4],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 4], [0, 4], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 4], [2, 4], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 e28438713bad9fb3c36a22f1236caf1ebc43873df6118783910c7951e4a9ca10
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 4], [6, 4], [5, 4], [4, 4],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 4], [1, 4], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 4], [3, 4], [0, 4], [1, 4],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 893e341a816782012809d0ee99a03877c771f6c2a6a25a6e331e9fc92137e0ef
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 4], [0, 4], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 4], [3, 4], [0, 4], [1, 4],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 0, 0, 0, 2, 1, 3, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 2, 2, 0, 2, 1, 3, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 f8aeece94503847436c592477bc1b1f402796f889e8d4f01215cd224c9ebf571
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 4], [1, 4], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 4], [2, 4], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 2, 2, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 b366825f8d8214104bb59d1cb42059a9e3569fff4824c79f9914e4cf599683f8
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 4], [6, 4], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 4], [1, 4], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 4], [3, 4], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 4], [4, 4], [3, 0], [2, 0], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 1, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 3, 3, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 0ddf33dfe18dd8a69c572abd4e74a30e2e905257358990a0098bb4ce457a2143
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 4], [6, 4], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 0], [1, 0], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 4], [0, 4], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 4], [2, 4], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 1, 1, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 3, 3, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 d708a35a5f76e1454efbf59357dd7ed0f14ac3119844ddccef9a34f85da080a7
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 4], [6, 4], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 4], [1, 4], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 0], [0, 0], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 4], [3, 4], [0, 4], [1, 4],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 1, 1, 1, 3, 0, 2, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 3, 3, 1, 3, 0, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 8010c15449e2e7f63120c7a537a9ca02fc4742fb4cab6f980f233494e3f3b915
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [4, 0], [5, 0], [7, 0], [6, 0], [2, 0], [3, 0], [1, 0], [0, 0],
+            [5, 0], [4, 0], [6, 0], [7, 0], [1, 0], [0, 0], [2, 0], [3, 0],
+            [6, 0], [7, 0], [5, 0], [4, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [4, 0], [5, 0], [0, 0], [1, 0], [3, 0], [2, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 aea791c6153d0a5dc8a2df189b46c7f509e9977a93074b988c81a5cbad438ff1
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [7, 4], [6, 4], [5, 4], [4, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [4, 0], [5, 0], [7, 4], [6, 4], [2, 4], [3, 4], [1, 0], [0, 0],
+            [5, 0], [4, 0], [6, 4], [7, 4], [1, 0], [0, 0], [2, 4], [3, 4],
+            [6, 0], [7, 0], [5, 4], [4, 4], [3, 4], [2, 4], [0, 0], [1, 0],
+            [7, 0], [6, 0], [4, 4], [5, 4], [0, 0], [1, 0], [3, 4], [2, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 36026e92c3c66b662367c8dcb09905aa1ed9c192c9d0fc647fe2a9fac3c097f3
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [6, 0], [7, 4], [4, 0], [5, 4],
+            [2, 0], [3, 4], [0, 4], [1, 0], [7, 0], [6, 4], [5, 0], [4, 4],
+            [3, 0], [2, 4], [1, 4], [0, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [4, 0], [5, 0], [7, 0], [6, 0], [2, 0], [3, 4], [1, 0], [0, 4],
+            [5, 0], [4, 0], [6, 0], [7, 0], [1, 0], [0, 0], [2, 0], [3, 0],
+            [6, 0], [7, 4], [5, 4], [4, 0], [3, 0], [2, 4], [0, 0], [1, 4],
+            [7, 0], [6, 4], [4, 4], [5, 0], [0, 4], [1, 4], [3, 4], [2, 4],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 4, 2, 6, 0, 4, 1, 7, 0, 4, 0, 4, 3, 5],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 4, 2, 6, 0, 4, 3, 5, 0, 4, 0, 4, 1, 7],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 a7b6277b4744a0c7bc85cf509e58f18960b9fb6550072402ffa7db1605567eba
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [6, 4], [7, 0], [4, 4], [5, 0],
+            [2, 0], [3, 4], [0, 4], [1, 0], [7, 4], [6, 0], [5, 4], [4, 0],
+            [3, 0], [2, 4], [1, 4], [0, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [4, 0], [5, 4], [7, 4], [6, 0], [2, 4], [3, 4], [1, 4], [0, 4],
+            [5, 0], [4, 4], [6, 4], [7, 0], [1, 4], [0, 0], [2, 4], [3, 0],
+            [6, 0], [7, 0], [5, 0], [4, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [4, 0], [5, 0], [0, 4], [1, 0], [3, 4], [2, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 4, 2, 6, 0, 4, 1, 7, 0, 4, 0, 4, 3, 5],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 4, 2, 6, 0, 4, 3, 5, 0, 4, 0, 4, 1, 7],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 6f01cf08d670a6f914fc2ec773367e1a35b56eb825de5855ecc59b105f865112
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [4, 0], [5, 0], [7, 0], [6, 0], [2, 0], [3, 0], [1, 0], [0, 0],
+            [5, 0], [4, 0], [6, 0], [7, 0], [1, 4], [0, 4], [2, 4], [3, 4],
+            [6, 0], [7, 0], [5, 0], [4, 0], [3, 4], [2, 4], [0, 4], [1, 4],
+            [7, 0], [6, 0], [4, 0], [5, 0], [0, 0], [1, 0], [3, 0], [2, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 1, 1, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 3, 3, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 1, 3, 1, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 3, 1, 3, 1],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 25c4be2b653096fd8e4c71bfbe6351f4f703252e20dded13bd0f614f9961351d
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [4, 0], [5, 0], [7, 0], [6, 0], [2, 4], [3, 4], [1, 4], [0, 4],
+            [5, 0], [4, 0], [6, 0], [7, 0], [1, 0], [0, 0], [2, 0], [3, 0],
+            [6, 0], [7, 0], [5, 0], [4, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [4, 0], [5, 0], [0, 4], [1, 4], [3, 4], [2, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 d9ee7a9e2a035f562165e380c14358f99a74430b62fe92ca5a61af6d8ae22955
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [7, 4], [6, 4], [5, 4], [4, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [4, 0], [5, 0], [7, 4], [6, 4], [2, 0], [3, 0], [1, 4], [0, 4],
+            [5, 0], [4, 0], [6, 4], [7, 4], [1, 0], [0, 0], [2, 4], [3, 4],
+            [6, 0], [7, 0], [5, 4], [4, 4], [3, 4], [2, 4], [0, 0], [1, 0],
+            [7, 0], [6, 0], [4, 4], [5, 4], [0, 4], [1, 4], [3, 0], [2, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 9daebd26b56ca8ea8e24f55f6ac00bd96b614f32614e1c6cd0b1e984cc1d7602
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [4, 0], [5, 0], [7, 0], [6, 0], [0, 0], [1, 0], [3, 0], [2, 0],
+            [5, 0], [4, 0], [6, 0], [7, 0], [2, 0], [3, 0], [1, 0], [0, 0],
+            [6, 0], [7, 0], [5, 0], [4, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [4, 0], [5, 0], [1, 0], [0, 0], [2, 0], [3, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 60bb5196e04c82ce66655444e34528abf427e587fb5d4d8c092d21ce5608eb8f
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [4, 0], [5, 0], [7, 4], [6, 4], [0, 0], [1, 0], [3, 4], [2, 4],
+            [5, 0], [4, 0], [6, 4], [7, 4], [2, 4], [3, 4], [1, 0], [0, 0],
+            [6, 0], [7, 0], [5, 4], [4, 4], [3, 4], [2, 4], [0, 0], [1, 0],
+            [7, 0], [6, 0], [4, 4], [5, 4], [1, 0], [0, 0], [2, 4], [3, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 d9d2a941f28888323ad42ab076c7c6ffdcd854f0cfb556ca3c3041981bde6a7b
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [7, 4], [6, 4], [5, 4], [4, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [4, 0], [5, 0], [7, 4], [6, 4], [0, 0], [1, 0], [3, 4], [2, 4],
+            [5, 0], [4, 0], [6, 4], [7, 4], [2, 0], [3, 0], [1, 4], [0, 4],
+            [6, 0], [7, 0], [5, 4], [4, 4], [3, 4], [2, 4], [0, 0], [1, 0],
+            [7, 0], [6, 0], [4, 4], [5, 4], [1, 4], [0, 4], [2, 0], [3, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 25f49ecffdf7e9582b2a1a55ae30b202583ebd50cdb59d407ad8ccb4a2d51d31
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [7, 4], [6, 4], [5, 4], [4, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [4, 0], [5, 0], [7, 0], [6, 0], [0, 0], [1, 0], [3, 0], [2, 0],
+            [5, 0], [4, 0], [6, 0], [7, 0], [2, 4], [3, 4], [1, 4], [0, 4],
+            [6, 0], [7, 0], [5, 0], [4, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [4, 0], [5, 0], [1, 4], [0, 4], [2, 4], [3, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 2c374b98c3c9bf20d876b382e6d66a3a4d3f5a4a06b0cc1fc43d7e22913a395c
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [7, 4], [6, 4], [5, 4], [4, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 4], [4, 4], [7, 4], [6, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [4, 0], [5, 0], [7, 0], [6, 0], [0, 4], [1, 4], [3, 4], [2, 4],
+            [5, 0], [4, 0], [6, 0], [7, 0], [2, 0], [3, 0], [1, 0], [0, 0],
+            [6, 0], [7, 0], [5, 0], [4, 0], [3, 4], [2, 4], [0, 4], [1, 4],
+            [7, 0], [6, 0], [4, 0], [5, 0], [1, 0], [0, 0], [2, 0], [3, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 1, 1, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 3, 3, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 1, 3, 3, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 3, 1, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 c8c6db78ec30bbdf9e622698a9b46118a91b95c57c1c7a9bd35acea34d7fb510
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 0], [4, 0], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 0], [6, 0], [5, 4], [4, 4],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 0], [0, 0], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 4], [4, 4], [3, 0], [2, 0], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 b1b6b707a6d63c138605f89189642584e77f617e2062bd0706bc6b352f182175
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 0], [4, 0], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 0], [6, 0], [5, 4], [4, 4],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 0], [1, 0], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 0], [3, 0], [0, 4], [1, 4],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 0, 0, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 2, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 fddb5dace7d5a7cff71876744464f7867663adbdb25b0fba8293bbecc05ff163
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 0], [4, 0], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 0], [6, 0], [5, 4], [4, 4],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 4], [1, 4], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 4], [0, 4], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 4], [3, 4], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 4], [2, 4], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 1, 1, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 3, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 81d14160c2aaa53eb74909650dcfd66997e41481133230d4aa6d4d5c11d53d4d
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 0], [4, 0], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 4], [6, 4], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 0], [0, 0], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 4], [3, 4], [0, 4], [1, 4],
+            [7, 0], [6, 0], [5, 4], [4, 4], [3, 4], [2, 4], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 0, 0, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 2, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 a2df2e4c952f67a8e470d5f5d504cef4819ec050ba0339ee8095136baffc6615
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 0], [4, 0], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 4], [6, 4], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 0], [1, 0], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 4], [3, 4], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 4], [2, 4], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 00a9d54db0973682aef1d04c07a31b28f9af7ecabb4059ee4a535a8728eca2da
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 0], [4, 0], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 4], [6, 4], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 4], [1, 4], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 4], [0, 4], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 0], [3, 0], [0, 4], [1, 4],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 1, 1, 1, 3, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 3, 3, 1, 3, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 44547d630995bba55e1276093a9c85c3f9457451af90232ea3b4117745ef0b01
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 0], [4, 0], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 0], [0, 0], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 0], [3, 0], [0, 4], [1, 4],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 960f070caaef59f527a3bdda25037f9cb9cf9e3c58523fc80882d4ee6aed44d6
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 0], [4, 0], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 4], [1, 4], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 4], [0, 4], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 4], [3, 4], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 4], [2, 4], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 1, 1, 1, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 3, 3, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 bdb28adf35428756b4a1663d498936a4038e3e02fcf5d4bdff9cf5c90a2afdff
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 0], [4, 0], [7, 4], [6, 4],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 0], [1, 0], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 4], [4, 4], [3, 0], [2, 0], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 2, 0, 0, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 2, 2, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 64c477c1daea48cc22b24a528738bfcb174e2c5913663d535f3e3a54a934f126
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 0], [4, 0], [7, 4], [6, 4],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [3, 0], [2, 0], [5, 4], [4, 4], [7, 0], [6, 0], [1, 4], [0, 4],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 0], [0, 0], [3, 4], [2, 4],
+            [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [7, 0], [6, 0], [1, 4], [0, 4], [3, 0], [2, 0], [5, 4], [4, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 0cd151697f66560904072cd9148909bcb479b806e86b27d106ab9417ccc8f870
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 0], [4, 0], [7, 4], [6, 4],
+            [2, 0], [3, 0], [4, 4], [5, 4], [6, 0], [7, 0], [0, 4], [1, 4],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 0], [0, 0], [3, 4], [2, 4],
+            [6, 0], [7, 0], [0, 4], [1, 4], [2, 0], [3, 0], [4, 4], [5, 4],
+            [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 f459f12fec0172bd263c924f4f8d8506588c71267aae5ce7fc575e925fee492b
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 4], [4, 4], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 4], [6, 4], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 4], [0, 4], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 4], [4, 4], [3, 4], [2, 4], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 1c2b0b8edc240ebd874ee22ba7b493839bf9cd94967ddba76016e8691eedab7b
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 4], [4, 4], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 4], [6, 4], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 0], [1, 0], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 4], [0, 4], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 0], [3, 0], [0, 4], [1, 4],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 4], [2, 4], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 1, 3, 1, 1],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 1, 3, 3, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 ce158345812320fa9f8b291017960df8c983d2fd6cec127a3e9a16f5ad85cb82
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 4], [4, 4], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 4], [6, 4], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 4], [1, 4], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 4], [3, 4], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 2, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 f3f3493728900cf61212246f8b36f16861391319c88ec238db881a7752b8634a
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 4], [4, 4], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 0], [6, 0], [5, 4], [4, 4],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 4], [0, 4], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 4], [3, 4], [0, 4], [1, 4],
+            [7, 0], [6, 0], [5, 4], [4, 4], [3, 0], [2, 0], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 1, 3, 1, 1],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 1, 3, 3, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 d26226f0bf37ef9713a65618ac70b6dfc5b4c80fc60b50ad2e47b9291b172b9f
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 4], [4, 4], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [3, 0], [2, 0], [1, 4], [0, 4], [7, 0], [6, 0], [5, 4], [4, 4],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 0], [1, 0], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 4], [0, 4], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 4], [3, 4], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 a4e4b7c07c66dcade775fd974577ca67dd80a453798ce4345834f9cc735cf7df
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 4], [4, 4], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 4], [7, 4], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 4], [6, 4], [1, 4], [0, 4], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 4], [3, 4], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 2, 1, 3, 0, 2, 0, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 2, 1, 3, 0, 2, 2, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 4ba089c9f9fed7503a6d0b911027bb45053742ff9c44a117617ee066de4a25d2
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [5, 4], [4, 4], [7, 0], [6, 0],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 4], [7, 4], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 0], [1, 0], [2, 4], [3, 4],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 4], [0, 4], [3, 4], [2, 4],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 4], [3, 4], [0, 4], [1, 4],
+            [7, 0], [6, 0], [5, 4], [4, 4], [3, 0], [2, 0], [1, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 2, 1, 3, 1, 1, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 2, 1, 3, 3, 3, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 7400238aec2b4a8d1073c695acc929f2c574014cd30c5a1133b72a2ae5afd61f
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [7, 4], [6, 4], [5, 4], [4, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 0], [4, 0], [7, 4], [6, 4],
+            [3, 0], [2, 0], [1, 4], [0, 4], [6, 0], [7, 0], [4, 4], [5, 4],
+            [4, 0], [5, 0], [7, 4], [6, 4], [0, 0], [1, 0], [3, 4], [2, 4],
+            [5, 0], [4, 0], [6, 0], [7, 0], [2, 0], [3, 0], [1, 4], [0, 4],
+            [6, 0], [7, 0], [5, 0], [4, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [4, 4], [5, 4], [1, 4], [0, 4], [2, 4], [3, 4],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 4, 0, 4, 2, 6, 0, 4, 1, 7, 0, 4, 3, 5],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 4, 0, 4, 2, 6, 0, 4, 3, 5, 0, 4, 1, 7],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 c0ec71e459423a37677b0e5048aabffc98a962e31543cec8625bc1d3260f7c7c
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 0], [3, 4], [2, 4], [7, 4], [6, 4], [5, 4], [4, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 4], [4, 4], [7, 0], [6, 0],
+            [3, 0], [2, 0], [1, 4], [0, 4], [6, 4], [7, 4], [4, 0], [5, 0],
+            [4, 0], [5, 0], [7, 0], [6, 0], [0, 0], [1, 0], [3, 0], [2, 0],
+            [5, 0], [4, 0], [6, 4], [7, 4], [2, 4], [3, 4], [1, 4], [0, 4],
+            [6, 0], [7, 0], [5, 4], [4, 4], [3, 4], [2, 4], [0, 0], [1, 0],
+            [7, 0], [6, 0], [4, 0], [5, 0], [1, 4], [0, 4], [2, 0], [3, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 4, 0, 4, 2, 6, 0, 4, 1, 7, 0, 4, 3, 5],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 4, 0, 4, 2, 6, 0, 4, 3, 5, 0, 4, 1, 7],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 be0d7af32d20078dab59a3bc55d8ab9e3fc5137b757913e95a037df77e01b746
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 2], [3, 2], [2, 0], [7, 2], [6, 4], [5, 6], [4, 0],
+            [2, 0], [3, 6], [0, 2], [1, 4], [5, 0], [4, 2], [7, 4], [6, 6],
+            [3, 0], [2, 4], [1, 0], [0, 4], [6, 2], [7, 2], [4, 2], [5, 2],
+            [4, 0], [5, 4], [7, 6], [6, 6], [0, 4], [1, 0], [3, 6], [2, 6],
+            [5, 0], [4, 6], [6, 4], [7, 2], [2, 4], [3, 6], [1, 2], [0, 0],
+            [6, 0], [7, 4], [5, 6], [4, 6], [3, 2], [2, 2], [0, 0], [1, 4],
+            [7, 0], [6, 6], [4, 4], [5, 2], [1, 2], [0, 0], [2, 4], [3, 6],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 5, 1, 5, 2, 6, 2, 6, 0, 6, 0, 4, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 5, 1, 5, 2, 6, 2, 6, 2, 4, 0, 4, 4, 6],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 53dd3d51a30ad082f709fc6ae70e51b43bbf343f8dc47d5ca616c8a67d7e9388
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 2], [3, 4], [2, 6], [6, 0], [7, 6], [4, 2], [5, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [7, 4], [6, 4], [5, 4], [4, 4],
+            [3, 0], [2, 2], [1, 4], [0, 6], [5, 4], [4, 2], [7, 6], [6, 0],
+            [4, 0], [5, 6], [7, 4], [6, 2], [2, 0], [3, 2], [1, 6], [0, 4],
+            [5, 0], [4, 4], [6, 0], [7, 4], [1, 0], [0, 4], [2, 4], [3, 0],
+            [6, 0], [7, 4], [5, 0], [4, 4], [3, 4], [2, 0], [0, 0], [1, 4],
+            [7, 0], [6, 6], [4, 4], [5, 2], [0, 4], [1, 6], [3, 2], [2, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 5, 0, 4, 3, 7, 0, 6, 2, 6, 0, 4, 4, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 5, 0, 4, 3, 7, 2, 4, 2, 6, 0, 4, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 75ad994a2c0efe92714563fbf671fd57b192cde107a3ab1c90697738fda737bb
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 2], [3, 4], [2, 6], [6, 6], [7, 0], [4, 4], [5, 2],
+            [2, 0], [3, 0], [0, 0], [1, 0], [7, 6], [6, 2], [5, 6], [4, 2],
+            [3, 0], [2, 2], [1, 4], [0, 6], [5, 4], [4, 2], [7, 2], [6, 4],
+            [4, 0], [5, 2], [7, 6], [6, 4], [2, 4], [3, 2], [1, 0], [0, 6],
+            [5, 0], [4, 0], [6, 6], [7, 2], [1, 4], [0, 4], [2, 6], [3, 2],
+            [6, 0], [7, 4], [5, 2], [4, 2], [3, 2], [2, 2], [0, 4], [1, 0],
+            [7, 0], [6, 6], [4, 2], [5, 4], [0, 6], [1, 4], [3, 2], [2, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 5, 0, 4, 3, 7, 0, 6, 2, 6, 2, 6, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 5, 0, 4, 3, 7, 2, 4, 2, 6, 2, 6, 2, 4],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 47deb18c5db21ee2008d8070b20768210e859f56bb672ec8497acc69a3620dbd
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 2], [3, 6], [2, 4], [7, 6], [6, 0], [5, 2], [4, 4],
+            [2, 0], [3, 2], [0, 6], [1, 4], [5, 2], [4, 4], [7, 6], [6, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [4, 0], [5, 4], [7, 4], [6, 0], [0, 4], [1, 0], [3, 4], [2, 0],
+            [5, 0], [4, 6], [6, 2], [7, 4], [2, 2], [3, 0], [1, 6], [0, 4],
+            [6, 0], [7, 4], [5, 4], [4, 0], [3, 0], [2, 4], [0, 0], [1, 4],
+            [7, 0], [6, 6], [4, 2], [5, 4], [1, 6], [0, 4], [2, 2], [3, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 5, 3, 7, 0, 4, 2, 6, 0, 6, 0, 4, 4, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 5, 3, 7, 0, 4, 2, 6, 2, 4, 0, 4, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 3a3097ef014f4ba449ac0021867bb4894d2650f26768e765e97d8d2931d759be
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 4], [3, 0], [2, 4], [6, 2], [7, 2], [4, 2], [5, 2],
+            [2, 0], [3, 0], [0, 0], [1, 0], [7, 2], [6, 6], [5, 2], [4, 6],
+            [3, 0], [2, 4], [1, 0], [0, 4], [5, 4], [4, 0], [7, 4], [6, 0],
+            [4, 0], [5, 4], [7, 2], [6, 2], [2, 4], [3, 0], [1, 2], [0, 2],
+            [5, 0], [4, 0], [6, 6], [7, 2], [1, 0], [0, 0], [2, 2], [3, 6],
+            [6, 0], [7, 4], [5, 2], [4, 2], [3, 2], [2, 2], [0, 4], [1, 0],
+            [7, 0], [6, 0], [4, 6], [5, 2], [0, 2], [1, 6], [3, 0], [2, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 1, 0, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 3, 2, 3, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 1, 2, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 3, 0, 1, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 2, 2, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 2ee67dfcbd4a2965eece8ab04019da078f885b468083959df8319789b1f3f1ce
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 4], [3, 0], [2, 4], [6, 4], [7, 0], [4, 0], [5, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [3, 0], [2, 4], [1, 0], [0, 4], [5, 4], [4, 0], [7, 0], [6, 4],
+            [4, 0], [5, 0], [7, 0], [6, 0], [2, 0], [3, 0], [1, 0], [0, 0],
+            [5, 0], [4, 4], [6, 0], [7, 4], [1, 4], [0, 0], [2, 0], [3, 4],
+            [6, 0], [7, 4], [5, 0], [4, 4], [3, 4], [2, 0], [0, 0], [1, 4],
+            [7, 0], [6, 0], [4, 0], [5, 0], [0, 0], [1, 0], [3, 0], [2, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3, 1, 2, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3, 3, 0, 2, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1, 1, 0, 2, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1, 3, 2, 0, 1],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 0, 0, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 b35193618fc7e4137ae086046490285ccd606d8a6a6e04ee337159820e355f1e
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 4], [3, 0], [2, 4], [6, 4], [7, 0], [4, 0], [5, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [3, 0], [2, 4], [1, 0], [0, 4], [5, 4], [4, 0], [7, 0], [6, 4],
+            [4, 0], [5, 4], [7, 0], [6, 4], [2, 4], [3, 0], [1, 0], [0, 4],
+            [5, 0], [4, 0], [6, 0], [7, 0], [1, 0], [0, 0], [2, 0], [3, 0],
+            [6, 0], [7, 0], [5, 0], [4, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [7, 0], [6, 4], [4, 0], [5, 4], [0, 4], [1, 0], [3, 0], [2, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 1, 0, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 3, 2, 2, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 1, 2, 2, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 3, 0, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 2, 2, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 1da06b3f03edd73d4ed342b027394422fd800a593e246fbf84ad4eb3daa56ab3
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 4], [3, 0], [2, 4], [6, 6], [7, 6], [4, 6], [5, 6],
+            [2, 0], [3, 0], [0, 0], [1, 0], [7, 6], [6, 2], [5, 6], [4, 2],
+            [3, 0], [2, 4], [1, 0], [0, 4], [5, 4], [4, 0], [7, 4], [6, 0],
+            [4, 0], [5, 4], [7, 6], [6, 6], [2, 4], [3, 0], [1, 6], [0, 6],
+            [5, 0], [4, 0], [6, 2], [7, 6], [1, 0], [0, 0], [2, 6], [3, 2],
+            [6, 0], [7, 4], [5, 6], [4, 6], [3, 6], [2, 6], [0, 4], [1, 0],
+            [7, 0], [6, 0], [4, 2], [5, 6], [0, 6], [1, 2], [3, 0], [2, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 1, 0, 3, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 3, 2, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 1, 2, 1, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 3, 0, 3, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 2, 2, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 8331b06ff02c87ae2f6ff168f30629de4aacb9a39c3731eae43c0a3f26823765
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 4], [3, 0], [2, 4], [7, 0], [6, 4], [5, 0], [4, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 2], [4, 6], [7, 2], [6, 6],
+            [3, 0], [2, 4], [1, 0], [0, 4], [6, 6], [7, 6], [4, 6], [5, 6],
+            [4, 0], [5, 0], [7, 2], [6, 6], [0, 0], [1, 0], [3, 2], [2, 6],
+            [5, 0], [4, 4], [6, 6], [7, 6], [2, 6], [3, 6], [1, 0], [0, 4],
+            [6, 0], [7, 0], [5, 2], [4, 6], [3, 2], [2, 6], [0, 0], [1, 0],
+            [7, 0], [6, 4], [4, 6], [5, 6], [1, 0], [0, 4], [2, 6], [3, 6],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3, 0, 1, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3, 2, 3, 2, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 2, 1, 2, 1],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 0, 2, 1, 1, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 5104b4762c0f1447243202cd5010c993bab6afedfcebd72ba6c088d8e533ebbf
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 4], [3, 0], [2, 4], [7, 0], [6, 4], [5, 0], [4, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 6], [4, 2], [7, 6], [6, 2],
+            [3, 0], [2, 4], [1, 0], [0, 4], [6, 2], [7, 2], [4, 2], [5, 2],
+            [4, 0], [5, 0], [7, 6], [6, 2], [0, 0], [1, 0], [3, 6], [2, 2],
+            [5, 0], [4, 4], [6, 2], [7, 2], [2, 2], [3, 2], [1, 0], [0, 4],
+            [6, 0], [7, 0], [5, 6], [4, 2], [3, 6], [2, 2], [0, 0], [1, 0],
+            [7, 0], [6, 4], [4, 2], [5, 2], [1, 0], [0, 4], [2, 2], [3, 2],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 0, 1, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 2, 3, 2, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1, 2, 1, 2, 1],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 0, 2, 3, 3, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 56ce791ae2d211b9efe1735088f4b0ff8dabb3fc68cf76ed5d07db8a4c310e9f
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 4], [3, 0], [2, 4], [7, 4], [6, 4], [5, 0], [4, 0],
+            [2, 0], [3, 0], [0, 4], [1, 4], [5, 0], [4, 4], [7, 4], [6, 0],
+            [3, 0], [2, 4], [1, 4], [0, 0], [6, 4], [7, 0], [4, 4], [5, 0],
+            [4, 0], [5, 4], [7, 0], [6, 4], [0, 0], [1, 4], [3, 4], [2, 0],
+            [5, 0], [4, 0], [6, 0], [7, 0], [2, 0], [3, 4], [1, 0], [0, 4],
+            [6, 0], [7, 0], [5, 4], [4, 4], [3, 4], [2, 4], [0, 0], [1, 0],
+            [7, 0], [6, 4], [4, 4], [5, 0], [1, 4], [0, 4], [2, 4], [3, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 3, 0, 0, 3, 2, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 3, 0, 2, 1, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 1, 0, 0, 1, 2, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 1, 0, 2, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 1, 3, 2, 2, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 de4c451d8087f7106c62dcc7b10a3a0e4ee92b6555be357adb76a09768c7d6dd
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 4], [3, 0], [2, 4], [7, 4], [6, 4], [5, 0], [4, 0],
+            [2, 0], [3, 0], [0, 4], [1, 4], [5, 4], [4, 0], [7, 0], [6, 4],
+            [3, 0], [2, 4], [1, 4], [0, 0], [6, 0], [7, 4], [4, 0], [5, 4],
+            [4, 0], [5, 4], [7, 4], [6, 0], [0, 0], [1, 4], [3, 0], [2, 4],
+            [5, 0], [4, 0], [6, 4], [7, 4], [2, 4], [3, 0], [1, 0], [0, 4],
+            [6, 0], [7, 0], [5, 0], [4, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [7, 0], [6, 4], [4, 0], [5, 4], [1, 4], [0, 4], [2, 0], [3, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 2, 0, 3, 2, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 2, 2, 1, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 2, 0, 1, 2, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 2, 2, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 1, 3, 0, 0, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 d9f5a8c4b112b0657483f17be59556abcde371c1c220b2d4d289f62672498624
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 4], [3, 4], [2, 0], [6, 0], [7, 0], [4, 4], [5, 4],
+            [2, 0], [3, 4], [0, 0], [1, 4], [7, 0], [6, 4], [5, 4], [4, 0],
+            [3, 0], [2, 0], [1, 4], [0, 4], [5, 0], [4, 4], [7, 0], [6, 4],
+            [4, 0], [5, 4], [7, 0], [6, 4], [2, 4], [3, 4], [1, 4], [0, 4],
+            [5, 0], [4, 0], [6, 4], [7, 4], [1, 0], [0, 0], [2, 4], [3, 4],
+            [6, 0], [7, 4], [5, 4], [4, 0], [3, 0], [2, 4], [0, 0], [1, 4],
+            [7, 0], [6, 0], [4, 0], [5, 0], [0, 4], [1, 0], [3, 0], [2, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 3, 1, 0, 2, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 3, 3, 2, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 1, 1, 2, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 1, 3, 0, 2, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 2, 2, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 fc836ef565a0890157db6dc9cac675b64f1c05ef812d01e6467257548d892a5c
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 4], [3, 4], [2, 0], [6, 4], [7, 4], [4, 0], [5, 0],
+            [2, 0], [3, 4], [0, 0], [1, 4], [7, 4], [6, 0], [5, 0], [4, 4],
+            [3, 0], [2, 0], [1, 4], [0, 4], [5, 0], [4, 4], [7, 0], [6, 4],
+            [4, 0], [5, 0], [7, 4], [6, 4], [2, 0], [3, 4], [1, 0], [0, 4],
+            [5, 0], [4, 4], [6, 0], [7, 4], [1, 4], [0, 0], [2, 0], [3, 4],
+            [6, 0], [7, 0], [5, 0], [4, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [7, 0], [6, 4], [4, 4], [5, 0], [0, 4], [1, 4], [3, 0], [2, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 1, 1, 2, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 1, 3, 0, 2, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 3, 1, 0, 2, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 3, 3, 2, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 0, 0, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 eeb2b84860a425ae310ccd47b4a5b7b43a078b0edd6b980d052a6dd22736de27
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 4], [3, 4], [2, 0], [7, 0], [6, 4], [5, 0], [4, 4],
+            [2, 0], [3, 4], [0, 4], [1, 0], [5, 0], [4, 4], [7, 0], [6, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [4, 0], [5, 0], [7, 0], [6, 0], [0, 0], [1, 0], [3, 0], [2, 0],
+            [5, 0], [4, 4], [6, 4], [7, 0], [2, 0], [3, 4], [1, 0], [0, 4],
+            [6, 0], [7, 0], [5, 0], [4, 0], [3, 0], [2, 0], [0, 0], [1, 0],
+            [7, 0], [6, 4], [4, 4], [5, 0], [1, 0], [0, 4], [2, 0], [3, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 0, 0, 1, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 1, 0, 2, 3, 2, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 2, 1, 2, 1],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 1, 3, 2, 2, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 d5f694a9dd8a9257920d7fb8cbb51148e5d0fe15ecef8708b2ee7227016aa925
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 4], [3, 4], [2, 0], [7, 0], [6, 4], [5, 0], [4, 4],
+            [2, 0], [3, 4], [0, 4], [1, 0], [5, 0], [4, 4], [7, 0], [6, 4],
+            [3, 0], [2, 0], [1, 0], [0, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [4, 0], [5, 4], [7, 4], [6, 0], [0, 0], [1, 4], [3, 0], [2, 4],
+            [5, 0], [4, 0], [6, 0], [7, 0], [2, 0], [3, 0], [1, 0], [0, 0],
+            [6, 0], [7, 4], [5, 4], [4, 0], [3, 0], [2, 4], [0, 0], [1, 4],
+            [7, 0], [6, 0], [4, 0], [5, 0], [1, 0], [0, 0], [2, 0], [3, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 3, 2, 0, 3, 2, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 3, 2, 2, 1, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 1, 2, 0, 1, 2, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 1, 2, 2, 3, 0, 1],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 1, 3, 0, 0, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 48536eccf0270f979f648005a956be3fb9cd5377ebc2f62bd81c51cdb2d6d9e8
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 6], [3, 2], [2, 4], [7, 2], [6, 0], [5, 6], [4, 4],
+            [2, 0], [3, 6], [0, 2], [1, 4], [5, 6], [4, 4], [7, 2], [6, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [4, 0], [5, 4], [7, 4], [6, 0], [0, 4], [1, 0], [3, 4], [2, 0],
+            [5, 0], [4, 2], [6, 6], [7, 4], [2, 6], [3, 0], [1, 2], [0, 4],
+            [6, 0], [7, 4], [5, 4], [4, 0], [3, 0], [2, 4], [0, 0], [1, 4],
+            [7, 0], [6, 2], [4, 6], [5, 4], [1, 2], [0, 4], [2, 6], [3, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 7, 1, 5, 0, 4, 2, 6, 0, 2, 0, 4, 2, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 7, 1, 5, 0, 4, 2, 6, 4, 6, 0, 4, 0, 6],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 2ae7c827a27dd0bd0881fe2251321780c64e2316b56836799b45a70a62663183
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 6], [3, 4], [2, 2], [6, 0], [7, 2], [4, 6], [5, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [7, 4], [6, 4], [5, 4], [4, 4],
+            [3, 0], [2, 6], [1, 4], [0, 2], [5, 4], [4, 6], [7, 2], [6, 0],
+            [4, 0], [5, 2], [7, 4], [6, 6], [2, 0], [3, 6], [1, 2], [0, 4],
+            [5, 0], [4, 4], [6, 0], [7, 4], [1, 0], [0, 4], [2, 4], [3, 0],
+            [6, 0], [7, 4], [5, 0], [4, 4], [3, 4], [2, 0], [0, 0], [1, 4],
+            [7, 0], [6, 2], [4, 4], [5, 6], [0, 4], [1, 2], [3, 6], [2, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 7, 0, 4, 1, 5, 0, 2, 2, 6, 0, 4, 2, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 7, 0, 4, 1, 5, 4, 6, 2, 6, 0, 4, 0, 6],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 e1c0fd2b93b41e636e91fecc7f1f2039f15939062e85cdc4c52445e096cd8597
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 6], [3, 4], [2, 2], [6, 2], [7, 0], [4, 4], [5, 6],
+            [2, 0], [3, 0], [0, 0], [1, 0], [7, 2], [6, 6], [5, 2], [4, 6],
+            [3, 0], [2, 6], [1, 4], [0, 2], [5, 4], [4, 6], [7, 6], [6, 4],
+            [4, 0], [5, 6], [7, 2], [6, 4], [2, 4], [3, 6], [1, 0], [0, 2],
+            [5, 0], [4, 0], [6, 2], [7, 6], [1, 4], [0, 4], [2, 2], [3, 6],
+            [6, 0], [7, 4], [5, 6], [4, 6], [3, 6], [2, 6], [0, 4], [1, 0],
+            [7, 0], [6, 2], [4, 6], [5, 4], [0, 2], [1, 4], [3, 6], [2, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 7, 0, 4, 1, 5, 0, 2, 2, 6, 2, 6, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 7, 0, 4, 1, 5, 4, 6, 2, 6, 2, 6, 4, 6],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 f79be6a945927be7d5cbd10d1958f321efe84a1c51668f481b99f9e0e1ceb611
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [0, 6], [3, 6], [2, 0], [7, 6], [6, 4], [5, 2], [4, 0],
+            [2, 0], [3, 2], [0, 6], [1, 4], [5, 0], [4, 6], [7, 4], [6, 2],
+            [3, 0], [2, 4], [1, 0], [0, 4], [6, 6], [7, 6], [4, 6], [5, 6],
+            [4, 0], [5, 4], [7, 2], [6, 2], [0, 4], [1, 0], [3, 2], [2, 2],
+            [5, 0], [4, 2], [6, 4], [7, 6], [2, 4], [3, 2], [1, 6], [0, 0],
+            [6, 0], [7, 4], [5, 2], [4, 2], [3, 6], [2, 6], [0, 0], [1, 4],
+            [7, 0], [6, 2], [4, 4], [5, 6], [1, 6], [0, 0], [2, 4], [3, 2],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 7, 3, 7, 2, 6, 2, 6, 0, 2, 0, 4, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 7, 3, 7, 2, 6, 2, 6, 4, 6, 0, 4, 2, 4],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 e3476e863c711e9e509e7aa2a8adeb482d3a99e5a73dc73e48fdff804f542639
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 0], [3, 0], [0, 0], [7, 0], [4, 0], [5, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [0, 0], [1, 0], [2, 0], [5, 0], [6, 0], [7, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [4, 0], [5, 0], [6, 0], [1, 0], [2, 0], [3, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 2, 2, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 c6752895d32a96c7aed982aeb148880e3117f69ae00847094f17d40a9eac8cd4
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 0], [3, 0], [0, 0], [7, 0], [4, 0], [5, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [0, 0], [1, 0], [2, 0], [5, 0], [6, 0], [7, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 4], [1, 4], [2, 4], [3, 4],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 4], [0, 4], [1, 4], [2, 4],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 4], [3, 4], [0, 4], [1, 4],
+            [7, 0], [4, 0], [5, 0], [6, 0], [1, 4], [2, 4], [3, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 1, 1, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 3, 3, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 1, 3, 1, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 3, 1, 3, 1],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 2, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 28f66d4cec82f7b2cdfeaf386a02529fe3544228db5ec90c84fef85bffbeea90
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 0], [3, 0], [0, 0], [7, 0], [4, 0], [5, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [0, 0], [1, 0], [2, 0], [5, 0], [6, 0], [7, 0], [4, 0],
+            [4, 0], [5, 4], [6, 0], [7, 4], [0, 0], [1, 4], [2, 0], [3, 4],
+            [5, 0], [6, 4], [7, 0], [4, 4], [3, 0], [0, 4], [1, 0], [2, 4],
+            [6, 0], [7, 4], [4, 0], [5, 4], [2, 0], [3, 4], [0, 0], [1, 4],
+            [7, 0], [4, 4], [5, 0], [6, 4], [1, 0], [2, 4], [3, 0], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3, 0, 3, 2, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3, 2, 1, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1, 0, 1, 2, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1, 2, 3, 0, 1],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 91353716085123aa40533d81cce4e5239bb30676d15318c72dbd2bd221f6a5a6
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 0], [3, 0], [0, 0], [7, 0], [4, 0], [5, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [0, 0], [1, 0], [2, 0], [5, 0], [6, 0], [7, 0], [4, 0],
+            [4, 0], [5, 4], [6, 0], [7, 4], [0, 4], [1, 0], [2, 4], [3, 0],
+            [5, 0], [6, 4], [7, 0], [4, 4], [3, 4], [0, 0], [1, 4], [2, 0],
+            [6, 0], [7, 4], [4, 0], [5, 4], [2, 4], [3, 0], [0, 4], [1, 0],
+            [7, 0], [4, 4], [5, 0], [6, 4], [1, 4], [2, 0], [3, 4], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3, 1, 0, 3, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3, 3, 2, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1, 1, 2, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1, 3, 0, 1, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 16845ea2dd9564fa77c0d0fe1ebaec8cac3d53b388303f28e6f8c6b943d53502
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 0], [3, 0], [0, 0], [7, 2], [4, 2], [5, 2], [6, 2],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [3, 0], [0, 0], [1, 0], [2, 0], [5, 6], [6, 6], [7, 6], [4, 6],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 2], [0, 2], [1, 2], [2, 2],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 4], [3, 4], [0, 4], [1, 4],
+            [7, 0], [4, 0], [5, 0], [6, 0], [1, 6], [2, 6], [3, 6], [0, 6],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 4, 0, 6, 0, 4, 1, 5, 2, 6, 3, 7],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 4, 6, 0, 4, 2, 4, 0, 4, 1, 5, 2, 6, 3, 7],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 877e7797530d9d4cdf04a389dfd57020449dd0e689dee2cdc004102bbf4ad20d
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 0], [3, 0], [0, 0], [7, 4], [4, 4], [5, 4], [6, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [0, 0], [1, 0], [2, 0], [5, 4], [6, 4], [7, 4], [4, 4],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 4], [0, 4], [1, 4], [2, 4],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [4, 0], [5, 0], [6, 0], [1, 4], [2, 4], [3, 4], [0, 4],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3, 0, 1, 2, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3, 2, 3, 0, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1, 0, 3, 2, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1, 2, 1, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 4a35fa87d5250c67fb70d40fa0aeb8788c82da5977664b9e56a6d46ba4e9030d
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 0], [3, 0], [0, 0], [7, 4], [4, 4], [5, 4], [6, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [0, 0], [1, 0], [2, 0], [5, 4], [6, 4], [7, 4], [4, 4],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 4], [1, 4], [2, 4], [3, 4],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 4], [3, 4], [0, 4], [1, 4],
+            [7, 0], [4, 0], [5, 0], [6, 0], [1, 0], [2, 0], [3, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3, 1, 2, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 3, 3, 0, 1, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1, 1, 0, 3, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 1, 3, 2, 1, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 5972e003fbbe7bbc4c60da2a8a871876361e36fad28fc7678cd715a9743152f0
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 0], [3, 0], [0, 0], [7, 6], [4, 6], [5, 6], [6, 6],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [3, 0], [0, 0], [1, 0], [2, 0], [5, 2], [6, 2], [7, 2], [4, 2],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 6], [0, 6], [1, 6], [2, 6],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 4], [3, 4], [0, 4], [1, 4],
+            [7, 0], [4, 0], [5, 0], [6, 0], [1, 2], [2, 2], [3, 2], [0, 2],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 4, 0, 2, 0, 4, 3, 7, 2, 6, 1, 5],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 4, 0, 4, 4, 6, 0, 4, 3, 7, 2, 6, 1, 5],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 4ecdc0bf5dc450d58a2d7ad14e12cb6b5b218f21154444c1a726735341cf6659
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 0], [3, 0], [0, 4], [7, 0], [4, 0], [5, 0], [6, 4],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 4], [7, 0], [4, 0], [5, 4],
+            [3, 0], [0, 4], [1, 4], [2, 4], [5, 4], [6, 4], [7, 0], [4, 4],
+            [4, 0], [5, 0], [6, 0], [7, 4], [0, 0], [1, 0], [2, 0], [3, 4],
+            [5, 0], [6, 0], [7, 4], [4, 4], [3, 4], [0, 0], [1, 0], [2, 4],
+            [6, 0], [7, 4], [4, 4], [5, 4], [2, 4], [3, 4], [0, 0], [1, 4],
+            [7, 0], [4, 0], [5, 0], [6, 0], [1, 0], [2, 0], [3, 0], [0, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 7, 2, 6, 3, 5, 0, 4, 0, 4, 0, 4, 0, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 5, 2, 6, 1, 7, 0, 4, 0, 4, 0, 4, 0, 4],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 536ef21fca4d87206dee6f7488ff60d59ce273cde47abf6f8e69044197c33518
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 0], [3, 0], [0, 4], [7, 0], [4, 4], [5, 0], [6, 0],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 0], [7, 4], [4, 4], [5, 0],
+            [3, 0], [0, 4], [1, 4], [2, 4], [5, 0], [6, 4], [7, 4], [4, 4],
+            [4, 0], [5, 4], [6, 4], [7, 4], [0, 0], [1, 4], [2, 4], [3, 4],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 4], [2, 0], [3, 4], [0, 0], [1, 0],
+            [7, 0], [4, 0], [5, 4], [6, 4], [1, 0], [2, 4], [3, 4], [0, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 7, 2, 6, 3, 5, 0, 4, 0, 4, 0, 4, 0, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 5, 2, 6, 1, 7, 0, 4, 0, 4, 0, 4, 0, 4],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 1ddfdbfbd8190945f4543161d1f1769e04e8fab7a437120abb6af3343c3eb9a7
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 0], [3, 0], [0, 4], [7, 4], [4, 0], [5, 0], [6, 0],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 4], [7, 4], [4, 0], [5, 0],
+            [3, 0], [0, 4], [1, 4], [2, 4], [5, 4], [6, 4], [7, 4], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [6, 0], [7, 0], [4, 4], [3, 4], [0, 0], [1, 0], [2, 0],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 4], [3, 4], [0, 0], [1, 0],
+            [7, 0], [4, 4], [5, 4], [6, 4], [1, 4], [2, 4], [3, 4], [0, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 7, 2, 6, 3, 5, 0, 4, 0, 4, 0, 4, 0, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 5, 2, 6, 1, 7, 0, 4, 0, 4, 0, 4, 0, 4],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 2e9f99ea6eaaa1394121706efd76ea79bf28c374143a16f6691a8259a6c656ee
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 0], [3, 4], [0, 0], [7, 0], [4, 4], [5, 0], [6, 0],
+            [2, 0], [3, 4], [0, 4], [1, 0], [6, 0], [7, 4], [4, 4], [5, 0],
+            [3, 0], [0, 0], [1, 0], [2, 4], [5, 4], [6, 0], [7, 0], [4, 0],
+            [4, 0], [5, 0], [6, 4], [7, 4], [0, 4], [1, 4], [2, 0], [3, 0],
+            [5, 0], [6, 4], [7, 0], [4, 0], [3, 0], [0, 0], [1, 4], [2, 0],
+            [6, 0], [7, 4], [4, 0], [5, 4], [2, 4], [3, 0], [0, 4], [1, 0],
+            [7, 0], [4, 4], [5, 4], [6, 4], [1, 4], [2, 4], [3, 4], [0, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 2, 6, 5, 7, 2, 6, 0, 4, 2, 6, 0, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 5, 7, 2, 6, 1, 3, 2, 6, 0, 4, 2, 6, 0, 4],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 ccd4fdb360588aa828ac27064de182803114e9ba0ad729c5fc087cb024f9b33e
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 0], [3, 4], [0, 4], [7, 0], [4, 0], [5, 4], [6, 4],
+            [2, 0], [3, 4], [0, 0], [1, 4], [6, 4], [7, 0], [4, 4], [5, 0],
+            [3, 0], [0, 4], [1, 4], [2, 0], [5, 4], [6, 0], [7, 0], [4, 4],
+            [4, 0], [5, 4], [6, 4], [7, 0], [0, 4], [1, 0], [2, 0], [3, 4],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0],
+            [6, 0], [7, 0], [4, 4], [5, 4], [2, 0], [3, 0], [0, 4], [1, 4],
+            [7, 0], [4, 4], [5, 0], [6, 4], [1, 4], [2, 0], [3, 4], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 1, 1, 0, 1, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 2, 1, 3, 2, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 3, 1, 2, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 3, 3, 0, 3, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 63bf6bb69e591840065479454542af0ceba336057e47a8fcf80d33fa15ab81e7
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 2], [3, 0], [0, 6], [7, 2], [4, 0], [5, 6], [6, 0],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [0, 6], [1, 4], [2, 6], [5, 6], [6, 0], [7, 6], [4, 4],
+            [4, 0], [5, 2], [6, 4], [7, 6], [0, 2], [1, 0], [2, 6], [3, 4],
+            [5, 0], [6, 4], [7, 4], [4, 4], [3, 4], [0, 0], [1, 4], [2, 4],
+            [6, 0], [7, 2], [4, 0], [5, 2], [2, 2], [3, 0], [0, 2], [1, 0],
+            [7, 0], [4, 0], [5, 0], [6, 4], [1, 0], [2, 0], [3, 4], [0, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 6, 4, 6, 1, 5, 0, 4, 1, 5, 0, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 4, 6, 2, 6, 0, 2, 1, 5, 0, 4, 1, 5, 0, 4],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 3bc8ab6d9b486bb894f0dfb51313ad7f1b622ed3ef6bf7e705459e4fbbdfc257
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 2], [3, 0], [0, 6], [7, 6], [4, 4], [5, 2], [6, 4],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [0, 6], [1, 4], [2, 6], [5, 2], [6, 4], [7, 2], [4, 0],
+            [4, 0], [5, 2], [6, 4], [7, 6], [0, 2], [1, 0], [2, 6], [3, 4],
+            [5, 0], [6, 4], [7, 4], [4, 4], [3, 0], [0, 4], [1, 0], [2, 0],
+            [6, 0], [7, 2], [4, 0], [5, 2], [2, 2], [3, 0], [0, 2], [1, 0],
+            [7, 0], [4, 0], [5, 0], [6, 4], [1, 4], [2, 4], [3, 0], [0, 4],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 2, 6, 0, 6, 1, 5, 2, 6, 1, 5, 2, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 4, 2, 6, 2, 4, 1, 5, 2, 6, 1, 5, 2, 6],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 0b360261665d8d34a124e070c70cff77762a11aac33962399931704f7a669196
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 2], [3, 4], [0, 2], [7, 0], [4, 2], [5, 4], [6, 2],
+            [2, 0], [3, 4], [0, 4], [1, 0], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [0, 2], [1, 0], [2, 6], [5, 0], [6, 6], [7, 0], [4, 2],
+            [4, 0], [5, 0], [6, 4], [7, 0], [0, 0], [1, 0], [2, 4], [3, 0],
+            [5, 0], [6, 6], [7, 4], [4, 2], [3, 0], [0, 2], [1, 4], [2, 6],
+            [6, 0], [7, 0], [4, 0], [5, 4], [2, 0], [3, 4], [0, 0], [1, 0],
+            [7, 0], [4, 2], [5, 0], [6, 2], [1, 0], [2, 2], [3, 0], [0, 2],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 6, 0, 2, 0, 4, 1, 5, 0, 4, 1, 5],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 4, 6, 2, 6, 4, 6, 0, 4, 1, 5, 0, 4, 1, 5],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 f64a3ea162f75339fe8770be9ebd6754427510bd3faae7909c8f1093f6b90523
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 2], [3, 4], [0, 2], [7, 4], [4, 2], [5, 0], [6, 2],
+            [2, 0], [3, 4], [0, 4], [1, 0], [6, 4], [7, 4], [4, 0], [5, 0],
+            [3, 0], [0, 2], [1, 0], [2, 6], [5, 0], [6, 2], [7, 0], [4, 6],
+            [4, 0], [5, 4], [6, 0], [7, 0], [0, 0], [1, 4], [2, 0], [3, 0],
+            [5, 0], [6, 6], [7, 0], [4, 6], [3, 0], [0, 6], [1, 0], [2, 6],
+            [6, 0], [7, 4], [4, 4], [5, 4], [2, 4], [3, 4], [0, 0], [1, 4],
+            [7, 0], [4, 2], [5, 4], [6, 6], [1, 4], [2, 2], [3, 0], [0, 6],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 2, 6, 2, 4, 0, 4, 3, 7, 0, 4, 3, 7],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 4, 2, 6, 0, 6, 0, 4, 3, 7, 0, 4, 3, 7],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 146129e45b62d0d9fdbd9d0d473af66717647064d485961f65aa76d1491b1b4b
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 4], [3, 0], [0, 0], [7, 0], [4, 0], [5, 4], [6, 0],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 4], [7, 4], [4, 0], [5, 0],
+            [3, 0], [0, 0], [1, 4], [2, 0], [5, 0], [6, 4], [7, 0], [4, 0],
+            [4, 0], [5, 4], [6, 0], [7, 4], [0, 4], [1, 0], [2, 4], [3, 0],
+            [5, 0], [6, 0], [7, 0], [4, 4], [3, 4], [0, 0], [1, 0], [2, 0],
+            [6, 0], [7, 4], [4, 4], [5, 0], [2, 0], [3, 4], [0, 4], [1, 0],
+            [7, 0], [4, 4], [5, 4], [6, 4], [1, 4], [2, 4], [3, 4], [0, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 2, 6, 5, 7, 2, 6, 0, 4, 2, 6, 0, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 5, 7, 2, 6, 1, 3, 2, 6, 0, 4, 2, 6, 0, 4],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 0bc10e438a34db1b570ffb22728586eb4a737f6f90cd30063d338eb989363a43
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 4], [3, 0], [0, 4], [7, 0], [4, 0], [5, 0], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 4], [7, 4], [4, 4], [5, 4],
+            [3, 0], [0, 4], [1, 0], [2, 4], [5, 4], [6, 4], [7, 4], [4, 4],
+            [4, 0], [5, 4], [6, 4], [7, 0], [0, 4], [1, 0], [2, 0], [3, 4],
+            [5, 0], [6, 4], [7, 4], [4, 0], [3, 0], [0, 0], [1, 4], [2, 4],
+            [6, 0], [7, 4], [4, 4], [5, 0], [2, 0], [3, 4], [0, 4], [1, 0],
+            [7, 0], [4, 4], [5, 4], [6, 0], [1, 4], [2, 4], [3, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 1, 0, 3, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 3, 2, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 1, 2, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 3, 0, 1, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 386d79d07ccde26ec230bd5df90b88af81418715609c8d0ca77f9c917a084dd0
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 4], [3, 0], [0, 4], [7, 0], [4, 4], [5, 0], [6, 4],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [0, 4], [1, 0], [2, 4], [5, 0], [6, 4], [7, 0], [4, 4],
+            [4, 0], [5, 4], [6, 0], [7, 4], [0, 0], [1, 4], [2, 0], [3, 4],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0],
+            [6, 0], [7, 4], [4, 0], [5, 4], [2, 0], [3, 4], [0, 0], [1, 4],
+            [7, 0], [4, 0], [5, 0], [6, 0], [1, 0], [2, 0], [3, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 0, 0, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 0a84b6734680d8c9f6e33c11fca2c46f6185c87646f229de39ed2813d7e0a5c7
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 4], [3, 0], [0, 4], [7, 4], [4, 0], [5, 4], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [0, 4], [1, 0], [2, 4], [5, 4], [6, 0], [7, 4], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [6, 4], [7, 0], [4, 4], [3, 4], [0, 0], [1, 4], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [4, 4], [5, 0], [6, 4], [1, 4], [2, 0], [3, 4], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 3, 0, 0, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 13948f691f2bff38757fa0949913e511bd44af777fa6d39c03c74aad770330bb
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 4], [3, 0], [0, 4], [7, 4], [4, 0], [5, 4], [6, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [0, 4], [1, 0], [2, 4], [5, 4], [6, 0], [7, 4], [4, 0],
+            [4, 0], [5, 4], [6, 0], [7, 4], [0, 4], [1, 0], [2, 4], [3, 0],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0],
+            [6, 0], [7, 4], [4, 0], [5, 4], [2, 4], [3, 0], [0, 4], [1, 0],
+            [7, 0], [4, 0], [5, 0], [6, 0], [1, 0], [2, 0], [3, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 1, 0, 1, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 1, 0, 1, 3, 2, 3, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 1, 2, 1, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 3, 0, 3, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 f303b3fc11272e2acfdd6c5823cc4568907c1407ed691c84ecb8f7a98f9b862f
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 4], [3, 4], [0, 4], [7, 0], [4, 4], [5, 4], [6, 4],
+            [2, 0], [3, 4], [0, 4], [1, 0], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [0, 4], [1, 0], [2, 0], [5, 0], [6, 0], [7, 0], [4, 4],
+            [4, 0], [5, 4], [6, 4], [7, 4], [0, 0], [1, 4], [2, 4], [3, 4],
+            [5, 0], [6, 4], [7, 4], [4, 0], [3, 0], [0, 0], [1, 4], [2, 4],
+            [6, 0], [7, 4], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 4],
+            [7, 0], [4, 0], [5, 0], [6, 0], [1, 0], [2, 0], [3, 0], [0, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 7, 2, 6, 3, 5, 0, 4, 0, 4, 0, 4, 0, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 5, 2, 6, 1, 7, 0, 4, 0, 4, 0, 4, 0, 4],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 3892005acd9a14d90c8bce7fa67a40ba11f2d6d2fcc89ac9f6e6524f0a13e171
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 4], [3, 4], [0, 4], [7, 4], [4, 4], [5, 0], [6, 4],
+            [2, 0], [3, 4], [0, 4], [1, 0], [6, 4], [7, 4], [4, 0], [5, 0],
+            [3, 0], [0, 4], [1, 0], [2, 0], [5, 0], [6, 4], [7, 0], [4, 0],
+            [4, 0], [5, 4], [6, 0], [7, 0], [0, 0], [1, 4], [2, 0], [3, 0],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0],
+            [6, 0], [7, 4], [4, 4], [5, 4], [2, 4], [3, 4], [0, 0], [1, 4],
+            [7, 0], [4, 4], [5, 4], [6, 0], [1, 4], [2, 4], [3, 0], [0, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 7, 2, 6, 3, 5, 0, 4, 0, 4, 0, 4, 0, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 5, 2, 6, 1, 7, 0, 4, 0, 4, 0, 4, 0, 4],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 668066243e0b64b0ed621ba23d78130d283bfff9431b4554d64e9508d20c8edb
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 4], [3, 4], [0, 4], [7, 4], [4, 4], [5, 4], [6, 0],
+            [2, 0], [3, 4], [0, 4], [1, 0], [6, 0], [7, 4], [4, 4], [5, 0],
+            [3, 0], [0, 4], [1, 0], [2, 0], [5, 0], [6, 0], [7, 4], [4, 0],
+            [4, 0], [5, 4], [6, 4], [7, 0], [0, 0], [1, 4], [2, 4], [3, 0],
+            [5, 0], [6, 4], [7, 0], [4, 0], [3, 0], [0, 0], [1, 4], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [4, 4], [5, 4], [6, 4], [1, 4], [2, 4], [3, 4], [0, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 7, 2, 6, 3, 5, 0, 4, 0, 4, 0, 4, 0, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 5, 2, 6, 1, 7, 0, 4, 0, 4, 0, 4, 0, 4],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 9257799b12c51c0ae2695ff2878efb5a3ea8994934d9dd6baa9b3dbb3baead37
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 6], [3, 0], [0, 2], [7, 2], [4, 4], [5, 6], [6, 4],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [0, 2], [1, 4], [2, 2], [5, 6], [6, 4], [7, 6], [4, 0],
+            [4, 0], [5, 6], [6, 4], [7, 2], [0, 6], [1, 0], [2, 2], [3, 4],
+            [5, 0], [6, 4], [7, 4], [4, 4], [3, 0], [0, 4], [1, 0], [2, 0],
+            [6, 0], [7, 6], [4, 0], [5, 6], [2, 6], [3, 0], [0, 6], [1, 0],
+            [7, 0], [4, 0], [5, 0], [6, 4], [1, 4], [2, 4], [3, 0], [0, 4],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 6, 0, 2, 3, 7, 2, 6, 3, 7, 2, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 4, 6, 2, 6, 4, 6, 3, 7, 2, 6, 3, 7, 2, 6],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 1f1c4613227724ff7388587201e3c49c52ab87a859917084ee015726aaf6265e
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 6], [3, 0], [0, 2], [7, 6], [4, 0], [5, 2], [6, 0],
+            [2, 0], [3, 0], [0, 4], [1, 4], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [0, 2], [1, 4], [2, 2], [5, 2], [6, 0], [7, 2], [4, 4],
+            [4, 0], [5, 6], [6, 4], [7, 2], [0, 6], [1, 0], [2, 2], [3, 4],
+            [5, 0], [6, 4], [7, 4], [4, 4], [3, 4], [0, 0], [1, 4], [2, 4],
+            [6, 0], [7, 6], [4, 0], [5, 6], [2, 6], [3, 0], [0, 6], [1, 0],
+            [7, 0], [4, 0], [5, 0], [6, 4], [1, 0], [2, 0], [3, 4], [0, 0],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 2, 6, 2, 4, 3, 7, 0, 4, 3, 7, 0, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 4, 2, 6, 0, 6, 3, 7, 0, 4, 3, 7, 0, 4],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 a6ad28565e7c80eba30ec9a06e9022cddb3c756e5d89fb21276d35847de15e5d
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 6], [3, 4], [0, 6], [7, 0], [4, 6], [5, 4], [6, 6],
+            [2, 0], [3, 4], [0, 4], [1, 0], [6, 0], [7, 0], [4, 4], [5, 4],
+            [3, 0], [0, 6], [1, 0], [2, 2], [5, 0], [6, 2], [7, 0], [4, 6],
+            [4, 0], [5, 0], [6, 4], [7, 0], [0, 0], [1, 0], [2, 4], [3, 0],
+            [5, 0], [6, 2], [7, 4], [4, 6], [3, 0], [0, 6], [1, 4], [2, 2],
+            [6, 0], [7, 0], [4, 0], [5, 4], [2, 0], [3, 4], [0, 0], [1, 0],
+            [7, 0], [4, 6], [5, 0], [6, 6], [1, 0], [2, 6], [3, 0], [0, 6],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 2, 6, 0, 6, 0, 4, 3, 7, 0, 4, 3, 7],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 4, 2, 6, 2, 4, 0, 4, 3, 7, 0, 4, 3, 7],
+            },
+        ],
+    },
+    // n=8; ordered key SHA-256 46987a24a24f56c36128bfc3b49dc4940757821f22264834bccdb2aff8ba4034
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [1, 0], [2, 6], [3, 4], [0, 6], [7, 4], [4, 6], [5, 0], [6, 6],
+            [2, 0], [3, 4], [0, 4], [1, 0], [6, 4], [7, 4], [4, 0], [5, 0],
+            [3, 0], [0, 6], [1, 0], [2, 2], [5, 0], [6, 6], [7, 0], [4, 2],
+            [4, 0], [5, 4], [6, 0], [7, 0], [0, 0], [1, 4], [2, 0], [3, 0],
+            [5, 0], [6, 2], [7, 0], [4, 2], [3, 0], [0, 2], [1, 0], [2, 2],
+            [6, 0], [7, 4], [4, 4], [5, 4], [2, 4], [3, 4], [0, 0], [1, 4],
+            [7, 0], [4, 6], [5, 4], [6, 2], [1, 4], [2, 6], [3, 0], [0, 2],
+        ],
+        root_modulus: 8,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 6, 4, 6, 0, 4, 1, 5, 0, 4, 1, 5],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 4, 6, 2, 6, 0, 2, 0, 4, 1, 5, 0, 4, 1, 5],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 62b2ce3e453dcc88165ec6d24732c325939328f6c60a5aa9c363fe5f3c945734
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [11, 0], [10, 0], [9, 0], [8, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [10, 0], [11, 0], [8, 0], [9, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [11, 0], [10, 0], [9, 0], [8, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 3, 3, 0, 0, 0, 0, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 3, 0, 0, 3, 0, 3, 3, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 3, 0, 3, 0, 3, 0, 3, 2, 4, 2, 4, 2, 4, 2, 4, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 3, 0, 3, 0, 3, 0, 3, 0, 3, 2, 4, 1, 5, 2, 4, 1, 5, 0, 3, 0, 3],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 814d9e07a1a6a47a7c01ae3a5c2c66dc9e4fb949d6e612dc2d5b70b684484645
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [10, 0], [11, 0], [8, 0], [9, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [11, 0], [10, 0], [9, 0], [8, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [11, 0], [10, 0], [9, 0], [8, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [7, 0], [6, 0], [5, 0], [4, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [0, 0], [1, 0], [2, 0], [3, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [1, 0], [0, 0], [3, 0], [2, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 0, 0, 3, 3, 3, 3, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 0, 3, 3, 0, 3, 0, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 3, 0, 3, 2, 4, 2, 4, 0, 3, 0, 3, 0, 3, 0, 3, 2, 4, 2, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 3, 0, 3, 0, 3, 2, 4, 1, 5, 0, 3, 0, 3, 0, 3, 0, 3, 2, 4, 1, 5],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 d0f7d3da9d60a7f65b3ceb0ef339013b0acbf115f6597f5d1bff155a5e688b84
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [8, 6], [9, 6], [10, 0], [11, 0], [4, 6], [5, 6], [6, 0], [7, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [9, 6], [8, 6], [11, 0], [10, 0], [5, 6], [4, 6], [7, 0], [6, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 6], [11, 6], [8, 6], [9, 6],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [11, 6], [10, 6], [9, 6], [8, 6],
+            [6, 0], [7, 0], [4, 0], [5, 0], [10, 0], [11, 0], [8, 6], [9, 6], [0, 6], [1, 6], [2, 0], [3, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [11, 0], [10, 0], [9, 6], [8, 6], [1, 6], [0, 6], [3, 0], [2, 0],
+            [8, 0], [9, 0], [10, 6], [11, 6], [2, 6], [3, 6], [0, 6], [1, 6], [6, 0], [7, 0], [4, 6], [5, 6],
+            [9, 0], [8, 0], [11, 6], [10, 6], [3, 6], [2, 6], [1, 6], [0, 6], [7, 0], [6, 0], [5, 6], [4, 6],
+            [10, 0], [11, 0], [8, 6], [9, 6], [6, 0], [7, 0], [4, 0], [5, 0], [2, 6], [3, 6], [0, 0], [1, 0],
+            [11, 0], [10, 0], [9, 6], [8, 6], [7, 0], [6, 0], [5, 0], [4, 0], [3, 6], [2, 6], [1, 0], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 3, 3, 0, 0, 3, 3, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3, 3, 0, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 3, 0, 0, 3, 3, 0, 3, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 3, 0, 3, 0, 3, 0, 3, 2, 4, 2, 4, 1, 5, 1, 5, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 3, 0, 3, 0, 3, 0, 3, 0, 3, 2, 4, 1, 5, 1, 5, 2, 4, 0, 3, 0, 3],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 f3bd44a4347273a867e28f80b665b6dcb064082f5d743b96f378fcefad8bf8c3
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [8, 6], [9, 6], [10, 6], [11, 6], [4, 6], [5, 6], [6, 6], [7, 6],
+            [3, 0], [2, 0], [1, 0], [0, 0], [9, 6], [8, 6], [11, 6], [10, 6], [5, 6], [4, 6], [7, 6], [6, 6],
+            [4, 0], [5, 0], [6, 6], [7, 6], [10, 0], [11, 0], [8, 0], [9, 0], [2, 6], [3, 6], [0, 0], [1, 0],
+            [5, 0], [4, 0], [7, 6], [6, 6], [11, 0], [10, 0], [9, 0], [8, 0], [3, 6], [2, 6], [1, 0], [0, 0],
+            [6, 0], [7, 0], [4, 6], [5, 6], [2, 6], [3, 6], [0, 0], [1, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [7, 0], [6, 0], [5, 6], [4, 6], [3, 6], [2, 6], [1, 0], [0, 0], [11, 0], [10, 0], [9, 0], [8, 0],
+            [8, 0], [9, 0], [10, 6], [11, 6], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 6], [3, 6],
+            [9, 0], [8, 0], [11, 6], [10, 6], [7, 0], [6, 0], [5, 0], [4, 0], [1, 0], [0, 0], [3, 6], [2, 6],
+            [10, 0], [11, 0], [8, 6], [9, 6], [0, 0], [1, 0], [2, 6], [3, 6], [6, 0], [7, 0], [4, 0], [5, 0],
+            [11, 0], [10, 0], [9, 6], [8, 6], [1, 0], [0, 0], [3, 6], [2, 6], [7, 0], [6, 0], [5, 0], [4, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 3, 0, 3, 0, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 3, 0, 3, 2, 4, 2, 4, 0, 3, 0, 3, 0, 3, 0, 3, 2, 4, 2, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 3, 0, 3, 0, 3, 2, 4, 1, 5, 0, 3, 0, 3, 0, 3, 0, 3, 2, 4, 1, 5],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 2ab211613fe40aab8188f151bbb1d93fa5255c9772d4282b0cb4a4b39ff7ff08
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [11, 0], [10, 0], [9, 0], [8, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [11, 0], [10, 0], [9, 0], [8, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [8, 0], [9, 0], [10, 0], [11, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [9, 0], [8, 0], [11, 0], [10, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [7, 0], [6, 0], [5, 0], [4, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [2, 0], [3, 0], [0, 0], [1, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [3, 0], [2, 0], [1, 0], [0, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 3, 3, 0, 0, 3, 3, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 3, 0, 0, 3, 3, 0, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 3, 0, 3, 0, 3, 0, 3, 2, 4, 2, 4, 0, 3, 0, 3, 2, 4, 2, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 3, 0, 3, 0, 3, 0, 3, 0, 3, 2, 4, 1, 5, 0, 3, 0, 3, 2, 4, 1, 5],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 02977654ce6ec5d105f844db951b5dcc0a9695e6c2d9ad741b78cb1c2f6a271f
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [11, 0], [10, 0], [9, 0], [8, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [11, 0], [10, 0], [9, 0], [8, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 3, 0, 3, 2, 4, 2, 4, 0, 3, 0, 3, 2, 4, 2, 4, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 3, 0, 3, 0, 3, 2, 4, 1, 5, 0, 3, 0, 3, 2, 4, 1, 5, 0, 3, 0, 3],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 fa59ee177318f3a4c8338953cad0acd5fa28429e394ac077a604c8b91bb220df
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0],
+            [3, 0], [2, 0], [5, 0], [4, 0], [1, 0], [0, 0], [11, 0], [10, 0], [7, 0], [6, 0], [9, 0], [8, 0],
+            [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0], [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0],
+            [5, 0], [4, 0], [1, 0], [0, 0], [3, 0], [2, 0], [9, 0], [8, 0], [11, 0], [10, 0], [7, 0], [6, 0],
+            [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [7, 0], [6, 0], [5, 0], [4, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0],
+            [11, 0], [10, 0], [7, 0], [6, 0], [9, 0], [8, 0], [3, 0], [2, 0], [5, 0], [4, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 3, 0, 3, 0, 3, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 2, 4, 2, 4, 2, 4, 2, 4, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 3, 2, 4, 1, 5, 2, 4, 1, 5, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 6b2e04448da234f9e05503bf61bf6866dfe32683ae3d7e86253c642cb7f4c463
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0],
+            [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 4, 4, 0, 0, 2, 2, 4, 4],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 4, 4, 2, 2, 0, 0, 4, 4, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 1, 4, 2, 5, 3, 0, 4, 1, 5, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 2, 5, 4, 1, 0, 3, 2, 5, 4, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 4, 1, 2, 5, 0, 3, 4, 1, 2, 5],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 5, 2, 4, 1, 3, 0, 2, 5, 1, 4],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 9b0c5d9b3036b8227ae61e122b332c11330a092fcbe3306857ecd1fff6ee18e6
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 6], [6, 6], [9, 6], [8, 6], [11, 6], [10, 6],
+            [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0],
+            [3, 0], [2, 0], [5, 0], [4, 0], [1, 0], [0, 0], [11, 6], [10, 6], [7, 6], [6, 6], [9, 6], [8, 6],
+            [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0], [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0],
+            [5, 0], [4, 0], [1, 0], [0, 0], [3, 0], [2, 0], [9, 6], [8, 6], [11, 6], [10, 6], [7, 6], [6, 6],
+            [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 6], [0, 6], [3, 6], [2, 6], [5, 6], [4, 6],
+            [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [7, 0], [6, 0], [5, 6], [4, 6], [1, 6], [0, 6], [3, 6], [2, 6],
+            [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0],
+            [11, 0], [10, 0], [7, 0], [6, 0], [9, 0], [8, 0], [3, 6], [2, 6], [5, 6], [4, 6], [1, 6], [0, 6],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 4, 8, 2, 4, 4, 8, 8, 10, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 4, 8, 8, 10, 4, 8, 2, 4, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 9b39b0197021d06b1bfbbda5a3df5e144c70eaaf7ba296d5995ad4726541d77d
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [7, 0], [6, 0], [5, 0], [4, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 0], [4, 0], [7, 0], [6, 0], [11, 0], [10, 0], [9, 0], [8, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [6, 0], [7, 0], [4, 0], [5, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [11, 0], [10, 0], [9, 0], [8, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [9, 0], [8, 0], [11, 0], [10, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [10, 0], [11, 0], [8, 0], [9, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [3, 0], [2, 0], [1, 0], [0, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [1, 0], [0, 0], [3, 0], [2, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [2, 0], [3, 0], [0, 0], [1, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2, 4, 4, 4, 4],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 4, 4, 4, 4, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 0, 3, 3, 0, 3, 3, 0, 3, 3, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 b6a0fe15df41040cb68e1339954a347243088562a3dbf1dbe33990497a9f31cc
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [7, 3], [6, 9], [5, 3], [4, 9], [10, 0], [11, 6], [8, 0], [9, 6],
+            [2, 0], [3, 6], [0, 0], [1, 6], [5, 0], [4, 0], [7, 0], [6, 0], [11, 3], [10, 9], [9, 3], [8, 9],
+            [3, 0], [2, 6], [1, 0], [0, 6], [6, 9], [7, 3], [4, 9], [5, 3], [9, 9], [8, 9], [11, 9], [10, 9],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [11, 3], [10, 9], [9, 3], [8, 9], [2, 0], [3, 6], [0, 0], [1, 6],
+            [6, 0], [7, 6], [4, 0], [5, 6], [9, 0], [8, 0], [11, 0], [10, 0], [3, 3], [2, 9], [1, 3], [0, 9],
+            [7, 0], [6, 6], [5, 0], [4, 6], [10, 9], [11, 3], [8, 9], [9, 3], [1, 9], [0, 9], [3, 9], [2, 9],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [3, 3], [2, 9], [1, 3], [0, 9], [6, 0], [7, 6], [4, 0], [5, 6],
+            [10, 0], [11, 6], [8, 0], [9, 6], [1, 0], [0, 0], [3, 0], [2, 0], [7, 3], [6, 9], [5, 3], [4, 9],
+            [11, 0], [10, 6], [9, 0], [8, 6], [2, 9], [3, 3], [0, 9], [1, 3], [5, 9], [4, 9], [7, 9], [6, 9],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 4, 3, 7, 3, 7, 0, 4, 0, 8, 5, 9, 5, 9, 2, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 8, 3, 11, 3, 11, 0, 8, 0, 4, 1, 9, 1, 9, 6, 10],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 4, 8, 7, 11, 7, 11, 4, 8, 4, 8, 1, 5, 1, 5, 2, 10],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 d8035610f839781d16de2dab15ea1ae4492a0f368230e179fd55494c9c407d96
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [7, 6], [6, 6], [5, 6], [4, 6], [10, 0], [11, 0], [8, 0], [9, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 0], [4, 0], [7, 0], [6, 0], [11, 6], [10, 6], [9, 6], [8, 6],
+            [3, 0], [2, 0], [1, 0], [0, 0], [6, 6], [7, 6], [4, 6], [5, 6], [9, 6], [8, 6], [11, 6], [10, 6],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [11, 6], [10, 6], [9, 6], [8, 6], [2, 0], [3, 0], [0, 0], [1, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [9, 0], [8, 0], [11, 0], [10, 0], [3, 6], [2, 6], [1, 6], [0, 6],
+            [7, 0], [6, 0], [5, 0], [4, 0], [10, 6], [11, 6], [8, 6], [9, 6], [1, 6], [0, 6], [3, 6], [2, 6],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [3, 6], [2, 6], [1, 6], [0, 6], [6, 0], [7, 0], [4, 0], [5, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [1, 0], [0, 0], [3, 0], [2, 0], [7, 6], [6, 6], [5, 6], [4, 6],
+            [11, 0], [10, 0], [9, 0], [8, 0], [2, 6], [3, 6], [0, 6], [1, 6], [5, 6], [4, 6], [7, 6], [6, 6],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 2, 5, 5, 2, 4, 1, 1, 4],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 4, 1, 1, 4, 2, 5, 5, 2],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 0, 0, 3, 0, 0, 3, 0, 3, 3, 0, 2, 4, 1, 3, 5, 1, 3, 5, 0, 2, 4, 0, 2, 4, 1, 3, 5, 1, 3, 5, 0, 2, 4],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 14058cd102c96f2088d154a77437adac6a082b8faf8c2f0bafb40beadd906910
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [7, 9], [6, 3], [5, 9], [4, 3], [10, 0], [11, 6], [8, 0], [9, 6],
+            [2, 0], [3, 6], [0, 0], [1, 6], [5, 0], [4, 0], [7, 0], [6, 0], [11, 9], [10, 3], [9, 9], [8, 3],
+            [3, 0], [2, 6], [1, 0], [0, 6], [6, 3], [7, 9], [4, 3], [5, 9], [9, 3], [8, 3], [11, 3], [10, 3],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [11, 9], [10, 3], [9, 9], [8, 3], [2, 0], [3, 6], [0, 0], [1, 6],
+            [6, 0], [7, 6], [4, 0], [5, 6], [9, 0], [8, 0], [11, 0], [10, 0], [3, 9], [2, 3], [1, 9], [0, 3],
+            [7, 0], [6, 6], [5, 0], [4, 6], [10, 3], [11, 9], [8, 3], [9, 9], [1, 3], [0, 3], [3, 3], [2, 3],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [3, 9], [2, 3], [1, 9], [0, 3], [6, 0], [7, 6], [4, 0], [5, 6],
+            [10, 0], [11, 6], [8, 0], [9, 6], [1, 0], [0, 0], [3, 0], [2, 0], [7, 9], [6, 3], [5, 9], [4, 3],
+            [11, 0], [10, 6], [9, 0], [8, 6], [2, 3], [3, 9], [0, 3], [1, 9], [5, 3], [4, 3], [7, 3], [6, 3],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 4, 1, 9, 1, 9, 0, 4, 0, 8, 3, 11, 3, 11, 2, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 8, 5, 9, 5, 9, 0, 8, 0, 4, 3, 7, 3, 7, 6, 10],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 4, 8, 1, 5, 1, 5, 4, 8, 4, 8, 7, 11, 7, 11, 2, 10],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 ad0353779721301163437916a88b3f346da097ace07b2bc2345903adf5fb9492
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 6], [2, 6], [5, 0], [4, 0], [7, 6], [6, 6], [9, 0], [8, 0], [11, 6], [10, 6],
+            [2, 0], [3, 0], [0, 0], [1, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 6], [0, 6], [11, 0], [10, 0], [9, 6], [8, 6], [7, 0], [6, 0], [5, 6], [4, 6],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 6], [6, 6], [9, 0], [8, 0], [11, 6], [10, 6], [1, 0], [0, 0], [3, 6], [2, 6],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [7, 0], [6, 0], [5, 6], [4, 6], [3, 0], [2, 0], [1, 6], [0, 6], [11, 0], [10, 0], [9, 6], [8, 6],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 6], [10, 6], [1, 0], [0, 0], [3, 6], [2, 6], [5, 0], [4, 0], [7, 6], [6, 6],
+            [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [11, 0], [10, 0], [9, 6], [8, 6], [7, 0], [6, 0], [5, 6], [4, 6], [3, 0], [2, 0], [1, 6], [0, 6],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 c46691c714d7335b39e91f74fafc9d6d3d6c410eff89f5769db2b7be0c256933
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 6], [2, 6], [5, 0], [4, 0], [7, 6], [6, 6], [9, 0], [8, 0], [11, 6], [10, 6],
+            [2, 0], [3, 0], [4, 6], [5, 6], [6, 0], [7, 0], [8, 6], [9, 6], [10, 0], [11, 0], [0, 6], [1, 6],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 0], [7, 6], [6, 6], [9, 0], [8, 0], [11, 6], [10, 6], [1, 0], [0, 0], [3, 6], [2, 6],
+            [6, 0], [7, 0], [8, 6], [9, 6], [10, 0], [11, 0], [0, 6], [1, 6], [2, 0], [3, 0], [4, 6], [5, 6],
+            [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 6], [10, 6], [1, 0], [0, 0], [3, 6], [2, 6], [5, 0], [4, 0], [7, 6], [6, 6],
+            [10, 0], [11, 0], [0, 6], [1, 6], [2, 0], [3, 0], [4, 6], [5, 6], [6, 0], [7, 0], [8, 6], [9, 6],
+            [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 1, 7, 4, 10, 8, 8, 2, 8, 3, 9, 0, 6, 4, 4, 4, 10, 5, 11, 2, 8],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 3, 9, 0, 6, 0, 0, 0, 6, 3, 9, 0, 6, 0, 0, 0, 6, 3, 9, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 5, 11, 2, 8, 4, 4, 4, 10, 3, 9, 0, 6, 8, 8, 2, 8, 1, 7, 4, 10],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 8a65dcf86072bae0838c46c25df66b037a50bfce02ce8e80dbf07f5cae7c040a
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 6], [2, 6], [5, 0], [4, 0], [7, 6], [6, 6], [9, 6], [8, 6], [11, 0], [10, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [8, 6], [9, 6], [10, 0], [11, 0], [4, 6], [5, 6], [6, 0], [7, 0],
+            [3, 0], [2, 0], [1, 6], [0, 6], [9, 6], [8, 6], [11, 6], [10, 6], [5, 0], [4, 0], [7, 0], [6, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [10, 0], [11, 0], [8, 6], [9, 6], [2, 6], [3, 6], [0, 0], [1, 0],
+            [5, 0], [4, 0], [7, 6], [6, 6], [11, 0], [10, 0], [9, 0], [8, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 6], [11, 6], [8, 6], [9, 6],
+            [7, 0], [6, 0], [5, 6], [4, 6], [3, 0], [2, 0], [1, 6], [0, 6], [11, 0], [10, 0], [9, 6], [8, 6],
+            [8, 0], [9, 0], [10, 6], [11, 6], [6, 6], [7, 6], [4, 6], [5, 6], [0, 0], [1, 0], [2, 6], [3, 6],
+            [9, 0], [8, 0], [11, 0], [10, 0], [7, 6], [6, 6], [5, 0], [4, 0], [1, 6], [0, 6], [3, 6], [2, 6],
+            [10, 0], [11, 0], [8, 6], [9, 6], [0, 0], [1, 0], [2, 0], [3, 0], [6, 6], [7, 6], [4, 0], [5, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [1, 0], [0, 0], [3, 6], [2, 6], [7, 0], [6, 0], [5, 0], [4, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 0, 0, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 0, 6, 3, 9, 4, 8, 8, 10],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 0, 6, 3, 9, 4, 8, 2, 4],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 6cd99ba41f745afc0825f724114a6411ba74a606c1215571027ece5919080017
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 6], [2, 6], [5, 0], [4, 0], [7, 6], [6, 6], [9, 6], [8, 6], [11, 0], [10, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [8, 6], [9, 6], [10, 6], [11, 6], [4, 6], [5, 6], [6, 6], [7, 6],
+            [3, 0], [2, 0], [1, 6], [0, 6], [9, 6], [8, 6], [11, 0], [10, 0], [5, 0], [4, 0], [7, 6], [6, 6],
+            [4, 0], [5, 0], [6, 0], [7, 0], [10, 0], [11, 0], [8, 0], [9, 0], [2, 6], [3, 6], [0, 6], [1, 6],
+            [5, 0], [4, 0], [7, 6], [6, 6], [11, 0], [10, 0], [9, 6], [8, 6], [3, 0], [2, 0], [1, 6], [0, 6],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 6], [11, 6], [8, 6], [9, 6],
+            [7, 0], [6, 0], [5, 6], [4, 6], [3, 0], [2, 0], [1, 6], [0, 6], [11, 0], [10, 0], [9, 6], [8, 6],
+            [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [9, 0], [8, 0], [11, 6], [10, 6], [7, 0], [6, 0], [5, 6], [4, 6], [1, 6], [0, 6], [3, 0], [2, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [0, 6], [1, 6], [2, 6], [3, 6], [6, 6], [7, 6], [4, 6], [5, 6],
+            [11, 0], [10, 0], [9, 6], [8, 6], [1, 6], [0, 6], [3, 0], [2, 0], [7, 0], [6, 0], [5, 6], [4, 6],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 2, 10, 2, 4, 0, 6, 3, 9, 0, 6, 3, 9, 4, 8, 2, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 2, 10, 8, 10, 0, 6, 3, 9, 0, 6, 3, 9, 4, 8, 8, 10],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 6, 6, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 0, 0, 0, 6],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 b0d61afbefbdde212e2f97278aaecf3328b04c06cfc4d49b891dee7a120cd770
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 6], [2, 6], [5, 6], [4, 6], [7, 0], [6, 0], [9, 0], [8, 0], [11, 6], [10, 6],
+            [2, 0], [3, 0], [0, 0], [1, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [3, 0], [2, 0], [1, 6], [0, 6], [9, 6], [8, 6], [11, 0], [10, 0], [5, 0], [4, 0], [7, 6], [6, 6],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [5, 0], [4, 0], [7, 6], [6, 6], [1, 6], [0, 6], [3, 0], [2, 0], [11, 0], [10, 0], [9, 6], [8, 6],
+            [6, 0], [7, 0], [4, 0], [5, 0], [10, 0], [11, 0], [8, 0], [9, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [7, 0], [6, 0], [5, 6], [4, 6], [11, 6], [10, 6], [9, 0], [8, 0], [1, 0], [0, 0], [3, 6], [2, 6],
+            [8, 0], [9, 0], [10, 0], [11, 0], [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [9, 0], [8, 0], [11, 6], [10, 6], [3, 6], [2, 6], [1, 0], [0, 0], [7, 0], [6, 0], [5, 6], [4, 6],
+            [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [11, 0], [10, 0], [9, 6], [8, 6], [7, 6], [6, 6], [5, 0], [4, 0], [3, 0], [2, 0], [1, 6], [0, 6],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 0, 0, 0, 6, 0, 0, 0, 6, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 4, 8, 2, 4, 4, 8, 8, 10, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 4, 8, 8, 10, 4, 8, 2, 4, 0, 6, 3, 9],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 488e53bb8d69f0a672fde37ef5b810b844b8c67ae9519442db50512c56bd1365
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 6], [2, 6], [5, 6], [4, 6], [7, 0], [6, 0], [9, 0], [8, 0], [11, 6], [10, 6],
+            [2, 0], [3, 0], [0, 0], [1, 0], [8, 0], [9, 0], [10, 6], [11, 6], [4, 0], [5, 0], [6, 6], [7, 6],
+            [3, 0], [2, 0], [1, 6], [0, 6], [9, 6], [8, 6], [11, 6], [10, 6], [5, 0], [4, 0], [7, 0], [6, 0],
+            [4, 0], [5, 0], [6, 6], [7, 6], [0, 0], [1, 0], [2, 6], [3, 6], [10, 0], [11, 0], [8, 0], [9, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 6], [0, 6], [3, 6], [2, 6], [11, 0], [10, 0], [9, 6], [8, 6],
+            [6, 0], [7, 0], [4, 6], [5, 6], [10, 6], [11, 6], [8, 0], [9, 0], [0, 6], [1, 6], [2, 6], [3, 6],
+            [7, 0], [6, 0], [5, 0], [4, 0], [11, 0], [10, 0], [9, 0], [8, 0], [1, 6], [0, 6], [3, 0], [2, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [2, 0], [3, 0], [0, 6], [1, 6], [6, 6], [7, 6], [4, 0], [5, 0],
+            [9, 0], [8, 0], [11, 6], [10, 6], [3, 6], [2, 6], [1, 6], [0, 6], [7, 6], [6, 6], [5, 6], [4, 6],
+            [10, 0], [11, 0], [8, 0], [9, 0], [6, 6], [7, 6], [4, 6], [5, 6], [2, 0], [3, 0], [0, 0], [1, 0],
+            [11, 0], [10, 0], [9, 6], [8, 6], [7, 0], [6, 0], [5, 6], [4, 6], [3, 0], [2, 0], [1, 6], [0, 6],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 2, 10, 2, 4, 4, 8, 2, 4, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 2, 10, 8, 10, 4, 8, 8, 10, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 6, 6, 0, 6, 0, 0, 0, 6, 0, 6, 3, 9],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 20f97223f9469d3d4d547e29e4375829c12d680868686af21d42a6efa7c33ffd
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 6], [2, 6], [5, 6], [4, 6], [7, 0], [6, 0], [9, 6], [8, 6], [11, 0], [10, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [3, 0], [2, 0], [1, 6], [0, 6], [11, 6], [10, 6], [9, 0], [8, 0], [7, 6], [6, 6], [5, 0], [4, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [5, 0], [4, 0], [7, 6], [6, 6], [1, 6], [0, 6], [3, 0], [2, 0], [11, 6], [10, 6], [9, 0], [8, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [8, 0], [9, 0], [10, 0], [11, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [7, 0], [6, 0], [5, 6], [4, 6], [9, 6], [8, 6], [11, 0], [10, 0], [3, 6], [2, 6], [1, 0], [0, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [9, 0], [8, 0], [11, 6], [10, 6], [7, 6], [6, 6], [5, 0], [4, 0], [1, 6], [0, 6], [3, 0], [2, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [2, 0], [3, 0], [0, 0], [1, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [11, 0], [10, 0], [9, 6], [8, 6], [3, 6], [2, 6], [1, 0], [0, 0], [5, 6], [4, 6], [7, 0], [6, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 4, 8, 8, 10],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 4, 8, 2, 4],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 da25102d98bdd1f0d42f8c2bfeaa27d8e75e8a227e350016e317e2e15048ca86
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 0], [3, 6], [2, 6], [5, 6], [4, 6], [7, 0], [6, 0], [9, 6], [8, 6], [11, 0], [10, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [10, 6], [11, 6], [8, 0], [9, 0], [6, 0], [7, 0], [4, 6], [5, 6],
+            [3, 0], [2, 0], [1, 6], [0, 6], [11, 0], [10, 0], [9, 0], [8, 0], [7, 6], [6, 6], [5, 6], [4, 6],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 6], [11, 6], [8, 6], [9, 6],
+            [5, 0], [4, 0], [7, 6], [6, 6], [1, 6], [0, 6], [3, 0], [2, 0], [11, 0], [10, 0], [9, 6], [8, 6],
+            [6, 0], [7, 0], [4, 0], [5, 0], [8, 0], [9, 0], [10, 6], [11, 6], [2, 0], [3, 0], [0, 6], [1, 6],
+            [7, 0], [6, 0], [5, 6], [4, 6], [9, 6], [8, 6], [11, 6], [10, 6], [3, 6], [2, 6], [1, 6], [0, 6],
+            [8, 0], [9, 0], [10, 6], [11, 6], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 6], [3, 6],
+            [9, 0], [8, 0], [11, 0], [10, 0], [7, 6], [6, 6], [5, 0], [4, 0], [1, 6], [0, 6], [3, 6], [2, 6],
+            [10, 0], [11, 0], [8, 6], [9, 6], [2, 6], [3, 6], [0, 6], [1, 6], [4, 6], [5, 6], [6, 0], [7, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [3, 0], [2, 0], [1, 6], [0, 6], [5, 0], [4, 0], [7, 0], [6, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 6, 6, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 2, 10, 2, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 2, 10, 8, 10],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 aff3c26983ce7918af3b61f11f30e799e10211ab2ff373749613d66934002133
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 6], [3, 6], [2, 0], [7, 0], [6, 6], [5, 0], [4, 6], [10, 0], [11, 0], [8, 6], [9, 6],
+            [2, 0], [3, 0], [0, 6], [1, 6], [5, 0], [4, 6], [7, 6], [6, 0], [11, 0], [10, 6], [9, 0], [8, 6],
+            [3, 0], [2, 6], [1, 0], [0, 6], [6, 0], [7, 0], [4, 6], [5, 6], [9, 0], [8, 6], [11, 6], [10, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 6], [7, 6], [6, 0], [11, 0], [10, 6], [9, 0], [8, 6], [2, 0], [3, 0], [0, 6], [1, 6],
+            [6, 0], [7, 0], [4, 6], [5, 6], [9, 0], [8, 6], [11, 6], [10, 0], [3, 0], [2, 6], [1, 0], [0, 6],
+            [7, 0], [6, 6], [5, 0], [4, 6], [10, 0], [11, 0], [8, 6], [9, 6], [1, 0], [0, 6], [3, 6], [2, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 6], [11, 6], [10, 0], [3, 0], [2, 6], [1, 0], [0, 6], [6, 0], [7, 0], [4, 6], [5, 6],
+            [10, 0], [11, 0], [8, 6], [9, 6], [1, 0], [0, 6], [3, 6], [2, 0], [7, 0], [6, 6], [5, 0], [4, 6],
+            [11, 0], [10, 6], [9, 0], [8, 6], [2, 0], [3, 0], [0, 6], [1, 6], [5, 0], [4, 6], [7, 6], [6, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 3, 9, 3, 9, 0, 4, 0, 4, 0, 4, 0, 4, 0, 8, 2, 6, 2, 6, 2, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 3, 9, 3, 9, 0, 8, 0, 8, 0, 8, 0, 8, 0, 4, 6, 10, 6, 10, 6, 10],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 3, 9, 3, 9, 4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 2, 10, 2, 10, 2, 10],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 ae54f1de69ffb91ca267559693122f58dda02a450eecaf9e18f6a7c09a1bfee2
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 6], [3, 6], [2, 0], [7, 3], [6, 9], [5, 9], [4, 3], [10, 3], [11, 3], [8, 3], [9, 3],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 9], [4, 3], [7, 3], [6, 9], [11, 0], [10, 6], [9, 6], [8, 0],
+            [3, 0], [2, 6], [1, 6], [0, 0], [6, 0], [7, 0], [4, 0], [5, 0], [9, 9], [8, 3], [11, 3], [10, 9],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 6], [7, 6], [6, 0], [11, 3], [10, 9], [9, 9], [8, 3], [2, 3], [3, 3], [0, 3], [1, 3],
+            [6, 0], [7, 0], [4, 0], [5, 0], [9, 9], [8, 3], [11, 3], [10, 9], [3, 0], [2, 6], [1, 6], [0, 0],
+            [7, 0], [6, 6], [5, 6], [4, 0], [10, 0], [11, 0], [8, 0], [9, 0], [1, 9], [0, 3], [3, 3], [2, 9],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 6], [11, 6], [10, 0], [3, 3], [2, 9], [1, 9], [0, 3], [6, 3], [7, 3], [4, 3], [5, 3],
+            [10, 0], [11, 0], [8, 0], [9, 0], [1, 9], [0, 3], [3, 3], [2, 9], [7, 0], [6, 6], [5, 6], [4, 0],
+            [11, 0], [10, 6], [9, 6], [8, 0], [2, 0], [3, 0], [0, 0], [1, 0], [5, 9], [4, 3], [7, 3], [6, 9],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 0, 6, 0, 6, 0, 4, 0, 4, 1, 9, 1, 9, 0, 8, 2, 6, 3, 11, 3, 11],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 0, 6, 0, 6, 0, 8, 0, 8, 5, 9, 5, 9, 0, 4, 6, 10, 3, 7, 3, 7],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 0, 6, 0, 6, 4, 8, 4, 8, 1, 5, 1, 5, 4, 8, 2, 10, 7, 11, 7, 11],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 c62cd24780cbb0fb831cadc6a1dab7fe23d5cb620a5cc3794609662e325aabe1
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [0, 6], [3, 6], [2, 0], [7, 9], [6, 3], [5, 3], [4, 9], [10, 9], [11, 9], [8, 9], [9, 9],
+            [2, 0], [3, 0], [0, 0], [1, 0], [5, 3], [4, 9], [7, 9], [6, 3], [11, 0], [10, 6], [9, 6], [8, 0],
+            [3, 0], [2, 6], [1, 6], [0, 0], [6, 0], [7, 0], [4, 0], [5, 0], [9, 3], [8, 9], [11, 9], [10, 3],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [5, 0], [4, 6], [7, 6], [6, 0], [11, 9], [10, 3], [9, 3], [8, 9], [2, 9], [3, 9], [0, 9], [1, 9],
+            [6, 0], [7, 0], [4, 0], [5, 0], [9, 3], [8, 9], [11, 9], [10, 3], [3, 0], [2, 6], [1, 6], [0, 0],
+            [7, 0], [6, 6], [5, 6], [4, 0], [10, 0], [11, 0], [8, 0], [9, 0], [1, 3], [0, 9], [3, 9], [2, 3],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 6], [11, 6], [10, 0], [3, 9], [2, 3], [1, 3], [0, 9], [6, 9], [7, 9], [4, 9], [5, 9],
+            [10, 0], [11, 0], [8, 0], [9, 0], [1, 3], [0, 9], [3, 9], [2, 3], [7, 0], [6, 6], [5, 6], [4, 0],
+            [11, 0], [10, 6], [9, 6], [8, 0], [2, 0], [3, 0], [0, 0], [1, 0], [5, 3], [4, 9], [7, 9], [6, 3],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 0, 6, 0, 6, 0, 4, 0, 4, 3, 7, 3, 7, 0, 8, 2, 6, 5, 9, 5, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 0, 6, 0, 6, 0, 8, 0, 8, 3, 11, 3, 11, 0, 4, 6, 10, 1, 9, 1, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 0, 6, 0, 6, 4, 8, 4, 8, 7, 11, 7, 11, 4, 8, 2, 10, 1, 5, 1, 5],
+            },
+        ],
+    },
     // n=12; ordered key SHA-256 5ef87ea7adeaae60679d00505c0e50fae81dd3fa438535d7126a95cad0b0e3cc
     Table {
         key: &[
@@ -47,6 +5351,2274 @@ pub(super) static TABLES: &[Table] = &[
             },
         ],
     },
+    // n=12; ordered key SHA-256 e95deea7c982ab8753d364f3c5de5166856a02750f4bcb9cf6cc1e6792a43f81
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0],
+            [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [8, 0],
+            [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0], [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0],
+            [5, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [6, 0],
+            [6, 0], [7, 6], [8, 0], [9, 6], [10, 0], [11, 6], [0, 0], [1, 6], [2, 0], [3, 6], [4, 0], [5, 6],
+            [7, 0], [8, 6], [9, 0], [10, 6], [11, 0], [6, 6], [5, 0], [0, 6], [1, 0], [2, 6], [3, 0], [4, 6],
+            [8, 0], [9, 6], [10, 0], [11, 6], [6, 0], [7, 6], [4, 0], [5, 6], [0, 0], [1, 6], [2, 0], [3, 6],
+            [9, 0], [10, 6], [11, 0], [6, 6], [7, 0], [8, 6], [3, 0], [4, 6], [5, 0], [0, 6], [1, 0], [2, 6],
+            [10, 0], [11, 6], [6, 0], [7, 6], [8, 0], [9, 6], [2, 0], [3, 6], [4, 0], [5, 6], [0, 0], [1, 6],
+            [11, 0], [6, 6], [7, 0], [8, 6], [9, 0], [10, 6], [1, 0], [2, 6], [3, 0], [4, 6], [5, 0], [0, 6],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 4, 4, 8, 0, 6, 4, 8, 8, 10, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 8, 10, 4, 8, 0, 6, 4, 8, 2, 4, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 4a3cfbe696984b8a4b663f6e6cad83729b643c34f4f7acc03388496555c53559
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0],
+            [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [8, 0],
+            [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0], [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0],
+            [5, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [6, 0],
+            [6, 0], [7, 6], [8, 0], [9, 6], [10, 0], [11, 6], [0, 6], [1, 0], [2, 6], [3, 0], [4, 6], [5, 0],
+            [7, 0], [8, 6], [9, 0], [10, 6], [11, 0], [6, 6], [5, 6], [0, 0], [1, 6], [2, 0], [3, 6], [4, 0],
+            [8, 0], [9, 6], [10, 0], [11, 6], [6, 0], [7, 6], [4, 6], [5, 0], [0, 6], [1, 0], [2, 6], [3, 0],
+            [9, 0], [10, 6], [11, 0], [6, 6], [7, 0], [8, 6], [3, 6], [4, 0], [5, 6], [0, 0], [1, 6], [2, 0],
+            [10, 0], [11, 6], [6, 0], [7, 6], [8, 0], [9, 6], [2, 6], [3, 0], [4, 6], [5, 0], [0, 6], [1, 0],
+            [11, 0], [6, 6], [7, 0], [8, 6], [9, 0], [10, 6], [1, 6], [2, 0], [3, 6], [4, 0], [5, 6], [0, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 4, 4, 8, 0, 6, 4, 8, 8, 10, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 8, 10, 4, 8, 0, 6, 4, 8, 2, 4, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 520d9c0ce1c44baba7396f80e5bb54f8ce1860b10a33c60b0ff7621840e09079
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [11, 6], [6, 6], [7, 6], [8, 6], [9, 6], [10, 6],
+            [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0],
+            [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [9, 6], [10, 6], [11, 6], [6, 6], [7, 6], [8, 6],
+            [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0], [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0],
+            [5, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [7, 6], [8, 6], [9, 6], [10, 6], [11, 6], [6, 6],
+            [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6],
+            [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [4, 6], [5, 6], [0, 6], [1, 6], [2, 6], [3, 6],
+            [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0],
+            [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0], [2, 6], [3, 6], [4, 6], [5, 6], [0, 6], [1, 6],
+            [11, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 4, 4, 8, 0, 6, 4, 8, 8, 10, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 8, 10, 4, 8, 0, 6, 4, 8, 2, 4, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 2c4c4fa1759c7a733859416a14e584fb9812fb8b98e1cb1a6cc36ccd069edde5
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 6], [11, 6], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [0, 6], [1, 6], [10, 6], [11, 6], [6, 0], [7, 0], [8, 0], [9, 0],
+            [3, 0], [4, 0], [5, 0], [0, 6], [1, 6], [2, 6], [9, 6], [10, 6], [11, 6], [6, 0], [7, 0], [8, 0],
+            [4, 0], [5, 0], [0, 6], [1, 6], [2, 6], [3, 6], [8, 6], [9, 6], [10, 6], [11, 6], [6, 0], [7, 0],
+            [5, 0], [0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [7, 6], [8, 6], [9, 6], [10, 6], [11, 6], [6, 0],
+            [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [6, 6], [5, 6], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [6, 6], [7, 6], [4, 6], [5, 6], [0, 0], [1, 0], [2, 0], [3, 0],
+            [9, 0], [10, 0], [11, 0], [6, 6], [7, 6], [8, 6], [3, 6], [4, 6], [5, 6], [0, 0], [1, 0], [2, 0],
+            [10, 0], [11, 0], [6, 6], [7, 6], [8, 6], [9, 6], [2, 6], [3, 6], [4, 6], [5, 6], [0, 0], [1, 0],
+            [11, 0], [6, 6], [7, 6], [8, 6], [9, 6], [10, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6], [0, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 11, 2, 10, 3, 9, 4, 8, 5, 7, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 6, 6, 3, 9, 0, 0, 3, 9, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 5, 7, 2, 10, 3, 9, 4, 8, 1, 11, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 a99c1c08f221e6529554439a864e4a7821e4a711945eba6df5af7489367781b9
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [2, 0], [3, 6], [4, 0], [5, 0], [0, 6], [11, 6], [6, 0], [7, 0], [8, 6], [9, 0], [10, 0],
+            [2, 0], [3, 6], [4, 6], [5, 0], [0, 6], [1, 6], [10, 6], [11, 6], [6, 0], [7, 6], [8, 6], [9, 0],
+            [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [8, 0],
+            [4, 0], [5, 0], [0, 6], [1, 0], [2, 0], [3, 6], [8, 6], [9, 0], [10, 0], [11, 6], [6, 0], [7, 0],
+            [5, 0], [0, 6], [1, 6], [2, 0], [3, 6], [4, 6], [7, 6], [8, 6], [9, 0], [10, 6], [11, 6], [6, 0],
+            [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [7, 0], [8, 0], [9, 6], [10, 0], [11, 0], [6, 6], [5, 6], [0, 0], [1, 0], [2, 6], [3, 0], [4, 0],
+            [8, 0], [9, 6], [10, 6], [11, 0], [6, 6], [7, 6], [4, 6], [5, 6], [0, 0], [1, 6], [2, 6], [3, 0],
+            [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0],
+            [10, 0], [11, 0], [6, 6], [7, 0], [8, 0], [9, 6], [2, 6], [3, 0], [4, 0], [5, 6], [0, 0], [1, 0],
+            [11, 0], [6, 6], [7, 6], [8, 0], [9, 6], [10, 6], [1, 6], [2, 6], [3, 0], [4, 6], [5, 6], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 3, 3, 3, 0, 0, 0, 3, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 3, 3, 3, 3, 3, 3, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 0, 3, 0, 0, 3, 0, 0, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 0, 3, 0, 3, 0, 3, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 5, 2, 4, 0, 0, 1, 5, 2, 4, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 4, 2, 4, 3, 3, 1, 5, 1, 5, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 d7efba76f4f5e0d8b77e55b292f8aacb3aca2729b19b017c05ab2e6cbfa7f9e7
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [2, 6], [3, 0], [4, 6], [5, 0], [0, 6], [11, 6], [6, 0], [7, 6], [8, 0], [9, 6], [10, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0],
+            [3, 0], [4, 6], [5, 0], [0, 6], [1, 0], [2, 6], [9, 6], [10, 0], [11, 6], [6, 0], [7, 6], [8, 0],
+            [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0], [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0],
+            [5, 0], [0, 6], [1, 0], [2, 6], [3, 0], [4, 6], [7, 6], [8, 0], [9, 6], [10, 0], [11, 6], [6, 0],
+            [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [7, 0], [8, 6], [9, 0], [10, 6], [11, 0], [6, 6], [5, 6], [0, 0], [1, 6], [2, 0], [3, 6], [4, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [9, 0], [10, 6], [11, 0], [6, 6], [7, 0], [8, 6], [3, 6], [4, 0], [5, 6], [0, 0], [1, 6], [2, 0],
+            [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0],
+            [11, 0], [6, 6], [7, 0], [8, 6], [9, 0], [10, 6], [1, 6], [2, 0], [3, 6], [4, 0], [5, 6], [0, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 11, 4, 8, 3, 9, 4, 8, 5, 7, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 0, 0, 3, 9, 0, 0, 3, 9, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 5, 7, 4, 8, 3, 9, 4, 8, 1, 11, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 a6f2e82def2aa7aca30acf635beb1ba36bc5f652275a52478ecad791f37c2e30
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [2, 6], [3, 6], [4, 0], [5, 6], [0, 6], [11, 6], [6, 6], [7, 0], [8, 6], [9, 6], [10, 0],
+            [2, 0], [3, 6], [4, 0], [5, 0], [0, 6], [1, 0], [10, 0], [11, 6], [6, 0], [7, 0], [8, 6], [9, 0],
+            [3, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [9, 0], [10, 0], [11, 0], [6, 0], [7, 0], [8, 0],
+            [4, 0], [5, 6], [0, 6], [1, 0], [2, 6], [3, 6], [8, 6], [9, 6], [10, 0], [11, 6], [6, 6], [7, 0],
+            [5, 0], [0, 6], [1, 0], [2, 0], [3, 6], [4, 0], [7, 0], [8, 6], [9, 0], [10, 0], [11, 6], [6, 0],
+            [6, 0], [7, 6], [8, 0], [9, 0], [10, 6], [11, 0], [0, 0], [1, 6], [2, 0], [3, 0], [4, 6], [5, 0],
+            [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [6, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0],
+            [8, 0], [9, 6], [10, 6], [11, 0], [6, 6], [7, 6], [4, 6], [5, 6], [0, 0], [1, 6], [2, 6], [3, 0],
+            [9, 0], [10, 6], [11, 0], [6, 0], [7, 6], [8, 0], [3, 0], [4, 6], [5, 0], [0, 0], [1, 6], [2, 0],
+            [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0],
+            [11, 0], [6, 6], [7, 6], [8, 0], [9, 6], [10, 6], [1, 6], [2, 6], [3, 0], [4, 6], [5, 6], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 0, 0, 3, 0, 3, 3, 0, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 0, 0, 3, 3, 0, 0, 3, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 3, 0, 0, 0, 0, 3, 3, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 3, 0, 0, 3, 3, 0, 0, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 5, 1, 5, 3, 3, 2, 4, 2, 4, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 4, 1, 5, 0, 0, 2, 4, 1, 5, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+        ],
+    },
+    // n=12; ordered key SHA-256 1b92ca310a6635a63c4c047b07f97e44d24c86b8d832321d71fd06e2928c3ac5
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [1, 0], [2, 6], [3, 6], [4, 6], [5, 6], [0, 6], [11, 6], [6, 6], [7, 6], [8, 6], [9, 6], [10, 0],
+            [2, 0], [3, 6], [4, 6], [5, 6], [0, 6], [1, 0], [10, 0], [11, 6], [6, 6], [7, 6], [8, 6], [9, 0],
+            [3, 0], [4, 6], [5, 6], [0, 6], [1, 0], [2, 0], [9, 0], [10, 0], [11, 6], [6, 6], [7, 6], [8, 0],
+            [4, 0], [5, 6], [0, 6], [1, 0], [2, 0], [3, 0], [8, 0], [9, 0], [10, 0], [11, 6], [6, 6], [7, 0],
+            [5, 0], [0, 6], [1, 0], [2, 0], [3, 0], [4, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 6], [6, 0],
+            [6, 0], [7, 6], [8, 6], [9, 6], [10, 6], [11, 0], [0, 0], [1, 6], [2, 6], [3, 6], [4, 6], [5, 0],
+            [7, 0], [8, 6], [9, 6], [10, 6], [11, 0], [6, 0], [5, 0], [0, 0], [1, 6], [2, 6], [3, 6], [4, 0],
+            [8, 0], [9, 6], [10, 6], [11, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 6], [2, 6], [3, 0],
+            [9, 0], [10, 6], [11, 0], [6, 0], [7, 0], [8, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 6], [2, 0],
+            [10, 0], [11, 0], [6, 0], [7, 0], [8, 0], [9, 0], [2, 0], [3, 0], [4, 0], [5, 0], [0, 0], [1, 0],
+            [11, 0], [6, 6], [7, 6], [8, 6], [9, 6], [10, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6], [0, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 1, 11, 4, 8, 3, 9, 2, 10, 5, 7, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 0, 0, 3, 9, 6, 6, 3, 9, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 5, 7, 4, 8, 3, 9, 2, 10, 1, 11, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 66ffa587feac9689f2967122f0a5ad4752ae1fb212f497583f1dfaa8d5e3b748
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [15, 0], [14, 0], [13, 0], [12, 0], [11, 0], [10, 0], [9, 0], [8, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [11, 0], [10, 0], [9, 0], [8, 0], [15, 0], [14, 0], [13, 0], [12, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 0], [15, 0], [12, 0], [13, 0], [4, 0], [5, 0], [6, 0], [7, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [15, 0], [14, 0], [13, 0], [12, 0], [5, 0], [4, 0], [7, 0], [6, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 0], [13, 0], [14, 0], [15, 0], [2, 0], [3, 0], [0, 0], [1, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [13, 0], [12, 0], [15, 0], [14, 0], [3, 0], [2, 0], [1, 0], [0, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [11, 0], [10, 0], [9, 0], [8, 0], [7, 0], [6, 0], [5, 0], [4, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [15, 0], [14, 0], [13, 0], [12, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 0, 2, 2, 0, 2, 0, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 2, 0, 2, 2, 2, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 0, 2, 0, 2, 2, 2, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 c59ba044d73a9057c71989a51ba47523d43fd9fb28eb6751c3350506b23987f3
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [12, 8], [13, 8], [14, 8], [15, 8], [8, 8], [9, 8], [10, 8], [11, 8],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0], [13, 8], [12, 8], [15, 8], [14, 8], [9, 8], [8, 8], [11, 8], [10, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [15, 0], [14, 0], [13, 0], [12, 0], [11, 0], [10, 0], [9, 0], [8, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 8], [11, 8], [8, 8], [9, 8], [14, 8], [15, 8], [12, 8], [13, 8],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [11, 8], [10, 8], [9, 8], [8, 8], [15, 8], [14, 8], [13, 8], [12, 8],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 0], [15, 0], [12, 0], [13, 0], [4, 8], [5, 8], [6, 8], [7, 8], [2, 8], [3, 8], [0, 8], [1, 8],
+            [9, 0], [8, 0], [11, 0], [10, 0], [15, 0], [14, 0], [13, 0], [12, 0], [5, 8], [4, 8], [7, 8], [6, 8], [3, 8], [2, 8], [1, 8], [0, 8],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 0], [13, 0], [14, 0], [15, 0], [2, 0], [3, 0], [0, 0], [1, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [13, 0], [12, 0], [15, 0], [14, 0], [3, 0], [2, 0], [1, 0], [0, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [11, 0], [10, 0], [9, 0], [8, 0], [7, 0], [6, 0], [5, 0], [4, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 8], [1, 8], [2, 8], [3, 8], [6, 8], [7, 8], [4, 8], [5, 8],
+            [15, 0], [14, 0], [13, 0], [12, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 8], [0, 8], [3, 8], [2, 8], [7, 8], [6, 8], [5, 8], [4, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 2, 0, 2, 0, 2, 0, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 0, 2, 0, 2, 0, 0, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 0c607303c624699535ab14b3f0cec02fbb7ecdc784e3491f6a48a27f2f4240cc
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [12, 8], [13, 8], [14, 8], [15, 8], [8, 8], [9, 8], [10, 8], [11, 8],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0], [13, 8], [12, 8], [15, 8], [14, 8], [9, 8], [8, 8], [11, 8], [10, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [14, 8], [15, 8], [12, 8], [13, 8], [10, 8], [11, 8], [8, 8], [9, 8],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [15, 8], [14, 8], [13, 8], [12, 8], [11, 8], [10, 8], [9, 8], [8, 8],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [11, 0], [10, 0], [9, 0], [8, 0], [15, 0], [14, 0], [13, 0], [12, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 8], [15, 8], [12, 8], [13, 8], [4, 0], [5, 0], [6, 0], [7, 0], [2, 8], [3, 8], [0, 8], [1, 8],
+            [9, 0], [8, 0], [11, 0], [10, 0], [15, 8], [14, 8], [13, 8], [12, 8], [5, 0], [4, 0], [7, 0], [6, 0], [3, 8], [2, 8], [1, 8], [0, 8],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 8], [13, 8], [14, 8], [15, 8], [2, 0], [3, 0], [0, 0], [1, 0], [4, 8], [5, 8], [6, 8], [7, 8],
+            [11, 0], [10, 0], [9, 0], [8, 0], [13, 8], [12, 8], [15, 8], [14, 8], [3, 0], [2, 0], [1, 0], [0, 0], [5, 8], [4, 8], [7, 8], [6, 8],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 8], [11, 8], [8, 8], [9, 8], [6, 8], [7, 8], [4, 8], [5, 8], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [11, 8], [10, 8], [9, 8], [8, 8], [7, 8], [6, 8], [5, 8], [4, 8], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 8], [9, 8], [10, 8], [11, 8], [0, 8], [1, 8], [2, 8], [3, 8], [6, 0], [7, 0], [4, 0], [5, 0],
+            [15, 0], [14, 0], [13, 0], [12, 0], [9, 8], [8, 8], [11, 8], [10, 8], [1, 8], [0, 8], [3, 8], [2, 8], [7, 0], [6, 0], [5, 0], [4, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2, 2, 2, 0, 0, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 0, 2, 2, 0, 2, 0, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0, 2, 0, 0, 2, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 2, 0, 2, 2, 2, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 0, 2, 0, 2, 2, 2, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 8ef2341a36c0921db44bc131419c3210a43d616b1e737e267520a8a1c2a9dac0
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0], [15, 0], [14, 0], [13, 0], [12, 0], [11, 0], [10, 0], [9, 0], [8, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [11, 0], [10, 0], [9, 0], [8, 0], [15, 0], [14, 0], [13, 0], [12, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 0], [15, 0], [12, 0], [13, 0], [0, 0], [1, 0], [2, 0], [3, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [15, 0], [14, 0], [13, 0], [12, 0], [1, 0], [0, 0], [3, 0], [2, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 0], [13, 0], [14, 0], [15, 0], [4, 0], [5, 0], [6, 0], [7, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [13, 0], [12, 0], [15, 0], [14, 0], [5, 0], [4, 0], [7, 0], [6, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [11, 0], [10, 0], [9, 0], [8, 0], [7, 0], [6, 0], [5, 0], [4, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 0], [9, 0], [10, 0], [11, 0], [2, 0], [3, 0], [0, 0], [1, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [15, 0], [14, 0], [13, 0], [12, 0], [9, 0], [8, 0], [11, 0], [10, 0], [3, 0], [2, 0], [1, 0], [0, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 0, 2, 2, 0, 2, 0, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 2, 0, 2, 0, 2, 0, 2, 2, 2, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 0, 2, 0, 2, 0, 2, 0, 2, 2, 2, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 6caf7db10fd931b91223afbb8cb3d68eaabd4908d838529bedff6f936eda26e0
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0], [15, 0], [14, 0], [13, 0], [12, 0], [11, 0], [10, 0], [9, 0], [8, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 8], [11, 8], [8, 8], [9, 8], [14, 8], [15, 8], [12, 8], [13, 8],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [11, 8], [10, 8], [9, 8], [8, 8], [15, 8], [14, 8], [13, 8], [12, 8],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 8], [13, 8], [14, 8], [15, 8], [8, 8], [9, 8], [10, 8], [11, 8],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [13, 8], [12, 8], [15, 8], [14, 8], [9, 8], [8, 8], [11, 8], [10, 8],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 8], [15, 8], [12, 8], [13, 8], [0, 0], [1, 0], [2, 0], [3, 0], [6, 8], [7, 8], [4, 8], [5, 8],
+            [9, 0], [8, 0], [11, 0], [10, 0], [15, 8], [14, 8], [13, 8], [12, 8], [1, 0], [0, 0], [3, 0], [2, 0], [7, 8], [6, 8], [5, 8], [4, 8],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 8], [13, 8], [14, 8], [15, 8], [4, 8], [5, 8], [6, 8], [7, 8], [2, 0], [3, 0], [0, 0], [1, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [13, 8], [12, 8], [15, 8], [14, 8], [5, 8], [4, 8], [7, 8], [6, 8], [3, 0], [2, 0], [1, 0], [0, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 8], [11, 8], [8, 8], [9, 8], [6, 8], [7, 8], [4, 8], [5, 8], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [11, 8], [10, 8], [9, 8], [8, 8], [7, 8], [6, 8], [5, 8], [4, 8], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 8], [9, 8], [10, 8], [11, 8], [2, 0], [3, 0], [0, 0], [1, 0], [4, 8], [5, 8], [6, 8], [7, 8],
+            [15, 0], [14, 0], [13, 0], [12, 0], [9, 8], [8, 8], [11, 8], [10, 8], [3, 0], [2, 0], [1, 0], [0, 0], [5, 8], [4, 8], [7, 8], [6, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2, 2, 2, 0, 0, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 2, 0, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0, 2, 0, 0, 2, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 2, 0, 2, 0, 2, 0, 2, 0, 0, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 0, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 a0712c686b412ded8bf8a43cbd8997106b37157842179478a30d5de4b24a4e33
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 8], [15, 8], [12, 8], [13, 8], [10, 8], [11, 8], [8, 8], [9, 8],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0], [15, 8], [14, 8], [13, 8], [12, 8], [11, 8], [10, 8], [9, 8], [8, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 8], [11, 8], [8, 8], [9, 8], [14, 8], [15, 8], [12, 8], [13, 8],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [11, 8], [10, 8], [9, 8], [8, 8], [15, 8], [14, 8], [13, 8], [12, 8],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 0], [15, 0], [12, 0], [13, 0], [0, 0], [1, 0], [2, 0], [3, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [15, 0], [14, 0], [13, 0], [12, 0], [1, 0], [0, 0], [3, 0], [2, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 0], [13, 0], [14, 0], [15, 0], [4, 8], [5, 8], [6, 8], [7, 8], [2, 8], [3, 8], [0, 8], [1, 8],
+            [11, 0], [10, 0], [9, 0], [8, 0], [13, 0], [12, 0], [15, 0], [14, 0], [5, 8], [4, 8], [7, 8], [6, 8], [3, 8], [2, 8], [1, 8], [0, 8],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [11, 0], [10, 0], [9, 0], [8, 0], [7, 0], [6, 0], [5, 0], [4, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 0], [9, 0], [10, 0], [11, 0], [2, 8], [3, 8], [0, 8], [1, 8], [4, 8], [5, 8], [6, 8], [7, 8],
+            [15, 0], [14, 0], [13, 0], [12, 0], [9, 0], [8, 0], [11, 0], [10, 0], [3, 8], [2, 8], [1, 8], [0, 8], [5, 8], [4, 8], [7, 8], [6, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 2, 0, 2, 0, 2, 0, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 2, 0, 2, 0, 2, 0, 2, 0, 0, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 0, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 95f27a53ca4948ce355adb303aa1c3bd9574a2ca3413b27f0d7e8c7d0bda7cc6
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0],
+            [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 0, 0, 2, 2, 2, 2, 0, 0, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 0, 2, 0, 2, 2, 0, 2, 0, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 0, 2, 2, 0, 2, 0, 0, 2, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 1, 3, 1, 3, 2, 2, 2, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 1, 3, 1, 3, 2, 2, 0, 0, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 41a8ec1c18dfd05ae230015619912b784433a05871562cf3f93232bdc470feb3
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 8], [15, 8], [8, 8], [9, 8], [10, 8], [11, 8], [12, 8], [13, 8],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [15, 8], [14, 8], [9, 8], [8, 8], [11, 8], [10, 8], [13, 8], [12, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 8], [11, 8], [12, 8], [13, 8], [14, 8], [15, 8], [8, 8], [9, 8],
+            [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [11, 8], [10, 8], [13, 8], [12, 8], [15, 8], [14, 8], [9, 8], [8, 8],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [6, 8], [7, 8],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [1, 8], [0, 8], [3, 8], [2, 8], [5, 8], [4, 8], [7, 8], [6, 8],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 8], [5, 8], [6, 8], [7, 8], [0, 8], [1, 8], [2, 8], [3, 8],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 8], [4, 8], [7, 8], [6, 8], [1, 8], [0, 8], [3, 8], [2, 8],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1, 2, 2, 3, 3, 1, 1, 2, 2, 3, 3, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 0, 0, 1, 1, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 2, 2, 1, 1, 1, 1, 0, 0, 3, 3, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 2, 2, 1, 1, 3, 3, 2, 2, 1, 1, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 1, 3, 2, 0, 3, 1, 1, 3, 2, 0, 3, 1, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 1, 3, 2, 0, 3, 1, 3, 1, 0, 2, 1, 3, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 3, 1, 2, 0, 1, 3, 1, 3, 0, 2, 3, 1, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 3, 1, 2, 0, 1, 3, 3, 1, 2, 0, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 0, 2, 0, 2, 0, 0, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 69cf795f33c0b75834d63a9c9cc0a640e5cf7a7def65d535e737837cb312311d
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [2, 0], [3, 0], [4, 8], [5, 8], [6, 0], [7, 0], [0, 8], [1, 8], [14, 0], [15, 0], [8, 8], [9, 8], [10, 0], [11, 0], [12, 8], [13, 8],
+            [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8], [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0], [13, 8], [12, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [6, 0], [7, 0], [0, 8], [1, 8], [2, 0], [3, 0], [4, 8], [5, 8], [10, 0], [11, 0], [12, 8], [13, 8], [14, 0], [15, 0], [8, 8], [9, 8],
+            [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8], [11, 0], [10, 0], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8],
+            [8, 0], [9, 0], [10, 8], [11, 8], [12, 0], [13, 0], [14, 8], [15, 8], [0, 0], [1, 0], [2, 8], [3, 8], [4, 0], [5, 0], [6, 8], [7, 8],
+            [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8], [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+            [12, 0], [13, 0], [14, 8], [15, 8], [8, 0], [9, 0], [10, 8], [11, 8], [4, 0], [5, 0], [6, 8], [7, 8], [0, 0], [1, 0], [2, 8], [3, 8],
+            [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8], [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2, 0, 0, 2, 2, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 2, 0, 0, 2, 2, 2, 2, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 2, 0, 0, 2, 2, 0, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 0, 0, 2, 0, 2, 0, 2, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 0, 0, 2, 2, 0, 2, 0, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 1, 3, 1, 3, 0, 0, 0, 0, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 1, 3, 1, 3, 0, 0, 2, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 441dfcc0d5606d0fe68cfd3243104fa20e970397f29eed06f1debe5422796f02
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [2, 0], [3, 0], [4, 8], [5, 8], [6, 0], [7, 0], [0, 8], [1, 8], [14, 8], [15, 8], [8, 0], [9, 0], [10, 8], [11, 8], [12, 0], [13, 0],
+            [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [6, 0], [7, 0], [0, 8], [1, 8], [2, 0], [3, 0], [4, 8], [5, 8], [10, 8], [11, 8], [12, 0], [13, 0], [14, 8], [15, 8], [8, 0], [9, 0],
+            [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [10, 0], [11, 0], [12, 8], [13, 8], [14, 0], [15, 0], [8, 8], [9, 8], [6, 8], [7, 8], [0, 0], [1, 0], [2, 8], [3, 8], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [8, 8], [9, 8], [10, 0], [11, 0], [12, 8], [13, 8], [2, 8], [3, 8], [4, 0], [5, 0], [6, 8], [7, 8], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0], [13, 8], [12, 8], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, 2, 2, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 2, 2, 2, 2, 0, 0, 2, 2, 0, 0, 0, 0, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 0, 2, 2, 0, 2, 0, 2, 0, 2, 0, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 0, 0, 2, 0, 2, 2, 0, 2, 0, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 2, 0, 2, 0, 0, 2, 2, 0, 0, 2, 0, 2, 2, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 1, 3, 1, 3, 0, 0, 0, 0, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 1, 3, 1, 3, 0, 0, 2, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 22dedeb3d4ef63c3cd5ab7bbd12a7c61e0ad0372e72cf4128d89bca91a290c33
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [2, 0], [3, 0], [4, 8], [5, 8], [6, 0], [7, 0], [0, 8], [1, 8], [14, 8], [15, 8], [8, 0], [9, 0], [10, 8], [11, 8], [12, 0], [13, 0],
+            [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [6, 0], [7, 0], [0, 8], [1, 8], [2, 0], [3, 0], [4, 8], [5, 8], [10, 8], [11, 8], [12, 0], [13, 0], [14, 8], [15, 8], [8, 0], [9, 0],
+            [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0],
+            [8, 0], [9, 0], [10, 8], [11, 8], [12, 0], [13, 0], [14, 8], [15, 8], [0, 8], [1, 8], [2, 0], [3, 0], [4, 8], [5, 8], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+            [12, 0], [13, 0], [14, 8], [15, 8], [8, 0], [9, 0], [10, 8], [11, 8], [4, 8], [5, 8], [6, 0], [7, 0], [0, 8], [1, 8], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 1, 1, 0, 0, 1, 1, 3, 3, 2, 2, 3, 3, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 0, 0, 3, 3, 1, 1, 2, 2, 1, 1, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 0, 0, 3, 3, 3, 3, 0, 0, 3, 3, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 1, 3, 0, 2, 1, 3, 1, 3, 0, 2, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 1, 3, 0, 2, 1, 3, 3, 1, 2, 0, 3, 1, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 3, 1, 0, 2, 3, 1, 1, 3, 2, 0, 1, 3, 2, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 2, 3, 1, 0, 2, 3, 1, 3, 1, 0, 2, 3, 1, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 2, 0, 2, 2, 2, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 2, 2, 0, 2, 0, 2, 2, 2, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 6ff975e055da04f712bbe7fc1d250051ef8d7e8936ad3602abc9b978eac5b4d0
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 8], [8, 8], [11, 8], [10, 8], [13, 8], [12, 8], [15, 8], [14, 8],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [12, 8], [13, 8], [14, 8], [15, 8], [8, 8], [9, 8], [10, 8], [11, 8],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [15, 8], [14, 8], [13, 8], [12, 8], [11, 8], [10, 8], [9, 8], [8, 8],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 8], [11, 8], [8, 8], [9, 8], [14, 8], [15, 8], [12, 8], [13, 8],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [11, 0], [10, 0], [9, 0], [8, 0], [15, 0], [14, 0], [13, 0], [12, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 0], [15, 0], [12, 0], [13, 0], [4, 8], [5, 8], [6, 8], [7, 8], [2, 8], [3, 8], [0, 8], [1, 8],
+            [9, 0], [8, 0], [11, 0], [10, 0], [15, 0], [14, 0], [13, 0], [12, 0], [5, 0], [4, 0], [7, 0], [6, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 0], [13, 0], [14, 0], [15, 0], [2, 0], [3, 0], [0, 0], [1, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [13, 0], [12, 0], [15, 0], [14, 0], [3, 8], [2, 8], [1, 8], [0, 8], [5, 8], [4, 8], [7, 8], [6, 8],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [11, 0], [10, 0], [9, 0], [8, 0], [7, 8], [6, 8], [5, 8], [4, 8], [1, 8], [0, 8], [3, 8], [2, 8],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 8], [1, 8], [2, 8], [3, 8], [6, 8], [7, 8], [4, 8], [5, 8],
+            [15, 0], [14, 0], [13, 0], [12, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 2, 2, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 2, 2, 0, 0, 0, 2, 0, 2, 2, 2, 1, 3, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 2, 0, 2, 2, 2, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 2ddb209c2e2a842d914dbc4a0efbafbc3ad5ae01063a75f6a7df0411e1356daf
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 8], [8, 8], [11, 8], [10, 8], [13, 8], [12, 8], [15, 8], [14, 8],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 8], [15, 8], [12, 8], [13, 8], [10, 8], [11, 8], [8, 8], [9, 8],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0], [15, 0], [14, 0], [13, 0], [12, 0], [11, 0], [10, 0], [9, 0], [8, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 8], [11, 8], [8, 8], [9, 8], [14, 8], [15, 8], [12, 8], [13, 8],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [11, 0], [10, 0], [9, 0], [8, 0], [15, 0], [14, 0], [13, 0], [12, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [13, 8], [12, 8], [15, 8], [14, 8], [9, 8], [8, 8], [11, 8], [10, 8],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 0], [15, 0], [12, 0], [13, 0], [0, 0], [1, 0], [2, 0], [3, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [15, 0], [14, 0], [13, 0], [12, 0], [1, 8], [0, 8], [3, 8], [2, 8], [7, 8], [6, 8], [5, 8], [4, 8],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 0], [13, 0], [14, 0], [15, 0], [4, 8], [5, 8], [6, 8], [7, 8], [2, 8], [3, 8], [0, 8], [1, 8],
+            [11, 0], [10, 0], [9, 0], [8, 0], [13, 0], [12, 0], [15, 0], [14, 0], [5, 0], [4, 0], [7, 0], [6, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [11, 0], [10, 0], [9, 0], [8, 0], [7, 8], [6, 8], [5, 8], [4, 8], [1, 8], [0, 8], [3, 8], [2, 8],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 0], [9, 0], [10, 0], [11, 0], [2, 8], [3, 8], [0, 8], [1, 8], [4, 8], [5, 8], [6, 8], [7, 8],
+            [15, 0], [14, 0], [13, 0], [12, 0], [9, 0], [8, 0], [11, 0], [10, 0], [3, 0], [2, 0], [1, 0], [0, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 2, 2, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 2, 2, 0, 2, 2, 2, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 2, 0, 2, 0, 0, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 664f6758bb875494a3eb671a7a230468b3f149ab829cf73efa3c1bf0822c151c
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 8], [8, 8], [11, 8], [10, 8], [13, 8], [12, 8], [15, 8], [14, 8],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [15, 8], [14, 8], [9, 8], [8, 8], [11, 8], [10, 8], [13, 8], [12, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [13, 8], [12, 8], [15, 8], [14, 8], [9, 8], [8, 8], [11, 8], [10, 8],
+            [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0],
+            [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [11, 8], [10, 8], [13, 8], [12, 8], [15, 8], [14, 8], [9, 8], [8, 8],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [1, 8], [0, 8], [3, 8], [2, 8], [5, 8], [4, 8], [7, 8], [6, 8],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [7, 8], [6, 8], [1, 8], [0, 8], [3, 8], [2, 8], [5, 8], [4, 8],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 8], [4, 8], [7, 8], [6, 8], [1, 8], [0, 8], [3, 8], [2, 8],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [3, 8], [2, 8], [5, 8], [4, 8], [7, 8], [6, 8], [1, 8], [0, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 1, 1, 2, 2, 0, 2, 1, 3, 3, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 3, 3, 2, 2, 0, 2, 1, 3, 1, 1, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 2, 0, 2, 0, 0, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 9b183d2efd518386cdf2f4628dec6399bec8b14802018ab3e1230493f7633734
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 8], [8, 8], [11, 8], [10, 8], [13, 8], [12, 8], [15, 8], [14, 8],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 8], [15, 8], [8, 8], [9, 8], [10, 8], [11, 8], [12, 8], [13, 8],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [13, 8], [12, 8], [15, 8], [14, 8], [9, 8], [8, 8], [11, 8], [10, 8],
+            [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 8], [11, 8], [12, 8], [13, 8], [14, 8], [15, 8], [8, 8], [9, 8],
+            [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [6, 8], [7, 8],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [7, 8], [6, 8], [1, 8], [0, 8], [3, 8], [2, 8], [5, 8], [4, 8],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 8], [5, 8], [6, 8], [7, 8], [0, 8], [1, 8], [2, 8], [3, 8],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [3, 8], [2, 8], [5, 8], [4, 8], [7, 8], [6, 8], [1, 8], [0, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 2, 2, 0, 0, 0, 2, 0, 2, 2, 2, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 1, 1, 3, 2, 2, 0, 2, 3, 3, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 3, 3, 1, 3, 2, 2, 0, 2, 1, 1, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 5aa5c79484772ce62daf0e7842301300ca9e80952889cf5e91d21df60e93698b
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 8], [8, 8], [11, 8], [10, 8], [13, 8], [12, 8], [15, 8], [14, 8],
+            [2, 0], [3, 0], [4, 8], [5, 8], [6, 0], [7, 0], [0, 8], [1, 8], [14, 0], [15, 0], [8, 8], [9, 8], [10, 0], [11, 0], [12, 8], [13, 8],
+            [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [13, 8], [12, 8], [15, 8], [14, 8], [9, 8], [8, 8], [11, 8], [10, 8],
+            [6, 0], [7, 0], [0, 8], [1, 8], [2, 0], [3, 0], [4, 8], [5, 8], [10, 0], [11, 0], [12, 8], [13, 8], [14, 0], [15, 0], [8, 8], [9, 8],
+            [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [6, 8], [7, 8],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [10, 0], [11, 0], [12, 8], [13, 8], [14, 0], [15, 0], [8, 8], [9, 8], [6, 8], [7, 8], [0, 0], [1, 0], [2, 8], [3, 8], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8], [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 8], [5, 8], [6, 8], [7, 8], [0, 8], [1, 8], [2, 8], [3, 8],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [8, 8], [9, 8], [10, 0], [11, 0], [12, 8], [13, 8], [2, 8], [3, 8], [4, 0], [5, 0], [6, 8], [7, 8], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0], [13, 8], [12, 8], [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 0, 0, 2, 2, 0, 2, 0, 2, 2, 2, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 2, 2, 2, 2, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 1, 1, 3, 0, 0, 0, 2, 1, 1, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 3, 3, 1, 3, 0, 0, 0, 2, 3, 3, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 3ff36395747fd2f68050c5924a6a69b16754182da320e6b5ab058865d074147b
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 8], [8, 8], [11, 8], [10, 8], [13, 8], [12, 8], [15, 8], [14, 8],
+            [2, 0], [3, 0], [4, 8], [5, 8], [6, 0], [7, 0], [0, 8], [1, 8], [14, 0], [15, 0], [8, 8], [9, 8], [10, 0], [11, 0], [12, 8], [13, 8],
+            [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [13, 8], [12, 8], [15, 8], [14, 8], [9, 8], [8, 8], [11, 8], [10, 8],
+            [6, 0], [7, 0], [0, 8], [1, 8], [2, 0], [3, 0], [4, 8], [5, 8], [10, 0], [11, 0], [12, 8], [13, 8], [14, 0], [15, 0], [8, 8], [9, 8],
+            [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0],
+            [8, 0], [9, 0], [10, 8], [11, 8], [12, 0], [13, 0], [14, 8], [15, 8], [0, 0], [1, 0], [2, 8], [3, 8], [4, 0], [5, 0], [6, 8], [7, 8],
+            [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [7, 8], [6, 8], [1, 8], [0, 8], [3, 8], [2, 8], [5, 8], [4, 8],
+            [12, 0], [13, 0], [14, 8], [15, 8], [8, 0], [9, 0], [10, 8], [11, 8], [4, 0], [5, 0], [6, 8], [7, 8], [0, 0], [1, 0], [2, 8], [3, 8],
+            [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [3, 8], [2, 8], [5, 8], [4, 8], [7, 8], [6, 8], [1, 8], [0, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 0, 0, 2, 2, 2, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 1, 1, 0, 0, 0, 2, 1, 3, 1, 1, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 3, 3, 0, 0, 0, 2, 1, 3, 3, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 2, 2, 0, 2, 2, 2, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 79b15b24d27ea64130a28b401da2ceea3e14b35a97e6f17399414f385607aa1e
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0],
+            [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8], [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0], [13, 8], [12, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8],
+            [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0],
+            [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8], [11, 0], [10, 0], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8], [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8], [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8], [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0], [13, 8], [12, 8], [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 b179a9ad4d034c10be3745b53ae6361fd14fe1eefa19e8499d2516e370d3d7f4
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0],
+            [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8], [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0], [13, 8], [12, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8],
+            [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0],
+            [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8], [11, 0], [10, 0], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8],
+            [8, 0], [9, 0], [10, 8], [11, 8], [12, 0], [13, 0], [14, 8], [15, 8], [0, 8], [1, 8], [2, 0], [3, 0], [4, 8], [5, 8], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [1, 8], [0, 8], [3, 8], [2, 8], [5, 8], [4, 8], [7, 8], [6, 8],
+            [10, 0], [11, 0], [12, 8], [13, 8], [14, 0], [15, 0], [8, 8], [9, 8], [6, 8], [7, 8], [0, 0], [1, 0], [2, 8], [3, 8], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [7, 8], [6, 8], [1, 8], [0, 8], [3, 8], [2, 8], [5, 8], [4, 8],
+            [12, 0], [13, 0], [14, 8], [15, 8], [8, 0], [9, 0], [10, 8], [11, 8], [4, 8], [5, 8], [6, 0], [7, 0], [0, 8], [1, 8], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 8], [4, 8], [7, 8], [6, 8], [1, 8], [0, 8], [3, 8], [2, 8],
+            [14, 0], [15, 0], [8, 8], [9, 8], [10, 0], [11, 0], [12, 8], [13, 8], [2, 8], [3, 8], [4, 0], [5, 0], [6, 8], [7, 8], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [3, 8], [2, 8], [5, 8], [4, 8], [7, 8], [6, 8], [1, 8], [0, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 1, 1, 0, 2, 1, 3, 1, 3, 1, 1, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 3, 3, 0, 2, 1, 3, 1, 3, 3, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 1, 1, 1, 3, 0, 2, 1, 3, 3, 3, 1, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 3, 3, 1, 3, 0, 2, 1, 3, 1, 1, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 0d88c1bda172bb99d2ceea28acbedb4b2db35f3b6a531f2e055f3fef6928a13e
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8],
+            [2, 0], [3, 0], [4, 8], [5, 8], [6, 0], [7, 0], [0, 8], [1, 8], [14, 0], [15, 0], [8, 8], [9, 8], [10, 0], [11, 0], [12, 8], [13, 8],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8],
+            [6, 0], [7, 0], [0, 8], [1, 8], [2, 0], [3, 0], [4, 8], [5, 8], [10, 0], [11, 0], [12, 8], [13, 8], [14, 0], [15, 0], [8, 8], [9, 8],
+            [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0],
+            [8, 0], [9, 0], [10, 8], [11, 8], [12, 0], [13, 0], [14, 8], [15, 8], [0, 0], [1, 0], [2, 8], [3, 8], [4, 0], [5, 0], [6, 8], [7, 8],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8], [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8],
+            [12, 0], [13, 0], [14, 8], [15, 8], [8, 0], [9, 0], [10, 8], [11, 8], [4, 0], [5, 0], [6, 8], [7, 8], [0, 0], [1, 0], [2, 8], [3, 8],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0], [13, 8], [12, 8], [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 1e8d64b87feffb4e427d78f9b18c2dee84093f56d6996a6c3aba805f00cdbf2d
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8],
+            [2, 0], [3, 0], [4, 8], [5, 8], [6, 0], [7, 0], [0, 8], [1, 8], [14, 8], [15, 8], [8, 0], [9, 0], [10, 8], [11, 8], [12, 0], [13, 0],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [15, 8], [14, 8], [9, 8], [8, 8], [11, 8], [10, 8], [13, 8], [12, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8],
+            [6, 0], [7, 0], [0, 8], [1, 8], [2, 0], [3, 0], [4, 8], [5, 8], [10, 8], [11, 8], [12, 0], [13, 0], [14, 8], [15, 8], [8, 0], [9, 0],
+            [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [11, 8], [10, 8], [13, 8], [12, 8], [15, 8], [14, 8], [9, 8], [8, 8],
+            [8, 0], [9, 0], [10, 8], [11, 8], [12, 0], [13, 0], [14, 8], [15, 8], [0, 8], [1, 8], [2, 0], [3, 0], [4, 8], [5, 8], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [1, 8], [0, 8], [3, 8], [2, 8], [5, 8], [4, 8], [7, 8], [6, 8],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8], [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8],
+            [12, 0], [13, 0], [14, 8], [15, 8], [8, 0], [9, 0], [10, 8], [11, 8], [4, 8], [5, 8], [6, 0], [7, 0], [0, 8], [1, 8], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 8], [4, 8], [7, 8], [6, 8], [1, 8], [0, 8], [3, 8], [2, 8],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0], [13, 8], [12, 8], [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 1, 1, 0, 2, 1, 3, 1, 3, 3, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 3, 3, 0, 2, 1, 3, 1, 3, 1, 1, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 1, 1, 1, 3, 0, 2, 1, 3, 1, 1, 1, 3, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 3, 3, 1, 3, 0, 2, 1, 3, 3, 3, 1, 3, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 09e639e2d440968bc72ea6a1728cdf76de24d426b92aeb8bb98131e120194452
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [9, 0], [8, 0], [11, 8], [10, 8], [13, 8], [12, 8], [15, 0], [14, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [3, 0], [2, 0], [1, 8], [0, 8], [7, 0], [6, 0], [5, 8], [4, 8], [13, 0], [12, 0], [15, 8], [14, 8], [9, 8], [8, 8], [11, 0], [10, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [15, 0], [14, 0], [13, 8], [12, 8], [11, 8], [10, 8], [9, 0], [8, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0],
+            [7, 0], [6, 0], [5, 8], [4, 8], [3, 0], [2, 0], [1, 8], [0, 8], [11, 0], [10, 0], [9, 8], [8, 8], [15, 8], [14, 8], [13, 0], [12, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 0], [15, 0], [12, 0], [13, 0], [4, 0], [5, 0], [6, 0], [7, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [9, 0], [8, 0], [11, 8], [10, 8], [15, 0], [14, 0], [13, 8], [12, 8], [5, 0], [4, 0], [7, 8], [6, 8], [3, 8], [2, 8], [1, 0], [0, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 0], [13, 0], [14, 0], [15, 0], [2, 0], [3, 0], [0, 0], [1, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [11, 0], [10, 0], [9, 8], [8, 8], [13, 0], [12, 0], [15, 8], [14, 8], [3, 0], [2, 0], [1, 8], [0, 8], [5, 8], [4, 8], [7, 0], [6, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 8], [14, 8], [11, 0], [10, 0], [9, 8], [8, 8], [7, 0], [6, 0], [5, 8], [4, 8], [1, 8], [0, 8], [3, 0], [2, 0],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [15, 0], [14, 0], [13, 8], [12, 8], [9, 0], [8, 0], [11, 8], [10, 8], [1, 0], [0, 0], [3, 8], [2, 8], [7, 8], [6, 8], [5, 0], [4, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 1, 1, 0, 2, 1, 3, 0, 2, 1, 3, 1, 3, 3, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 3, 3, 0, 2, 1, 3, 0, 2, 1, 3, 1, 3, 1, 1],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 4bac0f18c9b6a2af3dd9db1debe9e9ab67d205c030e175ca21c20c24f5a79f3e
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [9, 8], [8, 8], [11, 0], [10, 0], [13, 0], [12, 0], [15, 8], [14, 8],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [3, 0], [2, 0], [1, 8], [0, 8], [7, 0], [6, 0], [5, 8], [4, 8], [13, 8], [12, 8], [15, 0], [14, 0], [9, 0], [8, 0], [11, 8], [10, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [15, 8], [14, 8], [13, 0], [12, 0], [11, 0], [10, 0], [9, 8], [8, 8],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0],
+            [7, 0], [6, 0], [5, 8], [4, 8], [3, 0], [2, 0], [1, 8], [0, 8], [11, 8], [10, 8], [9, 0], [8, 0], [15, 0], [14, 0], [13, 8], [12, 8],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 0], [15, 0], [12, 0], [13, 0], [4, 0], [5, 0], [6, 0], [7, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [9, 0], [8, 0], [11, 8], [10, 8], [15, 0], [14, 0], [13, 8], [12, 8], [5, 8], [4, 8], [7, 0], [6, 0], [3, 0], [2, 0], [1, 8], [0, 8],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 0], [13, 0], [14, 0], [15, 0], [2, 0], [3, 0], [0, 0], [1, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [11, 0], [10, 0], [9, 8], [8, 8], [13, 0], [12, 0], [15, 8], [14, 8], [3, 8], [2, 8], [1, 0], [0, 0], [5, 0], [4, 0], [7, 8], [6, 8],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 8], [14, 8], [11, 0], [10, 0], [9, 8], [8, 8], [7, 8], [6, 8], [5, 0], [4, 0], [1, 0], [0, 0], [3, 8], [2, 8],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [15, 0], [14, 0], [13, 8], [12, 8], [9, 0], [8, 0], [11, 8], [10, 8], [1, 8], [0, 8], [3, 0], [2, 0], [7, 0], [6, 0], [5, 8], [4, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 0, 0, 2, 2, 2, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 2, 2, 0, 2, 0, 0, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 eed03a93912715010c89e9402fe47315e76b84c5212d7cb9f10339d643a93d4f
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [9, 8], [8, 8], [11, 0], [10, 0], [13, 0], [12, 0], [15, 8], [14, 8],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [3, 0], [2, 0], [1, 8], [0, 8], [7, 0], [6, 0], [5, 8], [4, 8], [13, 8], [12, 8], [15, 0], [14, 0], [9, 0], [8, 0], [11, 8], [10, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [15, 8], [14, 8], [13, 0], [12, 0], [11, 0], [10, 0], [9, 8], [8, 8],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0],
+            [7, 0], [6, 0], [5, 8], [4, 8], [3, 0], [2, 0], [1, 8], [0, 8], [11, 8], [10, 8], [9, 0], [8, 0], [15, 0], [14, 0], [13, 8], [12, 8],
+            [8, 0], [9, 0], [10, 8], [11, 8], [14, 0], [15, 0], [12, 8], [13, 8], [4, 8], [5, 8], [6, 0], [7, 0], [2, 0], [3, 0], [0, 8], [1, 8],
+            [9, 0], [8, 0], [11, 0], [10, 0], [15, 0], [14, 0], [13, 0], [12, 0], [5, 0], [4, 0], [7, 0], [6, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+            [10, 0], [11, 0], [8, 8], [9, 8], [12, 0], [13, 0], [14, 8], [15, 8], [2, 8], [3, 8], [0, 0], [1, 0], [4, 0], [5, 0], [6, 8], [7, 8],
+            [11, 0], [10, 0], [9, 0], [8, 0], [13, 0], [12, 0], [15, 0], [14, 0], [3, 0], [2, 0], [1, 0], [0, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [12, 0], [13, 0], [14, 8], [15, 8], [10, 0], [11, 0], [8, 8], [9, 8], [6, 8], [7, 8], [4, 0], [5, 0], [0, 0], [1, 0], [2, 8], [3, 8],
+            [13, 0], [12, 0], [15, 0], [14, 0], [11, 0], [10, 0], [9, 0], [8, 0], [7, 0], [6, 0], [5, 0], [4, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [12, 8], [13, 8], [8, 0], [9, 0], [10, 8], [11, 8], [0, 8], [1, 8], [2, 0], [3, 0], [6, 0], [7, 0], [4, 8], [5, 8],
+            [15, 0], [14, 0], [13, 0], [12, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 0, 0, 2, 0, 0, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 2, 2, 0, 2, 2, 2, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 a8e9455ef95b42537e44d95277730484a0c1ad224325c65ed4b0c160bace5a64
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [9, 8], [8, 8], [11, 0], [10, 0], [13, 0], [12, 0], [15, 8], [14, 8],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [3, 0], [2, 0], [1, 8], [0, 8], [7, 0], [6, 0], [5, 8], [4, 8], [13, 8], [12, 8], [15, 0], [14, 0], [9, 0], [8, 0], [11, 8], [10, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [14, 8], [15, 8], [12, 8], [13, 8], [10, 8], [11, 8], [8, 8], [9, 8],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [15, 0], [14, 0], [13, 8], [12, 8], [11, 8], [10, 8], [9, 0], [8, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 8], [11, 8], [8, 8], [9, 8], [14, 8], [15, 8], [12, 8], [13, 8],
+            [7, 0], [6, 0], [5, 8], [4, 8], [3, 0], [2, 0], [1, 8], [0, 8], [11, 0], [10, 0], [9, 8], [8, 8], [15, 8], [14, 8], [13, 0], [12, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 8], [15, 8], [12, 8], [13, 8], [4, 8], [5, 8], [6, 8], [7, 8], [2, 0], [3, 0], [0, 0], [1, 0],
+            [9, 0], [8, 0], [11, 8], [10, 8], [15, 8], [14, 8], [13, 0], [12, 0], [5, 0], [4, 0], [7, 8], [6, 8], [3, 0], [2, 0], [1, 8], [0, 8],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 8], [13, 8], [14, 8], [15, 8], [2, 0], [3, 0], [0, 0], [1, 0], [4, 8], [5, 8], [6, 8], [7, 8],
+            [11, 0], [10, 0], [9, 8], [8, 8], [13, 8], [12, 8], [15, 0], [14, 0], [3, 8], [2, 8], [1, 0], [0, 0], [5, 8], [4, 8], [7, 0], [6, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 8], [11, 8], [8, 8], [9, 8], [6, 8], [7, 8], [4, 8], [5, 8], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 8], [14, 8], [11, 8], [10, 8], [9, 0], [8, 0], [7, 0], [6, 0], [5, 8], [4, 8], [1, 0], [0, 0], [3, 8], [2, 8],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 8], [9, 8], [10, 8], [11, 8], [0, 0], [1, 0], [2, 0], [3, 0], [6, 8], [7, 8], [4, 8], [5, 8],
+            [15, 0], [14, 0], [13, 8], [12, 8], [9, 8], [8, 8], [11, 0], [10, 0], [1, 8], [0, 8], [3, 0], [2, 0], [7, 8], [6, 8], [5, 0], [4, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 0, 0, 2, 2, 2, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 2, 2, 0, 2, 0, 0, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 2ae5b66ff3a9b60f5fa5d6a703b1469878d8c13ea5d935f06fa9ca3ddb7c7411
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [9, 8], [8, 8], [11, 0], [10, 0], [13, 0], [12, 0], [15, 8], [14, 8],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [12, 8], [13, 8], [14, 8], [15, 8], [8, 8], [9, 8], [10, 8], [11, 8],
+            [3, 0], [2, 0], [1, 8], [0, 8], [7, 0], [6, 0], [5, 8], [4, 8], [13, 0], [12, 0], [15, 8], [14, 8], [9, 8], [8, 8], [11, 0], [10, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [15, 8], [14, 8], [13, 0], [12, 0], [11, 0], [10, 0], [9, 8], [8, 8],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [10, 8], [11, 8], [8, 8], [9, 8], [14, 8], [15, 8], [12, 8], [13, 8],
+            [7, 0], [6, 0], [5, 8], [4, 8], [3, 0], [2, 0], [1, 8], [0, 8], [11, 0], [10, 0], [9, 8], [8, 8], [15, 8], [14, 8], [13, 0], [12, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 0], [15, 0], [12, 0], [13, 0], [4, 8], [5, 8], [6, 8], [7, 8], [2, 8], [3, 8], [0, 8], [1, 8],
+            [9, 0], [8, 0], [11, 8], [10, 8], [15, 0], [14, 0], [13, 8], [12, 8], [5, 0], [4, 0], [7, 8], [6, 8], [3, 8], [2, 8], [1, 0], [0, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 0], [13, 0], [14, 0], [15, 0], [2, 0], [3, 0], [0, 0], [1, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [11, 0], [10, 0], [9, 8], [8, 8], [13, 0], [12, 0], [15, 8], [14, 8], [3, 8], [2, 8], [1, 0], [0, 0], [5, 0], [4, 0], [7, 8], [6, 8],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 8], [14, 8], [11, 0], [10, 0], [9, 8], [8, 8], [7, 8], [6, 8], [5, 0], [4, 0], [1, 0], [0, 0], [3, 8], [2, 8],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 8], [1, 8], [2, 8], [3, 8], [6, 8], [7, 8], [4, 8], [5, 8],
+            [15, 0], [14, 0], [13, 8], [12, 8], [9, 0], [8, 0], [11, 8], [10, 8], [1, 0], [0, 0], [3, 8], [2, 8], [7, 8], [6, 8], [5, 0], [4, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 0, 0, 2, 0, 0, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 2, 2, 0, 2, 2, 2, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 1c364046a079d8161eb09834776a9c860fe797b725c6e794b9bdd6b7d2cef250
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [9, 8], [8, 8], [11, 0], [10, 0], [13, 8], [12, 8], [15, 0], [14, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0],
+            [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0],
+            [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0],
+            [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0], [13, 8], [12, 8], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 2, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 0, 0],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 667d0f63e84cde3de0cf06fc53c86f0d73d95a1d79ac4cdb9dd3c2efd87075fd
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [9, 8], [8, 8], [11, 0], [10, 0], [13, 8], [12, 8], [15, 0], [14, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0],
+            [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0],
+            [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0],
+            [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0],
+            [8, 0], [9, 0], [10, 8], [11, 8], [12, 0], [13, 0], [14, 8], [15, 8], [0, 8], [1, 8], [2, 0], [3, 0], [4, 8], [5, 8], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [10, 0], [11, 0], [12, 8], [13, 8], [14, 0], [15, 0], [8, 8], [9, 8], [6, 8], [7, 8], [0, 0], [1, 0], [2, 8], [3, 8], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+            [12, 0], [13, 0], [14, 8], [15, 8], [8, 0], [9, 0], [10, 8], [11, 8], [4, 8], [5, 8], [6, 0], [7, 0], [0, 8], [1, 8], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [8, 8], [9, 8], [10, 0], [11, 0], [12, 8], [13, 8], [2, 8], [3, 8], [4, 0], [5, 0], [6, 8], [7, 8], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2, 0, 2, 0, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 1, 3, 0, 2, 0, 2, 2, 2, 1, 3, 0, 2, 0, 2, 2, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 fc4d3621cd15ba5b7cdf03d51522439c8a15dd78dd7ceabf8f0cab44ed58a8ee
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 0], [4, 0], [7, 8], [6, 8], [9, 8], [8, 8], [11, 0], [10, 0], [13, 8], [12, 8], [15, 0], [14, 0],
+            [2, 0], [3, 0], [4, 8], [5, 8], [6, 0], [7, 0], [0, 8], [1, 8], [14, 8], [15, 8], [8, 0], [9, 0], [10, 8], [11, 8], [12, 0], [13, 0],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 0], [0, 0], [3, 8], [2, 8], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0],
+            [6, 0], [7, 0], [0, 8], [1, 8], [2, 0], [3, 0], [4, 8], [5, 8], [10, 8], [11, 8], [12, 0], [13, 0], [14, 8], [15, 8], [8, 0], [9, 0],
+            [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8], [1, 8], [0, 8], [3, 0], [2, 0], [5, 8], [4, 8], [7, 0], [6, 0],
+            [10, 0], [11, 0], [12, 8], [13, 8], [14, 0], [15, 0], [8, 8], [9, 8], [6, 8], [7, 8], [0, 0], [1, 0], [2, 8], [3, 8], [4, 0], [5, 0],
+            [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8], [5, 8], [4, 8], [7, 0], [6, 0], [1, 8], [0, 8], [3, 0], [2, 0],
+            [14, 0], [15, 0], [8, 8], [9, 8], [10, 0], [11, 0], [12, 8], [13, 8], [2, 8], [3, 8], [4, 0], [5, 0], [6, 8], [7, 8], [0, 0], [1, 0],
+            [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 0, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 1, 3, 0, 2, 0, 0, 0, 2, 1, 3, 0, 2, 0, 2, 1, 3, 0, 2, 2, 2, 0, 2, 1, 3, 0, 2, 2, 2],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 89fd3a4108b7e96416e8aca8dcfb8104efb591eca7467deddee7e64fb717d854
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 8], [4, 8], [7, 0], [6, 0], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [3, 0], [2, 0], [1, 8], [0, 8], [7, 8], [6, 8], [5, 0], [4, 0], [15, 0], [14, 0], [13, 8], [12, 8], [11, 0], [10, 0], [9, 8], [8, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 8], [0, 8], [3, 0], [2, 0], [11, 0], [10, 0], [9, 8], [8, 8], [15, 0], [14, 0], [13, 8], [12, 8],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [7, 0], [6, 0], [5, 8], [4, 8], [3, 8], [2, 8], [1, 0], [0, 0], [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 0], [15, 0], [12, 0], [13, 0], [0, 0], [1, 0], [2, 0], [3, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [9, 0], [8, 0], [11, 8], [10, 8], [15, 8], [14, 8], [13, 0], [12, 0], [1, 0], [0, 0], [3, 8], [2, 8], [7, 0], [6, 0], [5, 8], [4, 8],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 0], [13, 0], [14, 0], [15, 0], [4, 0], [5, 0], [6, 0], [7, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [11, 0], [10, 0], [9, 8], [8, 8], [13, 8], [12, 8], [15, 0], [14, 0], [5, 0], [4, 0], [7, 8], [6, 8], [3, 0], [2, 0], [1, 8], [0, 8],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 8], [14, 8], [11, 8], [10, 8], [9, 0], [8, 0], [7, 0], [6, 0], [5, 8], [4, 8], [1, 0], [0, 0], [3, 8], [2, 8],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 0], [9, 0], [10, 0], [11, 0], [2, 0], [3, 0], [0, 0], [1, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [15, 0], [14, 0], [13, 8], [12, 8], [9, 8], [8, 8], [11, 0], [10, 0], [3, 0], [2, 0], [1, 8], [0, 8], [5, 0], [4, 0], [7, 8], [6, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2, 0, 2, 2, 2, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 2, 2, 1, 3, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 9f6b5566ac3052690a7794450f267f9fc840dba4f7bf56061603849825be61af
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 8], [4, 8], [7, 0], [6, 0], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [3, 0], [2, 0], [1, 8], [0, 8], [7, 8], [6, 8], [5, 0], [4, 0], [15, 0], [14, 0], [13, 8], [12, 8], [11, 0], [10, 0], [9, 8], [8, 8],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 8], [0, 8], [3, 0], [2, 0], [11, 0], [10, 0], [9, 8], [8, 8], [15, 0], [14, 0], [13, 8], [12, 8],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [7, 0], [6, 0], [5, 8], [4, 8], [3, 8], [2, 8], [1, 0], [0, 0], [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8],
+            [8, 0], [9, 0], [10, 8], [11, 8], [14, 8], [15, 8], [12, 0], [13, 0], [0, 0], [1, 0], [2, 8], [3, 8], [6, 0], [7, 0], [4, 8], [5, 8],
+            [9, 0], [8, 0], [11, 0], [10, 0], [15, 0], [14, 0], [13, 0], [12, 0], [1, 0], [0, 0], [3, 0], [2, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [10, 0], [11, 0], [8, 8], [9, 8], [12, 8], [13, 8], [14, 0], [15, 0], [4, 0], [5, 0], [6, 8], [7, 8], [2, 0], [3, 0], [0, 8], [1, 8],
+            [11, 0], [10, 0], [9, 0], [8, 0], [13, 0], [12, 0], [15, 0], [14, 0], [5, 0], [4, 0], [7, 0], [6, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+            [12, 0], [13, 0], [14, 8], [15, 8], [10, 8], [11, 8], [8, 0], [9, 0], [6, 0], [7, 0], [4, 8], [5, 8], [0, 0], [1, 0], [2, 8], [3, 8],
+            [13, 0], [12, 0], [15, 0], [14, 0], [11, 0], [10, 0], [9, 0], [8, 0], [7, 0], [6, 0], [5, 0], [4, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [14, 0], [15, 0], [12, 8], [13, 8], [8, 8], [9, 8], [10, 0], [11, 0], [2, 0], [3, 0], [0, 8], [1, 8], [4, 0], [5, 0], [6, 8], [7, 8],
+            [15, 0], [14, 0], [13, 0], [12, 0], [9, 0], [8, 0], [11, 0], [10, 0], [3, 0], [2, 0], [1, 0], [0, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 2, 2, 1, 3, 0, 2, 0, 2, 2, 2, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 1c79954e4e286da686ca29e8e6a6283d90b62312fe6c8a3c9adb2dcee0d8ade7
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 8], [4, 8], [7, 0], [6, 0], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 8], [15, 8], [12, 8], [13, 8], [10, 8], [11, 8], [8, 8], [9, 8],
+            [3, 0], [2, 0], [1, 8], [0, 8], [7, 8], [6, 8], [5, 0], [4, 0], [15, 8], [14, 8], [13, 0], [12, 0], [11, 8], [10, 8], [9, 0], [8, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 8], [0, 8], [3, 0], [2, 0], [11, 0], [10, 0], [9, 8], [8, 8], [15, 0], [14, 0], [13, 8], [12, 8],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 8], [13, 8], [14, 8], [15, 8], [8, 8], [9, 8], [10, 8], [11, 8],
+            [7, 0], [6, 0], [5, 8], [4, 8], [3, 8], [2, 8], [1, 0], [0, 0], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 8], [15, 8], [12, 8], [13, 8], [0, 0], [1, 0], [2, 0], [3, 0], [6, 8], [7, 8], [4, 8], [5, 8],
+            [9, 0], [8, 0], [11, 8], [10, 8], [15, 0], [14, 0], [13, 8], [12, 8], [1, 0], [0, 0], [3, 8], [2, 8], [7, 8], [6, 8], [5, 0], [4, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 8], [13, 8], [14, 8], [15, 8], [4, 0], [5, 0], [6, 0], [7, 0], [2, 8], [3, 8], [0, 8], [1, 8],
+            [11, 0], [10, 0], [9, 8], [8, 8], [13, 0], [12, 0], [15, 8], [14, 8], [5, 0], [4, 0], [7, 8], [6, 8], [3, 8], [2, 8], [1, 0], [0, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 8], [11, 8], [8, 8], [9, 8], [6, 8], [7, 8], [4, 8], [5, 8], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 8], [14, 8], [11, 0], [10, 0], [9, 8], [8, 8], [7, 8], [6, 8], [5, 0], [4, 0], [1, 0], [0, 0], [3, 8], [2, 8],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 8], [9, 8], [10, 8], [11, 8], [2, 8], [3, 8], [0, 8], [1, 8], [4, 0], [5, 0], [6, 0], [7, 0],
+            [15, 0], [14, 0], [13, 8], [12, 8], [9, 0], [8, 0], [11, 8], [10, 8], [3, 8], [2, 8], [1, 0], [0, 0], [5, 0], [4, 0], [7, 8], [6, 8],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 2, 2, 1, 3, 0, 2, 0, 2, 2, 2, 1, 3, 0, 2],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 354ef72e78f5103eff6f1b2d33a59a08f3e2573f22bccc9b31b7288a92570f2b
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 8], [4, 8], [7, 0], [6, 0], [9, 0], [8, 0], [11, 8], [10, 8], [13, 0], [12, 0], [15, 8], [14, 8],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 8], [15, 8], [12, 8], [13, 8], [10, 8], [11, 8], [8, 8], [9, 8],
+            [3, 0], [2, 0], [1, 8], [0, 8], [7, 8], [6, 8], [5, 0], [4, 0], [15, 8], [14, 8], [13, 0], [12, 0], [11, 8], [10, 8], [9, 0], [8, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 8], [11, 8], [8, 8], [9, 8], [14, 8], [15, 8], [12, 8], [13, 8],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 8], [0, 8], [3, 0], [2, 0], [11, 8], [10, 8], [9, 0], [8, 0], [15, 8], [14, 8], [13, 0], [12, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [7, 0], [6, 0], [5, 8], [4, 8], [3, 8], [2, 8], [1, 0], [0, 0], [13, 0], [12, 0], [15, 8], [14, 8], [9, 0], [8, 0], [11, 8], [10, 8],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 0], [15, 0], [12, 0], [13, 0], [0, 0], [1, 0], [2, 0], [3, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [9, 0], [8, 0], [11, 8], [10, 8], [15, 8], [14, 8], [13, 0], [12, 0], [1, 0], [0, 0], [3, 8], [2, 8], [7, 0], [6, 0], [5, 8], [4, 8],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 0], [13, 0], [14, 0], [15, 0], [4, 8], [5, 8], [6, 8], [7, 8], [2, 8], [3, 8], [0, 8], [1, 8],
+            [11, 0], [10, 0], [9, 8], [8, 8], [13, 8], [12, 8], [15, 0], [14, 0], [5, 8], [4, 8], [7, 0], [6, 0], [3, 8], [2, 8], [1, 0], [0, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 8], [14, 8], [11, 8], [10, 8], [9, 0], [8, 0], [7, 0], [6, 0], [5, 8], [4, 8], [1, 0], [0, 0], [3, 8], [2, 8],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 0], [9, 0], [10, 0], [11, 0], [2, 8], [3, 8], [0, 8], [1, 8], [4, 8], [5, 8], [6, 8], [7, 8],
+            [15, 0], [14, 0], [13, 8], [12, 8], [9, 8], [8, 8], [11, 0], [10, 0], [3, 8], [2, 8], [1, 0], [0, 0], [5, 8], [4, 8], [7, 0], [6, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2, 0, 2, 0, 0, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 2, 2, 1, 3, 0, 2, 0, 2, 2, 2, 1, 3, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 2, 2, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3],
+            },
+        ],
+    },
+    // n=16; ordered key SHA-256 68ef1ee4f9c43a7e36452fc7cc7b1579747a5fea1111b95a276e6baa161db386
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [1, 0], [0, 0], [3, 8], [2, 8], [5, 8], [4, 8], [7, 0], [6, 0], [9, 8], [8, 8], [11, 0], [10, 0], [13, 8], [12, 8], [15, 0], [14, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [3, 0], [2, 0], [1, 8], [0, 8], [7, 8], [6, 8], [5, 0], [4, 0], [15, 8], [14, 8], [13, 0], [12, 0], [11, 8], [10, 8], [9, 0], [8, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0],
+            [5, 0], [4, 0], [7, 8], [6, 8], [1, 8], [0, 8], [3, 0], [2, 0], [11, 8], [10, 8], [9, 0], [8, 0], [15, 8], [14, 8], [13, 0], [12, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [7, 0], [6, 0], [5, 8], [4, 8], [3, 8], [2, 8], [1, 0], [0, 0], [13, 8], [12, 8], [15, 0], [14, 0], [9, 8], [8, 8], [11, 0], [10, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [14, 0], [15, 0], [12, 0], [13, 0], [0, 0], [1, 0], [2, 0], [3, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [9, 0], [8, 0], [11, 8], [10, 8], [15, 8], [14, 8], [13, 0], [12, 0], [1, 8], [0, 8], [3, 0], [2, 0], [7, 8], [6, 8], [5, 0], [4, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [12, 0], [13, 0], [14, 0], [15, 0], [4, 0], [5, 0], [6, 0], [7, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [11, 0], [10, 0], [9, 8], [8, 8], [13, 8], [12, 8], [15, 0], [14, 0], [5, 8], [4, 8], [7, 0], [6, 0], [3, 8], [2, 8], [1, 0], [0, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [10, 0], [11, 0], [8, 0], [9, 0], [6, 0], [7, 0], [4, 0], [5, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [13, 0], [12, 0], [15, 8], [14, 8], [11, 8], [10, 8], [9, 0], [8, 0], [7, 8], [6, 8], [5, 0], [4, 0], [1, 8], [0, 8], [3, 0], [2, 0],
+            [14, 0], [15, 0], [12, 0], [13, 0], [8, 0], [9, 0], [10, 0], [11, 0], [2, 0], [3, 0], [0, 0], [1, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [15, 0], [14, 0], [13, 8], [12, 8], [9, 8], [8, 8], [11, 0], [10, 0], [3, 8], [2, 8], [1, 0], [0, 0], [5, 8], [4, 8], [7, 0], [6, 0],
+        ],
+        root_modulus: 4,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 0, 0, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 0, 0, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 2, 2, 0, 2],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 1, 1, 0, 2, 1, 3, 1, 3, 3, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 2, 0, 2, 1, 3, 0, 2, 1, 3, 2, 2, 0, 2, 0, 2, 1, 3, 1, 3, 3, 3, 0, 2, 1, 3, 1, 3, 1, 1],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 8c39943b6887be3cc9bc1591ccccf50857ff9d8e90a2930abdaf09441c907913
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0], [15, 0], [14, 0], [13, 0], [12, 0], [11, 0], [10, 0], [9, 0], [8, 0], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0], [22, 0], [23, 0], [20, 0], [21, 0], [18, 0], [19, 0], [16, 0], [17, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [11, 0], [10, 0], [9, 0], [8, 0], [15, 0], [14, 0], [13, 0], [12, 0], [23, 0], [22, 0], [21, 0], [20, 0], [19, 0], [18, 0], [17, 0], [16, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [19, 0], [18, 0], [17, 0], [16, 0], [23, 0], [22, 0], [21, 0], [20, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0], [22, 0], [23, 0], [20, 0], [21, 0], [18, 0], [19, 0], [16, 0], [17, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [15, 0], [14, 0], [13, 0], [12, 0], [23, 0], [22, 0], [21, 0], [20, 0], [19, 0], [18, 0], [17, 0], [16, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0], [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [19, 0], [18, 0], [17, 0], [16, 0], [23, 0], [22, 0], [21, 0], [20, 0], [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0],
+            [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [15, 0], [14, 0], [13, 0], [12, 0], [11, 0], [10, 0], [9, 0], [8, 0], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0], [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [19, 0], [18, 0], [17, 0], [16, 0], [23, 0], [22, 0], [21, 0], [20, 0], [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0], [15, 0], [14, 0], [13, 0], [12, 0], [11, 0], [10, 0], [9, 0], [8, 0],
+            [22, 0], [23, 0], [20, 0], [21, 0], [18, 0], [19, 0], [16, 0], [17, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0],
+            [23, 0], [22, 0], [21, 0], [20, 0], [19, 0], [18, 0], [17, 0], [16, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [11, 0], [10, 0], [9, 0], [8, 0], [15, 0], [14, 0], [13, 0], [12, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 4, 4],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3, 2, 5, 2, 5, 2, 5, 2, 5, 4, 1, 4, 1, 4, 1, 4, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3, 4, 1, 4, 1, 4, 1, 4, 1, 2, 5, 2, 5, 2, 5, 2, 5],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 3, 3, 0, 3, 3, 0, 3, 3, 0, 3, 3, 0, 3, 3, 0, 3, 3, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 3, 3, 3, 0, 3, 3, 0, 0, 3, 0, 3, 3, 0, 0, 3, 0, 3, 3, 0, 0, 3, 0, 2, 4, 1, 3, 5, 0, 2, 4, 1, 3, 5, 0, 2, 4, 1, 3, 5, 0, 2, 4, 1, 3, 5, 0, 2, 4, 1, 3, 5, 0, 2, 4, 1, 3, 5, 0, 2, 4, 1, 3, 5, 0, 2, 4, 1, 3, 5],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 13c60ac40bf0d4fdb3589efaf4741a858009f4affffc0865ed3b00280da873c4
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 12], [15, 12], [12, 12], [13, 12], [10, 12], [11, 12], [8, 12], [9, 12], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0],
+            [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0], [15, 12], [14, 12], [13, 12], [12, 12], [11, 12], [10, 12], [9, 12], [8, 12], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0], [22, 12], [23, 12], [20, 12], [21, 12], [18, 12], [19, 12], [16, 12], [17, 12],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [11, 0], [10, 0], [9, 0], [8, 0], [15, 0], [14, 0], [13, 0], [12, 0], [23, 12], [22, 12], [21, 12], [20, 12], [19, 12], [18, 12], [17, 12], [16, 12],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 12], [13, 12], [14, 12], [15, 12], [8, 12], [9, 12], [10, 12], [11, 12], [18, 12], [19, 12], [16, 12], [17, 12], [22, 12], [23, 12], [20, 12], [21, 12],
+            [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0], [0, 0], [13, 12], [12, 12], [15, 12], [14, 12], [9, 12], [8, 12], [11, 12], [10, 12], [19, 12], [18, 12], [17, 12], [16, 12], [23, 12], [22, 12], [21, 12], [20, 12],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0], [22, 12], [23, 12], [20, 12], [21, 12], [18, 12], [19, 12], [16, 12], [17, 12], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [11, 0], [10, 0], [9, 0], [8, 0], [15, 0], [14, 0], [13, 0], [12, 0], [23, 12], [22, 12], [21, 12], [20, 12], [19, 12], [18, 12], [17, 12], [16, 12], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0], [6, 12], [7, 12], [4, 12], [5, 12], [2, 12], [3, 12], [0, 12], [1, 12],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [19, 0], [18, 0], [17, 0], [16, 0], [23, 0], [22, 0], [21, 0], [20, 0], [7, 12], [6, 12], [5, 12], [4, 12], [3, 12], [2, 12], [1, 12], [0, 12],
+            [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0], [20, 12], [21, 12], [22, 12], [23, 12], [16, 12], [17, 12], [18, 12], [19, 12], [2, 12], [3, 12], [0, 12], [1, 12], [6, 12], [7, 12], [4, 12], [5, 12],
+            [15, 0], [14, 0], [13, 0], [12, 0], [11, 0], [10, 0], [9, 0], [8, 0], [21, 12], [20, 12], [23, 12], [22, 12], [17, 12], [16, 12], [19, 12], [18, 12], [3, 12], [2, 12], [1, 12], [0, 12], [7, 12], [6, 12], [5, 12], [4, 12],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0], [6, 12], [7, 12], [4, 12], [5, 12], [2, 12], [3, 12], [0, 12], [1, 12], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [19, 0], [18, 0], [17, 0], [16, 0], [23, 0], [22, 0], [21, 0], [20, 0], [7, 12], [6, 12], [5, 12], [4, 12], [3, 12], [2, 12], [1, 12], [0, 12], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 12], [15, 12], [12, 12], [13, 12], [10, 12], [11, 12], [8, 12], [9, 12],
+            [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [3, 0], [2, 0], [1, 0], [0, 0], [7, 0], [6, 0], [5, 0], [4, 0], [15, 12], [14, 12], [13, 12], [12, 12], [11, 12], [10, 12], [9, 12], [8, 12],
+            [22, 0], [23, 0], [20, 0], [21, 0], [18, 0], [19, 0], [16, 0], [17, 0], [4, 12], [5, 12], [6, 12], [7, 12], [0, 12], [1, 12], [2, 12], [3, 12], [10, 12], [11, 12], [8, 12], [9, 12], [14, 12], [15, 12], [12, 12], [13, 12],
+            [23, 0], [22, 0], [21, 0], [20, 0], [19, 0], [18, 0], [17, 0], [16, 0], [5, 12], [4, 12], [7, 12], [6, 12], [1, 12], [0, 12], [3, 12], [2, 12], [11, 12], [10, 12], [9, 12], [8, 12], [15, 12], [14, 12], [13, 12], [12, 12],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 3, 3, 0, 0, 0, 0, 3, 3, 3, 3, 0, 0, 0, 0, 3, 3, 3, 3, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 3, 3, 0, 0, 2, 2, 5, 5, 5, 5, 2, 2, 4, 4, 1, 1, 1, 1, 4, 4],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 3, 3, 0, 0, 4, 4, 1, 1, 1, 1, 4, 4, 2, 2, 5, 5, 5, 5, 2, 2],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 3, 0, 0, 3, 0, 3, 3, 0, 3, 0, 0, 3, 0, 3, 3, 0, 3, 0, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 3, 0, 0, 3, 2, 5, 5, 2, 5, 2, 2, 5, 4, 1, 1, 4, 1, 4, 4, 1],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 3, 0, 0, 3, 4, 1, 1, 4, 1, 4, 4, 1, 2, 5, 5, 2, 5, 2, 2, 5],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 3, 0, 0, 3, 0, 0, 3, 0, 3, 3, 0, 3, 3, 0, 2, 4, 0, 2, 4, 1, 3, 5, 1, 3, 5, 1, 3, 5, 1, 3, 5, 0, 2, 4, 0, 2, 4, 0, 2, 4, 0, 2, 4, 1, 3, 5, 1, 3, 5, 1, 3, 5, 1, 3, 5, 0, 2, 4, 0, 2, 4],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 3, 3, 3, 0, 0, 3, 0, 3, 3, 0, 0, 3, 0, 3, 3, 0, 3, 3, 0, 0, 3, 0, 2, 4, 1, 3, 5, 1, 3, 5, 0, 2, 4, 1, 3, 5, 0, 2, 4, 0, 2, 4, 1, 3, 5, 0, 2, 4, 1, 3, 5, 1, 3, 5, 0, 2, 4, 1, 3, 5, 0, 2, 4, 0, 2, 4, 1, 3, 5],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 b25aa9ac31677837f404b6e7e15c3d4bd6bf47b69ddd66042cc42a44957ede37
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0],
+            [2, 0], [3, 0], [0, 12], [1, 12], [6, 12], [7, 12], [4, 0], [5, 0], [14, 0], [15, 0], [12, 12], [13, 12], [10, 0], [11, 0], [8, 12], [9, 12], [20, 0], [21, 0], [22, 0], [23, 0], [16, 12], [17, 12], [18, 12], [19, 12],
+            [3, 0], [2, 0], [1, 12], [0, 12], [7, 12], [6, 12], [5, 0], [4, 0], [15, 0], [14, 0], [13, 12], [12, 12], [11, 0], [10, 0], [9, 12], [8, 12], [21, 0], [20, 0], [23, 0], [22, 0], [17, 12], [16, 12], [19, 12], [18, 12],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 12], [1, 12], [2, 12], [3, 12], [10, 0], [11, 0], [8, 12], [9, 12], [14, 12], [15, 12], [12, 0], [13, 0], [22, 0], [23, 0], [20, 12], [21, 12], [18, 0], [19, 0], [16, 12], [17, 12],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 12], [0, 12], [3, 12], [2, 12], [11, 0], [10, 0], [9, 12], [8, 12], [15, 12], [14, 12], [13, 0], [12, 0], [23, 0], [22, 0], [21, 12], [20, 12], [19, 0], [18, 0], [17, 12], [16, 12],
+            [6, 0], [7, 0], [4, 12], [5, 12], [2, 0], [3, 0], [0, 12], [1, 12], [12, 0], [13, 0], [14, 0], [15, 0], [8, 12], [9, 12], [10, 12], [11, 12], [18, 0], [19, 0], [16, 12], [17, 12], [22, 12], [23, 12], [20, 0], [21, 0],
+            [7, 0], [6, 0], [5, 12], [4, 12], [3, 0], [2, 0], [1, 12], [0, 12], [13, 0], [12, 0], [15, 0], [14, 0], [9, 12], [8, 12], [11, 12], [10, 12], [19, 0], [18, 0], [17, 12], [16, 12], [23, 12], [22, 12], [21, 0], [20, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [10, 0], [11, 0], [8, 12], [9, 12], [14, 12], [15, 12], [12, 0], [13, 0], [22, 0], [23, 0], [20, 12], [21, 12], [18, 0], [19, 0], [16, 12], [17, 12], [4, 0], [5, 0], [6, 0], [7, 0], [0, 12], [1, 12], [2, 12], [3, 12],
+            [11, 0], [10, 0], [9, 12], [8, 12], [15, 12], [14, 12], [13, 0], [12, 0], [23, 0], [22, 0], [21, 12], [20, 12], [19, 0], [18, 0], [17, 12], [16, 12], [5, 0], [4, 0], [7, 0], [6, 0], [1, 12], [0, 12], [3, 12], [2, 12],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 12], [9, 12], [10, 12], [11, 12], [18, 0], [19, 0], [16, 12], [17, 12], [22, 12], [23, 12], [20, 0], [21, 0], [6, 0], [7, 0], [4, 12], [5, 12], [2, 0], [3, 0], [0, 12], [1, 12],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 12], [8, 12], [11, 12], [10, 12], [19, 0], [18, 0], [17, 12], [16, 12], [23, 12], [22, 12], [21, 0], [20, 0], [7, 0], [6, 0], [5, 12], [4, 12], [3, 0], [2, 0], [1, 12], [0, 12],
+            [14, 0], [15, 0], [12, 12], [13, 12], [10, 0], [11, 0], [8, 12], [9, 12], [20, 0], [21, 0], [22, 0], [23, 0], [16, 12], [17, 12], [18, 12], [19, 12], [2, 0], [3, 0], [0, 12], [1, 12], [6, 12], [7, 12], [4, 0], [5, 0],
+            [15, 0], [14, 0], [13, 12], [12, 12], [11, 0], [10, 0], [9, 12], [8, 12], [21, 0], [20, 0], [23, 0], [22, 0], [17, 12], [16, 12], [19, 12], [18, 12], [3, 0], [2, 0], [1, 12], [0, 12], [7, 12], [6, 12], [5, 0], [4, 0],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [18, 0], [19, 0], [16, 12], [17, 12], [22, 12], [23, 12], [20, 0], [21, 0], [6, 0], [7, 0], [4, 12], [5, 12], [2, 0], [3, 0], [0, 12], [1, 12], [12, 0], [13, 0], [14, 0], [15, 0], [8, 12], [9, 12], [10, 12], [11, 12],
+            [19, 0], [18, 0], [17, 12], [16, 12], [23, 12], [22, 12], [21, 0], [20, 0], [7, 0], [6, 0], [5, 12], [4, 12], [3, 0], [2, 0], [1, 12], [0, 12], [13, 0], [12, 0], [15, 0], [14, 0], [9, 12], [8, 12], [11, 12], [10, 12],
+            [20, 0], [21, 0], [22, 0], [23, 0], [16, 12], [17, 12], [18, 12], [19, 12], [2, 0], [3, 0], [0, 12], [1, 12], [6, 12], [7, 12], [4, 0], [5, 0], [14, 0], [15, 0], [12, 12], [13, 12], [10, 0], [11, 0], [8, 12], [9, 12],
+            [21, 0], [20, 0], [23, 0], [22, 0], [17, 12], [16, 12], [19, 12], [18, 12], [3, 0], [2, 0], [1, 12], [0, 12], [7, 12], [6, 12], [5, 0], [4, 0], [15, 0], [14, 0], [13, 12], [12, 12], [11, 0], [10, 0], [9, 12], [8, 12],
+            [22, 0], [23, 0], [20, 12], [21, 12], [18, 0], [19, 0], [16, 12], [17, 12], [4, 0], [5, 0], [6, 0], [7, 0], [0, 12], [1, 12], [2, 12], [3, 12], [10, 0], [11, 0], [8, 12], [9, 12], [14, 12], [15, 12], [12, 0], [13, 0],
+            [23, 0], [22, 0], [21, 12], [20, 12], [19, 0], [18, 0], [17, 12], [16, 12], [5, 0], [4, 0], [7, 0], [6, 0], [1, 12], [0, 12], [3, 12], [2, 12], [11, 0], [10, 0], [9, 12], [8, 12], [15, 12], [14, 12], [13, 0], [12, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 4, 0, 8, 0, 8, 2, 6, 2, 6, 2, 6, 2, 6, 2, 6, 2, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 0, 8, 0, 8, 0, 8, 0, 8, 0, 8, 0, 8, 0, 8, 0, 8, 0, 4, 0, 4, 6, 10, 6, 10, 6, 10, 6, 10, 6, 10, 6, 10],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 4, 8, 2, 10, 2, 10, 2, 10, 2, 10, 2, 10, 2, 10],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 6, 6, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 0, 4, 6, 10, 0, 4, 6, 10, 0, 4, 6, 10, 0, 4, 6, 10, 0, 8, 2, 6, 2, 6, 0, 8, 2, 6, 0, 8, 2, 6, 0, 8],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 6, 6, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 0, 8, 2, 6, 0, 8, 2, 6, 0, 8, 2, 6, 0, 8, 2, 6, 0, 4, 6, 10, 6, 10, 0, 4, 6, 10, 0, 4, 6, 10, 0, 4],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 6, 6, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 3, 9, 4, 8, 2, 10, 4, 8, 2, 10, 4, 8, 2, 10, 4, 8, 2, 10, 4, 8, 2, 10, 2, 10, 4, 8, 2, 10, 4, 8, 2, 10, 4, 8],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 fcc479419f75fb4a80b4cbf08c169257c7be955719acc0bb377e0211ae1cd5a4
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0],
+            [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0],
+            [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0],
+            [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0],
+            [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+            [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0],
+            [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0],
+        ],
+        root_modulus: 6,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 3, 0, 0, 3, 3, 0, 0, 3, 3, 0, 3, 0, 0, 3, 3, 0, 0, 3, 3, 0, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 1, 5, 1, 5, 2, 4, 2, 4, 3, 3, 3, 3, 2, 4, 2, 4, 1, 5, 1, 5, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 2, 4, 2, 4, 2, 4, 2, 4, 0, 0, 0, 0, 2, 4, 2, 4, 2, 4, 2, 4, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 3, 1, 5, 2, 4, 2, 4, 1, 5, 3, 3, 0, 0, 2, 4, 1, 5, 1, 5, 2, 4, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 3, 2, 4, 1, 5, 2, 4, 1, 5, 0, 0, 3, 3, 2, 4, 1, 5, 2, 4, 1, 5, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 11496f1d7153d3211b0e3b620c1bfd597ba74ebd4e6cdefa834cafcb0895979a
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 12], [12, 12], [15, 12], [14, 12], [17, 12], [16, 12], [19, 12], [18, 12], [21, 12], [20, 12], [23, 12], [22, 12],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [23, 12], [22, 12], [13, 12], [12, 12], [15, 12], [14, 12], [17, 12], [16, 12], [19, 12], [18, 12], [21, 12], [20, 12],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [21, 12], [20, 12], [23, 12], [22, 12], [13, 12], [12, 12], [15, 12], [14, 12], [17, 12], [16, 12], [19, 12], [18, 12],
+            [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0],
+            [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [19, 12], [18, 12], [21, 12], [20, 12], [23, 12], [22, 12], [13, 12], [12, 12], [15, 12], [14, 12], [17, 12], [16, 12],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [17, 12], [16, 12], [19, 12], [18, 12], [21, 12], [20, 12], [23, 12], [22, 12], [13, 12], [12, 12], [15, 12], [14, 12],
+            [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0],
+            [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [15, 12], [14, 12], [17, 12], [16, 12], [19, 12], [18, 12], [21, 12], [20, 12], [23, 12], [22, 12], [13, 12], [12, 12],
+            [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [1, 12], [0, 12], [3, 12], [2, 12], [5, 12], [4, 12], [7, 12], [6, 12], [9, 12], [8, 12], [11, 12], [10, 12],
+            [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0],
+            [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [11, 12], [10, 12], [1, 12], [0, 12], [3, 12], [2, 12], [5, 12], [4, 12], [7, 12], [6, 12], [9, 12], [8, 12],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 12], [8, 12], [11, 12], [10, 12], [1, 12], [0, 12], [3, 12], [2, 12], [5, 12], [4, 12], [7, 12], [6, 12],
+            [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [7, 12], [6, 12], [9, 12], [8, 12], [11, 12], [10, 12], [1, 12], [0, 12], [3, 12], [2, 12], [5, 12], [4, 12],
+            [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [5, 12], [4, 12], [7, 12], [6, 12], [9, 12], [8, 12], [11, 12], [10, 12], [1, 12], [0, 12], [3, 12], [2, 12],
+            [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0],
+            [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [3, 12], [2, 12], [5, 12], [4, 12], [7, 12], [6, 12], [9, 12], [8, 12], [11, 12], [10, 12], [1, 12], [0, 12],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 2, 10, 2, 4, 4, 8, 2, 4, 6, 6, 0, 6, 4, 8, 8, 10, 2, 10, 8, 10, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 2, 10, 8, 10, 4, 8, 8, 10, 6, 6, 0, 6, 4, 8, 2, 4, 2, 10, 2, 4, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 4, 8, 2, 4, 4, 8, 8, 10, 0, 0, 0, 6, 4, 8, 2, 4, 4, 8, 8, 10, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 4, 8, 8, 10, 4, 8, 2, 4, 0, 0, 0, 6, 4, 8, 8, 10, 4, 8, 2, 4, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 6, 6, 0, 6, 0, 0, 0, 6, 6, 6, 0, 6, 0, 0, 0, 6, 6, 6, 0, 6, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9, 0, 6, 3, 9],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 f45eaa4a180d3fdbf1e35cbf4810f1f5577d37f96dbaceef025e6c2879e6c878
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [0, 0], [3, 12], [2, 12], [5, 0], [4, 0], [7, 12], [6, 12], [9, 0], [8, 0], [11, 12], [10, 12], [13, 0], [12, 0], [15, 12], [14, 12], [17, 0], [16, 0], [19, 12], [18, 12], [21, 0], [20, 0], [23, 12], [22, 12],
+            [2, 0], [3, 0], [4, 12], [5, 12], [6, 0], [7, 0], [8, 12], [9, 12], [10, 0], [11, 0], [0, 12], [1, 12], [22, 0], [23, 0], [12, 12], [13, 12], [14, 0], [15, 0], [16, 12], [17, 12], [18, 0], [19, 0], [20, 12], [21, 12],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0],
+            [5, 0], [4, 0], [7, 12], [6, 12], [9, 0], [8, 0], [11, 12], [10, 12], [1, 0], [0, 0], [3, 12], [2, 12], [21, 0], [20, 0], [23, 12], [22, 12], [13, 0], [12, 0], [15, 12], [14, 12], [17, 0], [16, 0], [19, 12], [18, 12],
+            [6, 0], [7, 0], [8, 12], [9, 12], [10, 0], [11, 0], [0, 12], [1, 12], [2, 0], [3, 0], [4, 12], [5, 12], [18, 0], [19, 0], [20, 12], [21, 12], [22, 0], [23, 0], [12, 12], [13, 12], [14, 0], [15, 0], [16, 12], [17, 12],
+            [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [9, 0], [8, 0], [11, 12], [10, 12], [1, 0], [0, 0], [3, 12], [2, 12], [5, 0], [4, 0], [7, 12], [6, 12], [17, 0], [16, 0], [19, 12], [18, 12], [21, 0], [20, 0], [23, 12], [22, 12], [13, 0], [12, 0], [15, 12], [14, 12],
+            [10, 0], [11, 0], [0, 12], [1, 12], [2, 0], [3, 0], [4, 12], [5, 12], [6, 0], [7, 0], [8, 12], [9, 12], [14, 0], [15, 0], [16, 12], [17, 12], [18, 0], [19, 0], [20, 12], [21, 12], [22, 0], [23, 0], [12, 12], [13, 12],
+            [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0],
+            [12, 0], [13, 0], [14, 12], [15, 12], [16, 0], [17, 0], [18, 12], [19, 12], [20, 0], [21, 0], [22, 12], [23, 12], [0, 0], [1, 0], [2, 12], [3, 12], [4, 0], [5, 0], [6, 12], [7, 12], [8, 0], [9, 0], [10, 12], [11, 12],
+            [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0],
+            [15, 0], [14, 0], [17, 12], [16, 12], [19, 0], [18, 0], [21, 12], [20, 12], [23, 0], [22, 0], [13, 12], [12, 12], [11, 0], [10, 0], [1, 12], [0, 12], [3, 0], [2, 0], [5, 12], [4, 12], [7, 0], [6, 0], [9, 12], [8, 12],
+            [16, 0], [17, 0], [18, 12], [19, 12], [20, 0], [21, 0], [22, 12], [23, 12], [12, 0], [13, 0], [14, 12], [15, 12], [8, 0], [9, 0], [10, 12], [11, 12], [0, 0], [1, 0], [2, 12], [3, 12], [4, 0], [5, 0], [6, 12], [7, 12],
+            [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [19, 0], [18, 0], [21, 12], [20, 12], [23, 0], [22, 0], [13, 12], [12, 12], [15, 0], [14, 0], [17, 12], [16, 12], [7, 0], [6, 0], [9, 12], [8, 12], [11, 0], [10, 0], [1, 12], [0, 12], [3, 0], [2, 0], [5, 12], [4, 12],
+            [20, 0], [21, 0], [22, 12], [23, 12], [12, 0], [13, 0], [14, 12], [15, 12], [16, 0], [17, 0], [18, 12], [19, 12], [4, 0], [5, 0], [6, 12], [7, 12], [8, 0], [9, 0], [10, 12], [11, 12], [0, 0], [1, 0], [2, 12], [3, 12],
+            [21, 0], [20, 0], [23, 0], [22, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [22, 0], [23, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [0, 0], [1, 0],
+            [23, 0], [22, 0], [13, 12], [12, 12], [15, 0], [14, 0], [17, 12], [16, 12], [19, 0], [18, 0], [21, 12], [20, 12], [3, 0], [2, 0], [5, 12], [4, 12], [7, 0], [6, 0], [9, 12], [8, 12], [11, 0], [10, 0], [1, 12], [0, 12],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 3, 9, 0, 6, 0, 0, 0, 6, 3, 9, 0, 6, 0, 0, 0, 6, 3, 9, 0, 6, 0, 6, 0, 0, 0, 6, 3, 9, 0, 6, 0, 0, 0, 6, 3, 9, 0, 6, 0, 0, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 3, 9, 0, 6, 0, 0, 0, 6, 3, 9, 0, 6, 0, 0, 0, 6, 3, 9, 0, 6, 0, 6, 6, 6, 0, 6, 3, 9, 0, 6, 6, 6, 0, 6, 3, 9, 0, 6, 6, 6, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 4,
+                exponents: &[0, 0, 0, 0, 0, 0, 6, 6, 1, 5, 7, 11, 2, 4, 8, 10, 4, 4, 8, 8, 2, 4, 8, 10, 3, 3, 9, 9, 0, 0, 6, 6, 4, 4, 8, 8, 2, 4, 8, 10, 1, 5, 7, 11, 2, 4, 8, 10, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 3, 3, 9, 9, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 3, 3, 9, 9, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 3, 3, 9, 9],
+            },
+        ],
+    },
     // n=24; ordered key SHA-256 268a479d62403cd43e9b3cf04d02029ae05779e8111018416d5cf9c7c73ab4ca
     Table {
         key: &[
@@ -88,6 +7660,674 @@ pub(super) static TABLES: &[Table] = &[
             Character {
                 dimension: 4,
                 exponents: &[0, 0, 0, 0, 0, 0, 6, 6, 1, 5, 7, 11, 2, 4, 8, 10, 4, 4, 8, 8, 2, 4, 8, 10, 3, 3, 9, 9, 0, 0, 6, 6, 4, 4, 8, 8, 2, 4, 8, 10, 1, 5, 7, 11, 2, 4, 8, 10, 0, 0, 6, 6, 3, 3, 9, 9, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 3, 3, 9, 9, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 3, 3, 9, 9, 0, 0, 6, 6, 0, 0, 6, 6],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 851e1f4ff16047f831e3c49f99115ffa638507ad7ddbf02737b839ace2d5ecf2
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [2, 0], [3, 0], [0, 0], [7, 0], [4, 0], [5, 0], [6, 0], [19, 0], [16, 0], [17, 0], [18, 0], [21, 0], [22, 0], [23, 0], [20, 0], [15, 0], [12, 0], [13, 0], [14, 0], [9, 0], [10, 0], [11, 0], [8, 0],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0],
+            [3, 0], [0, 0], [1, 0], [2, 0], [5, 0], [6, 0], [7, 0], [4, 0], [23, 0], [20, 0], [21, 0], [22, 0], [17, 0], [18, 0], [19, 0], [16, 0], [9, 0], [10, 0], [11, 0], [8, 0], [15, 0], [12, 0], [13, 0], [14, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0], [22, 0], [23, 0], [20, 0], [21, 0], [18, 0], [19, 0], [16, 0], [17, 0],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0], [21, 0], [22, 0], [23, 0], [20, 0], [19, 0], [16, 0], [17, 0], [18, 0], [13, 0], [14, 0], [15, 0], [12, 0], [11, 0], [8, 0], [9, 0], [10, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0],
+            [7, 0], [4, 0], [5, 0], [6, 0], [1, 0], [2, 0], [3, 0], [0, 0], [17, 0], [18, 0], [19, 0], [16, 0], [23, 0], [20, 0], [21, 0], [22, 0], [11, 0], [8, 0], [9, 0], [10, 0], [13, 0], [14, 0], [15, 0], [12, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [10, 0], [11, 0], [8, 0], [15, 0], [12, 0], [13, 0], [14, 0], [3, 0], [0, 0], [1, 0], [2, 0], [5, 0], [6, 0], [7, 0], [4, 0], [23, 0], [20, 0], [21, 0], [22, 0], [17, 0], [18, 0], [19, 0], [16, 0],
+            [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0], [22, 0], [23, 0], [20, 0], [21, 0], [18, 0], [19, 0], [16, 0], [17, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [11, 0], [8, 0], [9, 0], [10, 0], [13, 0], [14, 0], [15, 0], [12, 0], [7, 0], [4, 0], [5, 0], [6, 0], [1, 0], [2, 0], [3, 0], [0, 0], [17, 0], [18, 0], [19, 0], [16, 0], [23, 0], [20, 0], [21, 0], [22, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0], [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [13, 0], [14, 0], [15, 0], [12, 0], [11, 0], [8, 0], [9, 0], [10, 0], [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0], [21, 0], [22, 0], [23, 0], [20, 0], [19, 0], [16, 0], [17, 0], [18, 0],
+            [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [15, 0], [12, 0], [13, 0], [14, 0], [9, 0], [10, 0], [11, 0], [8, 0], [1, 0], [2, 0], [3, 0], [0, 0], [7, 0], [4, 0], [5, 0], [6, 0], [19, 0], [16, 0], [17, 0], [18, 0], [21, 0], [22, 0], [23, 0], [20, 0],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [18, 0], [19, 0], [16, 0], [23, 0], [20, 0], [21, 0], [22, 0], [11, 0], [8, 0], [9, 0], [10, 0], [13, 0], [14, 0], [15, 0], [12, 0], [7, 0], [4, 0], [5, 0], [6, 0], [1, 0], [2, 0], [3, 0], [0, 0],
+            [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0], [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [19, 0], [16, 0], [17, 0], [18, 0], [21, 0], [22, 0], [23, 0], [20, 0], [15, 0], [12, 0], [13, 0], [14, 0], [9, 0], [10, 0], [11, 0], [8, 0], [1, 0], [2, 0], [3, 0], [0, 0], [7, 0], [4, 0], [5, 0], [6, 0],
+            [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [21, 0], [22, 0], [23, 0], [20, 0], [19, 0], [16, 0], [17, 0], [18, 0], [13, 0], [14, 0], [15, 0], [12, 0], [11, 0], [8, 0], [9, 0], [10, 0], [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0],
+            [22, 0], [23, 0], [20, 0], [21, 0], [18, 0], [19, 0], [16, 0], [17, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0],
+            [23, 0], [20, 0], [21, 0], [22, 0], [17, 0], [18, 0], [19, 0], [16, 0], [9, 0], [10, 0], [11, 0], [8, 0], [15, 0], [12, 0], [13, 0], [14, 0], [3, 0], [0, 0], [1, 0], [2, 0], [5, 0], [6, 0], [7, 0], [4, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0, 6, 4, 8, 0, 6, 4, 8, 0, 6, 4, 8, 0, 6, 4, 8, 0, 6, 4, 8, 0, 6, 4, 8, 0, 6, 4, 8, 0, 6, 4, 8, 0, 6],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 0, 3, 9, 0, 6, 6, 0, 3, 9, 0, 6, 6, 0, 6, 6, 0, 6, 6, 0, 6, 6, 0, 4, 8, 0, 6, 6, 0, 4, 8, 0, 3, 9, 0, 4, 8, 0, 6, 6, 0, 4, 8, 0, 3, 9, 0, 4, 8, 0, 3, 9, 0, 4, 8, 0, 6, 6, 0, 4, 8, 0, 6, 6, 0, 4, 8, 0, 3, 9],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 3, 6, 9, 0, 6, 6, 3, 6, 9, 0, 6, 6, 0, 0, 6, 0, 6, 6, 0, 0, 6, 0, 4, 8, 0, 0, 6, 0, 4, 8, 3, 6, 9, 0, 4, 8, 0, 0, 6, 0, 4, 8, 3, 6, 9, 0, 4, 8, 3, 6, 9, 0, 4, 8, 0, 0, 6, 0, 4, 8, 0, 0, 6, 0, 4, 8, 3, 6, 9],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 0e3bc6f9ef2770fd72207b97900c298d1b544488bddda1d93b60f1b05fac55c0
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [2, 0], [3, 0], [0, 0], [7, 0], [4, 0], [5, 0], [6, 0], [19, 0], [16, 0], [17, 0], [18, 0], [21, 0], [22, 0], [23, 0], [20, 0], [15, 12], [12, 12], [13, 12], [14, 12], [9, 12], [10, 12], [11, 12], [8, 12],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 12], [15, 12], [12, 12], [13, 12], [10, 12], [11, 12], [8, 12], [9, 12], [20, 12], [21, 12], [22, 12], [23, 12], [16, 12], [17, 12], [18, 12], [19, 12],
+            [3, 0], [0, 0], [1, 0], [2, 0], [5, 0], [6, 0], [7, 0], [4, 0], [23, 12], [20, 12], [21, 12], [22, 12], [17, 12], [18, 12], [19, 12], [16, 12], [9, 0], [10, 0], [11, 0], [8, 0], [15, 0], [12, 0], [13, 0], [14, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 12], [11, 12], [8, 12], [9, 12], [14, 12], [15, 12], [12, 12], [13, 12], [22, 0], [23, 0], [20, 0], [21, 0], [18, 0], [19, 0], [16, 0], [17, 0],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0], [21, 0], [22, 0], [23, 0], [20, 0], [19, 0], [16, 0], [17, 0], [18, 0], [13, 0], [14, 0], [15, 0], [12, 0], [11, 0], [8, 0], [9, 0], [10, 0],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [18, 12], [19, 12], [16, 12], [17, 12], [22, 12], [23, 12], [20, 12], [21, 12],
+            [7, 0], [4, 0], [5, 0], [6, 0], [1, 0], [2, 0], [3, 0], [0, 0], [17, 12], [18, 12], [19, 12], [16, 12], [23, 12], [20, 12], [21, 12], [22, 12], [11, 12], [8, 12], [9, 12], [10, 12], [13, 12], [14, 12], [15, 12], [12, 12],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [10, 0], [11, 0], [8, 0], [15, 0], [12, 0], [13, 0], [14, 0], [3, 0], [0, 0], [1, 0], [2, 0], [5, 0], [6, 0], [7, 0], [4, 0], [23, 12], [20, 12], [21, 12], [22, 12], [17, 12], [18, 12], [19, 12], [16, 12],
+            [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0], [22, 12], [23, 12], [20, 12], [21, 12], [18, 12], [19, 12], [16, 12], [17, 12], [4, 12], [5, 12], [6, 12], [7, 12], [0, 12], [1, 12], [2, 12], [3, 12],
+            [11, 0], [8, 0], [9, 0], [10, 0], [13, 0], [14, 0], [15, 0], [12, 0], [7, 12], [4, 12], [5, 12], [6, 12], [1, 12], [2, 12], [3, 12], [0, 12], [17, 0], [18, 0], [19, 0], [16, 0], [23, 0], [20, 0], [21, 0], [22, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [18, 12], [19, 12], [16, 12], [17, 12], [22, 12], [23, 12], [20, 12], [21, 12], [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [13, 0], [14, 0], [15, 0], [12, 0], [11, 0], [8, 0], [9, 0], [10, 0], [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0], [21, 0], [22, 0], [23, 0], [20, 0], [19, 0], [16, 0], [17, 0], [18, 0],
+            [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [2, 12], [3, 12], [0, 12], [1, 12], [6, 12], [7, 12], [4, 12], [5, 12],
+            [15, 0], [12, 0], [13, 0], [14, 0], [9, 0], [10, 0], [11, 0], [8, 0], [1, 12], [2, 12], [3, 12], [0, 12], [7, 12], [4, 12], [5, 12], [6, 12], [19, 12], [16, 12], [17, 12], [18, 12], [21, 12], [22, 12], [23, 12], [20, 12],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [18, 0], [19, 0], [16, 0], [23, 0], [20, 0], [21, 0], [22, 0], [11, 0], [8, 0], [9, 0], [10, 0], [13, 0], [14, 0], [15, 0], [12, 0], [7, 12], [4, 12], [5, 12], [6, 12], [1, 12], [2, 12], [3, 12], [0, 12],
+            [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0], [6, 12], [7, 12], [4, 12], [5, 12], [2, 12], [3, 12], [0, 12], [1, 12], [12, 12], [13, 12], [14, 12], [15, 12], [8, 12], [9, 12], [10, 12], [11, 12],
+            [19, 0], [16, 0], [17, 0], [18, 0], [21, 0], [22, 0], [23, 0], [20, 0], [15, 12], [12, 12], [13, 12], [14, 12], [9, 12], [10, 12], [11, 12], [8, 12], [1, 0], [2, 0], [3, 0], [0, 0], [7, 0], [4, 0], [5, 0], [6, 0],
+            [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [2, 12], [3, 12], [0, 12], [1, 12], [6, 12], [7, 12], [4, 12], [5, 12], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [21, 0], [22, 0], [23, 0], [20, 0], [19, 0], [16, 0], [17, 0], [18, 0], [13, 0], [14, 0], [15, 0], [12, 0], [11, 0], [8, 0], [9, 0], [10, 0], [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0],
+            [22, 0], [23, 0], [20, 0], [21, 0], [18, 0], [19, 0], [16, 0], [17, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 12], [11, 12], [8, 12], [9, 12], [14, 12], [15, 12], [12, 12], [13, 12],
+            [23, 0], [20, 0], [21, 0], [22, 0], [17, 0], [18, 0], [19, 0], [16, 0], [9, 12], [10, 12], [11, 12], [8, 12], [15, 12], [12, 12], [13, 12], [14, 12], [3, 12], [0, 12], [1, 12], [2, 12], [5, 12], [6, 12], [7, 12], [4, 12],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 6, 6, 6, 6, 0, 0, 0, 0, 6, 6, 6, 6, 0, 0, 0, 0, 6, 6, 6, 6],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 6, 0, 6, 6, 0, 6, 0, 0, 6, 0, 6, 6, 0, 6, 0, 0, 6, 0, 6, 6, 0, 6, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 0, 0, 6, 6, 6, 0, 6, 6, 6, 0, 6, 4, 8, 0, 6, 4, 8, 0, 6, 2, 10, 0, 6, 2, 10, 0, 6, 4, 8, 0, 6, 4, 8, 0, 6, 2, 10, 0, 6, 2, 10, 0, 6],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 0, 3, 9, 0, 6, 6, 0, 3, 9, 0, 0, 6, 0, 0, 6, 0, 0, 6, 0, 0, 6, 0, 4, 8, 0, 6, 6, 0, 4, 8, 0, 3, 9, 2, 6, 10, 0, 0, 6, 2, 6, 10, 3, 6, 9, 0, 4, 8, 0, 3, 9, 0, 4, 8, 0, 6, 6, 2, 6, 10, 0, 0, 6, 2, 6, 10, 3, 6, 9],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 3, 6, 9, 0, 6, 6, 3, 6, 9, 0, 0, 6, 0, 6, 6, 0, 0, 6, 0, 6, 6, 0, 4, 8, 0, 0, 6, 0, 4, 8, 3, 6, 9, 2, 6, 10, 0, 6, 6, 2, 6, 10, 0, 3, 9, 0, 4, 8, 3, 6, 9, 0, 4, 8, 0, 0, 6, 2, 6, 10, 0, 6, 6, 2, 6, 10, 0, 3, 9],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 f21f3c941d5f74df92826963eea605a4d56cf53afc91f77f833e72ceb3afbaf9
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [2, 0], [3, 0], [0, 0], [7, 12], [4, 12], [5, 12], [6, 12], [19, 12], [16, 12], [17, 12], [18, 12], [21, 0], [22, 0], [23, 0], [20, 0], [15, 0], [12, 0], [13, 0], [14, 0], [9, 12], [10, 12], [11, 12], [8, 12],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 12], [15, 12], [12, 12], [13, 12], [10, 12], [11, 12], [8, 12], [9, 12], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0],
+            [3, 0], [0, 0], [1, 0], [2, 0], [5, 12], [6, 12], [7, 12], [4, 12], [23, 12], [20, 12], [21, 12], [22, 12], [17, 0], [18, 0], [19, 0], [16, 0], [9, 12], [10, 12], [11, 12], [8, 12], [15, 0], [12, 0], [13, 0], [14, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0], [22, 12], [23, 12], [20, 12], [21, 12], [18, 12], [19, 12], [16, 12], [17, 12],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 12], [0, 12], [1, 12], [2, 12], [21, 0], [22, 0], [23, 0], [20, 0], [19, 12], [16, 12], [17, 12], [18, 12], [13, 0], [14, 0], [15, 0], [12, 0], [11, 12], [8, 12], [9, 12], [10, 12],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 12], [13, 12], [14, 12], [15, 12], [8, 12], [9, 12], [10, 12], [11, 12], [18, 12], [19, 12], [16, 12], [17, 12], [22, 12], [23, 12], [20, 12], [21, 12],
+            [7, 0], [4, 0], [5, 0], [6, 0], [1, 12], [2, 12], [3, 12], [0, 12], [17, 0], [18, 0], [19, 0], [16, 0], [23, 12], [20, 12], [21, 12], [22, 12], [11, 12], [8, 12], [9, 12], [10, 12], [13, 0], [14, 0], [15, 0], [12, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [10, 0], [11, 0], [8, 0], [15, 12], [12, 12], [13, 12], [14, 12], [3, 12], [0, 12], [1, 12], [2, 12], [5, 0], [6, 0], [7, 0], [4, 0], [23, 0], [20, 0], [21, 0], [22, 0], [17, 12], [18, 12], [19, 12], [16, 12],
+            [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0], [22, 12], [23, 12], [20, 12], [21, 12], [18, 12], [19, 12], [16, 12], [17, 12], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [11, 0], [8, 0], [9, 0], [10, 0], [13, 12], [14, 12], [15, 12], [12, 12], [7, 12], [4, 12], [5, 12], [6, 12], [1, 0], [2, 0], [3, 0], [0, 0], [17, 12], [18, 12], [19, 12], [16, 12], [23, 0], [20, 0], [21, 0], [22, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0], [6, 12], [7, 12], [4, 12], [5, 12], [2, 12], [3, 12], [0, 12], [1, 12],
+            [13, 0], [14, 0], [15, 0], [12, 0], [11, 12], [8, 12], [9, 12], [10, 12], [5, 0], [6, 0], [7, 0], [4, 0], [3, 12], [0, 12], [1, 12], [2, 12], [21, 0], [22, 0], [23, 0], [20, 0], [19, 12], [16, 12], [17, 12], [18, 12],
+            [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0], [20, 12], [21, 12], [22, 12], [23, 12], [16, 12], [17, 12], [18, 12], [19, 12], [2, 12], [3, 12], [0, 12], [1, 12], [6, 12], [7, 12], [4, 12], [5, 12],
+            [15, 0], [12, 0], [13, 0], [14, 0], [9, 12], [10, 12], [11, 12], [8, 12], [1, 0], [2, 0], [3, 0], [0, 0], [7, 12], [4, 12], [5, 12], [6, 12], [19, 12], [16, 12], [17, 12], [18, 12], [21, 0], [22, 0], [23, 0], [20, 0],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [18, 0], [19, 0], [16, 0], [23, 12], [20, 12], [21, 12], [22, 12], [11, 12], [8, 12], [9, 12], [10, 12], [13, 0], [14, 0], [15, 0], [12, 0], [7, 0], [4, 0], [5, 0], [6, 0], [1, 12], [2, 12], [3, 12], [0, 12],
+            [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0], [6, 12], [7, 12], [4, 12], [5, 12], [2, 12], [3, 12], [0, 12], [1, 12], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [19, 0], [16, 0], [17, 0], [18, 0], [21, 12], [22, 12], [23, 12], [20, 12], [15, 12], [12, 12], [13, 12], [14, 12], [9, 0], [10, 0], [11, 0], [8, 0], [1, 12], [2, 12], [3, 12], [0, 12], [7, 0], [4, 0], [5, 0], [6, 0],
+            [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 12], [15, 12], [12, 12], [13, 12], [10, 12], [11, 12], [8, 12], [9, 12],
+            [21, 0], [22, 0], [23, 0], [20, 0], [19, 12], [16, 12], [17, 12], [18, 12], [13, 0], [14, 0], [15, 0], [12, 0], [11, 12], [8, 12], [9, 12], [10, 12], [5, 0], [6, 0], [7, 0], [4, 0], [3, 12], [0, 12], [1, 12], [2, 12],
+            [22, 0], [23, 0], [20, 0], [21, 0], [18, 0], [19, 0], [16, 0], [17, 0], [4, 12], [5, 12], [6, 12], [7, 12], [0, 12], [1, 12], [2, 12], [3, 12], [10, 12], [11, 12], [8, 12], [9, 12], [14, 12], [15, 12], [12, 12], [13, 12],
+            [23, 0], [20, 0], [21, 0], [22, 0], [17, 12], [18, 12], [19, 12], [16, 12], [9, 0], [10, 0], [11, 0], [8, 0], [15, 12], [12, 12], [13, 12], [14, 12], [3, 12], [0, 12], [1, 12], [2, 12], [5, 0], [6, 0], [7, 0], [4, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 6, 9, 6, 9, 0, 3, 0, 3, 6, 9, 6, 9, 0, 3, 0, 3, 6, 9, 6, 9, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 9, 6, 3, 6, 3, 0, 9, 0, 9, 6, 3, 6, 3, 0, 9, 0, 9, 6, 3, 6, 3, 0, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 6, 6, 3, 9, 6, 6, 3, 9, 0, 0, 3, 9, 4, 8, 3, 9, 2, 10, 3, 9, 2, 10, 3, 9, 4, 8, 3, 9, 4, 8, 3, 9, 2, 10, 3, 9, 2, 10, 3, 9, 4, 8, 3, 9],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 0, 3, 6, 0, 0, 6, 0, 6, 9, 0, 0, 6, 3, 3, 9, 0, 6, 6, 3, 9, 9, 0, 4, 8, 3, 9, 9, 2, 6, 10, 0, 6, 9, 2, 6, 10, 3, 3, 9, 0, 4, 8, 0, 3, 6, 0, 4, 8, 0, 3, 6, 2, 6, 10, 3, 3, 9, 2, 6, 10, 3, 3, 9, 0, 4, 8, 0, 3, 6],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 0, 6, 9, 0, 0, 6, 0, 3, 6, 0, 0, 6, 3, 9, 9, 0, 6, 6, 3, 3, 9, 0, 4, 8, 3, 3, 9, 2, 6, 10, 0, 3, 6, 2, 6, 10, 3, 9, 9, 0, 4, 8, 0, 6, 9, 0, 4, 8, 0, 6, 9, 2, 6, 10, 3, 9, 9, 2, 6, 10, 3, 9, 9, 0, 4, 8, 0, 6, 9],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 bf4fae8b08f51a012e8d3ca6aee560471abb03c84ad21d52faaf32c0ae73e0fd
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [2, 0], [3, 12], [0, 0], [7, 0], [4, 12], [5, 12], [6, 12], [19, 0], [16, 0], [17, 0], [18, 12], [21, 12], [22, 12], [23, 12], [20, 0], [15, 0], [12, 12], [13, 12], [14, 0], [9, 12], [10, 12], [11, 0], [8, 0],
+            [2, 0], [3, 12], [0, 12], [1, 0], [6, 12], [7, 12], [4, 0], [5, 0], [14, 0], [15, 0], [12, 12], [13, 0], [10, 0], [11, 12], [8, 12], [9, 12], [20, 0], [21, 0], [22, 0], [23, 12], [16, 12], [17, 12], [18, 12], [19, 0],
+            [3, 0], [0, 0], [1, 0], [2, 12], [5, 12], [6, 12], [7, 12], [4, 0], [23, 0], [20, 12], [21, 12], [22, 0], [17, 12], [18, 12], [19, 0], [16, 0], [9, 0], [10, 0], [11, 12], [8, 0], [15, 0], [12, 12], [13, 12], [14, 12],
+            [4, 0], [5, 0], [6, 0], [7, 12], [0, 12], [1, 12], [2, 12], [3, 0], [10, 0], [11, 12], [8, 12], [9, 0], [14, 12], [15, 12], [12, 0], [13, 0], [22, 0], [23, 0], [20, 12], [21, 0], [18, 0], [19, 12], [16, 12], [17, 12],
+            [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0], [21, 0], [22, 0], [23, 0], [20, 0], [19, 0], [16, 0], [17, 0], [18, 0], [13, 0], [14, 0], [15, 0], [12, 0], [11, 0], [8, 0], [9, 0], [10, 0],
+            [6, 0], [7, 0], [4, 12], [5, 0], [2, 0], [3, 12], [0, 12], [1, 12], [12, 0], [13, 0], [14, 0], [15, 12], [8, 12], [9, 12], [10, 12], [11, 0], [18, 0], [19, 12], [16, 12], [17, 0], [22, 12], [23, 12], [20, 0], [21, 0],
+            [7, 0], [4, 12], [5, 12], [6, 0], [1, 12], [2, 12], [3, 0], [0, 0], [17, 0], [18, 0], [19, 12], [16, 0], [23, 0], [20, 12], [21, 12], [22, 12], [11, 0], [8, 0], [9, 0], [10, 12], [13, 12], [14, 12], [15, 12], [12, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [10, 0], [11, 12], [8, 0], [15, 0], [12, 12], [13, 12], [14, 12], [3, 0], [0, 0], [1, 0], [2, 12], [5, 12], [6, 12], [7, 12], [4, 0], [23, 0], [20, 12], [21, 12], [22, 0], [17, 12], [18, 12], [19, 0], [16, 0],
+            [10, 0], [11, 12], [8, 12], [9, 0], [14, 12], [15, 12], [12, 0], [13, 0], [22, 0], [23, 0], [20, 12], [21, 0], [18, 0], [19, 12], [16, 12], [17, 12], [4, 0], [5, 0], [6, 0], [7, 12], [0, 12], [1, 12], [2, 12], [3, 0],
+            [11, 0], [8, 0], [9, 0], [10, 12], [13, 12], [14, 12], [15, 12], [12, 0], [7, 0], [4, 12], [5, 12], [6, 0], [1, 12], [2, 12], [3, 0], [0, 0], [17, 0], [18, 0], [19, 12], [16, 0], [23, 0], [20, 12], [21, 12], [22, 12],
+            [12, 0], [13, 0], [14, 0], [15, 12], [8, 12], [9, 12], [10, 12], [11, 0], [18, 0], [19, 12], [16, 12], [17, 0], [22, 12], [23, 12], [20, 0], [21, 0], [6, 0], [7, 0], [4, 12], [5, 0], [2, 0], [3, 12], [0, 12], [1, 12],
+            [13, 0], [14, 0], [15, 0], [12, 0], [11, 0], [8, 0], [9, 0], [10, 0], [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0], [21, 0], [22, 0], [23, 0], [20, 0], [19, 0], [16, 0], [17, 0], [18, 0],
+            [14, 0], [15, 0], [12, 12], [13, 0], [10, 0], [11, 12], [8, 12], [9, 12], [20, 0], [21, 0], [22, 0], [23, 12], [16, 12], [17, 12], [18, 12], [19, 0], [2, 0], [3, 12], [0, 12], [1, 0], [6, 12], [7, 12], [4, 0], [5, 0],
+            [15, 0], [12, 12], [13, 12], [14, 0], [9, 12], [10, 12], [11, 0], [8, 0], [1, 0], [2, 0], [3, 12], [0, 0], [7, 0], [4, 12], [5, 12], [6, 12], [19, 0], [16, 0], [17, 0], [18, 12], [21, 12], [22, 12], [23, 12], [20, 0],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [18, 0], [19, 12], [16, 0], [23, 0], [20, 12], [21, 12], [22, 12], [11, 0], [8, 0], [9, 0], [10, 12], [13, 12], [14, 12], [15, 12], [12, 0], [7, 0], [4, 12], [5, 12], [6, 0], [1, 12], [2, 12], [3, 0], [0, 0],
+            [18, 0], [19, 12], [16, 12], [17, 0], [22, 12], [23, 12], [20, 0], [21, 0], [6, 0], [7, 0], [4, 12], [5, 0], [2, 0], [3, 12], [0, 12], [1, 12], [12, 0], [13, 0], [14, 0], [15, 12], [8, 12], [9, 12], [10, 12], [11, 0],
+            [19, 0], [16, 0], [17, 0], [18, 12], [21, 12], [22, 12], [23, 12], [20, 0], [15, 0], [12, 12], [13, 12], [14, 0], [9, 12], [10, 12], [11, 0], [8, 0], [1, 0], [2, 0], [3, 12], [0, 0], [7, 0], [4, 12], [5, 12], [6, 12],
+            [20, 0], [21, 0], [22, 0], [23, 12], [16, 12], [17, 12], [18, 12], [19, 0], [2, 0], [3, 12], [0, 12], [1, 0], [6, 12], [7, 12], [4, 0], [5, 0], [14, 0], [15, 0], [12, 12], [13, 0], [10, 0], [11, 12], [8, 12], [9, 12],
+            [21, 0], [22, 0], [23, 0], [20, 0], [19, 0], [16, 0], [17, 0], [18, 0], [13, 0], [14, 0], [15, 0], [12, 0], [11, 0], [8, 0], [9, 0], [10, 0], [5, 0], [6, 0], [7, 0], [4, 0], [3, 0], [0, 0], [1, 0], [2, 0],
+            [22, 0], [23, 0], [20, 12], [21, 0], [18, 0], [19, 12], [16, 12], [17, 12], [4, 0], [5, 0], [6, 0], [7, 12], [0, 12], [1, 12], [2, 12], [3, 0], [10, 0], [11, 12], [8, 12], [9, 0], [14, 12], [15, 12], [12, 0], [13, 0],
+            [23, 0], [20, 12], [21, 12], [22, 0], [17, 12], [18, 12], [19, 0], [16, 0], [9, 0], [10, 0], [11, 12], [8, 0], [15, 0], [12, 12], [13, 12], [14, 12], [3, 0], [0, 0], [1, 0], [2, 12], [5, 12], [6, 12], [7, 12], [4, 0],
+        ],
+        root_modulus: 24,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 6, 18, 15, 21, 6, 18, 0, 12, 6, 18, 0, 12, 8, 16, 0, 12, 8, 16, 3, 9, 8, 16, 0, 12, 8, 16, 15, 21, 8, 16, 15, 21, 4, 20, 0, 12, 4, 20, 0, 12, 4, 20, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 15, 21, 6, 18, 3, 9, 6, 18, 0, 12, 6, 18, 0, 12, 8, 16, 0, 12, 8, 16, 15, 21, 8, 16, 0, 12, 8, 16, 3, 9, 8, 16, 3, 9, 4, 20, 0, 12, 4, 20, 0, 12, 4, 20, 15, 21],
+            },
+            Character {
+                dimension: 4,
+                exponents: &[0, 0, 0, 0, 3, 9, 15, 21, 6, 6, 18, 18, 3, 9, 15, 21, 6, 6, 18, 18, 0, 0, 12, 12, 6, 6, 18, 18, 0, 0, 12, 12, 0, 0, 8, 16, 0, 0, 12, 12, 0, 0, 8, 16, 3, 9, 15, 21, 0, 0, 8, 16, 0, 0, 12, 12, 0, 0, 8, 16, 3, 9, 15, 21, 0, 0, 8, 16, 3, 9, 15, 21, 4, 12, 12, 20, 0, 0, 12, 12, 4, 12, 12, 20, 0, 0, 12, 12, 4, 12, 12, 20, 3, 9, 15, 21],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 1d561d1b64e5f8629d56b0d06509ae36e565d89e515dffe96e33dd9b05c1667c
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [2, 6], [3, 12], [0, 6], [7, 12], [4, 6], [5, 0], [6, 6], [19, 0], [16, 6], [17, 0], [18, 18], [21, 0], [22, 6], [23, 0], [20, 18], [15, 18], [12, 0], [13, 6], [14, 12], [9, 6], [10, 0], [11, 18], [8, 12],
+            [2, 0], [3, 12], [0, 12], [1, 0], [6, 12], [7, 12], [4, 0], [5, 0], [14, 6], [15, 18], [12, 18], [13, 18], [10, 18], [11, 18], [8, 6], [9, 18], [20, 6], [21, 18], [22, 6], [23, 6], [16, 6], [17, 18], [18, 6], [19, 6],
+            [3, 0], [0, 6], [1, 0], [2, 18], [5, 0], [6, 6], [7, 0], [4, 18], [23, 18], [20, 0], [21, 6], [22, 12], [17, 6], [18, 0], [19, 18], [16, 12], [9, 0], [10, 6], [11, 12], [8, 6], [15, 12], [12, 6], [13, 0], [14, 6],
+            [4, 0], [5, 12], [6, 0], [7, 0], [0, 0], [1, 12], [2, 0], [3, 0], [10, 18], [11, 6], [8, 6], [9, 18], [14, 6], [15, 6], [12, 18], [13, 18], [22, 0], [23, 12], [20, 12], [21, 12], [18, 12], [19, 12], [16, 0], [17, 12],
+            [5, 0], [6, 18], [7, 0], [4, 18], [3, 0], [0, 18], [1, 0], [2, 18], [21, 0], [22, 18], [23, 0], [20, 18], [19, 0], [16, 18], [17, 0], [18, 18], [13, 0], [14, 18], [15, 0], [12, 18], [11, 0], [8, 18], [9, 0], [10, 18],
+            [6, 0], [7, 12], [4, 12], [5, 12], [2, 12], [3, 12], [0, 0], [1, 12], [12, 0], [13, 12], [14, 0], [15, 0], [8, 0], [9, 12], [10, 0], [11, 0], [18, 18], [19, 6], [16, 6], [17, 18], [22, 6], [23, 6], [20, 18], [21, 18],
+            [7, 0], [4, 6], [5, 12], [6, 18], [1, 12], [2, 6], [3, 0], [0, 18], [17, 6], [18, 12], [19, 18], [16, 12], [23, 18], [20, 12], [21, 6], [22, 12], [11, 6], [8, 12], [9, 6], [10, 0], [13, 6], [14, 12], [15, 6], [12, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [10, 6], [11, 12], [8, 6], [15, 12], [12, 6], [13, 0], [14, 6], [3, 0], [0, 6], [1, 0], [2, 18], [5, 0], [6, 6], [7, 0], [4, 18], [23, 18], [20, 0], [21, 6], [22, 12], [17, 6], [18, 0], [19, 18], [16, 12],
+            [10, 0], [11, 12], [8, 12], [9, 0], [14, 12], [15, 12], [12, 0], [13, 0], [22, 6], [23, 18], [20, 18], [21, 18], [18, 18], [19, 18], [16, 6], [17, 18], [4, 6], [5, 18], [6, 6], [7, 6], [0, 6], [1, 18], [2, 6], [3, 6],
+            [11, 0], [8, 6], [9, 0], [10, 18], [13, 0], [14, 6], [15, 0], [12, 18], [7, 18], [4, 0], [5, 6], [6, 12], [1, 6], [2, 0], [3, 18], [0, 12], [17, 0], [18, 6], [19, 12], [16, 6], [23, 12], [20, 6], [21, 0], [22, 6],
+            [12, 0], [13, 12], [14, 0], [15, 0], [8, 0], [9, 12], [10, 0], [11, 0], [18, 18], [19, 6], [16, 6], [17, 18], [22, 6], [23, 6], [20, 18], [21, 18], [6, 0], [7, 12], [4, 12], [5, 12], [2, 12], [3, 12], [0, 0], [1, 12],
+            [13, 0], [14, 18], [15, 0], [12, 18], [11, 0], [8, 18], [9, 0], [10, 18], [5, 0], [6, 18], [7, 0], [4, 18], [3, 0], [0, 18], [1, 0], [2, 18], [21, 0], [22, 18], [23, 0], [20, 18], [19, 0], [16, 18], [17, 0], [18, 18],
+            [14, 0], [15, 12], [12, 12], [13, 12], [10, 12], [11, 12], [8, 0], [9, 12], [20, 0], [21, 12], [22, 0], [23, 0], [16, 0], [17, 12], [18, 0], [19, 0], [2, 18], [3, 6], [0, 6], [1, 18], [6, 6], [7, 6], [4, 18], [5, 18],
+            [15, 0], [12, 6], [13, 12], [14, 18], [9, 12], [10, 6], [11, 0], [8, 18], [1, 6], [2, 12], [3, 18], [0, 12], [7, 18], [4, 12], [5, 6], [6, 12], [19, 6], [16, 12], [17, 6], [18, 0], [21, 6], [22, 12], [23, 6], [20, 0],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [18, 6], [19, 12], [16, 6], [23, 12], [20, 6], [21, 0], [22, 6], [11, 0], [8, 6], [9, 0], [10, 18], [13, 0], [14, 6], [15, 0], [12, 18], [7, 18], [4, 0], [5, 6], [6, 12], [1, 6], [2, 0], [3, 18], [0, 12],
+            [18, 0], [19, 12], [16, 12], [17, 0], [22, 12], [23, 12], [20, 0], [21, 0], [6, 6], [7, 18], [4, 18], [5, 18], [2, 18], [3, 18], [0, 6], [1, 18], [12, 6], [13, 18], [14, 6], [15, 6], [8, 6], [9, 18], [10, 6], [11, 6],
+            [19, 0], [16, 6], [17, 0], [18, 18], [21, 0], [22, 6], [23, 0], [20, 18], [15, 18], [12, 0], [13, 6], [14, 12], [9, 6], [10, 0], [11, 18], [8, 12], [1, 0], [2, 6], [3, 12], [0, 6], [7, 12], [4, 6], [5, 0], [6, 6],
+            [20, 0], [21, 12], [22, 0], [23, 0], [16, 0], [17, 12], [18, 0], [19, 0], [2, 18], [3, 6], [0, 6], [1, 18], [6, 6], [7, 6], [4, 18], [5, 18], [14, 0], [15, 12], [12, 12], [13, 12], [10, 12], [11, 12], [8, 0], [9, 12],
+            [21, 0], [22, 18], [23, 0], [20, 18], [19, 0], [16, 18], [17, 0], [18, 18], [13, 0], [14, 18], [15, 0], [12, 18], [11, 0], [8, 18], [9, 0], [10, 18], [5, 0], [6, 18], [7, 0], [4, 18], [3, 0], [0, 18], [1, 0], [2, 18],
+            [22, 0], [23, 12], [20, 12], [21, 12], [18, 12], [19, 12], [16, 0], [17, 12], [4, 0], [5, 12], [6, 0], [7, 0], [0, 0], [1, 12], [2, 0], [3, 0], [10, 18], [11, 6], [8, 6], [9, 18], [14, 6], [15, 6], [12, 18], [13, 18],
+            [23, 0], [20, 6], [21, 12], [22, 18], [17, 12], [18, 6], [19, 0], [16, 18], [9, 6], [10, 12], [11, 18], [8, 12], [15, 18], [12, 12], [13, 6], [14, 12], [3, 6], [0, 12], [1, 6], [2, 0], [5, 6], [6, 12], [7, 6], [4, 0],
+        ],
+        root_modulus: 24,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 18, 6, 18, 6, 12, 0, 12, 9, 21, 0, 12, 9, 21, 8, 16, 3, 15, 8, 16, 0, 18, 2, 10, 9, 21, 2, 10, 12, 18, 8, 16, 6, 12, 4, 20, 3, 15, 14, 22, 9, 21, 14, 22, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 6, 12, 6, 18, 0, 18, 0, 12, 9, 21, 0, 12, 9, 21, 8, 16, 3, 15, 8, 16, 6, 12, 2, 10, 9, 21, 2, 10, 0, 6, 8, 16, 0, 18, 4, 20, 3, 15, 14, 22, 9, 21, 14, 22, 12, 18],
+            },
+            Character {
+                dimension: 4,
+                exponents: &[0, 0, 0, 0, 0, 6, 12, 18, 6, 6, 18, 18, 0, 6, 12, 18, 0, 0, 12, 12, 9, 9, 21, 21, 0, 0, 12, 12, 9, 9, 21, 21, 0, 0, 8, 16, 3, 3, 15, 15, 0, 0, 8, 16, 0, 6, 12, 18, 2, 10, 18, 18, 9, 9, 21, 21, 2, 10, 18, 18, 0, 6, 12, 18, 0, 0, 8, 16, 0, 6, 12, 18, 4, 12, 12, 20, 3, 3, 15, 15, 6, 6, 14, 22, 9, 9, 21, 21, 6, 6, 14, 22, 0, 6, 12, 18],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 47bfa1a82c134b0a1a74bd594f3c88df3b062a1ff5d6afc738d0f10888b9c195
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [2, 12], [3, 0], [0, 12], [7, 0], [4, 12], [5, 0], [6, 12], [19, 0], [16, 12], [17, 0], [18, 12], [21, 0], [22, 12], [23, 0], [20, 12], [15, 0], [12, 12], [13, 0], [14, 12], [9, 0], [10, 12], [11, 0], [8, 12],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0],
+            [3, 0], [0, 12], [1, 0], [2, 12], [5, 0], [6, 12], [7, 0], [4, 12], [23, 0], [20, 12], [21, 0], [22, 12], [17, 0], [18, 12], [19, 0], [16, 12], [9, 0], [10, 12], [11, 0], [8, 12], [15, 0], [12, 12], [13, 0], [14, 12],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0], [22, 0], [23, 0], [20, 0], [21, 0], [18, 0], [19, 0], [16, 0], [17, 0],
+            [5, 0], [6, 12], [7, 0], [4, 12], [3, 0], [0, 12], [1, 0], [2, 12], [21, 0], [22, 12], [23, 0], [20, 12], [19, 0], [16, 12], [17, 0], [18, 12], [13, 0], [14, 12], [15, 0], [12, 12], [11, 0], [8, 12], [9, 0], [10, 12],
+            [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0],
+            [7, 0], [4, 12], [5, 0], [6, 12], [1, 0], [2, 12], [3, 0], [0, 12], [17, 0], [18, 12], [19, 0], [16, 12], [23, 0], [20, 12], [21, 0], [22, 12], [11, 0], [8, 12], [9, 0], [10, 12], [13, 0], [14, 12], [15, 0], [12, 12],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [10, 12], [11, 0], [8, 12], [15, 0], [12, 12], [13, 0], [14, 12], [3, 0], [0, 12], [1, 0], [2, 12], [5, 0], [6, 12], [7, 0], [4, 12], [23, 0], [20, 12], [21, 0], [22, 12], [17, 0], [18, 12], [19, 0], [16, 12],
+            [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0], [22, 0], [23, 0], [20, 0], [21, 0], [18, 0], [19, 0], [16, 0], [17, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [11, 0], [8, 12], [9, 0], [10, 12], [13, 0], [14, 12], [15, 0], [12, 12], [7, 0], [4, 12], [5, 0], [6, 12], [1, 0], [2, 12], [3, 0], [0, 12], [17, 0], [18, 12], [19, 0], [16, 12], [23, 0], [20, 12], [21, 0], [22, 12],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0], [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0],
+            [13, 0], [14, 12], [15, 0], [12, 12], [11, 0], [8, 12], [9, 0], [10, 12], [5, 0], [6, 12], [7, 0], [4, 12], [3, 0], [0, 12], [1, 0], [2, 12], [21, 0], [22, 12], [23, 0], [20, 12], [19, 0], [16, 12], [17, 0], [18, 12],
+            [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0],
+            [15, 0], [12, 12], [13, 0], [14, 12], [9, 0], [10, 12], [11, 0], [8, 12], [1, 0], [2, 12], [3, 0], [0, 12], [7, 0], [4, 12], [5, 0], [6, 12], [19, 0], [16, 12], [17, 0], [18, 12], [21, 0], [22, 12], [23, 0], [20, 12],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [18, 12], [19, 0], [16, 12], [23, 0], [20, 12], [21, 0], [22, 12], [11, 0], [8, 12], [9, 0], [10, 12], [13, 0], [14, 12], [15, 0], [12, 12], [7, 0], [4, 12], [5, 0], [6, 12], [1, 0], [2, 12], [3, 0], [0, 12],
+            [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 0], [20, 0], [21, 0], [6, 0], [7, 0], [4, 0], [5, 0], [2, 0], [3, 0], [0, 0], [1, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [19, 0], [16, 12], [17, 0], [18, 12], [21, 0], [22, 12], [23, 0], [20, 12], [15, 0], [12, 12], [13, 0], [14, 12], [9, 0], [10, 12], [11, 0], [8, 12], [1, 0], [2, 12], [3, 0], [0, 12], [7, 0], [4, 12], [5, 0], [6, 12],
+            [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 0], [4, 0], [5, 0], [14, 0], [15, 0], [12, 0], [13, 0], [10, 0], [11, 0], [8, 0], [9, 0],
+            [21, 0], [22, 12], [23, 0], [20, 12], [19, 0], [16, 12], [17, 0], [18, 12], [13, 0], [14, 12], [15, 0], [12, 12], [11, 0], [8, 12], [9, 0], [10, 12], [5, 0], [6, 12], [7, 0], [4, 12], [3, 0], [0, 12], [1, 0], [2, 12],
+            [22, 0], [23, 0], [20, 0], [21, 0], [18, 0], [19, 0], [16, 0], [17, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 0], [12, 0], [13, 0],
+            [23, 0], [20, 12], [21, 0], [22, 12], [17, 0], [18, 12], [19, 0], [16, 12], [9, 0], [10, 12], [11, 0], [8, 12], [15, 0], [12, 12], [13, 0], [14, 12], [3, 0], [0, 12], [1, 0], [2, 12], [5, 0], [6, 12], [7, 0], [4, 12],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3, 0, 3],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9, 0, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 3, 9, 0, 0, 3, 9, 0, 0, 3, 9, 0, 0, 3, 9, 4, 8, 3, 9, 4, 8, 3, 9, 4, 8, 3, 9, 4, 8, 3, 9, 4, 8, 3, 9, 4, 8, 3, 9, 4, 8, 3, 9, 4, 8, 3, 9],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 0, 3, 6, 0, 6, 6, 0, 3, 6, 0, 6, 6, 3, 9, 9, 0, 6, 6, 3, 9, 9, 0, 4, 8, 3, 9, 9, 0, 4, 8, 0, 3, 6, 0, 4, 8, 3, 9, 9, 0, 4, 8, 0, 3, 6, 0, 4, 8, 0, 3, 6, 0, 4, 8, 3, 9, 9, 0, 4, 8, 3, 9, 9, 0, 4, 8, 0, 3, 6],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 0, 6, 9, 0, 6, 6, 0, 6, 9, 0, 6, 6, 3, 3, 9, 0, 6, 6, 3, 3, 9, 0, 4, 8, 3, 3, 9, 0, 4, 8, 0, 6, 9, 0, 4, 8, 3, 3, 9, 0, 4, 8, 0, 6, 9, 0, 4, 8, 0, 6, 9, 0, 4, 8, 3, 3, 9, 0, 4, 8, 3, 3, 9, 0, 4, 8, 0, 6, 9],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 ba8b49f2dea3288319b459fa2e81c61a43a9ecb7e5c246d9fa2dd8ed564a4018
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [2, 12], [3, 0], [0, 12], [7, 6], [4, 18], [5, 18], [6, 6], [19, 6], [16, 18], [17, 6], [18, 18], [21, 0], [22, 0], [23, 12], [20, 12], [15, 0], [12, 0], [13, 0], [14, 12], [9, 18], [10, 18], [11, 6], [8, 18],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 12], [4, 0], [5, 12], [14, 6], [15, 6], [12, 18], [13, 6], [10, 6], [11, 18], [8, 18], [9, 18], [20, 0], [21, 12], [22, 12], [23, 12], [16, 0], [17, 12], [18, 12], [19, 12],
+            [3, 0], [0, 12], [1, 0], [2, 12], [5, 18], [6, 18], [7, 6], [4, 6], [23, 18], [20, 18], [21, 18], [22, 6], [17, 12], [18, 12], [19, 0], [16, 12], [9, 18], [10, 6], [11, 18], [8, 6], [15, 0], [12, 12], [13, 12], [14, 0],
+            [4, 0], [5, 12], [6, 12], [7, 12], [0, 0], [1, 12], [2, 12], [3, 12], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 12], [12, 0], [13, 12], [22, 6], [23, 6], [20, 18], [21, 6], [18, 6], [19, 18], [16, 18], [17, 18],
+            [5, 0], [6, 12], [7, 0], [4, 0], [3, 6], [0, 6], [1, 18], [2, 6], [21, 0], [22, 12], [23, 0], [20, 0], [19, 6], [16, 6], [17, 18], [18, 6], [13, 0], [14, 12], [15, 0], [12, 0], [11, 6], [8, 6], [9, 18], [10, 6],
+            [6, 0], [7, 0], [4, 12], [5, 0], [2, 0], [3, 12], [0, 12], [1, 12], [12, 18], [13, 6], [14, 6], [15, 6], [8, 18], [9, 6], [10, 6], [11, 6], [18, 18], [19, 18], [16, 18], [17, 18], [22, 18], [23, 6], [20, 18], [21, 6],
+            [7, 0], [4, 0], [5, 0], [6, 12], [1, 18], [2, 18], [3, 6], [0, 18], [17, 0], [18, 12], [19, 0], [16, 12], [23, 6], [20, 18], [21, 18], [22, 6], [11, 6], [8, 18], [9, 6], [10, 18], [13, 0], [14, 0], [15, 12], [12, 12],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [10, 12], [11, 0], [8, 12], [15, 6], [12, 18], [13, 18], [14, 6], [3, 6], [0, 18], [1, 6], [2, 18], [5, 0], [6, 0], [7, 12], [4, 12], [23, 0], [20, 0], [21, 0], [22, 12], [17, 18], [18, 18], [19, 6], [16, 18],
+            [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 12], [12, 0], [13, 12], [22, 6], [23, 6], [20, 18], [21, 6], [18, 6], [19, 18], [16, 18], [17, 18], [4, 0], [5, 12], [6, 12], [7, 12], [0, 0], [1, 12], [2, 12], [3, 12],
+            [11, 0], [8, 12], [9, 0], [10, 12], [13, 18], [14, 18], [15, 6], [12, 6], [7, 18], [4, 18], [5, 18], [6, 6], [1, 12], [2, 12], [3, 0], [0, 12], [17, 18], [18, 6], [19, 18], [16, 6], [23, 0], [20, 12], [21, 12], [22, 0],
+            [12, 0], [13, 12], [14, 12], [15, 12], [8, 0], [9, 12], [10, 12], [11, 12], [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 12], [20, 0], [21, 12], [6, 6], [7, 6], [4, 18], [5, 6], [2, 6], [3, 18], [0, 18], [1, 18],
+            [13, 0], [14, 12], [15, 0], [12, 0], [11, 6], [8, 6], [9, 18], [10, 6], [5, 0], [6, 12], [7, 0], [4, 0], [3, 6], [0, 6], [1, 18], [2, 6], [21, 0], [22, 12], [23, 0], [20, 0], [19, 6], [16, 6], [17, 18], [18, 6],
+            [14, 0], [15, 0], [12, 12], [13, 0], [10, 0], [11, 12], [8, 12], [9, 12], [20, 18], [21, 6], [22, 6], [23, 6], [16, 18], [17, 6], [18, 6], [19, 6], [2, 18], [3, 18], [0, 18], [1, 18], [6, 18], [7, 6], [4, 18], [5, 6],
+            [15, 0], [12, 0], [13, 0], [14, 12], [9, 18], [10, 18], [11, 6], [8, 18], [1, 0], [2, 12], [3, 0], [0, 12], [7, 6], [4, 18], [5, 18], [6, 6], [19, 6], [16, 18], [17, 6], [18, 18], [21, 0], [22, 0], [23, 12], [20, 12],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [18, 12], [19, 0], [16, 12], [23, 6], [20, 18], [21, 18], [22, 6], [11, 6], [8, 18], [9, 6], [10, 18], [13, 0], [14, 0], [15, 12], [12, 12], [7, 0], [4, 0], [5, 0], [6, 12], [1, 18], [2, 18], [3, 6], [0, 18],
+            [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 12], [20, 0], [21, 12], [6, 6], [7, 6], [4, 18], [5, 6], [2, 6], [3, 18], [0, 18], [1, 18], [12, 0], [13, 12], [14, 12], [15, 12], [8, 0], [9, 12], [10, 12], [11, 12],
+            [19, 0], [16, 12], [17, 0], [18, 12], [21, 18], [22, 18], [23, 6], [20, 6], [15, 18], [12, 18], [13, 18], [14, 6], [9, 12], [10, 12], [11, 0], [8, 12], [1, 18], [2, 6], [3, 18], [0, 6], [7, 0], [4, 12], [5, 12], [6, 0],
+            [20, 0], [21, 12], [22, 12], [23, 12], [16, 0], [17, 12], [18, 12], [19, 12], [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 12], [4, 0], [5, 12], [14, 6], [15, 6], [12, 18], [13, 6], [10, 6], [11, 18], [8, 18], [9, 18],
+            [21, 0], [22, 12], [23, 0], [20, 0], [19, 6], [16, 6], [17, 18], [18, 6], [13, 0], [14, 12], [15, 0], [12, 0], [11, 6], [8, 6], [9, 18], [10, 6], [5, 0], [6, 12], [7, 0], [4, 0], [3, 6], [0, 6], [1, 18], [2, 6],
+            [22, 0], [23, 0], [20, 12], [21, 0], [18, 0], [19, 12], [16, 12], [17, 12], [4, 18], [5, 6], [6, 6], [7, 6], [0, 18], [1, 6], [2, 6], [3, 6], [10, 18], [11, 18], [8, 18], [9, 18], [14, 18], [15, 6], [12, 18], [13, 6],
+            [23, 0], [20, 0], [21, 0], [22, 12], [17, 18], [18, 18], [19, 6], [16, 18], [9, 0], [10, 12], [11, 0], [8, 12], [15, 6], [12, 18], [13, 18], [14, 6], [3, 6], [0, 18], [1, 6], [2, 18], [5, 0], [6, 0], [7, 12], [4, 12],
+        ],
+        root_modulus: 24,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 12, 6, 12, 0, 12, 3, 15, 6, 18, 9, 21, 8, 16, 9, 21, 14, 22, 0, 18, 14, 22, 3, 15, 8, 16, 12, 18, 8, 16, 12, 18, 2, 10, 3, 15, 2, 10, 3, 15, 4, 20, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 12, 18, 0, 12, 0, 18, 0, 12, 3, 15, 6, 18, 9, 21, 8, 16, 9, 21, 14, 22, 6, 12, 14, 22, 3, 15, 8, 16, 0, 6, 8, 16, 0, 6, 2, 10, 3, 15, 2, 10, 3, 15, 4, 20, 12, 18],
+            },
+            Character {
+                dimension: 4,
+                exponents: &[0, 0, 0, 0, 0, 6, 12, 18, 0, 0, 12, 12, 0, 6, 12, 18, 0, 0, 12, 12, 3, 3, 15, 15, 6, 6, 18, 18, 9, 9, 21, 21, 0, 0, 8, 16, 9, 9, 21, 21, 6, 6, 14, 22, 0, 6, 12, 18, 6, 6, 14, 22, 3, 3, 15, 15, 0, 0, 8, 16, 0, 6, 12, 18, 0, 0, 8, 16, 0, 6, 12, 18, 2, 10, 18, 18, 3, 3, 15, 15, 2, 10, 18, 18, 3, 3, 15, 15, 4, 12, 12, 20, 0, 6, 12, 18],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 6f46b6b2fd3fbc707d4e876502336dbcc281619bfc455ac4be022d580947e817
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [2, 12], [3, 0], [0, 12], [7, 18], [4, 6], [5, 6], [6, 18], [19, 18], [16, 6], [17, 18], [18, 6], [21, 0], [22, 0], [23, 12], [20, 12], [15, 0], [12, 0], [13, 0], [14, 12], [9, 6], [10, 6], [11, 18], [8, 6],
+            [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 12], [4, 0], [5, 12], [14, 18], [15, 18], [12, 6], [13, 18], [10, 18], [11, 6], [8, 6], [9, 6], [20, 0], [21, 12], [22, 12], [23, 12], [16, 0], [17, 12], [18, 12], [19, 12],
+            [3, 0], [0, 12], [1, 0], [2, 12], [5, 6], [6, 6], [7, 18], [4, 18], [23, 6], [20, 6], [21, 6], [22, 18], [17, 12], [18, 12], [19, 0], [16, 12], [9, 6], [10, 18], [11, 6], [8, 18], [15, 0], [12, 12], [13, 12], [14, 0],
+            [4, 0], [5, 12], [6, 12], [7, 12], [0, 0], [1, 12], [2, 12], [3, 12], [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 12], [12, 0], [13, 12], [22, 18], [23, 18], [20, 6], [21, 18], [18, 18], [19, 6], [16, 6], [17, 6],
+            [5, 0], [6, 12], [7, 0], [4, 0], [3, 18], [0, 18], [1, 6], [2, 18], [21, 0], [22, 12], [23, 0], [20, 0], [19, 18], [16, 18], [17, 6], [18, 18], [13, 0], [14, 12], [15, 0], [12, 0], [11, 18], [8, 18], [9, 6], [10, 18],
+            [6, 0], [7, 0], [4, 12], [5, 0], [2, 0], [3, 12], [0, 12], [1, 12], [12, 6], [13, 18], [14, 18], [15, 18], [8, 6], [9, 18], [10, 18], [11, 18], [18, 6], [19, 6], [16, 6], [17, 6], [22, 6], [23, 18], [20, 6], [21, 18],
+            [7, 0], [4, 0], [5, 0], [6, 12], [1, 6], [2, 6], [3, 18], [0, 6], [17, 0], [18, 12], [19, 0], [16, 12], [23, 18], [20, 6], [21, 6], [22, 18], [11, 18], [8, 6], [9, 18], [10, 6], [13, 0], [14, 0], [15, 12], [12, 12],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [10, 12], [11, 0], [8, 12], [15, 18], [12, 6], [13, 6], [14, 18], [3, 18], [0, 6], [1, 18], [2, 6], [5, 0], [6, 0], [7, 12], [4, 12], [23, 0], [20, 0], [21, 0], [22, 12], [17, 6], [18, 6], [19, 18], [16, 6],
+            [10, 0], [11, 0], [8, 0], [9, 0], [14, 0], [15, 12], [12, 0], [13, 12], [22, 18], [23, 18], [20, 6], [21, 18], [18, 18], [19, 6], [16, 6], [17, 6], [4, 0], [5, 12], [6, 12], [7, 12], [0, 0], [1, 12], [2, 12], [3, 12],
+            [11, 0], [8, 12], [9, 0], [10, 12], [13, 6], [14, 6], [15, 18], [12, 18], [7, 6], [4, 6], [5, 6], [6, 18], [1, 12], [2, 12], [3, 0], [0, 12], [17, 6], [18, 18], [19, 6], [16, 18], [23, 0], [20, 12], [21, 12], [22, 0],
+            [12, 0], [13, 12], [14, 12], [15, 12], [8, 0], [9, 12], [10, 12], [11, 12], [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 12], [20, 0], [21, 12], [6, 18], [7, 18], [4, 6], [5, 18], [2, 18], [3, 6], [0, 6], [1, 6],
+            [13, 0], [14, 12], [15, 0], [12, 0], [11, 18], [8, 18], [9, 6], [10, 18], [5, 0], [6, 12], [7, 0], [4, 0], [3, 18], [0, 18], [1, 6], [2, 18], [21, 0], [22, 12], [23, 0], [20, 0], [19, 18], [16, 18], [17, 6], [18, 18],
+            [14, 0], [15, 0], [12, 12], [13, 0], [10, 0], [11, 12], [8, 12], [9, 12], [20, 6], [21, 18], [22, 18], [23, 18], [16, 6], [17, 18], [18, 18], [19, 18], [2, 6], [3, 6], [0, 6], [1, 6], [6, 6], [7, 18], [4, 6], [5, 18],
+            [15, 0], [12, 0], [13, 0], [14, 12], [9, 6], [10, 6], [11, 18], [8, 6], [1, 0], [2, 12], [3, 0], [0, 12], [7, 18], [4, 6], [5, 6], [6, 18], [19, 18], [16, 6], [17, 18], [18, 6], [21, 0], [22, 0], [23, 12], [20, 12],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [18, 12], [19, 0], [16, 12], [23, 18], [20, 6], [21, 6], [22, 18], [11, 18], [8, 6], [9, 18], [10, 6], [13, 0], [14, 0], [15, 12], [12, 12], [7, 0], [4, 0], [5, 0], [6, 12], [1, 6], [2, 6], [3, 18], [0, 6],
+            [18, 0], [19, 0], [16, 0], [17, 0], [22, 0], [23, 12], [20, 0], [21, 12], [6, 18], [7, 18], [4, 6], [5, 18], [2, 18], [3, 6], [0, 6], [1, 6], [12, 0], [13, 12], [14, 12], [15, 12], [8, 0], [9, 12], [10, 12], [11, 12],
+            [19, 0], [16, 12], [17, 0], [18, 12], [21, 6], [22, 6], [23, 18], [20, 18], [15, 6], [12, 6], [13, 6], [14, 18], [9, 12], [10, 12], [11, 0], [8, 12], [1, 6], [2, 18], [3, 6], [0, 18], [7, 0], [4, 12], [5, 12], [6, 0],
+            [20, 0], [21, 12], [22, 12], [23, 12], [16, 0], [17, 12], [18, 12], [19, 12], [2, 0], [3, 0], [0, 0], [1, 0], [6, 0], [7, 12], [4, 0], [5, 12], [14, 18], [15, 18], [12, 6], [13, 18], [10, 18], [11, 6], [8, 6], [9, 6],
+            [21, 0], [22, 12], [23, 0], [20, 0], [19, 18], [16, 18], [17, 6], [18, 18], [13, 0], [14, 12], [15, 0], [12, 0], [11, 18], [8, 18], [9, 6], [10, 18], [5, 0], [6, 12], [7, 0], [4, 0], [3, 18], [0, 18], [1, 6], [2, 18],
+            [22, 0], [23, 0], [20, 12], [21, 0], [18, 0], [19, 12], [16, 12], [17, 12], [4, 6], [5, 18], [6, 18], [7, 18], [0, 6], [1, 18], [2, 18], [3, 18], [10, 6], [11, 6], [8, 6], [9, 6], [14, 6], [15, 18], [12, 6], [13, 18],
+            [23, 0], [20, 0], [21, 0], [22, 12], [17, 6], [18, 6], [19, 18], [16, 6], [9, 0], [10, 12], [11, 0], [8, 12], [15, 18], [12, 6], [13, 6], [14, 18], [3, 18], [0, 6], [1, 18], [2, 6], [5, 0], [6, 0], [7, 12], [4, 12],
+        ],
+        root_modulus: 24,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 18, 0, 12, 12, 18, 0, 12, 9, 21, 6, 18, 3, 15, 8, 16, 3, 15, 2, 10, 0, 6, 2, 10, 9, 21, 8, 16, 6, 12, 8, 16, 6, 12, 14, 22, 9, 21, 14, 22, 9, 21, 4, 20, 0, 18],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 6, 12, 0, 12, 0, 6, 0, 12, 9, 21, 6, 18, 3, 15, 8, 16, 3, 15, 2, 10, 12, 18, 2, 10, 9, 21, 8, 16, 0, 18, 8, 16, 0, 18, 14, 22, 9, 21, 14, 22, 9, 21, 4, 20, 6, 12],
+            },
+            Character {
+                dimension: 4,
+                exponents: &[0, 0, 0, 0, 0, 6, 12, 18, 0, 0, 12, 12, 0, 6, 12, 18, 0, 0, 12, 12, 9, 9, 21, 21, 6, 6, 18, 18, 3, 3, 15, 15, 0, 0, 8, 16, 3, 3, 15, 15, 2, 10, 18, 18, 0, 6, 12, 18, 2, 10, 18, 18, 9, 9, 21, 21, 0, 0, 8, 16, 0, 6, 12, 18, 0, 0, 8, 16, 0, 6, 12, 18, 6, 6, 14, 22, 9, 9, 21, 21, 6, 6, 14, 22, 9, 9, 21, 21, 4, 12, 12, 20, 0, 6, 12, 18],
+            },
+        ],
+    },
+    // n=24; ordered key SHA-256 df273f637c32b3d925135218be59864099525da193bdd0b851e771bfb363aeb6
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [1, 0], [2, 18], [3, 12], [0, 18], [7, 12], [4, 18], [5, 0], [6, 18], [19, 0], [16, 18], [17, 0], [18, 6], [21, 0], [22, 18], [23, 0], [20, 6], [15, 6], [12, 0], [13, 18], [14, 12], [9, 18], [10, 0], [11, 6], [8, 12],
+            [2, 0], [3, 12], [0, 12], [1, 0], [6, 12], [7, 12], [4, 0], [5, 0], [14, 18], [15, 6], [12, 6], [13, 6], [10, 6], [11, 6], [8, 18], [9, 6], [20, 18], [21, 6], [22, 18], [23, 18], [16, 18], [17, 6], [18, 18], [19, 18],
+            [3, 0], [0, 18], [1, 0], [2, 6], [5, 0], [6, 18], [7, 0], [4, 6], [23, 6], [20, 0], [21, 18], [22, 12], [17, 18], [18, 0], [19, 6], [16, 12], [9, 0], [10, 18], [11, 12], [8, 18], [15, 12], [12, 18], [13, 0], [14, 18],
+            [4, 0], [5, 12], [6, 0], [7, 0], [0, 0], [1, 12], [2, 0], [3, 0], [10, 6], [11, 18], [8, 18], [9, 6], [14, 18], [15, 18], [12, 6], [13, 6], [22, 0], [23, 12], [20, 12], [21, 12], [18, 12], [19, 12], [16, 0], [17, 12],
+            [5, 0], [6, 6], [7, 0], [4, 6], [3, 0], [0, 6], [1, 0], [2, 6], [21, 0], [22, 6], [23, 0], [20, 6], [19, 0], [16, 6], [17, 0], [18, 6], [13, 0], [14, 6], [15, 0], [12, 6], [11, 0], [8, 6], [9, 0], [10, 6],
+            [6, 0], [7, 12], [4, 12], [5, 12], [2, 12], [3, 12], [0, 0], [1, 12], [12, 0], [13, 12], [14, 0], [15, 0], [8, 0], [9, 12], [10, 0], [11, 0], [18, 6], [19, 18], [16, 18], [17, 6], [22, 18], [23, 18], [20, 6], [21, 6],
+            [7, 0], [4, 18], [5, 12], [6, 6], [1, 12], [2, 18], [3, 0], [0, 6], [17, 18], [18, 12], [19, 6], [16, 12], [23, 6], [20, 12], [21, 18], [22, 12], [11, 18], [8, 12], [9, 18], [10, 0], [13, 18], [14, 12], [15, 18], [12, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [9, 0], [10, 18], [11, 12], [8, 18], [15, 12], [12, 18], [13, 0], [14, 18], [3, 0], [0, 18], [1, 0], [2, 6], [5, 0], [6, 18], [7, 0], [4, 6], [23, 6], [20, 0], [21, 18], [22, 12], [17, 18], [18, 0], [19, 6], [16, 12],
+            [10, 0], [11, 12], [8, 12], [9, 0], [14, 12], [15, 12], [12, 0], [13, 0], [22, 18], [23, 6], [20, 6], [21, 6], [18, 6], [19, 6], [16, 18], [17, 6], [4, 18], [5, 6], [6, 18], [7, 18], [0, 18], [1, 6], [2, 18], [3, 18],
+            [11, 0], [8, 18], [9, 0], [10, 6], [13, 0], [14, 18], [15, 0], [12, 6], [7, 6], [4, 0], [5, 18], [6, 12], [1, 18], [2, 0], [3, 6], [0, 12], [17, 0], [18, 18], [19, 12], [16, 18], [23, 12], [20, 18], [21, 0], [22, 18],
+            [12, 0], [13, 12], [14, 0], [15, 0], [8, 0], [9, 12], [10, 0], [11, 0], [18, 6], [19, 18], [16, 18], [17, 6], [22, 18], [23, 18], [20, 6], [21, 6], [6, 0], [7, 12], [4, 12], [5, 12], [2, 12], [3, 12], [0, 0], [1, 12],
+            [13, 0], [14, 6], [15, 0], [12, 6], [11, 0], [8, 6], [9, 0], [10, 6], [5, 0], [6, 6], [7, 0], [4, 6], [3, 0], [0, 6], [1, 0], [2, 6], [21, 0], [22, 6], [23, 0], [20, 6], [19, 0], [16, 6], [17, 0], [18, 6],
+            [14, 0], [15, 12], [12, 12], [13, 12], [10, 12], [11, 12], [8, 0], [9, 12], [20, 0], [21, 12], [22, 0], [23, 0], [16, 0], [17, 12], [18, 0], [19, 0], [2, 6], [3, 18], [0, 18], [1, 6], [6, 18], [7, 18], [4, 6], [5, 6],
+            [15, 0], [12, 18], [13, 12], [14, 6], [9, 12], [10, 18], [11, 0], [8, 6], [1, 18], [2, 12], [3, 6], [0, 12], [7, 6], [4, 12], [5, 18], [6, 12], [19, 18], [16, 12], [17, 18], [18, 0], [21, 18], [22, 12], [23, 18], [20, 0],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [18, 18], [19, 12], [16, 18], [23, 12], [20, 18], [21, 0], [22, 18], [11, 0], [8, 18], [9, 0], [10, 6], [13, 0], [14, 18], [15, 0], [12, 6], [7, 6], [4, 0], [5, 18], [6, 12], [1, 18], [2, 0], [3, 6], [0, 12],
+            [18, 0], [19, 12], [16, 12], [17, 0], [22, 12], [23, 12], [20, 0], [21, 0], [6, 18], [7, 6], [4, 6], [5, 6], [2, 6], [3, 6], [0, 18], [1, 6], [12, 18], [13, 6], [14, 18], [15, 18], [8, 18], [9, 6], [10, 18], [11, 18],
+            [19, 0], [16, 18], [17, 0], [18, 6], [21, 0], [22, 18], [23, 0], [20, 6], [15, 6], [12, 0], [13, 18], [14, 12], [9, 18], [10, 0], [11, 6], [8, 12], [1, 0], [2, 18], [3, 12], [0, 18], [7, 12], [4, 18], [5, 0], [6, 18],
+            [20, 0], [21, 12], [22, 0], [23, 0], [16, 0], [17, 12], [18, 0], [19, 0], [2, 6], [3, 18], [0, 18], [1, 6], [6, 18], [7, 18], [4, 6], [5, 6], [14, 0], [15, 12], [12, 12], [13, 12], [10, 12], [11, 12], [8, 0], [9, 12],
+            [21, 0], [22, 6], [23, 0], [20, 6], [19, 0], [16, 6], [17, 0], [18, 6], [13, 0], [14, 6], [15, 0], [12, 6], [11, 0], [8, 6], [9, 0], [10, 6], [5, 0], [6, 6], [7, 0], [4, 6], [3, 0], [0, 6], [1, 0], [2, 6],
+            [22, 0], [23, 12], [20, 12], [21, 12], [18, 12], [19, 12], [16, 0], [17, 12], [4, 0], [5, 12], [6, 0], [7, 0], [0, 0], [1, 12], [2, 0], [3, 0], [10, 6], [11, 18], [8, 18], [9, 6], [14, 18], [15, 18], [12, 6], [13, 6],
+            [23, 0], [20, 18], [21, 12], [22, 6], [17, 12], [18, 18], [19, 0], [16, 6], [9, 18], [10, 12], [11, 6], [8, 12], [15, 6], [12, 12], [13, 18], [14, 12], [3, 18], [0, 12], [1, 18], [2, 0], [5, 18], [6, 12], [7, 18], [4, 0],
+        ],
+        root_modulus: 24,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 6, 18, 12, 18, 0, 12, 3, 15, 0, 12, 3, 15, 8, 16, 9, 21, 8, 16, 0, 6, 14, 22, 3, 15, 14, 22, 6, 12, 8, 16, 12, 18, 4, 20, 9, 21, 2, 10, 3, 15, 2, 10, 0, 18],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 12, 18, 6, 18, 0, 6, 0, 12, 3, 15, 0, 12, 3, 15, 8, 16, 9, 21, 8, 16, 12, 18, 14, 22, 3, 15, 14, 22, 0, 18, 8, 16, 0, 6, 4, 20, 9, 21, 2, 10, 3, 15, 2, 10, 6, 12],
+            },
+            Character {
+                dimension: 4,
+                exponents: &[0, 0, 0, 0, 0, 6, 12, 18, 6, 6, 18, 18, 0, 6, 12, 18, 0, 0, 12, 12, 3, 3, 15, 15, 0, 0, 12, 12, 3, 3, 15, 15, 0, 0, 8, 16, 9, 9, 21, 21, 0, 0, 8, 16, 0, 6, 12, 18, 6, 6, 14, 22, 3, 3, 15, 15, 6, 6, 14, 22, 0, 6, 12, 18, 0, 0, 8, 16, 0, 6, 12, 18, 4, 12, 12, 20, 9, 9, 21, 21, 2, 10, 18, 18, 3, 3, 15, 15, 2, 10, 18, 18, 0, 6, 12, 18],
+            },
+        ],
+    },
+    // n=48; ordered key SHA-256 de3a2dce41ab7808e77fb4ce2988ccc72b3bf9261323bec6810bbf8422cc2fd8
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0],
+            [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [25, 0], [24, 0], [27, 0], [26, 0], [29, 0], [28, 0], [31, 0], [30, 0], [33, 0], [32, 0], [35, 0], [34, 0], [37, 0], [36, 0], [39, 0], [38, 0], [41, 0], [40, 0], [43, 0], [42, 0], [45, 0], [44, 0], [47, 0], [46, 0],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0],
+            [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [39, 0], [38, 0], [33, 0], [32, 0], [35, 0], [34, 0], [37, 0], [36, 0], [43, 0], [42, 0], [45, 0], [44, 0], [47, 0], [46, 0], [41, 0], [40, 0], [31, 0], [30, 0], [25, 0], [24, 0], [27, 0], [26, 0], [29, 0], [28, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0],
+            [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [29, 0], [28, 0], [31, 0], [30, 0], [25, 0], [24, 0], [27, 0], [26, 0], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [41, 0], [40, 0], [43, 0], [42, 0], [45, 0], [44, 0], [47, 0], [46, 0], [33, 0], [32, 0], [35, 0], [34, 0], [37, 0], [36, 0], [39, 0], [38, 0],
+            [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0],
+            [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [47, 0], [46, 0], [41, 0], [40, 0], [43, 0], [42, 0], [45, 0], [44, 0], [35, 0], [34, 0], [37, 0], [36, 0], [39, 0], [38, 0], [33, 0], [32, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [31, 0], [30, 0], [25, 0], [24, 0], [27, 0], [26, 0], [29, 0], [28, 0],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0],
+            [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [29, 0], [28, 0], [31, 0], [30, 0], [25, 0], [24, 0], [27, 0], [26, 0], [45, 0], [44, 0], [47, 0], [46, 0], [41, 0], [40, 0], [43, 0], [42, 0], [37, 0], [36, 0], [39, 0], [38, 0], [33, 0], [32, 0], [35, 0], [34, 0],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0],
+            [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [43, 0], [42, 0], [45, 0], [44, 0], [47, 0], [46, 0], [41, 0], [40, 0], [39, 0], [38, 0], [33, 0], [32, 0], [35, 0], [34, 0], [37, 0], [36, 0], [27, 0], [26, 0], [29, 0], [28, 0], [31, 0], [30, 0], [25, 0], [24, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0],
+            [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [25, 0], [24, 0], [27, 0], [26, 0], [29, 0], [28, 0], [31, 0], [30, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [37, 0], [36, 0], [39, 0], [38, 0], [33, 0], [32, 0], [35, 0], [34, 0], [45, 0], [44, 0], [47, 0], [46, 0], [41, 0], [40, 0], [43, 0], [42, 0],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0],
+            [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [35, 0], [34, 0], [37, 0], [36, 0], [39, 0], [38, 0], [33, 0], [32, 0], [47, 0], [46, 0], [41, 0], [40, 0], [43, 0], [42, 0], [45, 0], [44, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [27, 0], [26, 0], [29, 0], [28, 0], [31, 0], [30, 0], [25, 0], [24, 0],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [25, 0], [24, 0], [27, 0], [26, 0], [29, 0], [28, 0], [31, 0], [30, 0], [33, 0], [32, 0], [35, 0], [34, 0], [37, 0], [36, 0], [39, 0], [38, 0], [41, 0], [40, 0], [43, 0], [42, 0], [45, 0], [44, 0], [47, 0], [46, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0],
+            [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0],
+            [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [31, 0], [30, 0], [25, 0], [24, 0], [27, 0], [26, 0], [29, 0], [28, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [47, 0], [46, 0], [41, 0], [40, 0], [43, 0], [42, 0], [45, 0], [44, 0], [35, 0], [34, 0], [37, 0], [36, 0], [39, 0], [38, 0], [33, 0], [32, 0],
+            [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [29, 0], [28, 0], [31, 0], [30, 0], [25, 0], [24, 0], [27, 0], [26, 0], [45, 0], [44, 0], [47, 0], [46, 0], [41, 0], [40, 0], [43, 0], [42, 0], [37, 0], [36, 0], [39, 0], [38, 0], [33, 0], [32, 0], [35, 0], [34, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0],
+            [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0],
+            [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [27, 0], [26, 0], [29, 0], [28, 0], [31, 0], [30, 0], [25, 0], [24, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [35, 0], [34, 0], [37, 0], [36, 0], [39, 0], [38, 0], [33, 0], [32, 0], [47, 0], [46, 0], [41, 0], [40, 0], [43, 0], [42, 0], [45, 0], [44, 0],
+            [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [25, 0], [24, 0], [27, 0], [26, 0], [29, 0], [28, 0], [31, 0], [30, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [37, 0], [36, 0], [39, 0], [38, 0], [33, 0], [32, 0], [35, 0], [34, 0], [45, 0], [44, 0], [47, 0], [46, 0], [41, 0], [40, 0], [43, 0], [42, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0],
+            [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0],
+            [27, 0], [26, 0], [29, 0], [28, 0], [31, 0], [30, 0], [25, 0], [24, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [43, 0], [42, 0], [45, 0], [44, 0], [47, 0], [46, 0], [41, 0], [40, 0], [39, 0], [38, 0], [33, 0], [32, 0], [35, 0], [34, 0], [37, 0], [36, 0],
+            [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [29, 0], [28, 0], [31, 0], [30, 0], [25, 0], [24, 0], [27, 0], [26, 0], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [41, 0], [40, 0], [43, 0], [42, 0], [45, 0], [44, 0], [47, 0], [46, 0], [33, 0], [32, 0], [35, 0], [34, 0], [37, 0], [36, 0], [39, 0], [38, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0],
+            [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0],
+            [31, 0], [30, 0], [25, 0], [24, 0], [27, 0], [26, 0], [29, 0], [28, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [39, 0], [38, 0], [33, 0], [32, 0], [35, 0], [34, 0], [37, 0], [36, 0], [43, 0], [42, 0], [45, 0], [44, 0], [47, 0], [46, 0], [41, 0], [40, 0],
+            [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0],
+            [33, 0], [32, 0], [35, 0], [34, 0], [37, 0], [36, 0], [39, 0], [38, 0], [41, 0], [40, 0], [43, 0], [42, 0], [45, 0], [44, 0], [47, 0], [46, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [25, 0], [24, 0], [27, 0], [26, 0], [29, 0], [28, 0], [31, 0], [30, 0],
+            [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [35, 0], [34, 0], [37, 0], [36, 0], [39, 0], [38, 0], [33, 0], [32, 0], [47, 0], [46, 0], [41, 0], [40, 0], [43, 0], [42, 0], [45, 0], [44, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [27, 0], [26, 0], [29, 0], [28, 0], [31, 0], [30, 0], [25, 0], [24, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0],
+            [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [37, 0], [36, 0], [39, 0], [38, 0], [33, 0], [32, 0], [35, 0], [34, 0], [45, 0], [44, 0], [47, 0], [46, 0], [41, 0], [40, 0], [43, 0], [42, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [25, 0], [24, 0], [27, 0], [26, 0], [29, 0], [28, 0], [31, 0], [30, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0],
+            [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0],
+            [39, 0], [38, 0], [33, 0], [32, 0], [35, 0], [34, 0], [37, 0], [36, 0], [43, 0], [42, 0], [45, 0], [44, 0], [47, 0], [46, 0], [41, 0], [40, 0], [31, 0], [30, 0], [25, 0], [24, 0], [27, 0], [26, 0], [29, 0], [28, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0],
+            [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0],
+            [41, 0], [40, 0], [43, 0], [42, 0], [45, 0], [44, 0], [47, 0], [46, 0], [33, 0], [32, 0], [35, 0], [34, 0], [37, 0], [36, 0], [39, 0], [38, 0], [5, 0], [4, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [11, 0], [10, 0], [29, 0], [28, 0], [31, 0], [30, 0], [25, 0], [24, 0], [27, 0], [26, 0], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0],
+            [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [43, 0], [42, 0], [45, 0], [44, 0], [47, 0], [46, 0], [41, 0], [40, 0], [39, 0], [38, 0], [33, 0], [32, 0], [35, 0], [34, 0], [37, 0], [36, 0], [27, 0], [26, 0], [29, 0], [28, 0], [31, 0], [30, 0], [25, 0], [24, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [21, 0], [20, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0],
+            [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0],
+            [45, 0], [44, 0], [47, 0], [46, 0], [41, 0], [40, 0], [43, 0], [42, 0], [37, 0], [36, 0], [39, 0], [38, 0], [33, 0], [32, 0], [35, 0], [34, 0], [9, 0], [8, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [7, 0], [6, 0], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [19, 0], [18, 0], [29, 0], [28, 0], [31, 0], [30, 0], [25, 0], [24, 0], [27, 0], [26, 0],
+            [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0],
+            [47, 0], [46, 0], [41, 0], [40, 0], [43, 0], [42, 0], [45, 0], [44, 0], [35, 0], [34, 0], [37, 0], [36, 0], [39, 0], [38, 0], [33, 0], [32, 0], [19, 0], [18, 0], [21, 0], [20, 0], [23, 0], [22, 0], [17, 0], [16, 0], [31, 0], [30, 0], [25, 0], [24, 0], [27, 0], [26, 0], [29, 0], [28, 0], [7, 0], [6, 0], [1, 0], [0, 0], [3, 0], [2, 0], [5, 0], [4, 0], [11, 0], [10, 0], [13, 0], [12, 0], [15, 0], [14, 0], [9, 0], [8, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6, 0, 6],
+            },
+            Character {
+                dimension: 1,
+                exponents: &[0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0, 0, 6, 6, 0],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 0, 0, 6, 0, 6, 0, 0, 0, 0, 0, 6, 0, 6, 0, 0, 0, 0, 0, 6, 0, 6, 0, 0, 0, 0, 0, 6, 0, 6, 4, 8, 4, 8, 0, 6, 0, 6, 4, 8, 4, 8, 0, 6, 0, 6, 4, 8, 4, 8, 0, 6, 0, 6, 4, 8, 4, 8, 0, 6, 0, 6, 4, 8, 4, 8, 0, 6, 0, 6, 4, 8, 4, 8, 0, 6, 0, 6, 4, 8, 4, 8, 0, 6, 0, 6, 4, 8, 4, 8, 0, 6, 0, 6],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 6, 6, 0, 6, 0, 6, 0, 0, 6, 6, 0, 6, 0, 6, 0, 0, 6, 6, 0, 6, 0, 6, 0, 0, 6, 6, 0, 6, 0, 6, 4, 8, 2, 10, 0, 6, 0, 6, 4, 8, 2, 10, 0, 6, 0, 6, 4, 8, 2, 10, 0, 6, 0, 6, 4, 8, 2, 10, 0, 6, 0, 6, 4, 8, 2, 10, 0, 6, 0, 6, 4, 8, 2, 10, 0, 6, 0, 6, 4, 8, 2, 10, 0, 6, 0, 6, 4, 8, 2, 10, 0, 6, 0, 6],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 3, 9, 0, 3, 9, 0, 6, 6, 0, 6, 6, 0, 3, 9, 0, 3, 9, 0, 6, 6, 0, 6, 6, 0, 6, 6, 0, 6, 6, 0, 6, 6, 0, 6, 6, 0, 6, 6, 0, 6, 6, 0, 4, 8, 0, 4, 8, 0, 6, 6, 0, 6, 6, 0, 4, 8, 0, 4, 8, 0, 3, 9, 0, 3, 9, 0, 4, 8, 0, 4, 8, 0, 6, 6, 0, 6, 6, 0, 4, 8, 0, 4, 8, 0, 3, 9, 0, 3, 9, 0, 4, 8, 0, 4, 8, 0, 3, 9, 0, 3, 9, 0, 4, 8, 0, 4, 8, 0, 6, 6, 0, 6, 6, 0, 4, 8, 0, 4, 8, 0, 6, 6, 0, 6, 6, 0, 4, 8, 0, 4, 8, 0, 3, 9, 0, 3, 9],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 0, 0, 0, 3, 6, 9, 3, 6, 9, 0, 6, 6, 0, 6, 6, 3, 6, 9, 3, 6, 9, 0, 6, 6, 0, 6, 6, 0, 0, 6, 0, 0, 6, 0, 6, 6, 0, 6, 6, 0, 0, 6, 0, 0, 6, 0, 4, 8, 0, 4, 8, 0, 0, 6, 0, 0, 6, 0, 4, 8, 0, 4, 8, 3, 6, 9, 3, 6, 9, 0, 4, 8, 0, 4, 8, 0, 0, 6, 0, 0, 6, 0, 4, 8, 0, 4, 8, 3, 6, 9, 3, 6, 9, 0, 4, 8, 0, 4, 8, 3, 6, 9, 3, 6, 9, 0, 4, 8, 0, 4, 8, 0, 0, 6, 0, 0, 6, 0, 4, 8, 0, 4, 8, 0, 0, 6, 0, 0, 6, 0, 4, 8, 0, 4, 8, 3, 6, 9, 3, 6, 9],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 6, 6, 6, 0, 3, 9, 3, 6, 9, 0, 6, 6, 0, 0, 6, 0, 3, 9, 3, 6, 9, 0, 6, 6, 0, 0, 6, 0, 6, 6, 0, 0, 6, 0, 6, 6, 0, 0, 6, 0, 6, 6, 0, 0, 6, 0, 4, 8, 2, 6, 10, 0, 6, 6, 0, 0, 6, 0, 4, 8, 2, 6, 10, 0, 3, 9, 3, 6, 9, 0, 4, 8, 2, 6, 10, 0, 6, 6, 0, 0, 6, 0, 4, 8, 2, 6, 10, 0, 3, 9, 3, 6, 9, 0, 4, 8, 2, 6, 10, 0, 3, 9, 3, 6, 9, 0, 4, 8, 2, 6, 10, 0, 6, 6, 0, 0, 6, 0, 4, 8, 2, 6, 10, 0, 6, 6, 0, 0, 6, 0, 4, 8, 2, 6, 10, 0, 3, 9, 3, 6, 9],
+            },
+            Character {
+                dimension: 3,
+                exponents: &[0, 0, 0, 6, 6, 6, 3, 6, 9, 0, 3, 9, 0, 6, 6, 0, 0, 6, 3, 6, 9, 0, 3, 9, 0, 6, 6, 0, 0, 6, 0, 0, 6, 0, 6, 6, 0, 6, 6, 0, 0, 6, 0, 0, 6, 0, 6, 6, 0, 4, 8, 2, 6, 10, 0, 0, 6, 0, 6, 6, 0, 4, 8, 2, 6, 10, 3, 6, 9, 0, 3, 9, 0, 4, 8, 2, 6, 10, 0, 0, 6, 0, 6, 6, 0, 4, 8, 2, 6, 10, 3, 6, 9, 0, 3, 9, 0, 4, 8, 2, 6, 10, 3, 6, 9, 0, 3, 9, 0, 4, 8, 2, 6, 10, 0, 0, 6, 0, 6, 6, 0, 4, 8, 2, 6, 10, 0, 0, 6, 0, 6, 6, 0, 4, 8, 2, 6, 10, 3, 6, 9, 0, 3, 9],
+            },
+        ],
+    },
+    // n=48; ordered key SHA-256 81f2d4c30f0464eec4e6bbf5a30f246545e38c2505d6bf4ad1cc13f02c0da77e
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0],
+            [1, 0], [0, 0], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24], [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [15, 24], [14, 24], [17, 0], [16, 0], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24], [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [31, 24], [30, 24], [33, 0], [32, 0], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24], [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [47, 24], [46, 24],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0],
+            [3, 0], [2, 0], [5, 24], [4, 24], [7, 0], [6, 0], [1, 24], [0, 24], [15, 0], [14, 0], [9, 24], [8, 24], [11, 0], [10, 0], [13, 24], [12, 24], [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [37, 24], [36, 24], [43, 0], [42, 0], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24], [31, 0], [30, 0], [25, 24], [24, 24], [27, 0], [26, 0], [29, 24], [28, 24], [19, 0], [18, 0], [21, 24], [20, 24], [23, 0], [22, 0], [17, 24], [16, 24],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0],
+            [5, 0], [4, 0], [7, 24], [6, 24], [1, 0], [0, 0], [3, 24], [2, 24], [13, 0], [12, 0], [15, 24], [14, 24], [9, 0], [8, 0], [11, 24], [10, 24], [29, 0], [28, 0], [31, 24], [30, 24], [25, 0], [24, 0], [27, 24], [26, 24], [21, 0], [20, 0], [23, 24], [22, 24], [17, 0], [16, 0], [19, 24], [18, 24], [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [47, 24], [46, 24], [33, 0], [32, 0], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24],
+            [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0],
+            [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [5, 24], [4, 24], [11, 0], [10, 0], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24], [47, 0], [46, 0], [41, 24], [40, 24], [43, 0], [42, 0], [45, 24], [44, 24], [35, 0], [34, 0], [37, 24], [36, 24], [39, 0], [38, 0], [33, 24], [32, 24], [19, 0], [18, 0], [21, 24], [20, 24], [23, 0], [22, 0], [17, 24], [16, 24], [31, 0], [30, 0], [25, 24], [24, 24], [27, 0], [26, 0], [29, 24], [28, 24],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0],
+            [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [15, 24], [14, 24], [1, 0], [0, 0], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24], [21, 0], [20, 0], [23, 24], [22, 24], [17, 0], [16, 0], [19, 24], [18, 24], [29, 0], [28, 0], [31, 24], [30, 24], [25, 0], [24, 0], [27, 24], [26, 24], [45, 0], [44, 0], [47, 24], [46, 24], [41, 0], [40, 0], [43, 24], [42, 24], [37, 0], [36, 0], [39, 24], [38, 24], [33, 0], [32, 0], [35, 24], [34, 24],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0],
+            [11, 0], [10, 0], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24], [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [5, 24], [4, 24], [43, 0], [42, 0], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24], [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [37, 24], [36, 24], [27, 0], [26, 0], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24], [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [21, 24], [20, 24],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0],
+            [13, 0], [12, 0], [15, 24], [14, 24], [9, 0], [8, 0], [11, 24], [10, 24], [5, 0], [4, 0], [7, 24], [6, 24], [1, 0], [0, 0], [3, 24], [2, 24], [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [31, 24], [30, 24], [17, 0], [16, 0], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24], [37, 0], [36, 0], [39, 24], [38, 24], [33, 0], [32, 0], [35, 24], [34, 24], [45, 0], [44, 0], [47, 24], [46, 24], [41, 0], [40, 0], [43, 24], [42, 24],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0],
+            [15, 0], [14, 0], [9, 24], [8, 24], [11, 0], [10, 0], [13, 24], [12, 24], [3, 0], [2, 0], [5, 24], [4, 24], [7, 0], [6, 0], [1, 24], [0, 24], [35, 0], [34, 0], [37, 24], [36, 24], [39, 0], [38, 0], [33, 24], [32, 24], [47, 0], [46, 0], [41, 24], [40, 24], [43, 0], [42, 0], [45, 24], [44, 24], [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [21, 24], [20, 24], [27, 0], [26, 0], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [16, 0], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24], [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [31, 24], [30, 24], [33, 0], [32, 0], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24], [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [47, 24], [46, 24], [1, 0], [0, 0], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24], [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [15, 24], [14, 24],
+            [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0],
+            [19, 0], [18, 0], [21, 24], [20, 24], [23, 0], [22, 0], [17, 24], [16, 24], [31, 0], [30, 0], [25, 24], [24, 24], [27, 0], [26, 0], [29, 24], [28, 24], [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [5, 24], [4, 24], [11, 0], [10, 0], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24], [47, 0], [46, 0], [41, 24], [40, 24], [43, 0], [42, 0], [45, 24], [44, 24], [35, 0], [34, 0], [37, 24], [36, 24], [39, 0], [38, 0], [33, 24], [32, 24],
+            [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0],
+            [21, 0], [20, 0], [23, 24], [22, 24], [17, 0], [16, 0], [19, 24], [18, 24], [29, 0], [28, 0], [31, 24], [30, 24], [25, 0], [24, 0], [27, 24], [26, 24], [45, 0], [44, 0], [47, 24], [46, 24], [41, 0], [40, 0], [43, 24], [42, 24], [37, 0], [36, 0], [39, 24], [38, 24], [33, 0], [32, 0], [35, 24], [34, 24], [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [15, 24], [14, 24], [1, 0], [0, 0], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24],
+            [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0],
+            [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [21, 24], [20, 24], [27, 0], [26, 0], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24], [15, 0], [14, 0], [9, 24], [8, 24], [11, 0], [10, 0], [13, 24], [12, 24], [3, 0], [2, 0], [5, 24], [4, 24], [7, 0], [6, 0], [1, 24], [0, 24], [35, 0], [34, 0], [37, 24], [36, 24], [39, 0], [38, 0], [33, 24], [32, 24], [47, 0], [46, 0], [41, 24], [40, 24], [43, 0], [42, 0], [45, 24], [44, 24],
+            [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [31, 24], [30, 24], [17, 0], [16, 0], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24], [37, 0], [36, 0], [39, 24], [38, 24], [33, 0], [32, 0], [35, 24], [34, 24], [45, 0], [44, 0], [47, 24], [46, 24], [41, 0], [40, 0], [43, 24], [42, 24], [13, 0], [12, 0], [15, 24], [14, 24], [9, 0], [8, 0], [11, 24], [10, 24], [5, 0], [4, 0], [7, 24], [6, 24], [1, 0], [0, 0], [3, 24], [2, 24],
+            [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0],
+            [27, 0], [26, 0], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24], [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [21, 24], [20, 24], [11, 0], [10, 0], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24], [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [5, 24], [4, 24], [43, 0], [42, 0], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24], [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [37, 24], [36, 24],
+            [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+            [29, 0], [28, 0], [31, 24], [30, 24], [25, 0], [24, 0], [27, 24], [26, 24], [21, 0], [20, 0], [23, 24], [22, 24], [17, 0], [16, 0], [19, 24], [18, 24], [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [47, 24], [46, 24], [33, 0], [32, 0], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24], [5, 0], [4, 0], [7, 24], [6, 24], [1, 0], [0, 0], [3, 24], [2, 24], [13, 0], [12, 0], [15, 24], [14, 24], [9, 0], [8, 0], [11, 24], [10, 24],
+            [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0],
+            [31, 0], [30, 0], [25, 24], [24, 24], [27, 0], [26, 0], [29, 24], [28, 24], [19, 0], [18, 0], [21, 24], [20, 24], [23, 0], [22, 0], [17, 24], [16, 24], [3, 0], [2, 0], [5, 24], [4, 24], [7, 0], [6, 0], [1, 24], [0, 24], [15, 0], [14, 0], [9, 24], [8, 24], [11, 0], [10, 0], [13, 24], [12, 24], [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [37, 24], [36, 24], [43, 0], [42, 0], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24],
+            [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0],
+            [33, 0], [32, 0], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24], [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [47, 24], [46, 24], [1, 0], [0, 0], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24], [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [15, 24], [14, 24], [17, 0], [16, 0], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24], [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [31, 24], [30, 24],
+            [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0],
+            [35, 0], [34, 0], [37, 24], [36, 24], [39, 0], [38, 0], [33, 24], [32, 24], [47, 0], [46, 0], [41, 24], [40, 24], [43, 0], [42, 0], [45, 24], [44, 24], [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [21, 24], [20, 24], [27, 0], [26, 0], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24], [15, 0], [14, 0], [9, 24], [8, 24], [11, 0], [10, 0], [13, 24], [12, 24], [3, 0], [2, 0], [5, 24], [4, 24], [7, 0], [6, 0], [1, 24], [0, 24],
+            [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0],
+            [37, 0], [36, 0], [39, 24], [38, 24], [33, 0], [32, 0], [35, 24], [34, 24], [45, 0], [44, 0], [47, 24], [46, 24], [41, 0], [40, 0], [43, 24], [42, 24], [13, 0], [12, 0], [15, 24], [14, 24], [9, 0], [8, 0], [11, 24], [10, 24], [5, 0], [4, 0], [7, 24], [6, 24], [1, 0], [0, 0], [3, 24], [2, 24], [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [31, 24], [30, 24], [17, 0], [16, 0], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24],
+            [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0],
+            [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [37, 24], [36, 24], [43, 0], [42, 0], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24], [31, 0], [30, 0], [25, 24], [24, 24], [27, 0], [26, 0], [29, 24], [28, 24], [19, 0], [18, 0], [21, 24], [20, 24], [23, 0], [22, 0], [17, 24], [16, 24], [3, 0], [2, 0], [5, 24], [4, 24], [7, 0], [6, 0], [1, 24], [0, 24], [15, 0], [14, 0], [9, 24], [8, 24], [11, 0], [10, 0], [13, 24], [12, 24],
+            [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0],
+            [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [47, 24], [46, 24], [33, 0], [32, 0], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24], [5, 0], [4, 0], [7, 24], [6, 24], [1, 0], [0, 0], [3, 24], [2, 24], [13, 0], [12, 0], [15, 24], [14, 24], [9, 0], [8, 0], [11, 24], [10, 24], [29, 0], [28, 0], [31, 24], [30, 24], [25, 0], [24, 0], [27, 24], [26, 24], [21, 0], [20, 0], [23, 24], [22, 24], [17, 0], [16, 0], [19, 24], [18, 24],
+            [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [43, 0], [42, 0], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24], [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [37, 24], [36, 24], [27, 0], [26, 0], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24], [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [21, 24], [20, 24], [11, 0], [10, 0], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24], [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [5, 24], [4, 24],
+            [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0],
+            [45, 0], [44, 0], [47, 24], [46, 24], [41, 0], [40, 0], [43, 24], [42, 24], [37, 0], [36, 0], [39, 24], [38, 24], [33, 0], [32, 0], [35, 24], [34, 24], [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [15, 24], [14, 24], [1, 0], [0, 0], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24], [21, 0], [20, 0], [23, 24], [22, 24], [17, 0], [16, 0], [19, 24], [18, 24], [29, 0], [28, 0], [31, 24], [30, 24], [25, 0], [24, 0], [27, 24], [26, 24],
+            [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0],
+            [47, 0], [46, 0], [41, 24], [40, 24], [43, 0], [42, 0], [45, 24], [44, 24], [35, 0], [34, 0], [37, 24], [36, 24], [39, 0], [38, 0], [33, 24], [32, 24], [19, 0], [18, 0], [21, 24], [20, 24], [23, 0], [22, 0], [17, 24], [16, 24], [31, 0], [30, 0], [25, 24], [24, 24], [27, 0], [26, 0], [29, 24], [28, 24], [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [5, 24], [4, 24], [11, 0], [10, 0], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 6,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 6, 0, 3, 3, 6, 9, 9, 0, 0, 3, 6, 6, 9, 0, 0, 6, 6, 6, 6, 0, 0, 0, 6, 6, 6, 0, 3, 3, 6, 9, 9, 0, 0, 3, 6, 6, 9, 0, 0, 6, 6, 6, 6, 0, 0, 0, 6, 6, 6, 0, 0, 0, 6, 6, 6, 3, 3, 3, 9, 9, 9, 0, 0, 6, 6, 6, 6, 0, 0, 0, 6, 6, 6, 0, 0, 0, 6, 6, 6, 3, 3, 3, 9, 9, 9, 0, 0, 4, 4, 8, 8, 0, 2, 4, 6, 8, 10, 0, 0, 0, 6, 6, 6, 3, 3, 3, 9, 9, 9, 0, 0, 4, 4, 8, 8, 0, 2, 4, 6, 8, 10, 0, 3, 3, 6, 9, 9, 0, 0, 3, 6, 6, 9, 0, 0, 4, 4, 8, 8, 0, 2, 4, 6, 8, 10, 0, 0, 0, 6, 6, 6, 3, 3, 3, 9, 9, 9, 0, 0, 4, 4, 8, 8, 0, 2, 4, 6, 8, 10, 0, 3, 3, 6, 9, 9, 0, 0, 3, 6, 6, 9, 0, 0, 4, 4, 8, 8, 0, 2, 4, 6, 8, 10, 0, 3, 3, 6, 9, 9, 0, 0, 3, 6, 6, 9, 0, 0, 4, 4, 8, 8, 0, 2, 4, 6, 8, 10, 0, 0, 0, 6, 6, 6, 3, 3, 3, 9, 9, 9, 0, 0, 4, 4, 8, 8, 0, 2, 4, 6, 8, 10, 0, 0, 0, 6, 6, 6, 3, 3, 3, 9, 9, 9, 0, 0, 4, 4, 8, 8, 0, 2, 4, 6, 8, 10, 0, 3, 3, 6, 9, 9, 0, 0, 3, 6, 6, 9],
+            },
+        ],
+    },
+    // n=48; ordered key SHA-256 9c5e2c3bdefc99dac0661b0c9a14ad0954f5bfe2113b3501195c8d39b825dd1c
+    Table {
+        key: &[
+            [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0],
+            [1, 0], [0, 0], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24], [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [15, 24], [14, 24], [17, 0], [16, 0], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24], [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [31, 24], [30, 24], [33, 0], [32, 0], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24], [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [47, 24], [46, 24],
+            [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [30, 24], [31, 24], [24, 24], [25, 24], [26, 24], [27, 24], [28, 24], [29, 24], [18, 24], [19, 24], [20, 24], [21, 24], [22, 24], [23, 24], [16, 24], [17, 24],
+            [3, 0], [2, 0], [5, 24], [4, 24], [7, 0], [6, 0], [1, 24], [0, 24], [15, 0], [14, 0], [9, 24], [8, 24], [11, 0], [10, 0], [13, 24], [12, 24], [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [37, 24], [36, 24], [43, 0], [42, 0], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24], [31, 24], [30, 24], [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24], [17, 0], [16, 0],
+            [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [28, 24], [29, 24], [30, 24], [31, 24], [24, 24], [25, 24], [26, 24], [27, 24], [20, 24], [21, 24], [22, 24], [23, 24], [16, 24], [17, 24], [18, 24], [19, 24], [40, 24], [41, 24], [42, 24], [43, 24], [44, 24], [45, 24], [46, 24], [47, 24], [32, 24], [33, 24], [34, 24], [35, 24], [36, 24], [37, 24], [38, 24], [39, 24],
+            [5, 0], [4, 0], [7, 24], [6, 24], [1, 0], [0, 0], [3, 24], [2, 24], [13, 0], [12, 0], [15, 24], [14, 24], [9, 0], [8, 0], [11, 24], [10, 24], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24], [27, 0], [26, 0], [21, 24], [20, 24], [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [41, 24], [40, 24], [43, 0], [42, 0], [45, 24], [44, 24], [47, 0], [46, 0], [33, 24], [32, 24], [35, 0], [34, 0], [37, 24], [36, 24], [39, 0], [38, 0],
+            [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [46, 24], [47, 24], [40, 24], [41, 24], [42, 24], [43, 24], [44, 24], [45, 24], [34, 24], [35, 24], [36, 24], [37, 24], [38, 24], [39, 24], [32, 24], [33, 24], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0],
+            [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [5, 24], [4, 24], [11, 0], [10, 0], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24], [47, 24], [46, 24], [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24], [33, 0], [32, 0], [19, 0], [18, 0], [21, 24], [20, 24], [23, 0], [22, 0], [17, 24], [16, 24], [31, 0], [30, 0], [25, 24], [24, 24], [27, 0], [26, 0], [29, 24], [28, 24],
+            [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [20, 24], [21, 24], [22, 24], [23, 24], [16, 24], [17, 24], [18, 24], [19, 24], [28, 24], [29, 24], [30, 24], [31, 24], [24, 24], [25, 24], [26, 24], [27, 24], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0],
+            [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [15, 24], [14, 24], [1, 0], [0, 0], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24], [21, 24], [20, 24], [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24], [27, 0], [26, 0], [45, 0], [44, 0], [47, 24], [46, 24], [41, 0], [40, 0], [43, 24], [42, 24], [37, 0], [36, 0], [39, 24], [38, 24], [33, 0], [32, 0], [35, 24], [34, 24],
+            [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0],
+            [11, 0], [10, 0], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24], [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [5, 24], [4, 24], [43, 0], [42, 0], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24], [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [37, 24], [36, 24], [27, 0], [26, 0], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24], [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [21, 24], [20, 24],
+            [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [36, 24], [37, 24], [38, 24], [39, 24], [32, 24], [33, 24], [34, 24], [35, 24], [44, 24], [45, 24], [46, 24], [47, 24], [40, 24], [41, 24], [42, 24], [43, 24],
+            [13, 0], [12, 0], [15, 24], [14, 24], [9, 0], [8, 0], [11, 24], [10, 24], [5, 0], [4, 0], [7, 24], [6, 24], [1, 0], [0, 0], [3, 24], [2, 24], [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [31, 24], [30, 24], [17, 0], [16, 0], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24], [37, 24], [36, 24], [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24], [43, 0], [42, 0],
+            [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [34, 24], [35, 24], [36, 24], [37, 24], [38, 24], [39, 24], [32, 24], [33, 24], [46, 24], [47, 24], [40, 24], [41, 24], [42, 24], [43, 24], [44, 24], [45, 24], [22, 24], [23, 24], [16, 24], [17, 24], [18, 24], [19, 24], [20, 24], [21, 24], [26, 24], [27, 24], [28, 24], [29, 24], [30, 24], [31, 24], [24, 24], [25, 24],
+            [15, 0], [14, 0], [9, 24], [8, 24], [11, 0], [10, 0], [13, 24], [12, 24], [3, 0], [2, 0], [5, 24], [4, 24], [7, 0], [6, 0], [1, 24], [0, 24], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24], [33, 0], [32, 0], [47, 24], [46, 24], [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [23, 24], [22, 24], [17, 0], [16, 0], [19, 24], [18, 24], [21, 0], [20, 0], [27, 24], [26, 24], [29, 0], [28, 0], [31, 24], [30, 24], [25, 0], [24, 0],
+            [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0],
+            [17, 0], [16, 0], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24], [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [31, 24], [30, 24], [33, 0], [32, 0], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24], [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [47, 24], [46, 24], [1, 0], [0, 0], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24], [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [15, 24], [14, 24],
+            [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [46, 24], [47, 24], [40, 24], [41, 24], [42, 24], [43, 24], [44, 24], [45, 24], [34, 24], [35, 24], [36, 24], [37, 24], [38, 24], [39, 24], [32, 24], [33, 24],
+            [19, 0], [18, 0], [21, 24], [20, 24], [23, 0], [22, 0], [17, 24], [16, 24], [31, 0], [30, 0], [25, 24], [24, 24], [27, 0], [26, 0], [29, 24], [28, 24], [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [5, 24], [4, 24], [11, 0], [10, 0], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24], [47, 24], [46, 24], [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24], [33, 0], [32, 0],
+            [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [44, 24], [45, 24], [46, 24], [47, 24], [40, 24], [41, 24], [42, 24], [43, 24], [36, 24], [37, 24], [38, 24], [39, 24], [32, 24], [33, 24], [34, 24], [35, 24], [8, 24], [9, 24], [10, 24], [11, 24], [12, 24], [13, 24], [14, 24], [15, 24], [0, 24], [1, 24], [2, 24], [3, 24], [4, 24], [5, 24], [6, 24], [7, 24],
+            [21, 0], [20, 0], [23, 24], [22, 24], [17, 0], [16, 0], [19, 24], [18, 24], [29, 0], [28, 0], [31, 24], [30, 24], [25, 0], [24, 0], [27, 24], [26, 24], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24], [43, 0], [42, 0], [37, 24], [36, 24], [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [9, 24], [8, 24], [11, 0], [10, 0], [13, 24], [12, 24], [15, 0], [14, 0], [1, 24], [0, 24], [3, 0], [2, 0], [5, 24], [4, 24], [7, 0], [6, 0],
+            [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [14, 24], [15, 24], [8, 24], [9, 24], [10, 24], [11, 24], [12, 24], [13, 24], [2, 24], [3, 24], [4, 24], [5, 24], [6, 24], [7, 24], [0, 24], [1, 24], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0],
+            [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [21, 24], [20, 24], [27, 0], [26, 0], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24], [15, 24], [14, 24], [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24], [1, 0], [0, 0], [35, 0], [34, 0], [37, 24], [36, 24], [39, 0], [38, 0], [33, 24], [32, 24], [47, 0], [46, 0], [41, 24], [40, 24], [43, 0], [42, 0], [45, 24], [44, 24],
+            [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [36, 24], [37, 24], [38, 24], [39, 24], [32, 24], [33, 24], [34, 24], [35, 24], [44, 24], [45, 24], [46, 24], [47, 24], [40, 24], [41, 24], [42, 24], [43, 24], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0],
+            [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [31, 24], [30, 24], [17, 0], [16, 0], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24], [37, 24], [36, 24], [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24], [43, 0], [42, 0], [13, 0], [12, 0], [15, 24], [14, 24], [9, 0], [8, 0], [11, 24], [10, 24], [5, 0], [4, 0], [7, 24], [6, 24], [1, 0], [0, 0], [3, 24], [2, 24],
+            [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0],
+            [27, 0], [26, 0], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24], [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [21, 24], [20, 24], [11, 0], [10, 0], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24], [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [5, 24], [4, 24], [43, 0], [42, 0], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24], [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [37, 24], [36, 24],
+            [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [4, 24], [5, 24], [6, 24], [7, 24], [0, 24], [1, 24], [2, 24], [3, 24], [12, 24], [13, 24], [14, 24], [15, 24], [8, 24], [9, 24], [10, 24], [11, 24],
+            [29, 0], [28, 0], [31, 24], [30, 24], [25, 0], [24, 0], [27, 24], [26, 24], [21, 0], [20, 0], [23, 24], [22, 24], [17, 0], [16, 0], [19, 24], [18, 24], [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [47, 24], [46, 24], [33, 0], [32, 0], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24], [5, 24], [4, 24], [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24], [11, 0], [10, 0],
+            [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [2, 24], [3, 24], [4, 24], [5, 24], [6, 24], [7, 24], [0, 24], [1, 24], [14, 24], [15, 24], [8, 24], [9, 24], [10, 24], [11, 24], [12, 24], [13, 24], [38, 24], [39, 24], [32, 24], [33, 24], [34, 24], [35, 24], [36, 24], [37, 24], [42, 24], [43, 24], [44, 24], [45, 24], [46, 24], [47, 24], [40, 24], [41, 24],
+            [31, 0], [30, 0], [25, 24], [24, 24], [27, 0], [26, 0], [29, 24], [28, 24], [19, 0], [18, 0], [21, 24], [20, 24], [23, 0], [22, 0], [17, 24], [16, 24], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24], [1, 0], [0, 0], [15, 24], [14, 24], [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [39, 24], [38, 24], [33, 0], [32, 0], [35, 24], [34, 24], [37, 0], [36, 0], [43, 24], [42, 24], [45, 0], [44, 0], [47, 24], [46, 24], [41, 0], [40, 0],
+            [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [22, 0], [23, 0], [24, 0], [25, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0],
+            [33, 0], [32, 0], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24], [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [47, 24], [46, 24], [1, 0], [0, 0], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24], [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [15, 24], [14, 24], [17, 0], [16, 0], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24], [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [31, 24], [30, 24],
+            [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [14, 24], [15, 24], [8, 24], [9, 24], [10, 24], [11, 24], [12, 24], [13, 24], [2, 24], [3, 24], [4, 24], [5, 24], [6, 24], [7, 24], [0, 24], [1, 24],
+            [35, 0], [34, 0], [37, 24], [36, 24], [39, 0], [38, 0], [33, 24], [32, 24], [47, 0], [46, 0], [41, 24], [40, 24], [43, 0], [42, 0], [45, 24], [44, 24], [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [21, 24], [20, 24], [27, 0], [26, 0], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24], [15, 24], [14, 24], [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24], [1, 0], [0, 0],
+            [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [12, 24], [13, 24], [14, 24], [15, 24], [8, 24], [9, 24], [10, 24], [11, 24], [4, 24], [5, 24], [6, 24], [7, 24], [0, 24], [1, 24], [2, 24], [3, 24], [24, 24], [25, 24], [26, 24], [27, 24], [28, 24], [29, 24], [30, 24], [31, 24], [16, 24], [17, 24], [18, 24], [19, 24], [20, 24], [21, 24], [22, 24], [23, 24],
+            [37, 0], [36, 0], [39, 24], [38, 24], [33, 0], [32, 0], [35, 24], [34, 24], [45, 0], [44, 0], [47, 24], [46, 24], [41, 0], [40, 0], [43, 24], [42, 24], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24], [11, 0], [10, 0], [5, 24], [4, 24], [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [25, 24], [24, 24], [27, 0], [26, 0], [29, 24], [28, 24], [31, 0], [30, 0], [17, 24], [16, 24], [19, 0], [18, 0], [21, 24], [20, 24], [23, 0], [22, 0],
+            [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [30, 24], [31, 24], [24, 24], [25, 24], [26, 24], [27, 24], [28, 24], [29, 24], [18, 24], [19, 24], [20, 24], [21, 24], [22, 24], [23, 24], [16, 24], [17, 24], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [0, 0], [1, 0], [14, 0], [15, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0],
+            [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [37, 24], [36, 24], [43, 0], [42, 0], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24], [31, 24], [30, 24], [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24], [17, 0], [16, 0], [3, 0], [2, 0], [5, 24], [4, 24], [7, 0], [6, 0], [1, 24], [0, 24], [15, 0], [14, 0], [9, 24], [8, 24], [11, 0], [10, 0], [13, 24], [12, 24],
+            [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [4, 24], [5, 24], [6, 24], [7, 24], [0, 24], [1, 24], [2, 24], [3, 24], [12, 24], [13, 24], [14, 24], [15, 24], [8, 24], [9, 24], [10, 24], [11, 24], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [26, 0], [27, 0], [20, 0], [21, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0],
+            [41, 0], [40, 0], [43, 24], [42, 24], [45, 0], [44, 0], [47, 24], [46, 24], [33, 0], [32, 0], [35, 24], [34, 24], [37, 0], [36, 0], [39, 24], [38, 24], [5, 24], [4, 24], [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24], [11, 0], [10, 0], [29, 0], [28, 0], [31, 24], [30, 24], [25, 0], [24, 0], [27, 24], [26, 24], [21, 0], [20, 0], [23, 24], [22, 24], [17, 0], [16, 0], [19, 24], [18, 24],
+            [42, 0], [43, 0], [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [36, 0], [37, 0], [26, 0], [27, 0], [28, 0], [29, 0], [30, 0], [31, 0], [24, 0], [25, 0], [22, 0], [23, 0], [16, 0], [17, 0], [18, 0], [19, 0], [20, 0], [21, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [8, 0], [9, 0], [6, 0], [7, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+            [43, 0], [42, 0], [45, 24], [44, 24], [47, 0], [46, 0], [41, 24], [40, 24], [39, 0], [38, 0], [33, 24], [32, 24], [35, 0], [34, 0], [37, 24], [36, 24], [27, 0], [26, 0], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24], [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [21, 24], [20, 24], [11, 0], [10, 0], [13, 24], [12, 24], [15, 0], [14, 0], [9, 24], [8, 24], [7, 0], [6, 0], [1, 24], [0, 24], [3, 0], [2, 0], [5, 24], [4, 24],
+            [44, 0], [45, 0], [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [34, 0], [35, 0], [8, 0], [9, 0], [10, 0], [11, 0], [12, 0], [13, 0], [14, 0], [15, 0], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [7, 0], [20, 24], [21, 24], [22, 24], [23, 24], [16, 24], [17, 24], [18, 24], [19, 24], [28, 24], [29, 24], [30, 24], [31, 24], [24, 24], [25, 24], [26, 24], [27, 24],
+            [45, 0], [44, 0], [47, 24], [46, 24], [41, 0], [40, 0], [43, 24], [42, 24], [37, 0], [36, 0], [39, 24], [38, 24], [33, 0], [32, 0], [35, 24], [34, 24], [9, 0], [8, 0], [11, 24], [10, 24], [13, 0], [12, 0], [15, 24], [14, 24], [1, 0], [0, 0], [3, 24], [2, 24], [5, 0], [4, 0], [7, 24], [6, 24], [21, 24], [20, 24], [23, 0], [22, 0], [17, 24], [16, 24], [19, 0], [18, 0], [29, 24], [28, 24], [31, 0], [30, 0], [25, 24], [24, 24], [27, 0], [26, 0],
+            [46, 0], [47, 0], [40, 0], [41, 0], [42, 0], [43, 0], [44, 0], [45, 0], [34, 0], [35, 0], [36, 0], [37, 0], [38, 0], [39, 0], [32, 0], [33, 0], [18, 24], [19, 24], [20, 24], [21, 24], [22, 24], [23, 24], [16, 24], [17, 24], [30, 24], [31, 24], [24, 24], [25, 24], [26, 24], [27, 24], [28, 24], [29, 24], [6, 24], [7, 24], [0, 24], [1, 24], [2, 24], [3, 24], [4, 24], [5, 24], [10, 24], [11, 24], [12, 24], [13, 24], [14, 24], [15, 24], [8, 24], [9, 24],
+            [47, 0], [46, 0], [41, 24], [40, 24], [43, 0], [42, 0], [45, 24], [44, 24], [35, 0], [34, 0], [37, 24], [36, 24], [39, 0], [38, 0], [33, 24], [32, 24], [19, 24], [18, 24], [21, 0], [20, 0], [23, 24], [22, 24], [17, 0], [16, 0], [31, 24], [30, 24], [25, 0], [24, 0], [27, 24], [26, 24], [29, 0], [28, 0], [7, 24], [6, 24], [1, 0], [0, 0], [3, 24], [2, 24], [5, 0], [4, 0], [11, 24], [10, 24], [13, 0], [12, 0], [15, 24], [14, 24], [9, 0], [8, 0],
+        ],
+        root_modulus: 12,
+        characters: &[
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 6, 6, 0, 6, 0, 6, 3, 9, 6, 6, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 6, 6, 0, 6, 0, 6, 3, 9, 6, 6, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 6, 6, 0, 6, 0, 6, 3, 9, 6, 6, 0, 6, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 6, 6, 0, 6, 0, 6, 3, 9, 6, 6, 0, 6, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 2, 10, 8, 10, 0, 6, 3, 9, 2, 10, 8, 10, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 2, 10, 2, 4, 0, 6, 3, 9, 2, 10, 2, 4, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 2,
+                exponents: &[0, 0, 0, 6, 0, 6, 3, 9, 0, 0, 0, 6, 0, 6, 3, 9, 6, 6, 0, 6, 0, 6, 3, 9, 6, 6, 0, 6, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 4, 8, 8, 10, 0, 6, 3, 9, 2, 10, 2, 4, 0, 6, 3, 9, 2, 10, 2, 4, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 4, 8, 2, 4, 0, 6, 3, 9, 2, 10, 8, 10, 0, 6, 3, 9, 2, 10, 8, 10, 0, 6, 3, 9],
+            },
+            Character {
+                dimension: 6,
+                exponents: &[0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 6, 0, 3, 3, 6, 9, 9, 0, 0, 3, 6, 6, 9, 0, 0, 6, 6, 6, 6, 0, 0, 0, 6, 6, 6, 0, 3, 3, 6, 9, 9, 0, 0, 3, 6, 6, 9, 0, 0, 0, 0, 6, 6, 0, 0, 0, 6, 6, 6, 0, 0, 0, 6, 6, 6, 3, 3, 3, 9, 9, 9, 0, 0, 0, 0, 6, 6, 0, 0, 0, 6, 6, 6, 0, 0, 0, 6, 6, 6, 3, 3, 3, 9, 9, 9, 0, 0, 4, 4, 8, 8, 0, 2, 4, 6, 8, 10, 0, 0, 0, 6, 6, 6, 3, 3, 3, 9, 9, 9, 0, 0, 4, 4, 8, 8, 0, 2, 4, 6, 8, 10, 0, 3, 3, 6, 9, 9, 0, 0, 3, 6, 6, 9, 2, 2, 6, 6, 10, 10, 0, 2, 4, 6, 8, 10, 0, 0, 0, 6, 6, 6, 3, 3, 3, 9, 9, 9, 2, 2, 6, 6, 10, 10, 0, 2, 4, 6, 8, 10, 0, 3, 3, 6, 9, 9, 0, 0, 3, 6, 6, 9, 0, 0, 4, 4, 8, 8, 0, 2, 4, 6, 8, 10, 0, 3, 3, 6, 9, 9, 0, 0, 3, 6, 6, 9, 0, 0, 4, 4, 8, 8, 0, 2, 4, 6, 8, 10, 0, 0, 0, 6, 6, 6, 3, 3, 3, 9, 9, 9, 2, 2, 6, 6, 10, 10, 0, 2, 4, 6, 8, 10, 0, 0, 0, 6, 6, 6, 3, 3, 3, 9, 9, 9, 2, 2, 6, 6, 10, 10, 0, 2, 4, 6, 8, 10, 0, 3, 3, 6, 9, 9, 0, 0, 3, 6, 6, 9],
             },
         ],
     },
