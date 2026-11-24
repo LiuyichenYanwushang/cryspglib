@@ -73,6 +73,10 @@ use super::{
 #[path = "subduction_physical_line.rs"]
 pub mod physical_line;
 
+/// Explicit continuous sources evaluated at rational parameters.
+#[path = "subduction_parametric.rs"]
+pub mod parametric;
+
 /// The identity rotation, as stored in every Hall operation table.
 const IDENTITY_ROTATION: Mat3I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 
@@ -1813,6 +1817,8 @@ enum ArmCharacterSource<'a> {
     Line(&'a LineArmSource<'a>),
     /// A stored CIR line and its derived conjugate, with both arm identities.
     RealifiedLine(&'a physical_line::RealifiedLineSource<'a>),
+    /// A continued pair of P1 translation eigencharacters.
+    TranslationPair(&'a parametric::TranslationPair),
 }
 
 impl ArmCharacterSource<'_> {
@@ -1821,6 +1827,7 @@ impl ArmCharacterSource<'_> {
             Self::Cir(star) => star.q_block_dimension(arm_indices),
             Self::Line(source) => source.q_block_dimension(arm_indices),
             Self::RealifiedLine(source) => source.q_block_dimension(arm_indices),
+            Self::TranslationPair(source) => source.dimension(arm_indices),
         }
     }
 
@@ -1833,6 +1840,7 @@ impl ArmCharacterSource<'_> {
             Self::Cir(star) => star.q_block_character(arm_indices, operation),
             Self::Line(source) => source.q_block_character(arm_indices, operation),
             Self::RealifiedLine(source) => source.q_block_character(arm_indices, operation),
+            Self::TranslationPair(source) => source.character(arm_indices, operation),
         }
     }
 
@@ -1847,6 +1855,7 @@ impl ArmCharacterSource<'_> {
         match self {
             Self::Cir(star) => Ok(star.character(operation)?),
             Self::RealifiedLine(source) => Ok(source.full_character(operation)?),
+            Self::TranslationPair(source) => Ok(source.character(&[0, 1], operation)?),
             Self::Line(source) => {
                 let mut value = Complex64::new(0.0, 0.0);
                 for index in 0..source.arms.len() {

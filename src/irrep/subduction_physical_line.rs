@@ -602,7 +602,7 @@ impl<'a> PhysicalLineSubduction<'a> {
 // Keep the same subgroup representatives; add exact L_H translates without
 // changing the child setting or origin. Degree-two mixed moments also distinguish
 // opposite Bloch eigenvalues whose first trace vanishes (e.g. b=1/4).
-fn verification_operations(
+pub(super) fn verification_operations(
     embedding: &SubgroupEmbedding,
 ) -> Result<Vec<ExactSeitz>, SubductionError> {
     let basis = embedding.subgroup_lattice().rows().rows();
