@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–34
+## Archive-driven source path: SG2–46
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -179,6 +179,15 @@ conventional indices. In non-symmorphic settings, the little-group
 multiplier and its associated character gauge use the actual mapped Seitz
 sections; a reciprocal representative shift must not be implemented by
 wrapping the momentum alone.
+
+SG35–46 add 257 continuous PIRs: 174 lines, 71 planes and twelve volumes.
+The [centered mm2 fixture](<../tests/parametric_mm2_35_46_witnesses.tsv.gz>)
+uses the same format, with 90,647 witnesses for 6,661 source/embedding
+pairs in 311 verified contexts. Its [independent boundary proof](<../target/r64-mm2c-geometry-review.md>)
+uses the actual A, C, F and I reciprocal lattices, including coupled
+parameter shifts. A child can have extra collisions absent in the parent:
+SG35 PIR1261 at β=1/2 in embedding 785 reaches the two-dimensional SG28
+CIR992 even though the two signed parent momenta remain distinct.
 
 The private SG48 PIR1868 phase test checks a native Seitz row with
 ρ≠τ (native trace +2, incorrect full-t trace −2), rejects a nonlattice
