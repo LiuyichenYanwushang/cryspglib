@@ -2792,6 +2792,10 @@ fn reconstruct_on(
 }
 
 #[cfg(test)]
+#[path = "subduction_parametric_geometry_export.rs"]
+mod parametric_geometry_export;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use crate::irrep::LabelConvention;

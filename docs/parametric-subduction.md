@@ -122,6 +122,25 @@ indices and dimensions accounted for. The test prints the embedding ordinal
 and retains any errors. It does not prove coverage of other embeddings or
 parameter strata and does not register any new sources.
 
+The [paired boundary audit](<../scripts/enumerate_parametric_boundaries.py>)
+uses the matrix of each verified embedding and all stored effective momenta.
+It checks affine rotation closure, then intersects the scalar equations of
+parent and child coincidence and named incidence in a bounded parameter box.
+An axis period must preserve the labeled momenta modulo the primitive reciprocal
+lattice **and** pair integrally with ρ on each nonzero native trace. The latter
+is required at \((R,τ)\), where the exponent is \(k·ρ\); SG7 glide planes
+have γ period 2 even though their momenta repeat after 1. Inactive native
+parameters are set to zero. Each feasible intersection is clipped to the
+half-open box and tested at a rational point avoiding all noncontaining event
+flats. Rank increases suffice to exhaust these joint geometry events.
+
+The SG1–7 pilot replayed 4,266 witnesses from 388 source/embedding pairs.
+It compared exact parent and child fibers, child star membership and stabilizer
+order, and whether any stored target is reached, then checked restriction and
+reconstruction at each witness. The full geometry export covers 15,239 ordinary
+contexts. This pass does not compare all CIR identities or certify character
+transport across every reciprocal lift; no new PIRs are registered by the audit.
+
 In tests, SG191/PIR8744 and SG194/PIR8942 on the generic c axis give six unnamed
 C6v targets with dimensions 1,1,1,1,2,2 and the corresponding regular
 multiplicities. The nontrivial order-24 SG194 A-point table agrees with the

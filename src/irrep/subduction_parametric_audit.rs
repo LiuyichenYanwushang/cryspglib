@@ -136,3 +136,144 @@ fn packed_source_sample_census() {
         outcomes[1]
     );
 }
+
+fn fiber_list(mut groups: Vec<Vec<usize>>) -> String {
+    for group in &mut groups {
+        group.sort_unstable();
+    }
+    groups.sort_unstable();
+    groups
+        .into_iter()
+        .map(|group| {
+            group
+                .into_iter()
+                .map(|i| i.to_string())
+                .collect::<Vec<_>>()
+                .join(",")
+        })
+        .collect::<Vec<_>>()
+        .join("+")
+}
+
+#[test]
+#[ignore = "geometry witness replay; provide R64_PARAMETRIC_WITNESSES TSV"]
+fn replay_packed_boundary_witnesses() {
+    use std::io::{BufRead, BufReader};
+
+    let path = std::env::var_os("R64_PARAMETRIC_WITNESSES").expect("witness TSV path");
+    let mut lines = BufReader::new(std::fs::File::open(path).unwrap()).lines();
+    assert_eq!(
+        lines.next().unwrap().unwrap(),
+        "parent_sg\tpir\tordinal\tchild_sg\talpha\tbeta\tgamma\tcodim\tparent_fibers\tchild_stars"
+    );
+    let catalogue = packed::Catalogue::embedded().unwrap();
+    let mut contexts = BTreeMap::new();
+    let mut counts = BTreeMap::<u8, ([usize; 4], std::collections::BTreeSet<(u32, usize)>)>::new();
+    let mut loaded = None;
+    for line in lines {
+        let line = line.unwrap();
+        let row = line.split('\t').collect::<Vec<_>>();
+        let &[sg, pir, ordinal, child, a, b, c, rank, parent, expected] = row.as_slice() else {
+            panic!("bad witness: {line}");
+        };
+        let (sg, pir, ordinal, child, rank) = (
+            sg.parse::<u8>().unwrap(),
+            pir.parse::<u32>().unwrap(),
+            ordinal.parse::<usize>().unwrap(),
+            child.parse::<u8>().unwrap(),
+            rank.parse::<usize>().unwrap(),
+        );
+        let (record, embedding, child_rec) = contexts.entry((sg, ordinal)).or_insert_with(|| {
+            let record = query::irreps_of(sg)
+                .iter()
+                .filter(|r| !r.spinor)
+                .flat_map(|r| {
+                    isotropy::isotropy_subgroups(sg, r.ml, LabelConvention::Cdml).unwrap()
+                })
+                .find(|r| r.ordinal == ordinal)
+                .expect("no frozen record");
+            let embedding = SubgroupEmbedding::from_isotropy_subgroup(&record).unwrap();
+            let child_rec = Lattice::new(exact_primitive_basis(embedding.subgroup_sg()).unwrap())
+                .unwrap()
+                .reciprocal()
+                .unwrap();
+            (record, embedding, child_rec)
+        });
+        assert_eq!(child, embedding.subgroup_sg(), "{line}");
+        if loaded
+            .as_ref()
+            .is_none_or(|(identity, _)| *identity != (sg, pir))
+        {
+            loaded = Some((
+                (sg, pir),
+                catalogue.get(catalogue.index_of(sg, pir).unwrap()).unwrap(),
+            ));
+        }
+        let source = &loaded.as_ref().unwrap().1;
+        let ops = operations(source);
+        let point = Vec3R::new([a, b, c].map(|s| {
+            let (n, d) = s.split_once('/').unwrap_or((s, "1"));
+            Rat::new(n.parse().unwrap(), d.parse().unwrap()).unwrap()
+        }));
+        let report = restrict_archive(record, embedding, input(source, &ops), point)
+            .unwrap_or_else(|e| panic!("{line}: {e:?}"));
+        let parent_rec = embedding.parent_lattice().reciprocal().unwrap();
+        let mut fibers: Vec<(Vec3R, Vec<usize>)> = Vec::new();
+        for (i, k) in report.arms.iter().enumerate() {
+            let r = parent_rec.reduce(k).unwrap().representative;
+            if let Some((_, g)) = fibers.iter_mut().find(|(q, _)| *q == r) {
+                g.push(i);
+            } else {
+                fibers.push((r, vec![i]));
+            }
+        }
+        assert_eq!(
+            fiber_list(fibers.into_iter().map(|(_, g)| g).collect()),
+            parent,
+            "{line}"
+        );
+        let mut found = report
+            .blocks
+            .iter()
+            .map(|block| {
+                let named = block.targets().iter().all(|t| t.ml.is_some());
+                assert!(named || block.targets().iter().all(|t| t.ml.is_none()));
+                let order = super::super::catalogue::little_co_group(child, block.q(), child_rec)
+                    .unwrap()
+                    .order();
+                let start = block.arm_indices().into_iter().min().unwrap();
+                let fibers = fiber_list(
+                    block
+                        .points()
+                        .iter()
+                        .map(|p| p.arm_indices().to_vec())
+                        .collect(),
+                );
+                (
+                    start,
+                    format!("{}{order}:{fibers}", if named { 'N' } else { 'U' }),
+                )
+            })
+            .collect::<Vec<_>>();
+        found.sort_unstable();
+        assert_eq!(
+            found
+                .into_iter()
+                .map(|(_, s)| s)
+                .collect::<Vec<_>>()
+                .join(";"),
+            expected,
+            "{line}"
+        );
+        let (by_rank, pairs) = counts.entry(sg).or_default();
+        by_rank[rank] += 1;
+        pairs.insert((pir, ordinal));
+    }
+    assert!(!counts.is_empty());
+    for (sg, (by_rank, pairs)) in counts {
+        println!(
+            "boundary replay SG{sg}: {} pairs, by codimension {by_rank:?}",
+            pairs.len()
+        );
+    }
+}
