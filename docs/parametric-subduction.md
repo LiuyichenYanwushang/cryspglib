@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–55
+## Archive-driven source path: SG2–62
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -218,6 +218,16 @@ matrix entries: evaluate each nonzero projected trace at the unreduced signed
 arm with the full phase translation t−τ+ρ. For example, SG50 PIR1992
 at β=1/2 in embedding 1261 restricts to CIR2154, not the opposite-sign
 CIR2155. See the [raw phase certificate](<../target/r64-mmm2-oracle-certificate.md>).
+
+SG56–62 add 259 continuous PIRs: 184 lines, 68 planes and seven volumes.
+The [SG56–62 fixture](<../tests/parametric_mmm_56_62_witnesses.tsv.gz>) covers
+110,976 exact witnesses across 11,892 source/embedding pairs in 320 verified
+contexts. The [independent boundary proof](<../target/r64-mmm3-geometry-review.md>)
+checks all affine support signatures. SG59 has 246 operation rows with
+different native irtranslation and Seitz translation. This difference can
+change the restriction without changing any momentum: at zero parameters
+SG59 PIR2651 in embedding 1705 gives two copies of CIR2863; dropping ρ−τ
+reverses the sign on the radical and selects the other 2D branch.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level

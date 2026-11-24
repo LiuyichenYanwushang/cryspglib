@@ -44955,4 +44955,12784 @@ pub(super) static SOURCES: &[ParametricSource] = &[
             },
         ],
     },
+    ParametricSource {
+        sg: 56, pir: 2423, label: "DT1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2424, label: "DT2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2425, label: "DT3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2426, label: "DT4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2427, label: "LD1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2428, label: "LD2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2429, label: "LD3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2430, label: "LD4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2431, label: "SM1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2432, label: "SM2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2433, label: "SM3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2434, label: "SM4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2449, label: "A1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2450, label: "B1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2451, label: "C1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2452, label: "D1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2453, label: "P1P4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2454, label: "P2P3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2455, label: "Q1Q2",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2456, label: "Q3Q4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2457, label: "E1E4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2458, label: "E2E3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2459, label: "G1G4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2460, label: "G2G3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2461, label: "H1H3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2462, label: "H2H4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2463, label: "K1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2464, label: "K2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2465, label: "L1L2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2466, label: "M1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2467, label: "M2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2468, label: "N1N2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2469, label: "V1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2470, label: "V2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2471, label: "W1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2472, label: "W2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 56, pir: 2473, label: "GP1",
+        rank: 3, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[-1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2482, label: "DT1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2483, label: "DT2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2484, label: "DT3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2485, label: "DT4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2486, label: "LD1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2487, label: "LD2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2488, label: "LD3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2489, label: "LD4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2490, label: "SM1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2491, label: "SM2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2492, label: "SM3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2493, label: "SM4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2512, label: "A1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2513, label: "B1B3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2514, label: "B2B4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2515, label: "C1C4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2516, label: "C2C3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2517, label: "D1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2518, label: "D2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2519, label: "D3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2520, label: "D4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2521, label: "P1P3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2522, label: "P2P4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2523, label: "Q1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2524, label: "E1E1",
+        rank: 1, sign_width: 4,
+        affine: &[
+            [[[0, 1], [1, 2], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[32, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2525, label: "G1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2526, label: "G2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2527, label: "G3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2528, label: "G4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2529, label: "H1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2530, label: "K1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2531, label: "K2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2532, label: "L1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2533, label: "L2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2534, label: "M1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2535, label: "M2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2536, label: "N1N2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2537, label: "V1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2538, label: "V2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2539, label: "W1W2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 57, pir: 2540, label: "GP1",
+        rank: 3, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[-1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2549, label: "DT1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2550, label: "DT2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2551, label: "DT3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2552, label: "DT4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2553, label: "LD1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2554, label: "LD2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2555, label: "LD3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2556, label: "LD4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2557, label: "SM1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2558, label: "SM2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2559, label: "SM3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2560, label: "SM4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2577, label: "A1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2578, label: "B1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2579, label: "C1C4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2580, label: "C2C3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2581, label: "D1D4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2582, label: "D2D3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2583, label: "P1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2584, label: "Q1Q2",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2585, label: "Q3Q4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2586, label: "E1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2587, label: "G1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2588, label: "H1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2589, label: "K1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2590, label: "K2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2591, label: "L1L2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2592, label: "M1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2593, label: "M2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2594, label: "N1N2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2595, label: "V1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2596, label: "V2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2597, label: "W1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2598, label: "W2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 58, pir: 2599, label: "GP1",
+        rank: 3, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[-1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2608, label: "DT1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2609, label: "DT2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2610, label: "DT3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2611, label: "DT4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2612, label: "LD1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2613, label: "LD2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2614, label: "LD3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2615, label: "LD4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2616, label: "SM1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2617, label: "SM2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2618, label: "SM3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2619, label: "SM4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2640, label: "A1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2641, label: "A2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2642, label: "A3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2643, label: "A4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2644, label: "B1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2645, label: "B2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2646, label: "B3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2647, label: "B4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2648, label: "C1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2649, label: "D1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2650, label: "P1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2651, label: "Q1Q2",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2652, label: "Q3Q4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2653, label: "E1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2654, label: "G1G4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2655, label: "G2G3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2656, label: "H1H3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2657, label: "H2H4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2658, label: "K1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2659, label: "K2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2660, label: "L1L2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2661, label: "M1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2662, label: "M2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2663, label: "N1N2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2664, label: "V1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2665, label: "V2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2666, label: "W1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2667, label: "W2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 59, pir: 2668, label: "GP1",
+        rank: 3, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[-1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[-1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[-1, 2], [-1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2677, label: "DT1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2678, label: "DT2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2679, label: "DT3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2680, label: "DT4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2681, label: "LD1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2682, label: "LD2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2683, label: "LD3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2684, label: "LD4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2685, label: "SM1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2686, label: "SM2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2687, label: "SM3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2688, label: "SM4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2700, label: "A1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2701, label: "B1B3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2702, label: "B2B4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2703, label: "C1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2704, label: "D1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2705, label: "P1P1",
+        rank: 1, sign_width: 4,
+        affine: &[
+            [[[1, 2], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[32, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2706, label: "Q1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2707, label: "E1E3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2708, label: "E2E4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2709, label: "G1G4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2710, label: "G2G3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2711, label: "H1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2712, label: "K1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2713, label: "K2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2714, label: "L1L2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2715, label: "M1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2716, label: "M2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2717, label: "N1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2718, label: "N2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2719, label: "V1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2720, label: "V2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2721, label: "W1W2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 60, pir: 2722, label: "GP1",
+        rank: 3, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[-1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [1, 2]], irtranslation: [[0, 1], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2731, label: "DT1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2732, label: "DT2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2733, label: "DT3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2734, label: "DT4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2735, label: "LD1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2736, label: "LD2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2737, label: "LD3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2738, label: "LD4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2739, label: "SM1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2740, label: "SM2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2741, label: "SM3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2742, label: "SM4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2754, label: "A1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2755, label: "B1B3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2756, label: "B2B4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2757, label: "C1C4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2758, label: "C2C3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2759, label: "D1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2760, label: "P1P1",
+        rank: 1, sign_width: 4,
+        affine: &[
+            [[[1, 2], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[32, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2761, label: "Q1Q1",
+        rank: 1, sign_width: 4,
+        affine: &[
+            [[[1, 2], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[32, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2762, label: "E1E1",
+        rank: 1, sign_width: 4,
+        affine: &[
+            [[[0, 1], [1, 2], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[32, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2763, label: "G1G4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2764, label: "G2G3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2765, label: "H1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2766, label: "K1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2767, label: "K2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2768, label: "L1L2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2769, label: "M1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2770, label: "M2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2771, label: "N1N2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2772, label: "V1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2773, label: "V2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2774, label: "W1W2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 61, pir: 2775, label: "GP1",
+        rank: 3, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[-1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [0, 1]], irtranslation: [[1, 2], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [1, 2]], irtranslation: [[0, 1], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2784, label: "DT1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2785, label: "DT2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2786, label: "DT3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2787, label: "DT4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2788, label: "LD1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2789, label: "LD2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2790, label: "LD3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2791, label: "LD4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2792, label: "SM1",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2793, label: "SM2",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2794, label: "SM3",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2795, label: "SM4",
+        rank: 1, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2810, label: "A1A3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2811, label: "A2A4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2812, label: "B1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2813, label: "C1C4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2814, label: "C2C3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2815, label: "D1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2816, label: "P1P2",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2817, label: "P3P4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [1, 2]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2818, label: "Q1Q1",
+        rank: 1, sign_width: 4,
+        affine: &[
+            [[[1, 2], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[32, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2819, label: "E1E2",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2820, label: "E3E4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2821, label: "G1G4",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2822, label: "G2G3",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2823, label: "H1",
+        rank: 1, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2824, label: "K1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2825, label: "K2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2826, label: "L1L2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[1, 2], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2827, label: "M1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2828, label: "M2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2829, label: "N1N2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [1, 2], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2830, label: "V1",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2831, label: "V2",
+        rank: 2, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[-8, 0, 0, 0], [0, 0, 0, 0]], [[-8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2832, label: "W1W2",
+        rank: 2, sign_width: 2,
+        affine: &[
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+            [[[0, 1], [0, 1], [1, 2]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [0, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[16, 0, 0, 0], [0, 0, 0, 0]], [[16, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
+    ParametricSource {
+        sg: 62, pir: 2833, label: "GP1",
+        rank: 3, sign_width: 1,
+        affine: &[
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[-1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [-1, 1], [0, 1]], [[0, 1], [0, 1], [1, 1]]],
+            [[[0, 1], [0, 1], [0, 1]], [[1, 1], [0, 1], [0, 1]], [[0, 1], [1, 1], [0, 1]], [[0, 1], [0, 1], [-1, 1]]],
+        ],
+        operations: &[
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]], [[8, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+                tau: [[0, 1], [0, 1], [0, 1]], irtranslation: [[0, 1], [0, 1], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
+                tau: [[1, 2], [1, 2], [1, 2]], irtranslation: [[1, 2], [1, 2], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, -1, 0], [0, 0, 1]],
+                tau: [[0, 1], [1, 2], [0, 1]], irtranslation: [[0, 1], [1, 2], [0, 1]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+            ArchiveOperation {
+                rotation: [[1, 0, 0], [0, 1, 0], [0, 0, -1]],
+                tau: [[1, 2], [0, 1], [1, 2]], irtranslation: [[1, 2], [0, 1], [1, 2]],
+                traces: &[[[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]], [[0, 0, 0, 0], [0, 0, 0, 0]]],
+            },
+        ],
+    },
 ];
