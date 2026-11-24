@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–74
+## Archive-driven source path: SG2–80
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -247,6 +247,17 @@ checks the coupled F- and I-centered congruences in the actual primitive
 reciprocal lattice. SG70 has 154 raw operation rows with ρ≠τ. Setting ρ=τ
 breaks the native matrix law even on tested stars where the trace happens
 to stay the same.
+
+SG75–80 add 116 ordinary tetragonal continuous PIRs: 84 lines, 26 planes
+and six volumes. The [SG75–80 fixture](<../tests/parametric_c4_75_80_witnesses.tsv.gz>)
+covers 29,278 exact witnesses across 2,478 source/embedding pairs in 129 verified
+contexts. The [independent boundary proof](<../target/r64-c4-geometry-review.md>)
+checks the complete affine support and Seitz transport. The fourfold
+momentum action uses the reciprocal dual rotation.
+For a screw generator, the character of its fourth power includes the
+translation phase; one must not impose the untwisted fourth-root condition
+on the physical generator value. For example, SG76 PIR3531 at γ=1/2
+in embedding 2639 restricts to CIR3852 and CIR3854, one of each.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
