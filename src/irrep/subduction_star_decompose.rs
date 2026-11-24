@@ -1880,7 +1880,46 @@ fn build_block(
     child_reciprocal: &Lattice,
 ) -> Result<FullStarBlock, FullStarError> {
     let child_sg = embedding.subgroup_sg();
-    let representative = select_representative(child_sg, folded_star, child_reciprocal)?;
+    let representative =
+        select_representative(child_sg, folded_star, child_reciprocal).or_else(|error| {
+            // Only the new archive route may construct a missing little-group
+            // table. Never shadow named rows or bypass any other validation error.
+            if !matches!(source, ArmCharacterSource::Archive(_))
+                || !matches!(error, FullStarError::MissingChildStarData { .. })
+            {
+                return Err(error);
+            }
+            let Some(point) = folded_star.points().first() else {
+                return Err(error);
+            };
+            let q = child_reciprocal.reduce(point.q())?.representative;
+            let targets = catalogue::finite_projective_targets(child_sg, &q, child_reciprocal)?;
+            if targets.is_empty() {
+                return Err(error);
+            }
+            let components = targets
+                .into_iter()
+                .enumerate()
+                .map(|(index, target)| {
+                    constructed_component(
+                        *q.as_array(),
+                        q,
+                        index,
+                        target.dimension,
+                        ConstructedLittleRep::ProjectiveTable {
+                            q,
+                            constants: target.constants,
+                        },
+                    )
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            Ok(Representative {
+                point: 0,
+                q: *point.q(),
+                effective_k: q,
+                components,
+            })
+        })?;
     let point = &folded_star.points()[representative.point];
     let q = representative.q;
     let q_key = [q.get(0), q.get(1), q.get(2)];

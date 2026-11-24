@@ -52,6 +52,10 @@ use super::super::{ExactSeitz, Lattice, Rat, SubductionError, Vec3R, exact_primi
 use super::super::{bloch_phase, strict_sg_hall_ops};
 use super::StarError;
 
+#[path = "subduction_catalogue_finite.rs"]
+mod finite;
+pub(super) use finite::finite_projective_targets;
+
 /// The identity rotation, as stored in every Hall operation table.
 const IDENTITY_ROTATION: Mat3I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 

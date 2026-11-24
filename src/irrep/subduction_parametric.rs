@@ -12,6 +12,10 @@ mod archive_data;
 #[cfg(test)]
 #[path = "subduction_parametric_phase_fixture.rs"]
 mod phase_fixture;
+
+#[cfg(test)]
+#[path = "subduction_parametric_hex_fixture.rs"]
+mod hex_fixture;
 use super::{
     ArmCharacterSource, Complex64, ExactSeitz, FoldArm, FullStarBlock, FullStarError,
     IDENTITY_ROTATION, IsotropySubgroup, Lattice, StarError, SubgroupEmbedding, Vec3R, bloch_phase,
@@ -552,4 +556,178 @@ fn native_sg48_uses_archive_phase_and_both_complex_signs() {
     {
         assert!((native.character([i], &at_tau).unwrap() - expected).norm() < 1e-12);
     }
+}
+
+#[cfg(test)]
+fn hexagonal_self_context(sg: u8, ordinal: usize) -> IsotropySubgroup {
+    use crate::irrep::{LabelConvention, isotropy};
+    isotropy::isotropy_subgroups(sg, "GM1+", LabelConvention::Cdml)
+        .unwrap()
+        .into_iter()
+        .find(|r| r.ordinal == ordinal)
+        .unwrap()
+}
+
+#[cfg(test)]
+#[test]
+fn finite_hexagonal_targets_reconstruct_native_axis_restrictions() {
+    use crate::irrep::subduction::SubductionComponent;
+
+    for (source, (sg, ordinal, pir)) in hex_fixture::SOURCES
+        .iter()
+        .zip([(191, 9181, 8744), (194, 9746, 8942)])
+    {
+        assert_eq!((source.sg, source.pir), (sg, pir));
+        assert!(parametric_source(sg, pir).is_none());
+        let context = hexagonal_self_context(sg, ordinal);
+        let embedding = SubgroupEmbedding::from_isotropy_subgroup(&context).unwrap();
+        for t in [
+            Rat::new(1, 7).unwrap(),
+            Rat::new(-2, 9).unwrap(),
+            Rat::new(8, 7).unwrap(),
+        ] {
+            let p = Vec3R::new([Rat::ZERO, Rat::ZERO, t]);
+            let report =
+                subduce_parametric_with_embedding(&context, &embedding, source, p).unwrap();
+            let [block] = report.blocks() else {
+                panic!("one two-arm child star");
+            };
+            assert_eq!((block.star_size(), block.block_dimension()), (2, 24));
+            assert!(block.points().iter().all(|p| p.arm_indices().len() == 12));
+            let mut terms = block
+                .targets()
+                .iter()
+                .map(|target| {
+                    assert_eq!((target.ml, target.irnumber), (None, None));
+                    assert!(matches!(
+                        target.component,
+                        SubductionComponent::Constructed { .. }
+                    ));
+                    (target.dimension, target.multiplicity)
+                })
+                .collect::<Vec<_>>();
+            terms.sort_unstable();
+            assert_eq!(terms, [(1, 1), (1, 1), (1, 1), (1, 1), (2, 2), (2, 2)]);
+            if sg == 194 && t == Rat::new(1, 7).unwrap() {
+                // The trivial normalized row is first in the generated order.
+                // Unlike its regular-character sum, this row sees the screw phase.
+                let term = block
+                    .targets()
+                    .iter()
+                    .position(|t| {
+                        matches!(
+                            t.component,
+                            SubductionComponent::Constructed { index: 0, .. }
+                        )
+                    })
+                    .unwrap();
+                let rotation = [[1, -1, 0], [1, 0, 0], [0, 0, 1]];
+                let tau = Vec3R::new([Rat::ZERO, Rat::ZERO, Rat::new(1, 2).unwrap()]);
+                let screw = ExactSeitz::new(rotation, tau);
+                let mixed = ExactSeitz::new(
+                    rotation,
+                    tau.checked_add(&Vec3R::from_ints([2, -1, -1])).unwrap(),
+                );
+                // The folded representative is −1/7, but the table's section
+                // uses its reduced k=6/7, which changes the fractional screw
+                // phase by a sign (not the phase of any lattice translation).
+                let negative = p.checked_neg().unwrap();
+                assert_eq!(*block.q(), negative);
+                assert_eq!(block.stored_k().get(2), Rat::new(6, 7).unwrap());
+                let section = Complex64::from_polar(1., std::f64::consts::TAU * 3. / 7.);
+                for (q, expected) in [(p, section.conj()), (negative, section)] {
+                    assert!(
+                        (block.target_little_character(term, &q, &screw).unwrap() - expected)
+                            .norm()
+                            < 1e-12
+                    );
+                    assert!(
+                        (block.target_little_character(term, &q, &mixed).unwrap()
+                            - expected.conj())
+                        .norm()
+                            < 1e-12
+                    );
+                }
+            }
+            let (native, reproduced) = report.reconstruction();
+            for ((op, &actual), &rebuilt) in report
+                .verification_operations()
+                .iter()
+                .zip(native)
+                .zip(reproduced)
+            {
+                let z = op.translation().get(2);
+                let expected = if op.rotation() == IDENTITY_ROTATION {
+                    24.0 * (std::f64::consts::TAU
+                        * t.checked_mul(z).unwrap().principal_angle().to_f64())
+                    .cos()
+                } else {
+                    0.0
+                };
+                assert!((actual - expected).norm() < 1e-10);
+                assert!((rebuilt - expected).norm() < 1e-10);
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn finite_hexagonal_twist_agrees_with_named_a_targets() {
+    use super::catalogue::{finite_projective_targets, table_character_value};
+
+    let context = hexagonal_self_context(194, 9746);
+    let embedding = SubgroupEmbedding::from_isotropy_subgroup(&context).unwrap();
+    let q = Vec3R::new([Rat::ZERO, Rat::ZERO, Rat::new(1, 2).unwrap()]);
+    let reciprocal = embedding.parent_lattice().reciprocal().unwrap();
+    let finite = finite_projective_targets(194, &q, &reciprocal).unwrap();
+    let named =
+        subduce_parametric_with_embedding(&context, &embedding, &hex_fixture::SOURCES[1], q)
+            .unwrap();
+    let [block] = named.blocks() else {
+        panic!("one A-point momentum");
+    };
+    assert_eq!(block.star_size(), 1);
+    let mut dimensions = finite.iter().map(|t| t.dimension).collect::<Vec<_>>();
+    dimensions.sort_unstable();
+    assert_eq!(dimensions, [2, 2, 4]);
+    assert_eq!(block.targets().len(), finite.len());
+    let mut identities = block
+        .targets()
+        .iter()
+        .map(|t| (t.irnumber, t.ml))
+        .collect::<Vec<_>>();
+    identities.sort_unstable();
+    assert_eq!(
+        identities,
+        [
+            (Some(9705), Some("A1")),
+            (Some(9706), Some("A2")),
+            (Some(9707), Some("A3"))
+        ]
+    );
+    let mut seen = vec![false; finite.len()];
+    for (i, named_target) in block.targets().iter().enumerate() {
+        assert!(named_target.ml.is_some());
+        assert_eq!(u32::from(named_target.dimension), named_target.multiplicity);
+        let found = finite
+            .iter()
+            .enumerate()
+            .filter(|(_, t)| t.dimension == named_target.dimension)
+            .filter(|(_, t)| {
+                named.verification_operations().iter().all(|op| {
+                    let a = block.target_character(i, op).unwrap();
+                    let b = table_character_value(&t.constants, &q, op).unwrap();
+                    (a - b).norm() < 1e-10
+                })
+            })
+            .map(|(index, _)| index)
+            .collect::<Vec<_>>();
+        let [index] = found[..] else {
+            panic!("expected a unique certified character for {named_target:?}, got {found:?}");
+        };
+        assert!(!seen[index]);
+        seen[index] = true;
+    }
+    assert!(seen.iter().all(|x| *x));
 }

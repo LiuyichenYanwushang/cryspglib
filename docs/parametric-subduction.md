@@ -75,6 +75,36 @@ cell complex, imply support for all native archive sources, change the high-leve
 routing, or supply matrix intertwiners. The child solver's unsupported or
 arithmetic errors are propagated instead of returning partial results.
 
+## Certified projective fallback for unnamed stars
+
+The archive route can now consult a finite little-group catalogue when the whole
+child star has neither archived targets nor a table from the existing small-group
+solver. Named and legacy routes keep their priority. If the exact signature has
+no certified entry, the original missing-data error is returned.
+
+For the actual point q and its stabilizer P of order n, form
+v = q − avg(R⁻ᵀq). Each difference in the sum for nv is in the reciprocal
+lattice, so the product defect of two Hall representatives pairs with nv to give
+an integer. The catalogue key is the ordered multiplication table and those
+integer turns modulo n. It is independent of the continuously varying invariant
+part of q. A certified row at v gives the character on (R,t) at q by
+multiplying by exp(−2πi v·t_R) and exp(+2πi q·t). No runtime eigensolver or new
+runtime dependency is involved. Orthogonality, dimension, integral multiplicities
+and the reconstructed physical character are still checked by the existing solver.
+
+The [offline certifier](<../scripts/certify_twisted_little_characters.py>) uses
+NumPy to propose rows and exact cyclotomic arithmetic to certify them, including
+primitive central idempotents and eigenvalue multiplicities. Regenerate or verify
+the compiled witness tables with Python 3 and the offline NumPy/SymPy environment:
+
+	scripts/generate_finite_target_data.py scripts/finite_target_sg194_axis.json scripts/finite_target_sg194_a.json --verify src/irrep/subduction_catalogue_finite_data.rs
+
+In tests, SG191/PIR8744 and SG194/PIR8942 on the generic c axis give six unnamed
+C6v targets with dimensions 1,1,1,1,2,2 and the corresponding regular
+multiplicities. The nontrivial order-24 SG194 A-point table agrees with the
+three named characters CIR9705–9707. These test fixtures are not public source
+registrations and do not count as closure of either complete PIR family.
+
 ## SG1 general volume
 
 This entry point is for the continued **PIR 9 GP1GQ1**, not for a fixed
