@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2 and SG3
+## Archive-driven source path: SG2–5
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -14,6 +14,11 @@ its embedding and the exact native parameter vector to
 | 3/51 | F1 | (α,0,γ) | 2 |
 | 3/52 | G1 | (α,1/2,γ) | 2 |
 | 3/53 | GP1GQ1 | (α,β,γ), (−α,β,−γ) | 4 |
+| 4/74 | F1 | (α,0,γ) | 2 |
+| 4/75 | G1G1 | (α,1/2,γ) | 2 (dimension 2 each) |
+| 4/76 | GP1GQ1 | (α,β,γ), (−α,β,−γ) | 4 |
+| 5/91 | B1 | (α,0,γ) | 2 |
+| 5/92 | GP1GQ1 | (α,β,γ), (−α,β,−γ) | 4 |
 
 Output includes both signs of each arm, including coincident copies. A slot is
 not a claim of a separate CIR. The archive carries its original Seitz
@@ -30,7 +35,7 @@ exact affine congruences, not a sampled mesh:
 
 | Event | Exact condition |
 |---|---|
-| Two parent arms coincide | `k_i−k_j ∈ ℤ³` for these primitive parents |
+| Two parent arms coincide | `D_G(k_i−k_j) ∈ ℤ³`, with primitive direct rows `D_G` of the parent |
 | Two child momenta coincide | `D(q_i−q_j) ∈ ℤ³` |
 | Child point-group operation S fixes a point or relates two points | `D(S⁻ᵀq_i−q_j) ∈ ℤ³` (i=j for a stabilizer) |
 | A stored child momentum ℓ can be reached | `D(q_i−ℓ) ∈ ℤ³` on an arm of the child star |
@@ -47,8 +52,23 @@ The [independent boundary proof](<../target/r64-low-sg-boundaries.md>) covers
 all 32 archived SG2/3 restriction geometries (64 source/geometry pairs),
 including 656 fixed-target parameter occurrences and the two cyclic roots
 where the child rotation fixes a folded point. The [runtime regression](<../tests/parametric_subduction.rs>)
-checks 4,352 restrictions, exact arm identities, and characters on translated
+checks 4,352 SG2/3 restrictions, exact arm identities, and characters on translated
 representatives; it is distinct from the analytic proof.
+
+The [SG4/5 boundary proof](<../target/r64-sg4-sg5-boundaries.md>) covers 64 more
+source/geometry pairs. The same are exercised at 4,352 runtime test points.
+At SG4 ordinal 40, PIR75 at α=γ=0 has two signed slots of dimension two,
+not four geometric arms. The child screw at q_y=1/2 gives opposite roots
++i and −i, each of multiplicity two (CIR70 and CIR71).
+For SG5 PIR92 restricted to the SG1 geometry at ordinal 58, parameter
+(1/4,1/4,0) collapses slots 0 and 1 to Y1/CIR7 with multiplicity two;
+slots 2 and 3 remain distinct and unnamed. Testing a single sign pair is
+not sufficient to classify both: each difference uses the actual lattice.
+
+The private SG48 PIR1868 phase test checks a native Seitz row with
+ρ≠τ (native trace +2, incorrect full-t trace −2), rejects a nonlattice
+translated input, and checks both complex signs on a row with coefficient i.
+SG48 is not registered by this source-only regression.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level

@@ -8,6 +8,10 @@ use super::{Mat3I, Rat, SubductionError, strict_sg_hall_ops};
 
 #[path = "subduction_parametric_data.rs"]
 mod archive_data;
+
+#[cfg(test)]
+#[path = "subduction_parametric_phase_fixture.rs"]
+mod phase_fixture;
 use super::{
     ArmCharacterSource, Complex64, ExactSeitz, FoldArm, FullStarBlock, FullStarError,
     IDENTITY_ROTATION, IsotropySubgroup, Lattice, StarError, SubgroupEmbedding, Vec3R, bloch_phase,
@@ -207,7 +211,13 @@ pub enum ParametricSubductionError {
     },
     /// Geometry, arithmetic, target construction, or decomposition failure.
     #[error(transparent)]
-    FullStar(#[from] FullStarError),
+    FullStar(Box<FullStarError>),
+}
+
+impl From<FullStarError> for ParametricSubductionError {
+    fn from(error: FullStarError) -> Self {
+        Self::FullStar(Box::new(error))
+    }
 }
 
 impl From<SubductionError> for ParametricSubductionError {
@@ -503,4 +513,43 @@ pub fn subduce_parametric_with_embedding<'a>(
         direct,
         reconstructed,
     })
+}
+
+#[cfg(test)]
+#[test]
+fn native_sg48_uses_archive_phase_and_both_complex_signs() {
+    let source = &phase_fixture::SOURCES[0];
+    assert!(parametric_source(48, 1868).is_none(), "source-only fixture");
+    let parent = Lattice::new(exact_primitive_basis(48).unwrap()).unwrap();
+    let p = Vec3R::new([Rat::ZERO, Rat::new(1, 4).unwrap(), Rat::ZERO]);
+    let k = wave_vector(&source.affine[0], &p).unwrap();
+    let arms = [k, k.checked_neg().unwrap()];
+    let native = ArchiveArmSource::new(source, &parent, &arms).unwrap();
+    let op = &source.operations[2];
+    assert_eq!(op.rotation, [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]);
+    let tau = vector(&op.tau).unwrap();
+    let at_tau = ExactSeitz::new(op.rotation, tau);
+    assert_eq!(
+        native.full_character(&at_tau).unwrap(),
+        Complex64::new(2.0, 0.0)
+    );
+    let translated = ExactSeitz::new(
+        op.rotation,
+        tau.checked_add(&Vec3R::from_ints([1, 0, 0])).unwrap(),
+    );
+    assert!((native.full_character(&translated).unwrap() + 2.0).norm() < 1e-12);
+    assert!(matches!(
+        native.full_character(&ExactSeitz::new(op.rotation, Vec3R::zero())),
+        Err(StarError::OperationNotInParentGroup { sg: 48 })
+    ));
+    // This different row has point coefficient +i and ρ·k = 1/8.
+    let op = &source.operations[5];
+    let at_tau = ExactSeitz::new(op.rotation, vector(&op.tau).unwrap());
+    let h = std::f64::consts::FRAC_1_SQRT_2;
+    for (i, expected) in [Complex64::new(-h, h), Complex64::new(-h, -h)]
+        .into_iter()
+        .enumerate()
+    {
+        assert!((native.character([i], &at_tau).unwrap() - expected).norm() < 1e-12);
+    }
 }

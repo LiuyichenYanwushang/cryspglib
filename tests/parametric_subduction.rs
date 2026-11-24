@@ -183,13 +183,18 @@ fn native_affine_sources_restrict_in_all_low_group_contexts() {
         parametric_source, subduce_parametric_with_embedding,
     };
     let identity = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
-    let mut contexts = [0; 2];
+    let mut contexts = [0; 4];
     let mut calls = 0;
     for (sg, pir, label, rank) in [
         (2, 26, "GP1", 3),
         (3, 51, "F1", 2),
         (3, 52, "G1", 2),
         (3, 53, "GP1GQ1", 3),
+        (4, 74, "F1", 2),
+        (4, 75, "G1G1", 2),
+        (4, 76, "GP1GQ1", 3),
+        (5, 91, "B1", 2),
+        (5, 92, "GP1GQ1", 3),
     ] {
         let source = parametric_source(sg, pir).unwrap();
         assert_eq!(
@@ -204,7 +209,7 @@ fn native_affine_sources_restrict_in_all_low_group_contexts() {
         for owner in query::irreps_of(sg).iter().filter(|r| !r.spinor) {
             for record in isotropy::isotropy_subgroups(sg, owner.ml, LabelConvention::Cdml).unwrap()
             {
-                if pir == 26 || pir == 51 {
+                if matches!(pir, 26 | 51 | 74 | 91) {
                     contexts[(sg - 2) as usize] += 1;
                 }
                 let embedding = SubgroupEmbedding::from_isotropy_subgroup(&record).unwrap();
@@ -217,12 +222,12 @@ fn native_affine_sources_restrict_in_all_low_group_contexts() {
                 {
                     let params = k([a, b, c], 8);
                     let b1 = match pir {
-                        51 => 0,
-                        52 => 4,
+                        51 | 74 | 91 => 0,
+                        52 | 75 => 4,
                         _ => b,
                     };
                     let mut arms = vec![[a, b1, c], [-a, -b1, -c]];
-                    if pir == 53 {
+                    if matches!(pir, 53 | 76 | 92) {
                         arms.extend([[-a, b, -c], [a, -b, c]]);
                     }
                     let result =
@@ -237,6 +242,7 @@ fn native_affine_sources_restrict_in_all_low_group_contexts() {
                         result.parent_arms(),
                         arms.iter().map(|&v| k(v, 8)).collect::<Vec<_>>()
                     );
+                    let width = if pir == 75 { 2 } else { 1 };
                     let mut seen = result
                         .blocks()
                         .iter()
@@ -251,7 +257,7 @@ fn native_affine_sources_restrict_in_all_low_group_contexts() {
                             .iter()
                             .map(|b| b.block_dimension())
                             .sum::<u32>(),
-                        arms.len() as u32
+                        arms.len() as u32 * width
                     );
                     let (trace, reconstruct) = result.reconstruction();
                     for ((operation, got), rebuilt) in result
@@ -269,13 +275,14 @@ fn native_affine_sources_restrict_in_all_low_group_contexts() {
                                         .iter()
                                         .zip(operation.translation().as_array())
                                         .map(|(n, t)| {
-                                            assert_eq!(t.denominator(), 1);
-                                            n * t.numerator()
+                                            assert_eq!(2 % t.denominator(), 0);
+                                            n * t.numerator() * (2 / t.denominator())
                                         })
                                         .sum();
-                                    (std::f64::consts::TAU * num.rem_euclid(8) as f64 / 8.0).cos()
+                                    (std::f64::consts::TAU * num.rem_euclid(16) as f64 / 16.0).cos()
                                 })
-                                .sum()
+                                .sum::<f64>()
+                                * f64::from(width)
                         } else {
                             0.0
                         };
@@ -287,8 +294,8 @@ fn native_affine_sources_restrict_in_all_low_group_contexts() {
             }
         }
     }
-    assert_eq!(contexts, [16, 16]);
-    assert_eq!(calls, 4352);
+    assert_eq!(contexts, [16, 16, 12, 14]);
+    assert_eq!(calls, (64 + 3 * 12 + 2 * 14) * 68);
 }
 
 #[test]
@@ -329,5 +336,81 @@ fn centered_volume_retains_two_full_arms_of_named_target() {
             (term.ml, term.irnumber, term.dimension, term.multiplicity),
             (Some(label), Some(id), 1, 2)
         );
+    }
+}
+
+#[test]
+fn screw_and_centered_specializations_preserve_exact_target_structure() {
+    use cryspglib::irrep::query;
+    use cryspglib::irrep::subduction::star::decompose::parametric::{
+        parametric_source, subduce_parametric_with_embedding,
+    };
+    let context = |sg, ordinal| {
+        query::irreps_of(sg)
+            .iter()
+            .filter(|r| !r.spinor)
+            .flat_map(|r| isotropy::isotropy_subgroups(sg, r.ml, LabelConvention::Cdml).unwrap())
+            .find(|r| r.ordinal == ordinal)
+            .unwrap()
+    };
+    let record = context(4, 40);
+    let embedding = SubgroupEmbedding::from_isotropy_subgroup(&record).unwrap();
+    let result = subduce_parametric_with_embedding(
+        &record,
+        &embedding,
+        parametric_source(4, 75).unwrap(),
+        k([0, 1, 0], 3),
+    )
+    .unwrap();
+    let [block] = result.blocks() else {
+        panic!("expected one screw-invariant momentum");
+    };
+    assert_eq!((block.star_size(), block.block_dimension()), (1, 4));
+    assert_eq!(block.points()[0].arm_indices(), &[0, 1]);
+    assert_eq!(
+        block
+            .targets()
+            .iter()
+            .map(|t| (t.irnumber, t.row_ml, t.multiplicity))
+            .collect::<Vec<_>>(),
+        [(Some(70), Some("Z1Z2"), 2), (Some(71), Some("Z1Z2"), 2)]
+    );
+    let screw = ExactSeitz::new([[-1, 0, 0], [0, 1, 0], [0, 0, -1]], k([0, 1, 0], 2));
+    let values = [
+        block.target_character(0, &screw).unwrap(),
+        block.target_character(1, &screw).unwrap(),
+    ];
+    assert!(
+        values
+            .iter()
+            .all(|z| z.re.abs() < 1e-12 && (z.im.abs() - 1.0).abs() < 1e-12)
+    );
+    assert!((values[0] + values[1]).norm() < 1e-12);
+
+    let record = context(5, 58);
+    let embedding = SubgroupEmbedding::from_isotropy_subgroup(&record).unwrap();
+    let result = subduce_parametric_with_embedding(
+        &record,
+        &embedding,
+        parametric_source(5, 92).unwrap(),
+        k([1, 1, 0], 4),
+    )
+    .unwrap();
+    assert_eq!(result.blocks().len(), 3);
+    for block in result.blocks() {
+        let [point] = block.points() else {
+            panic!("P1 orbits are singletons");
+        };
+        let [term] = block.targets() else {
+            panic!("one P1 character per momentum");
+        };
+        match point.arm_indices() {
+            [0, 1] => assert_eq!(
+                (term.ml, term.irnumber, term.multiplicity),
+                (Some("Y1"), Some(7), 2)
+            ),
+            [2] | [3] => assert_eq!((term.ml, term.irnumber, term.multiplicity), (None, None, 1)),
+            i => panic!("unexpected collision {i:?}"),
+        }
     }
 }
