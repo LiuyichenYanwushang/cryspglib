@@ -620,7 +620,9 @@ fn finite_hexagonal_targets_reconstruct_native_axis_restrictions() {
         .zip([(191, 9181, 8744), (194, 9746, 8942)])
     {
         assert_eq!((source.sg, source.pir), (sg, pir));
-        assert!(parametric_source(sg, pir).is_none());
+        // SG191-194 are registered continuous sources (R64 cohort); the finite
+        // fixture below is still exercised through the explicit finite route.
+        assert!(parametric_source(sg, pir).is_some());
         let context = hexagonal_self_context(sg, ordinal);
         let embedding = SubgroupEmbedding::from_isotropy_subgroup(&context).unwrap();
         for t in [
