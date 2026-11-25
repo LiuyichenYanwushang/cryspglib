@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–122
+## Archive-driven source path: SG2–124
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -342,6 +342,17 @@ PIR5492 has an axial momentum period of two, but a nonzero trace on a
 Seitz section with axial translation 1/4 extends its character period to four.
 In self-embedding 4593 the signed carriers fold the same way at γ=0 and 2,
 but the named terms change from CIR6033/CIR6035 to CIR6034/CIR6036.
+
+SG123–124 add 89 continuous PIRs: 67 lines, 20 planes and two volumes.
+The [SG123–124 fixture](<../tests/parametric_d4h_123_124_witnesses.tsv.gz>)
+covers 78,664 exact witnesses in 9,256 source/embedding pairs across 208
+verified contexts. The [independent boundary proof](<../target/r64-d4h-geometry-review-report.md>)
+checks support and tangent phases. For named order-16 little co-groups, projective
+Seitz products can make inversion and a fourfold rotation anticommute,
+so inversion parity cannot be factored out of the character calculation.
+The native signed momenta, rather than their reduced representatives, set
+the phases in the source trace. For example, SG124 PIR5637 in embedding
+4742 at (α,β,γ)=(0,0,1/2) restricts to one copy of CIR6219.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
