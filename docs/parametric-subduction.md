@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–167
+## Archive-driven source path: SG2–176
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -476,6 +476,17 @@ the ordinary (1, 1, 1, 1, 2, 2) palette. Native negative R-L carriers
 retain their real stored owners; the 2,048 unnamed order-six stars retain
 separate anonymous terms. Exact complex target characters can cancel in
 a source trace, so visible source thirds are not a completeness criterion.
+
+SG168–176 add 184 hexagonal continuous PIRs: 134 lines, 41 planes and
+nine volumes. Their [fixture](<../tests/parametric_hexagonal_168_176_witnesses.tsv.gz>)
+covers 94,224 witnesses across 357 embeddings and 7,394 source/embedding
+pairs. The actual C6, C3h and C6h actions are not the preceding C3v/D3d
+actions: all 1,324 unnamed order-six palettes contain six scalar irreps.
+The named C6h order-twelve palettes include 202 genuine (2, 2, 2) cases
+and 920 twelve-scalar cases; 2,454 order-four stars require one two-dimensional
+irrep. Literal screw/glide phases remain even where character and Seitz
+translations coincide. For 37 sources the character period is shorter
+than the matrix period; the two periods are not interchanged.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
