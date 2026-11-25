@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–140
+## Archive-driven source path: SG2–142
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -425,6 +425,16 @@ The two native translation fields agree in both groups. The
 maximal-hit witnesses across 277 verified contexts and 8,165 pairs.
 All 8,796 order-16 stars use named palettes certified by the archival
 matrix products.
+
+SG141–142 add the last 47 tetragonal continuous PIRs: 33 lines, 12 planes
+and two volumes. The [fixture](<../tests/parametric_d4h_141_142_witnesses.tsv.gz>)
+covers 146,115 exact witnesses across 213 verified embeddings and 5,021
+source/embedding pairs. The [independent proof](<../target/r64-d4hj-geometry-review-method.md>)
+verified the signed phases on all 658 raw rows where the two translation
+fields differ, using the actual I-centered reciprocal lattice. In SG142,
+omitting the difference leaves the tested diagonal traces unchanged but
+breaks 2,272 signed-block products: trace agreement alone is not a proof
+of the native matrix convention.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
