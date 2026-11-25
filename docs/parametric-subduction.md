@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–176
+## Archive-driven source path: SG2–182
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -487,6 +487,19 @@ and 920 twelve-scalar cases; 2,454 order-four stars require one two-dimensional
 irrep. Literal screw/glide phases remain even where character and Seitz
 translations coincide. For 37 sources the character period is shorter
 than the matrix period; the two periods are not interchanged.
+
+SG177–182 add 138 hexagonal dihedral continuous PIRs: 108 lines, 24
+planes and six volumes. Their [fixture](<../tests/parametric_hexagonal_177_182_witnesses.tsv.gz>)
+covers 191,358 witnesses across 498 embeddings and 11,526 source/embedding
+pairs. All four parents act as proper D6: no inversion and no parity split.
+The 1,230 anonymous order-six stars are cyclic C6; the 18,378 named
+order-six stars split into 16,980 D3 and 1,398 C6 by actual Hall
+multiplication. All 5,382 order-twelve stars are D6, with native ordinary
+(1,1,1,1,2,2) and genuinely projective (2,2,2) palettes; the 23,610
+order-four stars are ordinary D2 with sole-doublet projective cases.
+Literal rho=tau holds for every source, while trace character periods are
+shorter than matrix periods where native traces vanish (SG178/179 axial
+periods 3 or 2 against matrix period 6).
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
