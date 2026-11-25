@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–80
+## Archive-driven source path: SG2–88
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -258,6 +258,16 @@ For a screw generator, the character of its fourth power includes the
 translation phase; one must not impose the untwisted fourth-root condition
 on the physical generator value. For example, SG76 PIR3531 at γ=1/2
 in embedding 2639 restricts to CIR3852 and CIR3854, one of each.
+
+SG81–88 add 173 continuous PIRs: 121 lines, 44 planes and eight volumes.
+The [SG81–88 fixture](<../tests/parametric_c4h_81_88_witnesses.tsv.gz>) covers
+87,450 exact witnesses in 7,260 source/embedding pairs across 324 verified
+contexts. The [independent boundary proof](<../target/r64-c4h-geometry-review.md>)
+checks the affine support and symbolic phase on its tangent directions.
+A little co-group of type C4h has an order-four generator, so an order-eight
+elementary abelian formula does not apply to it. For
+SG85, SG86 and SG88, the raw irtranslation and Seitz translation also
+differ on some operations and both enter the phase.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
