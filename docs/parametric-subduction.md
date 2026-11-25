@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–116
+## Archive-driven source path: SG2–122
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -331,6 +331,17 @@ relations still apply, but the actual ordered Seitz products determine the
 translation phases and the character branches. For SG111 PIR5002 in
 embedding 4060 at γ=2/3, the two signed axial momenta lie in one child
 star but in distinct fibres.
+
+SG117–122 add 120 continuous PIRs: 84 lines, 30 planes and six volumes.
+The [SG117–122 fixture](<../tests/parametric_d2d_117_122_witnesses.tsv.gz>)
+covers 135,771 exact witnesses in 5,941 source/embedding pairs across 302
+verified contexts. The [independent boundary proof](<../target/r64-d2db-geometry-review.md>)
+certifies the exact strata and tangent phases. The period box must preserve both
+the primitive reciprocal congruences and the full Seitz phases. For SG122,
+PIR5492 has an axial momentum period of two, but a nonzero trace on a
+Seitz section with axial translation 1/4 extends its character period to four.
+In self-embedding 4593 the signed carriers fold the same way at γ=0 and 2,
+but the named terms change from CIR6033/CIR6035 to CIR6034/CIR6036.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
