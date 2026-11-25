@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–110
+## Archive-driven source path: SG2–116
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -319,6 +319,18 @@ phase on the actual Seitz lift. A reciprocal shift can change the normalized
 cocycle key without changing the physical momentum. For SG108 PIR4932
 in embedding 3973 at (α,β,γ)=(9/8,13/8,0), the first two SG43 fibres
 differ by (2,11,0) in conventional reciprocal indices and must stay distinct.
+
+SG111–116 add 158 continuous PIRs: 114 lines, 38 planes and six volumes.
+The [SG111–116 fixture](<../tests/parametric_d2d_111_116_witnesses.tsv.gz>)
+covers 68,004 exact witnesses in 7,326 source/embedding pairs across 276 verified
+contexts. The [independent boundary proof](<../target/r64-d2d-geometry-review.md>)
+checks all maximal-hit strata and their phases. The order-four generator
+in a D2d little co-group is improper:
+its reciprocal action reverses the axial component. The abstract dihedral
+relations still apply, but the actual ordered Seitz products determine the
+translation phases and the character branches. For SG111 PIR5002 in
+embedding 4060 at γ=2/3, the two signed axial momenta lie in one child
+star but in distinct fibres.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
