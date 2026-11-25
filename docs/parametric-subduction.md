@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–136
+## Archive-driven source path: SG2–138
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -406,6 +406,14 @@ verified contexts. The [independent boundary proof](<../target/r64-d4hg-geometry
 certifies the affine strata and retains 58,588 nonintegral signed winding
 terms even though the two native translation fields agree. The opposite
 fixed carrier in child SG122 keeps native CIR6054 and CIR6055.
+
+SG137–138 add 71 continuous PIRs. The [fixture](<../tests/parametric_d4h_137_138_witnesses.tsv.gz>)
+covers 93,932 exact witnesses in 6,704 source/embedding pairs across 189
+verified contexts. The [independent proof](<../target/r64-d4hh-geometry-review-method.md>)
+checks the signed phases for 1,065 native operation rows with unequal
+character and Seitz translations and the archived matrices for all 222
+named order-16 stars. Opposite fixed carriers in child SG24, SG82 and
+SG121 retain their archived CIR identities.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
