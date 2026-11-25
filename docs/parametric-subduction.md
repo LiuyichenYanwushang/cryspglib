@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–142
+## Archive-driven source path: SG2–155
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -435,6 +435,24 @@ fields differ, using the actual I-centered reciprocal lattice. In SG142,
 omitting the difference leaves the tested diagonal traces unchanged but
 breaks 2,272 signed-block products: trace agreement alone is not a proof
 of the native matrix convention.
+
+SG143–148 add 75 trigonal continuous PIRs: 51 lines, 18 planes and six
+volumes. Their [fixture](<../tests/parametric_trigonal_143_148_witnesses.tsv.gz>)
+covers 28,076 witnesses across 120 embeddings and 1,521 source/embedding
+pairs. The threefold and screw characters use the actual third Seitz
+power, not an assumed unit cube. The two native translation fields agree
+on all 285 source operation rows. For obverse R-centered parents, the
+integral conventional reciprocal triples obey −h+k+l = 0 modulo 3.
+
+SG149–155 add 117 trigonal continuous PIRs, with
+[86,840 witnesses](<../tests/parametric_trigonal_149_155_witnesses.tsv.gz>)
+across 281 embeddings and 4,797 source/embedding pairs. All 10,944 named
+order-six stars use the actual noncommutative D3 multiplication and
+complete little dimensions (1, 1, 2), not a cyclic C6 palette. Native
+translation differences on the twofold operations in SG151, SG153 and
+SG154 are retained as axial shifts of −1/3, −5/3 and −1/3 respectively.
+Repeated anonymous targets remain separate terms; little and induced
+star dimensions are not interchanged.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
