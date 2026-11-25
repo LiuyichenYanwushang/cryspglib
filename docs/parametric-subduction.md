@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–93
+## Archive-driven source path: SG2–98
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -282,6 +282,18 @@ For the nonabelian dihedral little co-group, a perpendicular
 rotation conjugates the fourfold generator to its inverse up to the Seitz
 phase. It can pair two distinct generator eigenvalues into a two-dimensional
 little constituent; the cyclic palette alone does not give the multiplicities.
+
+SG94–98 add 106 continuous PIRs: 80 lines, 21 planes and five volumes.
+The [SG94–98 fixture](<../tests/parametric_d4_94_98_witnesses.tsv.gz>) covers
+84,911 exact witnesses in 4,967 source/embedding pairs across 239 verified
+contexts. The [independent boundary proof](<../target/r64-d4b-geometry-review.md>)
+checks every maximal-hit affine support. Exact congruences use the embedded
+translation lattice; in an I-centered frame the three conventional components of an integral reciprocal
+vector must have even sum. The independent dihedral decomposition uses the
+phase of the actual Seitz section, including translations in ordered products.
+For example, SG94 PIR4271 at γ=1/4 in embedding 3329 reaches two
+inequivalent two-dimensional constituents, CIR4558 and CIR4559. Doubling
+just one gives the right total dimension but the wrong restriction.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
