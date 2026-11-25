@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–98
+## Archive-driven source path: SG2–104
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -294,6 +294,19 @@ phase of the actual Seitz section, including translations in ordered products.
 For example, SG94 PIR4271 at γ=1/4 in embedding 3329 reaches two
 inequivalent two-dimensional constituents, CIR4558 and CIR4559. Doubling
 just one gives the right total dimension but the wrong restriction.
+
+SG99–104 add 189 continuous PIRs: 135 lines, 48 planes and six volumes.
+The [SG99–104 fixture](<../tests/parametric_c4v_99_104_witnesses.tsv.gz>) covers
+84,960 exact witnesses in 8,174 source/embedding pairs across 258 verified
+contexts. The [independent boundary proof](<../target/r64-c4v-geometry-review.md>)
+checks every maximal-hit support and symbolic phase. The character
+calculation retains improper Seitz operations,
+including mirrors and glides, as well as the fourfold operations. A mirror
+can conjugate the fourfold generator up to a translation phase, so the
+ordered products in the embedded section determine the projective branches.
+For SG99 PIR4491 in embedding 3566 at β=γ=1/4, the SG38 child is
+A-centered. The first two folded fibres stay distinct: their conventional
+momentum difference is integral, but its y+z sum is odd.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
