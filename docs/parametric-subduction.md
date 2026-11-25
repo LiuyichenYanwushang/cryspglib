@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–126
+## Archive-driven source path: SG2–128
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -362,6 +362,15 @@ operation rows the character translation ρ differs from the archived Seitz
 translation τ; replacing ρ with τ changes the restricted traces. The five
 negative SG121 fixed carriers at (3/4,3/4,3/4) use existing CIR6015–6019,
 certified against their physical owners PIR5467–5471.
+
+SG127–128 add 71 continuous PIRs: 51 lines, 18 planes and two volumes.
+The [SG127–128 fixture](<../tests/parametric_d4h_127_128_witnesses.tsv.gz>)
+covers 57,940 exact witnesses in 5,836 source/embedding pairs across 164
+verified contexts. The [independent boundary proof](<../target/r64-d4hc-geometry-review-report.md>)
+checks the maximal-hit strata and tangent phases. The named order-16 checks
+include SG135 and SG136.
+In SG128 → SG23, the opposite W carrier retains the four archived CIR
+identities 716–719; its traces are fixed by the physical PIR owners 666–669.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
