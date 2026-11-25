@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–155
+## Archive-driven source path: SG2–161
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -453,6 +453,19 @@ translation differences on the twofold operations in SG151, SG153 and
 SG154 are retained as axial shifts of −1/3, −5/3 and −1/3 respectively.
 Repeated anonymous targets remain separate terms; little and induced
 star dimensions are not interchanged.
+
+SG156–161 add 96 trigonal mirror-group continuous PIRs: 66 lines,
+24 planes and six volumes. Their
+[fixture](<../tests/parametric_trigonal_156_161_witnesses.tsv.gz>) covers
+68,222 witnesses across 188 embeddings and 3,184 source/embedding pairs.
+The 1,832 unnamed order-six stars have actual spatial C3v symmetry,
+not cyclic C6 or the proper spatial D3 action. Their complete little
+dimensions are (1, 1, 2). Although the normalized finite key has zero
+twist, the full glide cocycle need not vanish: SG158, SG159 and SG161
+require the literal half-translation gauge. All 576 native source rows
+have equal character and Seitz translations. Character periods are
+computed from the nonzero traces and momentum lattice; they must not
+be replaced by a blanket period inferred from the glide square.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
