@@ -60,7 +60,9 @@
   （[原始](<../target/r64-cubc-raw-oracle.py>)、[几何](<../target/r64-cubc-geometry-review-v1.py>)），
   但估计需要约 90 万–200 万行图集与 17–30 小时单核算力；五路枚举已中断并按证据保留为
   `*-interrupted1`。没有任何立方 200–230 族被计入验收。
-- 严格 Clippy 未在本轮重新执行；历史已知 18 条旧工具链诊断，不能称为严格 Clippy 通过。
+- 严格 Clippy（debug/release × 默认/test-utils 四组合，`--all-targets -- -D warnings`）在本轮重跑：
+  四组都恰好报出 **18 条历史已知诊断**（Rust 1.100 基线，来源于既有未改动代码），四组诊断集合完全相同，
+  没有新增诊断，也没有内存崩溃。因此严格 Clippy 仍**不是通过**，只是确认相对历史基线无回归。
 - 矩阵补充审计通过：ord/compound 表 4==8 线程且与历史基线一致，7 项破坏控制（drop/duplicate/
   legacy-change/lost-B/false-B/wrong-B-label/data-error-as-unsupported）全部按预期被拒绝。
 - 目标补充审计通过：3D 混合目标表 4==8 线程且与历史基线一致，sources=87 / records=6378 /
