@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–104
+## Archive-driven source path: SG2–110
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -307,6 +307,18 @@ ordered products in the embedded section determine the projective branches.
 For SG99 PIR4491 in embedding 3566 at β=γ=1/4, the SG38 child is
 A-centered. The first two folded fibres stay distinct: their conventional
 momentum difference is integral, but its y+z sum is odd.
+
+SG105–110 add 143 continuous PIRs: 101 lines, 36 planes and six volumes.
+The [SG105–110 fixture](<../tests/parametric_c4v_105_110_witnesses.tsv.gz>) covers
+126,594 exact witnesses in 6,464 source/embedding pairs across 269 verified
+contexts. The [independent boundary proof](<../target/r64-c4vb-geometry-review.md>)
+checks the maximal-hit strata and phase constancy. An F-centered child such
+as SG43 requires the three conventional reciprocal indices to have the same parity. Reduce momentum in the primitive
+dual frame before choosing a projective character table, then restore the
+phase on the actual Seitz lift. A reciprocal shift can change the normalized
+cocycle key without changing the physical momentum. For SG108 PIR4932
+in embedding 3973 at (α,β,γ)=(9/8,13/8,0), the first two SG43 fibres
+differ by (2,11,0) in conventional reciprocal indices and must stay distinct.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
