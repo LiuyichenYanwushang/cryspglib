@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–138
+## Archive-driven source path: SG2–140
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -414,6 +414,17 @@ checks the signed phases for 1,065 native operation rows with unequal
 character and Seitz translations and the archived matrices for all 222
 named order-16 stars. Opposite fixed carriers in child SG24, SG82 and
 SG121 retain their archived CIR identities.
+
+SG139–140 add 59 continuous PIRs: 45 lines, 12 planes and two volumes.
+The body-centered parent lattice constrains reciprocal congruence to
+h+k+l even for integral conventional reciprocal coordinates. Use the
+primitive reciprocal key to look up the target, but retain the native
+signed momentum and the embedded Seitz winding in the source trace.
+The two native translation fields agree in both groups. The
+[fixture](<../tests/parametric_d4h_139_140_witnesses.tsv.gz>) covers 171,503
+maximal-hit witnesses across 277 verified contexts and 8,165 pairs.
+All 8,796 order-16 stars use named palettes certified by the archival
+matrix products.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
