@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–132
+## Archive-driven source path: SG2–134
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -389,6 +389,15 @@ certifies the maximal-hit strata and tangent phases. The two native
 translation fields agree, but embedded operations still carry lattice
 windings. The source trace uses the literal signed momentum and actual
 Hall lift, including for all 6,820 named order-16 stars.
+
+SG133–134 add 77 continuous PIRs: 55 lines, 20 planes and two volumes.
+The [SG133–134 fixture](<../tests/parametric_d4h_133_134_witnesses.tsv.gz>)
+covers 118,328 exact witnesses in 7,860 source/embedding pairs across 204
+verified contexts. The [independent boundary proof](<../target/r64-d4hf-geometry-review-method.md>)
+certifies affine support and tangent phases. Each native PIR has 15
+operation rows whose character translation differs from its Seitz
+translation. The source phase retains both translations in the actual
+signed lift; setting them equal changes 22,068 checked traces.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level
