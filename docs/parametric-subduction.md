@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–182
+## Archive-driven source path: SG2–186
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -487,6 +487,17 @@ and 920 twelve-scalar cases; 2,454 order-four stars require one two-dimensional
 irrep. Literal screw/glide phases remain even where character and Seitz
 translations coincide. For 37 sources the character period is shorter
 than the matrix period; the two periods are not interchanged.
+
+SG183–186 add 108 hexagonal mirror-group continuous PIRs: 80 lines,
+24 planes and four volumes. Their [fixture](<../tests/parametric_hexagonal_183_186_witnesses.tsv.gz>)
+covers 125,723 witnesses across 292 embeddings and 7,917 source/embedding
+pairs. All four parents act as C6v. The 848 unnamed order-twelve stars use
+the complete (1,1,1,1,2,2) palette; the 4,148 unnamed order-six stars split
+into 636 cyclic C6 and 3,512 C3v with their (1,1,2) palettes; the 7,076
+unnamed order-four stars are 6,276 ordinary four-scalar and 800 genuine
+projective sole-doublet cases. Literal rho=tau holds for all 1,296 parent
+operations while 14 sources have trace character periods shorter than
+their matrix periods. Free Bloch phases stay factored as exact rationals.
 
 SG177–182 add 138 hexagonal dihedral continuous PIRs: 108 lines, 24
 planes and six volumes. Their [fixture](<../tests/parametric_hexagonal_177_182_witnesses.tsv.gz>)
