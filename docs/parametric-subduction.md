@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–88
+## Archive-driven source path: SG2–93
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -268,6 +268,20 @@ A little co-group of type C4h has an order-four generator, so an order-eight
 elementary abelian formula does not apply to it. For
 SG85, SG86 and SG88, the raw irtranslation and Seitz translation also
 differ on some operations and both enter the phase.
+
+SG89–93 add 126 continuous PIRs: 96 lines, 25 planes and five volumes.
+The [SG89–93 fixture](<../tests/parametric_d4_89_93_witnesses.tsv.gz>) covers
+52,487 exact witnesses in 5,773 source/embedding pairs across 226 verified
+contexts. If clipping an affine flat to the half-open parameter cell forces
+an additional hit, the original flat has no witness with that exact hit
+set. Only the maximal-hit intersection is recorded. For example, for SG89
+PIR4063 in embedding 3068, α+β=0 meets the nonnegative box only at α=β=0;
+the origin has codimension two, not an additional codimension-one witness.
+See the [independent boundary proof](<../target/r64-d4-geometry-review.md>).
+For the nonabelian dihedral little co-group, a perpendicular
+rotation conjugates the fourfold generator to its inverse up to the Seitz
+phase. It can pair two distinct generator eigenvalues into a two-dimensional
+little constituent; the cyclic palette alone does not give the multiplicities.
 
 This is an exact **pointwise** character interface. It does not enumerate a
 cell complex, imply support for all native archive sources, change the high-level

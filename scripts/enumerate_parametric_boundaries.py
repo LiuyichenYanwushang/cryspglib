@@ -152,9 +152,17 @@ def on(f,u):
 
 def witness(f, events):
     vertices = cube_vertices(f)
+    bad = []
+    for g in events:
+        if not all(on(g,u) for u in vertices):
+            bad.append(g)
+        elif not all(row in f for row in g) and flat(f+g)!=f:
+            # Clipping can force an event that does not contain the affine
+            # flat itself (e.g. x+y=0 in the nonnegative quadrant). Only the
+            # stricter intersection has a realizable maximal-hit signature.
+            return None
     if len(vertices)==1:
         return vertices[0]
-    bad = [g for g in events if not all(on(g,u) for u in vertices)]
     # Each bad flat forbids at most len(vertices)-1 positive integer weights t.
     for t in range(1,len(bad)*(len(vertices)-1)+2):
         w = [t**i for i in range(len(vertices))]
@@ -196,6 +204,8 @@ def geometry_witnesses_iter(box, parent, child, names, perms):
     events = {f for a in form for f in event_flats(a,box)}
     for f in closure(events,box):
         u = witness(f,events)
+        if u is None:
+            continue
         p = [reduce(evaluate(a,u)) for a in parent]
         q = [reduce(evaluate(a,u)) for a in child]
         yield u, len(f)-len(box), '+'.join(','.join(map(str,g)) for g in fibers(p)), star_signature(q,perms,names)
