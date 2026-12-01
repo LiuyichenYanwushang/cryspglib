@@ -61,8 +61,8 @@ pub fn get_primitive_with_pure_trans(
     if pure_trans.len() == 1 {
         primitive.cell = get_cell_with_smallest_lattice(cell, symprec);
         primitive.cell.as_ref()?;
-        for i in 0..cell.len() {
-            primitive.mapping_table[i] = Some(i);
+        for (i, mapped) in primitive.mapping_table[..cell.len()].iter_mut().enumerate() {
+            *mapped = Some(i);
         }
     } else {
         let mut mapping_table_usize = vec![0; cell.len()];
@@ -116,11 +116,8 @@ pub fn get_primitive_symmetry(symmetry: &Symmetry, symprec: f64) -> Option<(Mat3
 
     for i in 0..prim_symmetry.len() {
         debug::debug_print(format_args!("--- {} ---\n", i + 1));
-        for j in 0..3 {
-            debug::debug_print(format_args!(
-                "{} {} {}\n",
-                prim_symmetry.rot[i][j][0], prim_symmetry.rot[i][j][1], prim_symmetry.rot[i][j][2]
-            ));
+        for row in &prim_symmetry.rot[i] {
+            debug::debug_print(format_args!("{} {} {}\n", row[0], row[1], row[2]));
         }
         debug::debug_print(format_args!(
             "{} {} {}\n",

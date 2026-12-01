@@ -207,10 +207,10 @@ fn check_certificate(crystal: &Crystal, group: &CollinearSpinGroup) {
     assert_eq!(identity_operation.kind, OperationKind::Unitary);
     // The identity representative is the original input operation: it may
     // carry a lattice-vector translation instead of being normalized to zero.
-    for axis in 0..3 {
+    for &translation in &identity_operation.translation {
         close_at(
-            identity_operation.translation[axis],
-            identity_operation.translation[axis].round(),
+            translation,
+            translation.round(),
             1e-12,
             "identity translation must be an integer lattice vector",
         );

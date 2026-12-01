@@ -287,9 +287,9 @@ fn expand_positions_in_bravais(
 
     // Modulo 1 for periodic axes
     let lattice_rank = conv_prim.aperiodic_axis.map_or(3, |_| 2);
-    for i in 0..num_atom {
-        for k in 0..lattice_rank {
-            bravais.position[i][k] = mat_dmod1(bravais.position[i][k]);
+    for position in &mut bravais.position[..num_atom] {
+        for coordinate in &mut position[..lattice_rank] {
+            *coordinate = mat_dmod1(*coordinate);
         }
     }
 
@@ -302,8 +302,8 @@ fn expand_positions_in_bravais(
 /// 计算纯平移操作的数量。
 fn get_number_of_pure_translation(conv_sym: &Symmetry) -> i32 {
     let mut count = 0;
-    for i in 0..conv_sym.len() {
-        if mat_check_identity_matrix_i3(&IDENTITY, &conv_sym.rot[i]) {
+    for rot in &conv_sym.rot {
+        if mat_check_identity_matrix_i3(&IDENTITY, rot) {
             count += 1;
         }
     }
@@ -949,22 +949,22 @@ pub fn find_similar_bravais_lattice(spacegroup: &mut Spacegroup, symprec: f64) -
 
     // Find best rotation
     let mut min_length2 = 0.0;
-    for i in 0..3 {
-        for j in 0..3 {
-            min_length2 += spacegroup.bravais_lattice[i][j] * spacegroup.bravais_lattice[i][j];
+    for row in &spacegroup.bravais_lattice {
+        for &value in row {
+            min_length2 += value * value;
         }
     }
     let mut min_length = min_length2.sqrt();
     let mut rot_i: i32 = -1;
     let mut rot_lat = [[0.0; 3]; 3];
 
-    for i in 0..conv_sym.len() {
-        if mat_get_determinant_i3(&conv_sym.rot[i]) < 0 {
+    for (i, rot) in conv_sym.rot.iter().enumerate() {
+        if mat_get_determinant_i3(rot) < 0 {
             continue;
         }
 
         // (a_s', b_s', c_s') = (a_s, b_s, c_s) * Rs
-        let tmp_mat = mat_multiply_matrix_di3(&spacegroup.bravais_lattice, &conv_sym.rot[i]);
+        let tmp_mat = mat_multiply_matrix_di3(&spacegroup.bravais_lattice, rot);
         let mut length2 = 0.0;
         for j in 0..3 {
             for k in 0..3 {

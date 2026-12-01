@@ -249,11 +249,249 @@ fn check_fiber_characters(
     comparisons
 }
 
+fn check_public_replay_identity(
+    target: &crate::irrep::subduction::star::decompose::FullStarTarget,
+    block: &FullStarBlock,
+    child_reciprocal: &Lattice,
+) -> bool {
+    use crate::irrep::{
+        subduction::SubductionComponent,
+        types::{CompoundCharacterSemantics, IrrepSourceIdentity},
+    };
+    assert!(target.dimension > 0 && target.multiplicity > 0);
+    let Some(id) = target.irnumber else {
+        assert_eq!((target.ml, target.bc, target.row_ml), (None, None, None));
+        let SubductionComponent::Constructed { q, .. } = target.component else {
+            panic!("anonymous target without constructed identity");
+        };
+        let canonical = child_reciprocal.reduce(block.q()).unwrap().representative;
+        assert_eq!(q, *canonical.as_array());
+        return false;
+    };
+    let owner = query::irreps_of(target.sg)
+        .iter()
+        .find(|r| !r.spinor && Some(r.ml) == target.row_ml)
+        .unwrap();
+    assert_eq!(target.bc, Some(owner.bc));
+    match target.component {
+        SubductionComponent::Ordinary => {
+            assert_eq!(
+                owner.source_identity(),
+                IrrepSourceIdentity::OrdinaryScalar { cir_irnumber: id }
+            );
+            assert_eq!(target.ml, Some(owner.ml));
+            assert_eq!(
+                usize::from(target.dimension),
+                owner
+                    .ordinary_scalar_selected_arm_block_trace()
+                    .unwrap()
+                    .dimension()
+            );
+        }
+        SubductionComponent::Constituent { index, irnumber } => {
+            let meta = owner.compound_metadata().unwrap();
+            assert_eq!(
+                meta.semantics,
+                CompoundCharacterSemantics::DistinctComponentSum
+            );
+            let index = usize::from(index);
+            assert_eq!(irnumber, id);
+            assert_eq!(meta.cir_irnumbers[index], id);
+            assert_eq!(target.ml, Some(meta.cir_labels[index]));
+            assert_eq!(target.dimension, meta.cir_dimensions[index]);
+        }
+        SubductionComponent::RealificationSeed { irnumber }
+        | SubductionComponent::RealificationConjugate { irnumber } => {
+            let meta = owner.compound_metadata().unwrap();
+            assert_eq!(
+                meta.semantics,
+                CompoundCharacterSemantics::ConjugateRealification
+            );
+            assert_eq!(irnumber, id);
+            assert_eq!(meta.cir_irnumbers[0], id);
+            assert_eq!(target.ml, Some(meta.cir_labels[0]));
+            assert_eq!(target.dimension, meta.cir_dimensions[0]);
+        }
+        SubductionComponent::Constructed { .. } => panic!("named constructed target"),
+    }
+    true
+}
+
+fn check_public_replay_metadata(
+    report: &ArchiveRestriction,
+    child: u8,
+    child_reciprocal: &Lattice,
+) -> (usize, usize) {
+    let (mut named, mut constructed) = (0, 0);
+    for block in &report.blocks {
+        let mut identities = Vec::new();
+        for target in block.targets() {
+            assert_eq!(target.sg, child);
+            let identity = (target.irnumber, target.row_ml, target.ml, target.component);
+            assert!(!identities.contains(&identity), "duplicate target identity");
+            identities.push(identity);
+            if check_public_replay_identity(target, block, child_reciprocal) {
+                named += 1;
+            } else {
+                constructed += 1;
+            }
+        }
+    }
+    (named, constructed)
+}
+
+#[test]
+fn public_replay_metadata_payloads_cover_existing_sources() {
+    use crate::irrep::subduction::SubductionComponent;
+    let mut kinds = [false; 5];
+    let mut dimensions = std::collections::BTreeSet::new();
+    let (mut rows, mut rejected) = (0, 0);
+    let (mut named_negative, mut anonymous_negative) = (false, false);
+    let mut semantic_negatives = [false; 2];
+    for source in archive_data::SOURCES
+        .iter()
+        .filter(|s| matches!(s.sg, 7 | 23 | 191 | 195..=199))
+    {
+        let (record, embedding) = context(source.sg);
+        let child = embedding.subgroup_sg();
+        let reciprocal = Lattice::new(exact_primitive_basis(child).unwrap())
+            .unwrap()
+            .reciprocal()
+            .unwrap();
+        for point in [
+            Vec3R::zero(),
+            generic_point(),
+            Vec3R::new([Rat::new(1, 2).unwrap(); 3]),
+        ] {
+            let report = subduce_parametric_with_embedding(&record, &embedding, source, point)
+                .unwrap()
+                .restriction;
+            let (named, anonymous) = check_public_replay_metadata(&report, child, &reciprocal);
+            assert!(named + anonymous > 0);
+            rows += 1;
+            for block in &report.blocks {
+                for target in block.targets() {
+                    dimensions.insert(target.dimension);
+                    kinds[match target.component {
+                        SubductionComponent::Ordinary => 0,
+                        SubductionComponent::Constituent { .. } => 1,
+                        SubductionComponent::RealificationSeed { .. } => 2,
+                        SubductionComponent::RealificationConjugate { .. } => 3,
+                        SubductionComponent::Constructed { .. } => 4,
+                    }] = true;
+                    let semantic_mutation = match target.component {
+                        SubductionComponent::Constituent { index: 0, irnumber }
+                            if !semantic_negatives[0] =>
+                        {
+                            Some((0, SubductionComponent::RealificationSeed { irnumber }))
+                        }
+                        SubductionComponent::RealificationSeed { irnumber }
+                            if !semantic_negatives[1] =>
+                        {
+                            Some((1, SubductionComponent::Constituent { index: 0, irnumber }))
+                        }
+                        _ => None,
+                    };
+                    if let Some((index, component)) = semantic_mutation {
+                        let mut wrong = *target;
+                        wrong.component = component;
+                        assert!(
+                            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                                check_public_replay_identity(&wrong, block, &reciprocal)
+                            }))
+                            .is_err()
+                        );
+                        semantic_negatives[index] = true;
+                        rejected += 1;
+                    }
+                    if target.irnumber.is_some() && !named_negative {
+                        let mut wrong = [*target, *target, *target, *target];
+                        wrong[0].bc = Some("not a BC label");
+                        wrong[1].row_ml = Some("not an owner");
+                        wrong[2].irnumber = Some(u32::MAX);
+                        wrong[3].dimension += 1;
+                        for item in wrong {
+                            assert!(
+                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                                    check_public_replay_identity(&item, block, &reciprocal)
+                                }))
+                                .is_err()
+                            );
+                            rejected += 1;
+                        }
+                        named_negative = true;
+                    }
+                    if target.irnumber.is_none() && !anonymous_negative {
+                        let mut wrong = [*target, *target, *target];
+                        wrong[0].ml = Some("invented named identity");
+                        wrong[1].component = SubductionComponent::Ordinary;
+                        if let SubductionComponent::Constructed { q, .. } = &mut wrong[2].component
+                        {
+                            q[0] = q[0].checked_add(Rat::ONE).unwrap();
+                        }
+                        for item in wrong {
+                            assert!(
+                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                                    check_public_replay_identity(&item, block, &reciprocal)
+                                }))
+                                .is_err()
+                            );
+                            rejected += 1;
+                        }
+                        anonymous_negative = true;
+                    }
+                }
+            }
+        }
+    }
+    assert!(
+        rows > 0 && kinds.into_iter().all(|k| k),
+        "metadata kinds {kinds:?}"
+    );
+    assert!(
+        dimensions.contains(&2) && dimensions.contains(&3),
+        "dimensions {dimensions:?}"
+    );
+    assert!(named_negative && anonymous_negative);
+    assert!(semantic_negatives.into_iter().all(|rejected| rejected));
+    assert_eq!(rejected, 9);
+    println!(
+        "public replay metadata unit: {rows} existing-source rows, {rejected} payload mutations rejected, kinds {kinds:?}, dimensions {dimensions:?}"
+    );
+}
+
 #[test]
 #[ignore = "boundary witness replay; provide R64_PARAMETRIC_WITNESSES TSV"]
 fn replay_packed_boundary_witnesses() {
-    use std::io::{BufRead, BufReader};
+    use std::io::{BufRead, BufReader, Write};
 
+    let (mut metadata_rows, mut named_payloads, mut constructed_identities) = (0, 0, 0);
+    let sequence_keys = std::env::var("R64_PARAMETRIC_SEQUENCE_KEYS")
+        .ok()
+        .filter(|s| !s.is_empty())
+        .map(|s| {
+            s.split(',')
+                .map(|item| {
+                    let fields = item.split(':').collect::<Vec<_>>();
+                    assert_eq!(fields.len(), 3);
+                    (
+                        fields[0].parse::<u8>().unwrap(),
+                        fields[1].parse::<u32>().unwrap(),
+                        fields[2].parse::<usize>().unwrap(),
+                    )
+                })
+                .collect::<std::collections::BTreeSet<_>>()
+        })
+        .unwrap_or_default();
+    let snapshot_path = std::env::var_os("R64_PARAMETRIC_SEQUENCE_SNAPSHOT");
+    assert_eq!(snapshot_path.is_none(), sequence_keys.is_empty());
+    let mut sequence_snapshot = snapshot_path.map(|path| {
+        std::fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(path)
+            .unwrap()
+    });
     let path = std::env::var_os("R64_PARAMETRIC_WITNESSES").expect("witness TSV path");
     let mut lines = BufReader::new(std::fs::File::open(path).unwrap()).lines();
     const HEADER: &str =
@@ -334,6 +572,18 @@ fn replay_packed_boundary_witnesses() {
             "{line}"
         );
         comparisons += check_fiber_characters(source, embedding, &report, &line);
+        let (named, constructed) = check_public_replay_metadata(&report, child, child_rec);
+        named_payloads += named;
+        constructed_identities += constructed;
+        metadata_rows += 1;
+        if sequence_keys.contains(&(sg, pir, ordinal)) {
+            let ordered = report
+                .blocks
+                .iter()
+                .map(|block| (block.q(), block.star_size(), block.targets()))
+                .collect::<Vec<_>>();
+            writeln!(sequence_snapshot.as_mut().unwrap(), "{line}\t{ordered:?}").unwrap();
+        }
         operation_rows += report.operations.len();
         let parent_rec = embedding.parent_lattice().reciprocal().unwrap();
         let mut fibers: Vec<(Vec3R, Vec<usize>)> = Vec::new();
@@ -438,6 +688,12 @@ fn replay_packed_boundary_witnesses() {
         pairs.insert((pir, ordinal));
     }
     assert!(!counts.is_empty());
+    if let Some(snapshot) = sequence_snapshot.as_mut() {
+        snapshot.flush().unwrap();
+    }
+    println!(
+        "\npublic replay metadata gate v1: {metadata_rows} rows, {named_payloads} named payloads, {constructed_identities} constructed identities"
+    );
     println!(
         "boundary replay: {operation_rows} reconstructed operation rows, {comparisons} mixed/section fiber checks, {named_terms} named terms checked, {public} public restrictions"
     );

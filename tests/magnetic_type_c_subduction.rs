@@ -262,9 +262,12 @@ fn assert_high_level_payload(report: &MagneticTypeCReport) {
     let model = report.model();
     for probe in &probes {
         let image = lift(copy, probe);
-        for class in 0..model.classes().len() {
+        for (class, operator) in outcome.operators[..model.classes().len()]
+            .iter()
+            .enumerate()
+        {
             let source = source_apply(&model.source_operators()[class], [image[0], image[1]]);
-            let target = outcome.operators[class].apply(probe);
+            let target = operator.apply(probe);
             let expected = lift(copy, &target);
             for row in 0..2 {
                 assert!((source[row] - expected[row]).norm() < 1e-8);

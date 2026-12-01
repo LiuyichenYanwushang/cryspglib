@@ -4841,12 +4841,12 @@ mod tests {
         let h_ops_sg118 = get_parent_operations(h_sg as u8).unwrap();
         println!("\n=== Magnetic ops vs SG 118 standard ops ===");
         println!("Unitary magnetic ops:");
-        for i in 0..mag_ops.len() {
-            if mag_ops.operations[i].time_reversal {
+        for (i, operation) in mag_ops.operations.iter().enumerate() {
+            if operation.time_reversal {
                 continue;
             }
-            let r = &mag_ops.operations[i].rotation;
-            let t = &mag_ops.operations[i].translation;
+            let r = &operation.rotation;
+            let t = &operation.translation;
             // Find matching H op
             let h_match = h_ops_sg118.operations.iter().position(|o| {
                 let hr = o.rotation;
@@ -4884,12 +4884,12 @@ mod tests {
             );
         }
         println!("Anti-unitary magnetic ops:");
-        for i in 0..mag_ops.len() {
-            if !mag_ops.operations[i].time_reversal {
+        for (i, operation) in mag_ops.operations.iter().enumerate() {
+            if !operation.time_reversal {
                 continue;
             }
-            let r = &mag_ops.operations[i].rotation;
-            let t = &mag_ops.operations[i].translation;
+            let r = &operation.rotation;
+            let t = &operation.translation;
             println!(
                 "  mag[{}]: R=[{},{},{};{},{},{};{},{},{}] t=({:.3},{:.3},{:.3})",
                 i,
@@ -4908,9 +4908,9 @@ mod tests {
             );
         }
         println!("SG 118 standard ops:");
-        for i in 0..h_ops_sg118.len() {
-            let r = &h_ops_sg118.operations[i].rotation;
-            let t = &h_ops_sg118.operations[i].translation;
+        for (i, operation) in h_ops_sg118.operations.iter().enumerate() {
+            let r = &operation.rotation;
+            let t = &operation.translation;
             println!(
                 "  H[{}]: R=[{},{},{};{},{},{};{},{},{}] t=({:.3},{:.3},{:.3})",
                 i,
@@ -5434,8 +5434,8 @@ mod tests {
                 let _n_a = ops.operations.iter().filter(|o| o.time_reversal).count();
                 assert!(n_u > 0, "UNI {} has no unitary ops", uni);
                 // Every magnetic op must have a valid rotation (det = ±1)
-                for i in 0..ops.len() {
-                    let r = &ops.operations[i].rotation;
+                for (i, operation) in ops.operations.iter().enumerate() {
+                    let r = &operation.rotation;
                     let det = r[0][0] * (r[1][1] * r[2][2] - r[1][2] * r[2][1])
                         - r[0][1] * (r[1][0] * r[2][2] - r[1][2] * r[2][0])
                         + r[0][2] * (r[1][0] * r[2][1] - r[1][1] * r[2][0]);

@@ -301,9 +301,9 @@ fn reduce_operations(
     let mut rot_list = Vec::new();
     let mut trans_list = Vec::new();
 
-    for i in 0..point_symmetry.len() {
+    for rot in &point_symmetry.rot {
         for j in 0..symmetry.len() {
-            if mat_check_identity_matrix_i3(&point_symmetry.rot[i], &symmetry.rot[j])
+            if mat_check_identity_matrix_i3(rot, &symmetry.rot[j])
                 && is_overlap_all_atoms(
                     &symmetry.trans[j],
                     &symmetry.rot[j],
@@ -832,8 +832,8 @@ fn transform_pointsymmetry(
         .unwrap_or([[0.0; 3]; 3]);
     let trans_mat = mat_multiply_matrix_d3(&inv_mat, new_lattice);
 
-    for i in 0..lat_sym_orig.len() {
-        let mut drot = mat_cast_matrix_3i_to_3d(&lat_sym_orig.rot[i]);
+    for rot in &lat_sym_orig.rot {
+        let mut drot = mat_cast_matrix_3i_to_3d(rot);
         // 尝试获取相似矩阵，如果失败则跳过
         if let Ok(sim) = mat_get_similar_matrix_d3(&drot, &trans_mat, 0.0) {
             drot = sim;

@@ -3776,8 +3776,8 @@ fn screen_type_c_pair(
                 ),
             });
         }
-        for index in 0..certified.matrices.len() {
-            let certified_sign = match type_c_real_sign(certified.matrices[index][0]) {
+        for (index, matrix) in certified.matrices.iter().enumerate() {
+            let certified_sign = match type_c_real_sign(matrix[0]) {
                 Ok(sign) => sign,
                 Err(TypeCCharacterProblem::NonFinite) => {
                     return Err(MatrixTypeCError::Character {
@@ -4211,13 +4211,9 @@ fn verify_type_c_isometry(piece: &MatrixTypeCPiece) -> bool {
         }
     }
     let determinant = copy[0] * copy[3] - copy[1] * copy[2];
-    if !determinant.re.is_finite()
-        || !determinant.im.is_finite()
-        || !small((determinant.norm() - 1.0).abs(), 1e-8)
-    {
-        return false;
-    }
-    true
+    determinant.re.is_finite()
+        && determinant.im.is_finite()
+        && small((determinant.norm() - 1.0).abs(), 1e-8)
 }
 
 /// Decompose the model's two-dimensional restriction into a magnetic group's
