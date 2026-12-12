@@ -54,10 +54,26 @@ fn generic_point() -> Vec3R {
 #[test]
 fn packed_and_static_archive_inputs_agree() {
     let catalogue = packed::Catalogue::embedded().unwrap();
-    for source in archive_data::SOURCES {
-        let decoded = catalogue
-            .get(catalogue.index_of(source.sg, source.pir).unwrap())
-            .unwrap();
+    // Only P1 uses the dedicated volume API. Every other packed identity must
+    // be reachable through the public binary search, in native archive order.
+    assert_eq!(catalogue.index_of(1, 9), Some(0));
+    assert_eq!(archive_data::SOURCES.len() + 1, catalogue.len());
+    for (i, source) in archive_data::SOURCES.iter().enumerate() {
+        let decoded = catalogue.get(i + 1).unwrap();
+        assert_eq!((source.sg, source.pir), (decoded.sg, decoded.pir));
+        assert!(std::ptr::eq(
+            parametric_source(source.sg, source.pir).unwrap(),
+            source
+        ));
+        assert_eq!(source.sign_width, decoded.sign_width);
+        assert_eq!(source.affine, decoded.affine);
+        assert_eq!(source.operations.len(), decoded.operations.len());
+        for (op, packed) in source.operations.iter().zip(&decoded.operations) {
+            assert_eq!(op.rotation, packed.rotation);
+            assert_eq!(op.tau, packed.tau);
+            assert_eq!(op.irtranslation, packed.irtranslation);
+            assert_eq!(op.traces, packed.traces);
+        }
         let ops = operations(&decoded);
         let (record, embedding) = context(source.sg);
         assert_eq!((decoded.label, decoded.rank), (source.label, source.rank));
@@ -549,17 +565,19 @@ fn replay_packed_boundary_witnesses() {
             ));
         }
         let source = &loaded.as_ref().unwrap().1;
-        let ops = operations(source);
         let point = Vec3R::new([a, b, c].map(|s| {
             let (n, d) = s.split_once('/').unwrap_or((s, "1"));
             Rat::new(n.parse().unwrap(), d.parse().unwrap()).unwrap()
         }));
-        let report = if let Some(registered) = parametric_source(sg, pir) {
+        let report = if (sg, pir) == (1, 9) {
+            let ops = operations(source);
+            restrict_archive(record, embedding, input(source, &ops), point)
+        } else {
+            let registered =
+                parametric_source(sg, pir).unwrap_or_else(|| panic!("missing public PIR: {line}"));
             public += 1;
             subduce_parametric_with_embedding(record, embedding, registered, point)
                 .map(|r| r.restriction)
-        } else {
-            restrict_archive(record, embedding, input(source, &ops), point)
         }
         .unwrap_or_else(|e| panic!("{line}: {e:?}"));
         assert_eq!(

@@ -339,19 +339,79 @@ fn centered_volume_retains_two_full_arms_of_named_target() {
     }
 }
 
-#[test]
-fn screw_and_centered_specializations_preserve_exact_target_structure() {
+fn context(sg: u8, ordinal: usize) -> cryspglib::irrep::isotropy::IsotropySubgroup {
     use cryspglib::irrep::query;
+    query::irreps_of(sg)
+        .iter()
+        .filter(|r| !r.spinor)
+        .flat_map(|r| isotropy::isotropy_subgroups(sg, r.ml, LabelConvention::Cdml).unwrap())
+        .find(|r| r.ordinal == ordinal)
+        .unwrap()
+}
+
+#[test]
+fn sg217_keeps_native_source_across_cubic_specializations() {
     use cryspglib::irrep::subduction::star::decompose::parametric::{
         parametric_source, subduce_parametric_with_embedding,
     };
-    let context = |sg, ordinal| {
-        query::irreps_of(sg)
+    assert!(parametric_source(1, 9).is_none());
+    assert!(parametric_source(220, 9672).is_none());
+    let source = parametric_source(217, 9672).unwrap();
+    assert_eq!((source.label(), source.rank()), ("LD1LE1", 1));
+    let record = context(217, 12125);
+    let embedding = SubgroupEmbedding::from_isotropy_subgroup(&record).unwrap();
+    assert_eq!(embedding.subgroup_sg(), 220);
+    let at = |n, d| {
+        let report =
+            subduce_parametric_with_embedding(&record, &embedding, source, k([n, 0, 0], d))
+                .unwrap();
+        assert!(std::ptr::eq(report.source(), source));
+        assert_eq!(report.parent_arms().len(), 8);
+        let (direct, reconstructed) = report.reconstruction();
+        assert_eq!(direct.len(), reconstructed.len());
+        assert!(
+            direct
+                .iter()
+                .zip(reconstructed)
+                .all(|(x, y)| (x - y).norm() < 1e-7)
+        );
+        report
+    };
+    // The order-six stabilizer at 4/3 is S3, with two distinct folded stars.
+    let generic = at(4, 3);
+    assert_eq!(generic.blocks().len(), 2);
+    for block in generic.blocks() {
+        assert_eq!(block.star_size(), 4);
+        let [t] = block.targets() else {
+            panic!("expected one constructed term")
+        };
+        assert!(matches!(
+            t.component,
+            SubductionComponent::Constructed { .. }
+        ));
+        assert_eq!((t.irnumber, t.dimension, t.multiplicity), (None, 1, 1));
+    }
+    // Compare in public order. At 0 and 1 the folded arms coincide, but the
+    // named child representations differ because the translation phase changes.
+    for (n, expected) in [(0, [10657, 10660]), (1, [10658, 10661])] {
+        let special = at(n, 1);
+        let [block] = special.blocks() else {
+            panic!("expected one folded star")
+        };
+        assert_eq!(block.star_size(), 1);
+        let terms = block
+            .targets()
             .iter()
-            .filter(|r| !r.spinor)
-            .flat_map(|r| isotropy::isotropy_subgroups(sg, r.ml, LabelConvention::Cdml).unwrap())
-            .find(|r| r.ordinal == ordinal)
-            .unwrap()
+            .map(|t| (t.irnumber.unwrap(), t.dimension, t.multiplicity))
+            .collect::<Vec<_>>();
+        assert_eq!(terms, [(expected[0], 1, 2), (expected[1], 3, 2)]);
+    }
+}
+
+#[test]
+fn screw_and_centered_specializations_preserve_exact_target_structure() {
+    use cryspglib::irrep::subduction::star::decompose::parametric::{
+        parametric_source, subduce_parametric_with_embedding,
     };
     let record = context(4, 40);
     let embedding = SubgroupEmbedding::from_isotropy_subgroup(&record).unwrap();

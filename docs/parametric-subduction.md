@@ -1,6 +1,6 @@
 # Continuous ordinary k in a verified subgroup embedding
 
-## Archive-driven source path: SG2–199
+## Archive-driven source path: SG2–230
 
 The [native PIR adapter](<../src/irrep/subduction_parametric.rs>) is separate
 from the old W73 and fixed-k routes. Look up a continuous source with
@@ -487,6 +487,22 @@ and 920 twelve-scalar cases; 2,454 order-four stars require one two-dimensional
 irrep. Literal screw/glide phases remain even where character and Seitz
 translations coincide. For 37 sources the character period is shorter
 than the matrix period; the two periods are not interchanged.
+
+SG200–230 add 545 native PIRs (400 lines, 114 planes and 31 volumes).
+This brings the registry to 5,375 sources. SG1 PIR 9 still uses the separate
+P1 volume API. Neither the W73 tables nor the fixed-k lookup is a source of
+replacement labels at coincident momenta.
+
+For example, SG217 PIR 9672 (`LD1LE1`) in embedding 12125 into SG220 has
+two four-point stars at α = 4/3. At both α = 0 and α = 1 the eight signed
+arms fold together, but the resulting CIRs change from 10657 and 10660
+to 10658 and 10661, each with multiplicity two. The [public regression](<../tests/parametric_subduction.rs>)
+checks the native identity, ordered named terms and reconstructed character.
+
+The Rust replay checked 294,095 matrix witnesses for 5,137 complete
+source/embedding pairs. Each of the 545 sources and 5,067 embeddings was
+represented. This is a stratified sample, not all 89,708 pairs or a proof
+that every possible boundary was enumerated.
 
 SG195–199 add 65 cubic tetrahedral continuous PIRs: 48 lines, 12
 planes and five volumes. Their [fixture](<../tests/parametric_cubic_195_199_witnesses.tsv.gz>)
