@@ -33,18 +33,21 @@ Starting from the C source, the AI-assisted porting effort delivered:
 - Supports Type-1 (ordinary), Type-2 (grey), Type-3 (black-white / anti-rotation), Type-4 (anti-translation)
 - Atomic magnetic moments treated as axial vectors (`TensorParity::Axial`), with correct transformation under spatial inversion
 
-### No-SOC collinear spin symmetry and SSG identification
+### No-SOC collinear and coplanar spin symmetry and SSG identification
 
 - Independent `Preserve` / `Swap` channel actions and an independent unitary/antiunitary `kind`, **not** MSG time reversal
 - `spin_group::detect_collinear_spin_group` / `validate_collinear_spin_group` return the full finite unitary+antiunitary group, including the channel-preserving `[C2_perp T||E]` partners
+- `spin_group::detect_coplanar_spin_group` / `validate_coplanar_spin_group` return the full finite coplanar group with independent `O(2)` spin actions, the canonical moment plane basis, and the spin-only `[C2_normal T||E]` antiunitary partners
+- `spin_group::coplanar_point_group` adds a pinned 48-record coplanar non-collinear spin-space point-group table (NSSPG/SSPG symbols, canonical numbering, canonical `O(2)`/3x3 matrices) and exact point-group identification (`identify_coplanar_spin_point_group`), ignoring translations and spatial rotations
 - Original-frame atom permutations, integer cell shifts, actual residuals and group-product witnesses
 - Signed scalar moments or checked collinear vectors with independent tolerances
 - Pinned 1,421-record collinear spin-space-group database (`G0.L0.k_index.map_index.L`) and general-cell identification (`identify_collinear_spin_space_group`), independent of MSG; the standard-cell exact matcher is test-only
+- Pinned 48-record coplanar non-collinear spin-space point-group table (`NSSPG`/`SSPG`, 47 distinct NSSPG and 48 distinct SSPG) with FindSpinGroup release/hash provenance; full coplanar SSG numbering and general-cell SSG identification are not implemented
 - No oriented magnetic axis is needed for the collinear number; global spin rotations are equivalences
 
 See the [spin-group contract](<docs/spin-group.md>).
 Rustb consumers: see the [Rustb migration guide](<docs/rustb-spin-group-migration.md>).
-The current public API implements the collinear part; coplanar/non-coplanar modes, general setting search, SU(2) phases and Hamiltonian projectors remain out of scope.
+The current public API implements the collinear and coplanar finite groups and the coplanar non-collinear spin-space point-group layer; full coplanar SSG enumeration, non-coplanar modes, general setting search, SU(2) phases and Hamiltonian projectors remain out of scope.
 
 ### Verified physical systems
 

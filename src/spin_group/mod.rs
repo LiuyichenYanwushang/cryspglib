@@ -26,21 +26,23 @@
 //!
 //! * [`collinear`] — signed scalar moments on a common axis; the finite action
 //!   is a sign (`Preserve`/`Swap`);
-//! * coplanar — moments in a common plane; the finite action is an `O(2)`
-//!   matrix (interface reserved);
+//! * [`coplanar`] — moments in a common plane; the finite action is an `O(2)`
+//!   matrix;
 //! * non-coplanar — generic moments; the finite action is an `O(3)` matrix
 //!   (interface reserved).
 //!
 //! The module is the long-term home of this capability.  The older public
 //! `collinear_spin` entry points have been retired; its proven engine is kept
-//! as a private implementation detail of [`collinear`].  Coplanar and
-//! non-coplanar modes are reserved but not implemented yet.  See
-//! `docs/spin-group.md`.
+//! as a private implementation detail of [`collinear`].  The coplanar finite
+//! quotient is implemented in [`coplanar`]; the non-coplanar mode is reserved.
+//! See `docs/spin-group.md`.
 
 use crate::OperationKind;
 use crate::mathfunc::{Mat3I, Vec3};
 
 pub mod collinear;
+pub mod coplanar;
+pub mod coplanar_point_group;
 pub mod database;
 mod frame_matching;
 pub mod identification;
@@ -48,6 +50,21 @@ mod standardization;
 pub use collinear::{
     CollinearAction, CollinearMoments, CollinearOrder, CollinearSpinGroup,
     detect_collinear_spin_group, validate_collinear_spin_group,
+};
+pub use coplanar::{
+    CoplanarAction, CoplanarOrder, CoplanarSpinGroup, detect_coplanar_spin_group,
+    validate_coplanar_spin_group,
+};
+pub use coplanar_point_group::{
+    CoplanarSpinPointGroupIdentification, CoplanarSpinPointGroupIdentificationError,
+    CoplanarSpinPointGroupNumber, CoplanarSpinPointGroupRecord,
+    DEFAULT_COPLANAR_POINT_GROUP_TOLERANCE, MAX_COPLANAR_POINT_GROUP_TOLERANCE,
+    coplanar_spin_point_group, coplanar_spin_point_group_by_sspg,
+    coplanar_spin_point_group_by_symbols, coplanar_spin_point_group_count,
+    coplanar_spin_point_group_manifest_sha256, coplanar_spin_point_group_release_id,
+    coplanar_spin_point_group_release_name, coplanar_spin_point_group_source_sha256,
+    coplanar_spin_point_groups, identify_coplanar_spin_point_group,
+    identify_coplanar_spin_point_group_with_tolerance,
 };
 pub use identification::{
     CollinearSsgIdentification, DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE,
@@ -64,12 +81,13 @@ pub use identification::{
 ///
 /// `position` is a Cartesian length; `moment` is an absolute residual in the
 /// moment units; `direction` is the tolerance on the transverse
-/// (perpendicular-to-axis) moment residual used by the current collinear
-/// engine.  That residual is compared as a Cartesian vector norm, so for
-/// collinear detection `direction` has the same units as `moment`; it is not
-/// an angle in the current implementation.  Future coplanar/non-coplanar
-/// modes may interpret the same field as a directional tolerance.  No
-/// tolerance is borrowed from a quantity with different units.
+/// (perpendicular-to-axis) moment residual used by the collinear engine; that
+/// residual is compared as a Cartesian vector norm, so for collinear detection
+/// `direction` has the same units as `moment` and is not an angle.  For the
+/// coplanar engine it bounds both the out-of-plane Cartesian moment residual
+/// and the maximum entry error of an `O(2)` spin action matrix; the action
+/// residual is dimensionless.  No tolerance is borrowed from a quantity with
+/// different units.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SpinTolerances {
     pub position: f64,
@@ -127,7 +145,9 @@ pub struct SpinOperation<A> {
 /// The position residual is the **fractional** residual of
 /// `W r_source + t = r_target + cell_shift + residual`; its Cartesian norm is
 /// at most `SpinTolerances::position`.  `M` is the category-specific moment
-/// residual (a signed scalar for collinear, a vector for the other modes).
+/// residual: a signed scalar for collinear, and the Cartesian in-plane vector
+/// for coplanar (its out-of-plane part is bounded separately by
+/// [`CoplanarOrder::out_of_plane_residuals`]).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SpinAtomMapping<M> {
     pub target: usize,
@@ -314,7 +334,7 @@ pub enum SpinGroupError {
         right_index: usize,
     },
     #[error(
-        "collinear group requires equally many unitary and anti-unitary operations (found {unitary} and {antiunitary})"
+        "spin group requires equally many unitary and anti-unitary operations (found {unitary} and {antiunitary})"
     )]
     KindCount { unitary: usize, antiunitary: usize },
     #[error(

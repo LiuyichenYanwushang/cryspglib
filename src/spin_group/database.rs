@@ -14,6 +14,11 @@
 //! SHA in [`collinear_ssg_manifest_sha256`].  See [`collinear_ssg_record_count`]
 //! for the record count.
 //!
+//! A companion table for the **coplanar non-collinear spin-space point-group**
+//! layer (NSSPG/SSPG symbols only, no translations or spatial rotations) lives
+//! in [`crate::spin_group::coplanar_point_group`]; its generated data file is
+//! `database/ssg_coplanar_point_group_data.rs`.
+//!
 //! This module is independent of the magnetic-space-group database: a
 //! spin-space group is not a magnetic group and the spin channel is never
 //! encoded in a `time_reversal` bit.
@@ -22,6 +27,7 @@ use super::SpinGroupKind;
 use super::collinear::CollinearAction;
 
 mod ssg_collinear_data;
+pub(crate) mod ssg_coplanar_point_group_data;
 
 /// Chen-Liu four-index identifier plus the trailing letter, e.g.
 /// `221.200.1.1.L`.
