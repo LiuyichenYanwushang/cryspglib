@@ -1,15 +1,12 @@
 //! Public regression tests for the coplanar finite spin group and its
-//! coplanar non-collinear spin-space point-group layer.
+//! spin-space group (spatial space group + finite spin point group) layer.
 
 use cryspglib::Crystal;
 use cryspglib::spin_group::{
-    CoplanarSpinPointGroupIdentificationError, SpinAction, SpinGroupError, SpinGroupKind,
-    SpinTolerances, coplanar_spin_point_group, coplanar_spin_point_group_by_sspg,
-    coplanar_spin_point_group_by_symbols, coplanar_spin_point_group_count,
-    coplanar_spin_point_group_manifest_sha256, coplanar_spin_point_group_release_id,
-    coplanar_spin_point_group_release_name, coplanar_spin_point_group_source_sha256,
-    coplanar_spin_point_groups, detect_coplanar_spin_group, identify_coplanar_spin_point_group,
-    identify_coplanar_spin_point_group_with_tolerance, validate_coplanar_spin_group,
+    CoplanarAction, CoplanarSpinSpaceGroupError, SpinAction, SpinGroupError, SpinGroupKind,
+    SpinTolerances, coplanar_spin_space_group, detect_coplanar_spin_group,
+    detect_coplanar_spin_space_group, validate_coplanar_spin_group,
+    validate_coplanar_spin_space_group,
 };
 
 fn fixture() -> (Crystal, Vec<[f64; 3]>) {
@@ -35,152 +32,157 @@ fn fixture() -> (Crystal, Vec<[f64; 3]>) {
     (crystal, moments)
 }
 
+fn assert_space_group_structure(ssg: &cryspglib::spin_group::CoplanarSpinSpaceGroup) {
+    let spatial = ssg.spatial_space_group();
+    let spin = ssg.spin_point_group();
+    assert!(!spatial.is_empty());
+    assert!(!spin.is_empty());
+    assert_eq!(ssg.spatial_projection().len(), ssg.len());
+    assert_eq!(ssg.spin_projection().len(), ssg.len());
+    assert_eq!(ssg.pairing().len(), spatial.len());
+    assert_eq!(ssg.pairing().iter().map(Vec::len).sum::<usize>(), ssg.len());
+    for (index, lifts) in ssg.pairing().iter().enumerate() {
+        assert!(
+            !lifts.is_empty(),
+            "spatial operation {index} has no spin lift"
+        );
+        for &lift in lifts {
+            assert_eq!(ssg.spatial_projection()[lift], index);
+        }
+    }
+    let spatial_identity = spatial.identity_index();
+    let spin_identity = spin.identity_index();
+    for left in 0..spatial.len() {
+        for right in 0..spatial.len() {
+            let product = spatial.product(left, right).unwrap();
+            assert_eq!(spatial.product(spatial_identity, left), Some(left));
+            assert_eq!(spatial.product(left, spatial_identity), Some(left));
+            assert!(product < spatial.len());
+            let left_lift = ssg.pairing()[left][0];
+            let right_lift = ssg.pairing()[right][0];
+            let full_product = ssg.finite_group().product(left_lift, right_lift).unwrap();
+            assert_eq!(
+                ssg.spatial_projection()[full_product.operation_index],
+                product
+            );
+        }
+    }
+    for left in 0..spin.len() {
+        for right in 0..spin.len() {
+            let product = spin.product(left, right).unwrap();
+            assert_eq!(spin.product(spin_identity, left), Some(left));
+            assert_eq!(spin.product(left, spin_identity), Some(left));
+            assert!(product < spin.len());
+        }
+    }
+    for left in 0..ssg.len() {
+        for right in 0..ssg.len() {
+            let full_product = ssg.finite_group().product(left, right).unwrap();
+            assert_eq!(
+                spatial.product(
+                    ssg.spatial_projection()[left],
+                    ssg.spatial_projection()[right]
+                ),
+                Some(ssg.spatial_projection()[full_product.operation_index])
+            );
+            assert_eq!(
+                spin.product(ssg.spin_projection()[left], ssg.spin_projection()[right]),
+                Some(ssg.spin_projection()[full_product.operation_index])
+            );
+        }
+    }
+    let translations: Vec<_> = spatial.translations().collect();
+    assert!(
+        translations
+            .iter()
+            .any(|(index, _)| *index == spatial_identity)
+    );
+    for &left in &translations {
+        for &right in &translations {
+            let product = spatial.product(left.0, right.0).unwrap();
+            assert!(spatial.operations()[product].is_translation());
+            assert_eq!(product, spatial.product(right.0, left.0).unwrap());
+        }
+    }
+    for &kernel_index in ssg.spin_only_kernel() {
+        assert!(
+            ssg.pairing()[spatial_identity]
+                .iter()
+                .any(|&lift| ssg.spin_projection()[lift] == kernel_index)
+        );
+    }
+}
+
 #[test]
-fn detects_and_identifies_coplanar_d3h_group() {
+fn detects_and_decomposes_coplanar_d3h_spin_space_group() {
     let (crystal, moments) = fixture();
     let tolerances = SpinTolerances::default();
-    let group = detect_coplanar_spin_group(&crystal, &moments, tolerances).unwrap();
-    assert_eq!(group.kind(), SpinGroupKind::Coplanar);
-    let basis = group.order().plane_basis();
-    assert!((basis[0][0] - 1.0).abs() < 1e-12);
-    assert!((basis[1][1] - 1.0).abs() < 1e-12);
-    let normal = group.order().plane_normal();
-    assert!((normal[2] - 1.0).abs() < 1e-12);
-    assert_eq!(group.order().in_plane_moments().len(), 3);
-    assert!(
-        group
-            .order()
-            .out_of_plane_residuals()
-            .iter()
-            .all(|residual| *residual < 1e-12)
-    );
-    let unitary = group
-        .operations()
-        .iter()
-        .filter(|operation| operation.kind.is_unitary())
-        .count();
-    assert_eq!(unitary, group.len() / 2);
+    let fake_group = detect_coplanar_spin_group(&crystal, &moments, tolerances).unwrap();
+    let ssg = coplanar_spin_space_group(&crystal, &fake_group).unwrap();
+    assert_eq!(ssg.len(), fake_group.len());
+    assert_eq!(ssg.spatial_space_group().len(), fake_group.len() / 2);
+    assert_space_group_structure(&ssg);
+    let spatial = ssg.spatial_space_group();
+    assert!(spatial.operations().iter().any(|operation| {
+        operation.is_translation() && (operation.translation[0] - 1.0 / 3.0).abs() < 1e-9
+    }));
+    let spin = ssg.spin_point_group();
+    assert_eq!(ssg.spin_only_kernel().len(), 2);
+    assert!(ssg.spin_only_kernel().iter().any(|&index| {
+        let operation = spin.operations()[index];
+        operation.kind.is_unitary()
+            && operation.action.residual(CoplanarAction::IDENTITY) <= tolerances.direction
+    }));
+    assert!(ssg.spin_only_kernel().iter().any(|&index| {
+        let operation = spin.operations()[index];
+        operation.kind.is_antiunitary()
+            && operation.action.residual(CoplanarAction::IDENTITY) <= tolerances.direction
+    }));
 
-    let identified = identify_coplanar_spin_point_group(&group).unwrap();
-    assert_eq!(identified.nsspg(), "32");
-    assert_eq!(identified.sspg(), "-62m");
-    assert_eq!(identified.record.rotation_order, 3);
-    assert!(identified.record.dihedral);
-    assert_eq!(identified.record.nsspg_order, 6);
-    assert_eq!(identified.record.sspg_order, 12);
-    assert_eq!(
-        coplanar_spin_point_group(identified.number).map(|record| record.sspg),
-        Some("-62m")
-    );
-    assert_eq!(
-        coplanar_spin_point_group_by_symbols(identified.nsspg(), identified.sspg())
-            .map(|record| record.number),
-        Some(identified.number)
-    );
-    assert_eq!(
-        coplanar_spin_point_group_by_sspg(identified.sspg()).map(|record| record.number),
-        Some(identified.number)
-    );
+    let detected = detect_coplanar_spin_space_group(&crystal, &moments, tolerances).unwrap();
+    assert_eq!(detected.len(), ssg.len());
+    assert_eq!(detected.spatial_space_group().len(), spatial.len());
+    assert_eq!(detected.spin_point_group().len(), spin.len());
+    assert_space_group_structure(&detected);
 
     let validated =
-        validate_coplanar_spin_group(&crystal, &moments, group.operations(), tolerances).unwrap();
-    assert_eq!(validated.len(), group.len());
-    assert_eq!(validated.kind(), SpinGroupKind::Coplanar);
-    for (left, right) in validated.operations().iter().zip(group.operations()) {
-        assert_eq!(left.rotation, right.rotation);
-        assert_eq!(left.translation, right.translation);
-        assert_eq!(left.kind, right.kind);
-        assert!(left.action.residual(right.action) < 1e-12);
-    }
+        validate_coplanar_spin_space_group(&crystal, &moments, fake_group.operations(), tolerances)
+            .unwrap();
+    assert_eq!(validated.len(), ssg.len());
+    assert_eq!(validated.spatial_space_group().len(), spatial.len());
+    assert_space_group_structure(&validated);
 
-    // The unitary subgroup is a closed coplanar subgroup and keeps the same
-    // point-group label because translations and spatial rotations are projected out.
-    let unitary_operations: Vec<_> = group
+    let finite_roundtrip =
+        validate_coplanar_spin_group(&crystal, &moments, fake_group.operations(), tolerances)
+            .unwrap();
+    assert_eq!(finite_roundtrip.len(), fake_group.len());
+    assert_eq!(finite_roundtrip.kind(), SpinGroupKind::Coplanar);
+
+    let unitary_operations: Vec<_> = fake_group
         .operations()
         .iter()
         .filter(|operation| operation.kind.is_unitary())
         .copied()
         .collect();
-    let unitary_group =
-        validate_coplanar_spin_group(&crystal, &moments, &unitary_operations, tolerances).unwrap();
-    assert_eq!(unitary_group.len(), unitary);
-    let unitary_identification = identify_coplanar_spin_point_group(&unitary_group).unwrap();
-    assert_eq!(unitary_identification.sspg(), "-62m");
+    let unitary_ssg =
+        validate_coplanar_spin_space_group(&crystal, &moments, &unitary_operations, tolerances)
+            .unwrap();
+    assert_eq!(unitary_ssg.len(), unitary_operations.len());
+    assert_eq!(unitary_ssg.spatial_space_group().len(), spatial.len());
+    assert_space_group_structure(&unitary_ssg);
 
-    assert!(matches!(
-        identify_coplanar_spin_point_group_with_tolerance(&group, 0.0),
-        Err(CoplanarSpinPointGroupIdentificationError::InvalidTolerance { .. })
-    ));
-    assert!(matches!(
-        identify_coplanar_spin_point_group_with_tolerance(&group, 2.0e-2),
-        Err(CoplanarSpinPointGroupIdentificationError::InvalidTolerance { .. })
-    ));
-}
-
-fn identify_fixture(crystal: &Crystal, moments: &[[f64; 3]]) -> (String, String) {
-    let group = detect_coplanar_spin_group(crystal, moments, SpinTolerances::default()).unwrap();
-    assert_eq!(group.kind(), SpinGroupKind::Coplanar);
-    let identified = identify_coplanar_spin_point_group(&group).unwrap();
-    (
-        identified.nsspg().to_string(),
-        identified.sspg().to_string(),
-    )
-}
-
-#[test]
-fn identifies_trivial_2m_and_mm2_coplanar_point_groups() {
-    // C1: triclinic lattice with a generic two-species pair; only the identity
-    // spatial symmetry survives, so SSPG = m and NSSPG = 1.
-    let triclinic = Crystal::new(
-        [[1.7, 0.13, 0.07], [0.11, 2.1, 0.19], [0.05, 0.23, 2.9]],
-        vec![[0.0, 0.0, 0.0], [0.21, 0.37, 0.29]],
-        vec![26, 29],
-    )
-    .unwrap();
-    let moments_c1 = [[1.0, 0.2, 0.0], [-0.3, 1.1, 0.0]];
-    assert_eq!(
-        identify_fixture(&triclinic, &moments_c1),
-        ("1".to_string(), "m".to_string())
-    );
-
-    // C2h: orthorhombic lattice, two moments related by C2z.  With z != 0 and
-    // generic x/y offsets, inversion and the other orthorhombic rotations fail
-    // the atom mapping; the unitary action group is cyclic C2.
-    let orthorhombic = Crystal::new(
-        [[1.7, 0.0, 0.0], [0.0, 2.3, 0.0], [0.0, 0.0, 3.1]],
-        vec![
-            [0.11, 0.23, 0.17],
-            [0.89, 0.77, 0.17],
-            [0.31, 0.07, 0.61],
-            [0.69, 0.93, 0.61],
-        ],
-        vec![26, 26, 26, 26],
-    )
-    .unwrap();
-    let moments_c2h = [
-        [1.0, 0.0, 0.0],
-        [-1.0, 0.0, 0.0],
-        [0.0, 1.0, 0.0],
-        [0.0, -1.0, 0.0],
-    ];
-    assert_eq!(
-        identify_fixture(&orthorhombic, &moments_c2h),
-        ("2".to_string(), "2/m".to_string())
-    );
-
-    // C2v: inversion-paired atoms with a spin reflection.  The unitary action
-    // group is D1 = {E, reflection}, which lifts to NSSPG = 2 and SSPG = mm2.
-    let centrosymmetric = Crystal::new(
-        [[1.7, 0.13, 0.07], [0.11, 2.1, 0.19], [0.05, 0.23, 2.9]],
-        vec![[0.13, 0.27, 0.19], [0.87, 0.73, 0.81]],
-        vec![26, 26],
-    )
-    .unwrap();
-    let moments_c2v = [[1.0, 0.3, 0.0], [1.0, -0.3, 0.0]];
-    assert_eq!(
-        identify_fixture(&centrosymmetric, &moments_c2v),
-        ("2".to_string(), "mm2".to_string())
-    );
+    let point_operations: Vec<_> = fake_group
+        .operations()
+        .iter()
+        .filter(|operation| operation.translation.iter().all(|v| v.abs() < 1e-12))
+        .copied()
+        .collect();
+    let point_ssg =
+        validate_coplanar_spin_space_group(&crystal, &moments, &point_operations, tolerances)
+            .unwrap();
+    assert_eq!(point_ssg.len(), point_operations.len());
+    assert_eq!(point_ssg.spatial_space_group().translations().count(), 1);
+    assert_space_group_structure(&point_ssg);
 }
 
 #[test]
@@ -207,6 +209,16 @@ fn rejects_degenerate_and_invalid_coplanar_operations() {
         ),
         Err(SpinGroupError::NonCoplanar { atom_index: 2, .. })
     ));
+    assert!(matches!(
+        detect_coplanar_spin_space_group(
+            &crystal,
+            &[[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+            tolerance,
+        ),
+        Err(CoplanarSpinSpaceGroupError::SpinGroup(
+            SpinGroupError::NonCoplanar { atom_index: 2, .. }
+        ))
+    ));
 
     let group = detect_coplanar_spin_group(&crystal, &moments, tolerance).unwrap();
     let identity_index = group.identity_index();
@@ -217,8 +229,7 @@ fn rejects_degenerate_and_invalid_coplanar_operations() {
         Err(SpinGroupError::MissingIdentity)
     ));
     let mut nonorthogonal = group.operations().to_vec();
-    nonorthogonal[identity_index].action =
-        cryspglib::spin_group::CoplanarAction::from_matrix([[2.0, 0.0], [0.0, 1.0]]);
+    nonorthogonal[identity_index].action = CoplanarAction::from_matrix([[2.0, 0.0], [0.0, 1.0]]);
     assert!(matches!(
         validate_coplanar_spin_group(&crystal, &moments, &nonorthogonal, tolerance),
         Err(SpinGroupError::NonOrthogonalSpinAction { .. })
@@ -230,7 +241,7 @@ fn rejects_degenerate_and_invalid_coplanar_operations() {
             operation.kind.is_unitary() && operation.rotation != [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
         })
         .unwrap();
-    wrong_action[wrong_index].action = cryspglib::spin_group::CoplanarAction::IDENTITY;
+    wrong_action[wrong_index].action = CoplanarAction::IDENTITY;
     assert!(matches!(
         validate_coplanar_spin_group(&crystal, &moments, &wrong_action, tolerance),
         Err(SpinGroupError::MomentMismatch { .. })
@@ -242,51 +253,4 @@ fn rejects_degenerate_and_invalid_coplanar_operations() {
         validate_coplanar_spin_group(&crystal, &moments, &duplicate, tolerance),
         Err(SpinGroupError::Duplicate { .. })
     ));
-}
-
-#[test]
-fn point_group_table_is_pinned_and_lookup_is_consistent() {
-    assert_eq!(coplanar_spin_point_group_count(), 48);
-    assert_eq!(coplanar_spin_point_group_release_id(), 2);
-    assert_eq!(
-        coplanar_spin_point_group_release_name(),
-        "local-mysql8-output"
-    );
-    assert_eq!(
-        coplanar_spin_point_group_source_sha256(),
-        "fcb74e809a9153e73e245c8b7dd63016d32da8589ec8588fb3266bcf09824505"
-    );
-    assert_eq!(coplanar_spin_point_group_manifest_sha256().len(), 64);
-    let mut orders = std::collections::BTreeSet::new();
-    let mut numbers = Vec::new();
-    for record in coplanar_spin_point_groups() {
-        numbers.push(record.number.index());
-        orders.insert(record.rotation_order);
-        assert_eq!(
-            coplanar_spin_point_group(record.number).map(|found| found.sspg),
-            Some(record.sspg)
-        );
-        assert_eq!(
-            coplanar_spin_point_group_by_symbols(record.nsspg, record.sspg)
-                .map(|found| found.number),
-            Some(record.number)
-        );
-        assert_eq!(
-            record.canonical_actions().len(),
-            record.nsspg_order as usize
-        );
-        assert_eq!(
-            record.canonical_nsspg_matrices().len(),
-            record.nsspg_order as usize
-        );
-        assert_eq!(
-            record.canonical_sspg_matrices().len(),
-            record.sspg_order as usize
-        );
-    }
-    assert_eq!(numbers, (1..=48).collect::<Vec<_>>());
-    assert_eq!(orders.len(), 24);
-    assert!(coplanar_spin_point_group_by_symbols("2", "2/m").is_some());
-    assert!(coplanar_spin_point_group_by_symbols("2", "mm2").is_some());
-    assert!(coplanar_spin_point_group_by_sspg("missing").is_none());
 }

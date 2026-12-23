@@ -42,7 +42,7 @@ use crate::mathfunc::{Mat3I, Vec3};
 
 pub mod collinear;
 pub mod coplanar;
-pub mod coplanar_point_group;
+pub mod coplanar_spin_space_group;
 pub mod database;
 mod frame_matching;
 pub mod identification;
@@ -55,16 +55,11 @@ pub use coplanar::{
     CoplanarAction, CoplanarOrder, CoplanarSpinGroup, detect_coplanar_spin_group,
     validate_coplanar_spin_group,
 };
-pub use coplanar_point_group::{
-    CoplanarSpinPointGroupIdentification, CoplanarSpinPointGroupIdentificationError,
-    CoplanarSpinPointGroupNumber, CoplanarSpinPointGroupRecord,
-    DEFAULT_COPLANAR_POINT_GROUP_TOLERANCE, MAX_COPLANAR_POINT_GROUP_TOLERANCE,
-    coplanar_spin_point_group, coplanar_spin_point_group_by_sspg,
-    coplanar_spin_point_group_by_symbols, coplanar_spin_point_group_count,
-    coplanar_spin_point_group_manifest_sha256, coplanar_spin_point_group_release_id,
-    coplanar_spin_point_group_release_name, coplanar_spin_point_group_source_sha256,
-    coplanar_spin_point_groups, identify_coplanar_spin_point_group,
-    identify_coplanar_spin_point_group_with_tolerance,
+pub use coplanar_spin_space_group::{
+    CoplanarSpatialOperation, CoplanarSpatialSpaceGroup, CoplanarSpinPointGroup,
+    CoplanarSpinPointOperation, CoplanarSpinSpaceGroup, CoplanarSpinSpaceGroupError,
+    coplanar_spin_space_group, detect_coplanar_spin_space_group,
+    validate_coplanar_spin_space_group,
 };
 pub use identification::{
     CollinearSsgIdentification, DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE,

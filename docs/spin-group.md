@@ -113,46 +113,43 @@ assert_eq!(group.kind(), cryspglib::spin_group::SpinGroupKind::Coplanar);
   SU(2) 相位或赝自旋 sewing；Rustb 的 `Model::symmetrize_coplanar_spin_hamiltonian` 负责
   Hamiltonian 投影与协变后检。`SpinAtomMapping::moment_residual` 对共面情形记录的是平面内
   Cartesian 残差；平面外残差由 `CoplanarOrder::out_of_plane_residuals` 单独报告并按
-  `direction` 容差约束。共面非共线点群层见下一节；完整共面 SSG 数据库编号与一般胞识别尚未实现。
+  `direction` 容差约束。共面自旋空间群层见下一节；完整共面 SSG 数据库编号与一般胞识别尚未实现。
 
-## 共面非共线点群层（NSSPG/SSPG）
+## 共面自旋空间群层（空间空间群 + 自旋点群）
 
-`spin_group::coplanar_point_group` 提供一个钉死的**共面非共线 spin-space point group** 表。
-这一层只考虑自旋部分的有限点群，显式忽略空间平移、自旋平移与空间旋转。
+`spin_group::coplanar_spin_space_group` 把已验证的 `CoplanarSpinGroup` 分解并重新验证为“空间
+部分为空间群、自旋部分为有限点群”的共面自旋空间群（SSG）表示：
 
-- 记录数 **48**（47 个不同 NSSPG、48 个不同 SSPG；`NSSPG=2` 同时对应 `2/m` 与 `mm2`），
-  取自 FindSpinGroup 公开数据库 release `id=2`（`source_sha256=fcb74e80…`）的
-  `configuration=Coplanar` 过滤；代表导出清单 SHA-256 `bdeb31c2…`。每个不同 SSPG 符号取一条
-  代表导出并逐条核对、钉住文件 SHA-256。
-- **标签与编号**：国际标准标签是 `(NSSPG, SSPG)` 的 Hermann–Mauguin 符号；
-  `CoplanarSpinPointGroupNumber` 给出稳定的 1..=48 规范表号（按 rotation order 递增、cyclic 先于
-  dihedral 排序）。每条记录暴露 `nsspg`、`sspg`、`rotation_order`、`dihedral`、`nsspg_order`、
-  `sspg_order`、`representative_identifier`，并提供规范 `O(2)` action 与 3×3 自旋矩阵方法。
-  符号文本按 FindSpinGroup 数据库导出原样保留（例如 `(10)/m`、`(-10)2m`、`(10)22`）；
-  非晶体学阶数的括号是数据库的显示约定。
-- **群结构**：共面非共线 spin-only 群是 `{E, m_normal}`，故 `SSPG = NSSPG × {E, m_normal}`；
-  规范幺正 action 群是 `C_n`（`C_nh` 族）或 `D_n`（`D_nh`/`C2v` 族）。`n=1` 的 cyclic 与
-  dihedral 分别给出 `m/1` 与 `mm2/2`；除晶体学阶数 1、2、3、4、6 外，表还包含 5、7、8、9、
-  10、12、14、15、16、18、20、21、24、28、30、32、36、42、48 等非晶体学阶数，其中大于 6 的
-  符号按数据库写作 `(10)`、`(10)/m`、`(10)22` 等。
-- **查询**：`coplanar_spin_point_groups()`、`coplanar_spin_point_group(number)`、
-  `coplanar_spin_point_group_by_symbols(nsspg, sspg)`、`coplanar_spin_point_group_by_sspg(sspg)`；
-  来源访问器为 `coplanar_spin_point_group_release_id/name/source_sha256/manifest_sha256`。
-- **识别**：`identify_coplanar_spin_point_group(&group)` 只取 `CoplanarSpinGroup` 中幺正操作的
-  `O(2)` action，按容差去重后统计行列式为正/负的元素数，得到 rotation order 与 cyclic/dihedral
-  类型，再匹配钉死表。`identify_coplanar_spin_point_group_with_tolerance` 可显式指定容差，上限
-  `MAX_COPLANAR_POINT_GROUP_TOLERANCE = 1e-2`；平移与空间旋转不参与签名。
-- 示例：
+- **空间部分** `CoplanarSpatialSpaceGroup`：不同的空间操作 `{W|t}`（保留分数平移 `t`，并按
+  输入晶格整数平移取有限商；与晶格整数平移共同生成空间群）。`spatial_space_group()` 暴露操作
+  `CoplanarSpatialOperation { rotation, translation }`、乘法表、单位元索引和 `translations()`
+  （`{I|t}` 纯平移集合）。
+- **自旋部分** `CoplanarSpinPointGroup`：不同的有限自旋点群操作
+  `CoplanarSpinPointOperation { action, kind }`，不含平移和空间旋转；`spin_point_group()` 暴露
+  操作、乘法表与单位元索引。
+- **配对/投影**：`spatial_projection()` 与 `spin_projection()` 把完整操作 `{A||{W|t}}T^theta`
+  的索引映到空间/自旋索引；`pairing()` 给出每个空间操作上的全部完整操作提升；
+  `spin_only_kernel()` 给出空间单位上的自旋仅核（非空群至少包含自旋单位 `(I, Unitary)`）。
+- **验证**：`detect_coplanar_spin_space_group(crystal, moments, tolerances)`、
+  `validate_coplanar_spin_space_group(crystal, moments, operations, tolerances)` 和
+  `coplanar_spin_space_group(crystal, &group)` 构造该层；验证空间投影闭合、空间纯平移子群交换、
+  自旋点群闭合，以及两个投影对完整群乘积是同态，失败返回 `CoplanarSpinSpaceGroupError`。
 
 ```rust
-let identification = identify_coplanar_spin_point_group(&group)?;
-assert_eq!(identification.nsspg(), "32");
-assert_eq!(identification.sspg(), "-62m");
+use cryspglib::spin_group::{SpinTolerances, detect_coplanar_spin_space_group};
+
+let ssg = detect_coplanar_spin_space_group(&crystal, &moments, SpinTolerances::default())?;
+let spatial = ssg.spatial_space_group();
+let spin = ssg.spin_point_group();
+assert!(!spatial.is_empty() && !spin.is_empty());
+assert_eq!(ssg.spatial_projection().len(), ssg.len());
+assert_eq!(ssg.spin_projection().len(), ssg.len());
+# Ok::<(), Box<dyn std::error::Error>>(())
 ```
 
-- 边界：本层不返回完整共面 SSG 编号；一般胞共面 SSG 精确识别、完整共面 SSG 数据库（共面非共线
-  24,788 条）与非共面点群尚未实现。当前表只覆盖 FindSpinGroup 共面过滤中出现的 48 个 SSPG
-  符号；未知 rotation order（例如 11）会显式返回 `NoPinnedPointGroup`。
+- 边界：这是表示/验证层，**不是**完整 24,788 条共面非共线 SSG 数据库，也不提供一般胞 SSG 的
+  标准化匹配或 `G0.L0.ik.map_index.Pn` 编号；空间部分以输入晶格的整数平移取有限商表示，不做
+  空间群标准编号识别。
 
 ## 有限群证书
 
@@ -240,7 +237,7 @@ assert_eq!(identification.international_symbol(), "P_a1m1m1m∞m1");
   `Ambiguous`（多个记录同时匹配时；防御性分支，正常输入通常先得到明确拒绝）。
 - 边界：一般 affine normalizer 只搜索有限的原点移位与 proper signed-permutation 子集；任意
   basis normalizer 或横向反平移超胞等未覆盖情形会显式返回 `NoExactMatch`，不会静默猜测。
-  共面非共线点群层已实现；完整共面 SSG 编号与非共面点群尚未实现。
+  共面自旋空间群表示/验证层已实现；完整共面 SSG 编号与非共面点群尚未实现。
 
 ## 数据来源与许可
 
@@ -249,17 +246,13 @@ assert_eq!(identification.international_symbol(), "P_a1m1m1m∞m1");
 Xiao et al., PRX 14, 031037 (2024) 的 1,421 共线 SSG。生成的 Rust 表只包含识别所需的商签名与
 元数据；原始 JSON 导出不提交入库。引用时请同时引用数据库与分类论文。
 
-共面非共线点群表（48 条）由 `scripts/generate_ssg_coplanar_point_group_data.py`
-从同一 release 的 48 份 `configuration=Coplanar` 代表导出生成；清单与逐文件 SHA-256 钉在
-`src/spin_group/database/ssg_coplanar_point_group_data.rs` 头部，原始导出同样不提交入库。
-
 ## 测试与验收
 
 Rust 验收覆盖：数据表计数/唯一性/来源 SHA、伪签名负控制、全部 1,421 条签名自识别、
 共线 FM/AFM/C4 altermagnet、bcc/fcc 中心化群、skew-cell 数值案例、全局自旋旋转与原点规范、
 标准/非标准胞、shear/origin/超胞、bcc/fcc 常规胞与原胞、容差边界、完整群律与映射残差。
-共面有限群与共面非共线点群层另有公开回归：48 条点群表计数/符号/序号/规范矩阵、逐条点群自识别、
-从实际检测群识别 `32/-62m`、`1/m`、`2/2/m`、`2/mm2`，以及非法/退化磁矩与操作拒绝。
+共面有限群与共面自旋空间群层另有公开回归：完整检测群/幺正子群/零平移点群的 SSG 分解，
+空间投影闭合、纯平移子群交换、自旋点群闭合、投影同态与配对，以及非法/退化磁矩与操作拒绝。
 每阶段另有独立子代理编写的 Rust 测试入库。
 
 ```bash
