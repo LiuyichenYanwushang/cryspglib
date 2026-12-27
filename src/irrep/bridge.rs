@@ -31,9 +31,15 @@ pub fn canonical_hall_ops(sg: u8) -> Result<SymmetryOps, crate::SymError> {
 }
 
 impl SpaceGroup {
+    // A dataset has public usize fields. Never truncate a malformed number
+    // (e.g. 257) to another valid group when using the raw query API.
+    fn irrep_query_number(&self) -> u8 {
+        u8::try_from(self.spacegroup_number).unwrap_or(0)
+    }
+
     /// All irreducible representations for this space group.
     pub fn irreps(&self) -> &'static [IrrepRecord] {
-        query::irreps_of(self.spacegroup_number as u8)
+        query::irreps_of(self.irrep_query_number())
     }
 
     /// Unique k-points and their irrep indices under an explicit label
@@ -41,9 +47,9 @@ impl SpaceGroup {
     ///
     /// CDML keeps the literal `"GM"` Γ symbol; BC reads the stored
     /// Bradley–Cracknell prefix (`"Γ"`) and skips records without a genuine BC
-    /// label.
-    pub fn kpoints(&self, convention: LabelConvention) -> Vec<query::KPointSummary> {
-        query::kpoints_of(self.spacegroup_number as u8, convention)
+    /// label. The shared slice can be copied with `.to_vec()` when needed.
+    pub fn kpoints(&self, convention: LabelConvention) -> &'static [query::KPointSummary] {
+        query::kpoints_of(self.irrep_query_number(), convention)
     }
 
     /// Irreps at a k-point label under an explicit label convention.
@@ -55,7 +61,7 @@ impl SpaceGroup {
         label: &str,
         convention: LabelConvention,
     ) -> Vec<&'static IrrepRecord> {
-        query::irreps_at_k_label(self.spacegroup_number as u8, label, convention)
+        query::irreps_at_k_label(self.irrep_query_number(), label, convention)
     }
 
     /// Irreps at specific k-point coordinates (fractional, common denominator).
@@ -72,48 +78,34 @@ impl SpaceGroup {
     /// matched by complete Seitz operation, preserving complex character
     /// values. Typed-data failures are rendered as an explicit diagnostic.
     pub fn character_table(&self, kx: i8, ky: i8, kz: i8, kd: i8) -> String {
-        query::format_character_table(self.spacegroup_number as u8, kx, ky, kz, kd)
+        query::format_character_table(self.irrep_query_number(), kx, ky, kz, kd)
     }
 
     /// Space group info — (Hermann-Mauguin symbol, Schoenflies symbol).
     pub fn sg_info(&self) -> Option<(&'static str, &'static str)> {
-        query::sg_info(self.spacegroup_number as u8)
-    }
-
-    /// Symmetry operations in spglib order (time_reversal all `false`).
-    pub fn symmetry_ops(&self) -> SymmetryOps {
-        let n_op = self.n_operations;
-        let mut operations = Vec::with_capacity(n_op);
-        for i in 0..n_op {
-            operations.push(crate::SymmetryOp {
-                rotation: self.rotations[i],
-                translation: self.translations[i],
-                time_reversal: false,
-            });
-        }
-        SymmetryOps { operations }
+        query::sg_info(self.irrep_query_number())
     }
 
     /// All isotropy subgroups across all scalar irreps of this space group.
     ///
     /// Each entry includes the source irrep (k-point, label, dimension).
     pub fn isotropy_subgroups(&self) -> Vec<IsotropyEntry> {
-        query::isotropy_subgroups_of(self.spacegroup_number as u8)
+        query::isotropy_subgroups_of(self.irrep_query_number())
     }
 
     /// All magnetic isotropy subgroups across all scalar irreps of this space group.
     pub fn magnetic_isotropy_subgroups(&self) -> Vec<MagneticIsotropyEntry> {
-        query::magnetic_isotropy_subgroups_of(self.spacegroup_number as u8)
+        query::magnetic_isotropy_subgroups_of(self.irrep_query_number())
     }
 
     /// Isotropy subgroups at a specific k-point for this space group.
     pub fn isotropy_at_k(&self, kx: i8, ky: i8, kz: i8, kd: i8) -> String {
-        query::format_isotropy_table(self.spacegroup_number as u8, kx, ky, kz, kd)
+        query::format_isotropy_table(self.irrep_query_number(), kx, ky, kz, kd)
     }
 
     /// Magnetic isotropy subgroups at a specific k-point for this space group.
     pub fn magnetic_isotropy_at_k(&self, kx: i8, ky: i8, kz: i8, kd: i8) -> String {
-        query::format_magnetic_isotropy_table(self.spacegroup_number as u8, kx, ky, kz, kd)
+        query::format_magnetic_isotropy_table(self.irrep_query_number(), kx, ky, kz, kd)
     }
 
     /// Scalar irreps at a k-point label with their isotropy subgroups, under

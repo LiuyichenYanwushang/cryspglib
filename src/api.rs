@@ -249,6 +249,22 @@ impl Crystal {
     }
 }
 
+impl SpaceGroup {
+    /// Symmetry operations in spglib order (time_reversal all `false`).
+    pub fn symmetry_ops(&self) -> SymmetryOps {
+        let n_op = self.n_operations;
+        let mut operations = Vec::with_capacity(n_op);
+        for i in 0..n_op {
+            operations.push(crate::SymmetryOp {
+                rotation: self.rotations[i],
+                translation: self.translations[i],
+                time_reversal: false,
+            });
+        }
+        SymmetryOps { operations }
+    }
+}
+
 // ── SymmetryAnalysis ─────────────────────────────────────────────────────────
 
 /// Builder for symmetry analysis of a [`Crystal`].
@@ -313,15 +329,7 @@ impl<'a> SymmetryAnalysis<'a> {
 
     /// Symmetry operations only (rotations + translations).
     pub fn symmetry(&self) -> Result<SymmetryOps, SymError> {
-        let ds = self.dataset()?;
-        let ops: Vec<SymmetryOp> = (0..ds.n_operations)
-            .map(|i| SymmetryOp {
-                rotation: ds.rotations[i],
-                translation: ds.translations[i],
-                time_reversal: false,
-            })
-            .collect();
-        Ok(SymmetryOps { operations: ops })
+        Ok(self.dataset()?.symmetry_ops())
     }
 
     /// Structural operations that also preserve the explicitly supplied
@@ -1595,6 +1603,13 @@ mod ordinary_input_contract_tests {
 
         assert_eq!(dataset.spacegroup_number, 221);
         assert_eq!(dataset.n_operations, 48);
+        let structural = dataset.symmetry_ops();
+        assert_eq!(structural.len(), dataset.n_operations);
+        for (i, op) in structural.iter().enumerate() {
+            assert_eq!(op.rotation, dataset.rotations[i]);
+            assert_eq!(op.translation, dataset.translations[i]);
+            assert!(!op.time_reversal);
+        }
         assert!(effective.len() < dataset.n_operations);
         assert!(
             !effective

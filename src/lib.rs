@@ -81,6 +81,8 @@ pub mod delaunay;
 pub mod determination;
 pub mod hall_symbol;
 mod identifiers;
+/// Irreducible representations and subduction (default feature `irrep`).
+#[cfg(feature = "irrep")]
 pub mod irrep;
 pub mod kgrid;
 pub mod kpoint;
@@ -94,6 +96,7 @@ pub mod parser;
 pub mod pointgroup;
 pub mod primitive;
 pub mod refinement;
+mod seitz;
 pub mod site_symmetry;
 pub mod sitesym_database;
 pub mod spacegroup;
@@ -127,7 +130,7 @@ pub use spin::{TensorParity, TimeReversalPolicy};
 // Version constants
 // ---------------------------------------------------------------------------
 /// Library version.
-pub const VERSION: &str = "0.3.0";
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 // ---------------------------------------------------------------------------
 // Error codes
@@ -497,6 +500,7 @@ impl MagneticSpaceGroupType {
 /// `rotations` 和 `translations` 必须非空且长度相等；否则返回
 /// [`SymError::InvalidInput`]。操作集合无法匹配到空间群时返回
 /// [`SymError::SpacegroupSearchFailed`]。
+#[cfg(any(test, feature = "irrep"))]
 pub(crate) fn hall_number_from_symmetry(
     rotations: &[Mat3I],
     translations: &[Vec3],

@@ -2062,26 +2062,6 @@ fn little_group_operations(
     Ok((parent_operations, pulled_back))
 }
 
-/// Does **any** point of this folded star reach a pinned child row?
-///
-/// A star is the reachability unit for the constructed fallback: one physical
-/// child irrep lives on the whole star, so a star that already has a stored
-/// component must never *also* get a constructed one for another of its arms --
-/// that would present one irrep twice, with two identities the solver cannot
-/// match.  Only a star with no stored component anywhere is constructed.
-fn star_has_stored_components(
-    child_sg: u8,
-    star: &FoldedStar,
-    child_reciprocal: &Lattice,
-) -> Result<bool, FullStarError> {
-    for point in star.points() {
-        if !stored_child_components_at(child_sg, point.q(), child_reciprocal)?.is_empty() {
-            return Ok(true);
-        }
-    }
-    Ok(false)
-}
-
 /// Pinned child rows whose effective arm folds onto `q`.
 /// The pinned components that live at `q`, modulo the child reciprocal lattice.
 ///
@@ -2403,30 +2383,30 @@ fn select_representative(
     folded_star: &FoldedStar,
     child_reciprocal: &Lattice,
 ) -> Result<Representative, FullStarError> {
-    let constructed = !star_has_stored_components(child_sg, folded_star, child_reciprocal)?;
     let mut representative: Option<(usize, Vec3R)> = None;
     let mut components: Vec<ChildComponent> = Vec::new();
-    if constructed {
-        if let Some(point) = folded_star.points().first() {
-            components = constructed_child_components_at(child_sg, point.q(), child_reciprocal)?;
-            if let Some(first) = components.first() {
-                representative = Some((0, first.effective_k));
+    for (index, point) in folded_star.points().iter().enumerate() {
+        let at_point = stored_child_components_at(child_sg, point.q(), child_reciprocal)?;
+        if let Some(first) = at_point.first().filter(|_| representative.is_none()) {
+            representative = Some((index, first.effective_k));
+        }
+        for component in at_point {
+            if !components
+                .iter()
+                .any(|existing| existing.key() == component.key())
+            {
+                components.push(component);
             }
         }
-    } else {
-        for (index, point) in folded_star.points().iter().enumerate() {
-            let at_point = stored_child_components_at(child_sg, point.q(), child_reciprocal)?;
-            if let Some(first) = at_point.first().filter(|_| representative.is_none()) {
-                representative = Some((index, first.effective_k));
-            }
-            for component in at_point {
-                if !components
-                    .iter()
-                    .any(|existing| existing.key() == component.key())
-                {
-                    components.push(component);
-                }
-            }
+    }
+    // A stored component on any arm rules out a constructed fallback for
+    // the entire star. Do not build one merely because the first point missed.
+    if components.is_empty()
+        && let Some(point) = folded_star.points().first()
+    {
+        components = constructed_child_components_at(child_sg, point.q(), child_reciprocal)?;
+        if let Some(first) = components.first() {
+            representative = Some((0, first.effective_k));
         }
     }
     let (point, effective_k) =
@@ -3445,7 +3425,11 @@ mod tests {
                 .unwrap()
                 .is_empty()
         );
-        assert!(star_has_stored_components(15, two_point, &child_reciprocal).unwrap());
+        assert!(
+            !stored_child_components_at(15, two_point.points()[1].q(), &child_reciprocal)
+                .unwrap()
+                .is_empty()
+        );
         assert_eq!(
             select_representative(15, two_point, &child_reciprocal)
                 .unwrap()
@@ -5248,6 +5232,52 @@ mod tests {
             .expect("child #43 constructed star");
         assert_eq!(star.dimension(), 2);
         assert!(star.arm_count() > 0);
+    }
+
+    #[test]
+    fn representative_scan_keeps_the_first_hit_but_checks_later_points() {
+        let reciprocal = Lattice::integer();
+        let empty = FoldedStar::from_parts(vec![], 1, 0, 0);
+        assert_eq!(
+            select_representative(1, &empty, &reciprocal).unwrap_err(),
+            FullStarError::MissingChildStarData {
+                sg: 1,
+                q: [Rat::ZERO; 3],
+                points: 0
+            },
+        );
+        let two = |q| {
+            FoldedStar::from_parts(
+                vec![
+                    FoldedPoint::from_parts(Vec3R::zero(), vec![0]),
+                    FoldedPoint::from_parts(q, vec![1]),
+                ],
+                1,
+                2,
+                2,
+            )
+        };
+        // The second point contributes the same stored row modulo a lattice
+        // vector. Keep its first occurrence, not the last one.
+        let repeated = two(Vec3R::from_ints([1, 0, 0]));
+        let rep = select_representative(1, &repeated, &reciprocal).unwrap();
+        assert_eq!(
+            (rep.point, rep.q, rep.effective_k),
+            (0, Vec3R::zero(), Vec3R::zero())
+        );
+        assert_eq!(rep.components.len(), 1);
+        assert!(rep.components[0].record.is_some());
+        let later = two(Vec3R::new([
+            Rat::from_integer(i128::MIN),
+            Rat::ZERO,
+            Rat::ZERO,
+        ]));
+        assert_eq!(
+            select_representative(1, &later, &reciprocal).unwrap_err(),
+            FullStarError::Subduction(SubductionError::RationalOverflow {
+                operation: "negate"
+            }),
+        );
     }
 
     /// The fail-closed boundary itself, end to end in the block builder: a

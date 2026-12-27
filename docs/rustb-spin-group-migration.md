@@ -1,7 +1,7 @@
 # Rustb 迁移指南：旧 `collinear_spin` → `spin_group`
 
 面向 Rustb 的 AI/维护者。cryspglib 的旧公共 API `cryspglib::collinear_spin` 与其根导出已删除；
-新的稳定入口是 `cryspglib::spin_group`。Rustb 只需要**共线**部分；共面/非共面未实现。
+新的稳定入口是 `cryspglib::spin_group`。本页说明共线迁移；共面接口见 [spin-group](spin-group.md)。
 
 ## 0. 一句话变化
 
@@ -15,8 +15,11 @@
 开发期继续用路径依赖即可：
 
 ```toml
-cryspglib = { path = "../cryspglib", version = "0.3.0", optional = true, default-features = false }
+cryspglib = { path = "../cryspglib", version = "0.4.0", optional = true, default-features = false, features = ["irrep"] }
 ```
+
+仅自旋群不需要 `irrep`，但 Rustb 还使用高对称点和磁表示，必须显式启用它。
+0.4 中的 k 点借用、严格数据 Hall 与整群操作顺序见 [迁移说明](api-feedback.md)。
 
 cryspglib 分支验收并发布/推送后，改为固定的 git revision 或 crates.io 版本；不要使用未验收的
 本地路径作为发布依赖。

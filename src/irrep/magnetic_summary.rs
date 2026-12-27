@@ -915,7 +915,7 @@ fn magnetic_irrep_summary_from_ops_impl(
 
     // 6. Build k-point summaries with little group metadata and coreps.
     let kpoint_results = h_kpoints
-        .into_par_iter()
+        .par_iter()
         .map(|kp| {
             let mut unresolved_coreps = Vec::new();
             let (kx, ky, kz, kd) = kp.coords;
@@ -1147,7 +1147,7 @@ fn magnetic_irrep_summary_from_ops_impl(
             Ok((
                 MagneticKPointSummary {
                     label: kp.labels.cdml.to_string(),
-                    bc_label: kp.labels.bc,
+                    bc_label: kp.labels.bc.clone(),
                     coords: kp.coords,
                     little_group_order: mag_lg.len(),
                     unitary_order,

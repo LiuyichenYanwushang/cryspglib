@@ -1,6 +1,6 @@
 [package]
 name = "cryspglib"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2024"
 description = "A pure-Rust port of spglib — not a replacement, but a dependency-free alternative for Rust projects that need crystallographic symmetry routines without bundling a C toolchain."
 license = "BSD-3-Clause"
@@ -23,5 +23,310 @@ num-complex = "0.4"
 rayon = "1.10"
 
 [features]
+default = ["irrep"]
+irrep = []
 test-utils = []  # standard-cell exact matcher and raw-signature tests only
-debug-corep = []  # enable verbose Wigner test diagnostics (eprintln!)
+debug-corep = ["irrep"]  # verbose Wigner test diagnostics (eprintln!)
+
+# Only targets that import the irrep module need an explicit declaration.
+# Keep auto-discovery for core tests and examples.
+
+[[test]]
+name = "bcs_corep_validation"
+required-features = ["irrep"]
+
+[[test]]
+name = "compound_subduction_regressions"
+required-features = ["irrep"]
+
+[[test]]
+name = "direction_descriptors"
+required-features = ["irrep"]
+
+[[test]]
+name = "irrep_labels"
+required-features = ["irrep"]
+
+[[test]]
+name = "irrep_subduction"
+required-features = ["irrep"]
+
+[[test]]
+name = "irrep_validation"
+required-features = ["irrep"]
+
+[[test]]
+name = "isotropy_geometry"
+required-features = ["irrep"]
+
+[[test]]
+name = "line_monodromy"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_antitranslation_bridge"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_arithmetic"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_compound_sources"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_conjugate_pairs"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_embedding"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_geometry"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_input"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_input_contract"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_lattice_obstruction"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_matrix_subduction"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_matrix_subduction_contract"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_monoclinic_frames"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_point_extension_bridge"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_primitive_bridge"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_primitive_orientations"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_scalar_targets"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_source_origin"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_subduction"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_subduction_api"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_subduction_api_contract"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_subduction_contract"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_subduction_provenance_contract"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_three_dimensional_sources"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_three_dimensional_targets"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_type_b_targets"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_type_c_subduction"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_type_c_subduction_contract"
+required-features = ["irrep"]
+
+[[test]]
+name = "magnetic_unitary_bridge"
+required-features = ["irrep"]
+
+[[test]]
+name = "parametric_sg67"
+required-features = ["irrep"]
+
+[[test]]
+name = "parametric_subduction"
+required-features = ["irrep"]
+
+[[test]]
+name = "physical_line_subduction"
+required-features = ["irrep"]
+
+[[test]]
+name = "subduction_api"
+required-features = ["irrep"]
+
+[[test]]
+name = "subduction_compound_stars"
+required-features = ["irrep"]
+
+[[test]]
+name = "subduction_constructed_stars"
+required-features = ["irrep"]
+
+[[test]]
+name = "subduction_gap_sources"
+required-features = ["irrep"]
+
+[[test]]
+name = "subduction_identity_regressions"
+required-features = ["irrep"]
+
+[[test]]
+name = "subduction_regressions"
+required-features = ["irrep"]
+
+[[test]]
+name = "subduction_settings"
+required-features = ["irrep"]
+
+[[test]]
+name = "subduction_star_decomposition"
+required-features = ["irrep"]
+
+[[test]]
+name = "subduction_star_source"
+required-features = ["irrep"]
+
+[[test]]
+name = "w_line_frequency"
+required-features = ["irrep"]
+
+[[test]]
+name = "w_little_characters"
+required-features = ["irrep"]
+
+[[example]]
+name = "audit_irrep_subduction"
+required-features = ["irrep"]
+
+[[example]]
+name = "census_subduction_gaps"
+required-features = ["irrep"]
+
+[[example]]
+name = "dump_character_row"
+required-features = ["irrep"]
+
+[[example]]
+name = "dump_little_trace"
+required-features = ["irrep"]
+
+[[example]]
+name = "dump_sg_rows"
+required-features = ["irrep"]
+
+[[example]]
+name = "irrep_demo"
+required-features = ["irrep"]
+
+[[example]]
+name = "irrep_inventory"
+required-features = ["irrep"]
+
+[[example]]
+name = "line_domain_census"
+required-features = ["irrep"]
+
+[[example]]
+name = "line_family_coverage"
+required-features = ["irrep"]
+
+[[example]]
+name = "line_transport_ledger"
+required-features = ["irrep"]
+
+[[example]]
+name = "magnetic_embedding_census"
+required-features = ["irrep"]
+
+[[example]]
+name = "magnetic_gamma_subduction_census"
+required-features = ["irrep"]
+
+[[example]]
+name = "magnetic_irrep_summary"
+required-features = ["irrep"]
+
+[[example]]
+name = "magnetic_target_inventory"
+required-features = ["irrep"]
+
+[[example]]
+name = "magnetic_type_c_gamma_probe"
+required-features = ["irrep"]
+
+[[example]]
+name = "probe_subduction_settings"
+required-features = ["irrep"]
+
+[[example]]
+name = "scan_character_norm"
+required-features = ["irrep"]
+
+[[example]]
+name = "sg159_lpoint"
+required-features = ["irrep"]
+
+[[example]]
+name = "trace_embedding"
+required-features = ["irrep"]
+
+[[example]]
+name = "trace_subduction"
+required-features = ["irrep"]
+
+[[example]]
+name = "trivial_content"
+required-features = ["irrep"]
+
+[[example]]
+name = "w_arm_count"
+required-features = ["irrep"]
+
+[[example]]
+name = "zz_diag24"
+required-features = ["irrep"]
+
+[[example]]
+name = "zz_embed"
+required-features = ["irrep"]
+
+[[example]]
+name = "zz_setting"
+required-features = ["irrep"]

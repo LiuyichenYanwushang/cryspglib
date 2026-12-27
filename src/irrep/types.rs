@@ -1126,7 +1126,7 @@ impl IrrepRecord {
     ///
     /// Returns `(re, im)` pairs in the generated data-Hall operation order.
     /// [`Self::raw_cir_rotations`] contains the corresponding rotations.
-    #[cfg_attr(not(feature = "debug-corep"), allow(dead_code))]
+    #[cfg(test)]
     pub(crate) fn raw_cir_component_chars(&self, comp: usize) -> &'static [f64] {
         if comp >= self._cir_count as usize {
             return &[];
@@ -1139,7 +1139,7 @@ impl IrrepRecord {
     /// Rotation matrices for CIR operations of a specific component.
     ///
     /// Returns 9×n_ops i32 values (r00,r01,r02, r10,r11,r12, r20,r21,r22 per op).
-    #[cfg_attr(not(feature = "debug-corep"), allow(dead_code))]
+    #[cfg(test)]
     pub(crate) fn raw_cir_rotations(&self, comp: usize) -> &'static [i32] {
         if comp >= self._cir_count as usize {
             return &[];

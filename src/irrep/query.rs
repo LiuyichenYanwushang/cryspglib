@@ -35,7 +35,8 @@
 //! - [`IrrepRecord::k_label()`] — k-point prefix (`"GM"`, `"X"`, ...)
 //! - [`IrrepRecord::is_point()`] — whether this is a special k-point
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
+use std::sync::{Mutex, OnceLock};
 
 use num_complex::Complex64;
 
@@ -43,6 +44,9 @@ use super::labels::{IrrepLabels, LabelConvention, normalize_bc_label};
 use super::preamble;
 use super::types::generated_data::*;
 use super::types::*;
+
+type CharacterTableCache = HashMap<(u8, i8, i8, i8, i8), String>;
+type SubgroupCache = HashMap<(usize, LabelConvention), Vec<&'static IrrepRecord>>;
 
 /// Extract the k-point label prefix from a Miller-Love irrep label.
 ///
@@ -110,7 +114,16 @@ pub fn sg_info(sg: u8) -> Option<(&'static str, &'static str)> {
 
 // ── High-level query API ────────────────────────────────────────────────────────
 
+/// The precise Hall setting recorded for irreps of this space group.
+///
+/// Unlike [`crate::api::find_hall_number_typed`], this never substitutes the
+/// first setting. A missing or out-of-range data Hall returns `None`.
+pub fn data_hall_number(sg: crate::SpaceGroupNumber) -> Option<crate::HallNumber> {
+    crate::HallNumber::new(SG_DATA_HALL[sg.get()])
+}
+
 /// Summary of a k-point in the Brillouin zone.
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct KPointSummary {
     /// k-point symbol in both conventions: the CDML label (`"GM"`, `"X"`,
     /// `"DT"`) and the BC label (`"Γ"`, `"X"`, `"Δ"`).  The BC half is `None`
@@ -171,8 +184,32 @@ fn kpoint_summaries(sg: u8, convention: LabelConvention) -> Vec<KPointSummary> {
 /// carries its CDML prefix and the unique known BC prefix at that point (or
 /// `None` when unavailable or conflicting). Distinct coordinates can share a
 /// BC symbol: SG 1 calls both CDML `GM` and `Z` `Γ`.
-pub fn kpoints_of(sg: u8, convention: LabelConvention) -> Vec<KPointSummary> {
-    kpoint_summaries(sg, convention)
+///
+/// The first lookup for a valid (space group, convention) builds an immutable
+/// slice shared for the rest of the process. Invalid numbers return `&[]`.
+/// Use `.to_vec()` only when the caller needs to mutate or own the result.
+///
+/// ```
+/// use cryspglib::irrep::{LabelConvention, query::{KPointSummary, kpoints_of}};
+/// let points: &'static [KPointSummary] = kpoints_of(221, LabelConvention::Cdml);
+/// assert_eq!(points.len(), 4);
+/// let mut owned = points.to_vec();
+/// owned.reverse();
+/// assert_eq!(owned.last(), points.first());
+/// ```
+pub fn kpoints_of(sg: u8, convention: LabelConvention) -> &'static [KPointSummary] {
+    const COUNT: usize = crate::SpaceGroupNumber::MAX;
+    static CDML: [OnceLock<Vec<KPointSummary>>; COUNT] = [const { OnceLock::new() }; COUNT];
+    static BC: [OnceLock<Vec<KPointSummary>>; COUNT] = [const { OnceLock::new() }; COUNT];
+
+    let Some(number) = crate::SpaceGroupNumber::new(sg) else {
+        return &[];
+    };
+    let slots = match convention {
+        LabelConvention::Cdml => &CDML,
+        LabelConvention::Bc => &BC,
+    };
+    slots[number.get() - 1].get_or_init(|| kpoint_summaries(sg, convention))
 }
 
 /// Find every irrep of `sg` whose label under `convention` equals `label`.
@@ -423,6 +460,24 @@ fn format_complex_value(value: Complex64, dimension: usize) -> String {
 /// modulo the lattice. Any typed-data error is returned in the resulting
 /// diagnostic string rather than being silently misaligned.
 pub fn format_character_table(sg: u8, kx: i8, ky: i8, kz: i8, kd: i8) -> String {
+    static CACHE: OnceLock<Mutex<CharacterTableCache>> = OnceLock::new();
+    let key = (sg, kx, ky, kz, kd);
+    let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    {
+        let guard = cache.lock().unwrap_or_else(|error| error.into_inner());
+        if let Some(result) = guard.get(&key) {
+            return result.clone();
+        }
+    }
+    let result = build_character_table(sg, kx, ky, kz, kd);
+    if result.starts_with("// SG ") && result.contains("k-point (") {
+        let mut guard = cache.lock().unwrap_or_else(|error| error.into_inner());
+        guard.insert(key, result.clone());
+    }
+    result
+}
+
+fn build_character_table(sg: u8, kx: i8, ky: i8, kz: i8, kd: i8) -> String {
     let irreps = irreps_of(sg);
     let matching: Vec<&IrrepRecord> = irreps
         .iter()
@@ -540,16 +595,11 @@ fn format_value(v: f64) -> String {
     format!("{:.4}", v)
 }
 
-/// Get the symmetry operations for the canonical setting of a given space group.
+/// Ordinary operations in the **first** Hall setting of a space group.
 ///
-/// Maps the SG number to its canonical Hall number, then looks up
-/// the {R|t} operations from the space group database.
-///
-/// Returns a vector of `(rotation_matrix_3x3, translation_vector_3)` pairs.
-/// The matrices are integer, the translations are fractional.
-/// Get symmetry operations for a space group number.
-///
-/// Returns [`crate::SymmetryOps`] which derefs to `&[SymmetryOp]`.
+/// For the setting recorded in the irrep tables use [`data_hall_number`]
+/// and [`crate::SymmetryOps::from_hall_number`] instead. Neither operation
+/// list is an ordered list of the k-dependent character-table columns.
 pub fn symmetry_operations_of(sg: u8) -> Result<crate::SymmetryOps, crate::SymError> {
     crate::SymmetryOps::from_sg(sg)
 }
@@ -697,20 +747,34 @@ pub fn irreps_with_subgroup(
     target_sg: usize,
     convention: LabelConvention,
 ) -> Vec<&'static IrrepRecord> {
-    let mut results = Vec::new();
-    for sg in 1u8..=230 {
-        for ir in irreps_of(sg) {
-            if ir.spinor {
-                continue;
-            }
-            if convention == LabelConvention::Bc && ir.label(LabelConvention::Bc).is_none() {
-                continue;
-            }
-            if ir.subgroups().iter().any(|sub| sub.sg == target_sg) {
-                results.push(ir);
+    fn compute(target_sg: usize, convention: LabelConvention) -> Vec<&'static IrrepRecord> {
+        let mut results = Vec::new();
+        for sg in 1u8..=230 {
+            for ir in irreps_of(sg) {
+                if ir.spinor {
+                    continue;
+                }
+                if convention == LabelConvention::Bc && ir.label(LabelConvention::Bc).is_none() {
+                    continue;
+                }
+                if ir.subgroups().iter().any(|sub| sub.sg == target_sg) {
+                    results.push(ir);
+                }
             }
         }
+        results
     }
+    if target_sg > 230 {
+        return compute(target_sg, convention);
+    }
+    static CACHE: OnceLock<Mutex<SubgroupCache>> = OnceLock::new();
+    let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    let mut guard = cache.lock().unwrap_or_else(|error| error.into_inner());
+    if let Some(results) = guard.get(&(target_sg, convention)) {
+        return results.clone();
+    }
+    let results = compute(target_sg, convention);
+    guard.insert((target_sg, convention), results.clone());
     results
 }
 
@@ -725,24 +789,38 @@ pub fn irreps_with_magnetic_subgroup(
     target_uni: usize,
     convention: LabelConvention,
 ) -> Vec<&'static IrrepRecord> {
-    let mut results = Vec::new();
-    for sg in 1u8..=230 {
-        for ir in irreps_of(sg) {
-            if ir.spinor {
-                continue;
-            }
-            if convention == LabelConvention::Bc && ir.label(LabelConvention::Bc).is_none() {
-                continue;
-            }
-            if ir
-                .magnetic_subgroups()
-                .iter()
-                .any(|sub| sub.mag_sg == target_uni)
-            {
-                results.push(ir);
+    fn compute(target_uni: usize, convention: LabelConvention) -> Vec<&'static IrrepRecord> {
+        let mut results = Vec::new();
+        for sg in 1u8..=230 {
+            for ir in irreps_of(sg) {
+                if ir.spinor {
+                    continue;
+                }
+                if convention == LabelConvention::Bc && ir.label(LabelConvention::Bc).is_none() {
+                    continue;
+                }
+                if ir
+                    .magnetic_subgroups()
+                    .iter()
+                    .any(|sub| sub.mag_sg == target_uni)
+                {
+                    results.push(ir);
+                }
             }
         }
+        results
     }
+    if target_uni > 1651 {
+        return compute(target_uni, convention);
+    }
+    static CACHE: OnceLock<Mutex<SubgroupCache>> = OnceLock::new();
+    let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
+    let mut guard = cache.lock().unwrap_or_else(|error| error.into_inner());
+    if let Some(results) = guard.get(&(target_uni, convention)) {
+        return results.clone();
+    }
+    let results = compute(target_uni, convention);
+    guard.insert((target_uni, convention), results.clone());
     results
 }
 
@@ -953,7 +1031,7 @@ mod tests {
         assert_eq!(gm_kps[0].labels.bc.as_deref(), Some("Γ"));
 
         // Each k-point should have at least one irrep
-        for kp in &kps {
+        for kp in kps {
             assert!(
                 !kp.irreps.is_empty(),
                 "k-point {} has no irreps",
@@ -963,12 +1041,36 @@ mod tests {
 
         // All k-points should be unique by coords
         let mut coords_set = std::collections::HashSet::new();
-        for kp in &kps {
+        for kp in kps {
             assert!(
                 coords_set.insert(kp.coords),
                 "Duplicate k-point coords: {:?}",
                 kp.coords
             );
+        }
+    }
+
+    #[test]
+    fn cached_points_preserve_every_group_and_convention() {
+        for sg in 1..=230 {
+            for convention in [LabelConvention::Cdml, LabelConvention::Bc] {
+                let points = kpoints_of(sg, convention);
+                assert_eq!(points, kpoint_summaries(sg, convention));
+                assert!(std::ptr::eq(points, kpoints_of(sg, convention)));
+            }
+        }
+    }
+
+    #[test]
+    fn irrep_hall_is_not_the_first_hall() {
+        let sg = crate::SpaceGroupNumber::new(48).unwrap();
+        assert_eq!(crate::api::find_hall_number_typed(sg).unwrap().get(), 228);
+        assert_eq!(data_hall_number(sg).unwrap().get(), 229);
+        for index in 1..=230 {
+            let sg = crate::SpaceGroupNumber::new(index).unwrap();
+            let hall = data_hall_number(sg).unwrap();
+            let ty = crate::SpaceGroupType::from_hall_number(hall).unwrap();
+            assert_eq!(ty.number, sg.get());
         }
     }
 
@@ -1015,7 +1117,7 @@ mod tests {
     #[test]
     fn test_format_character_table_coalesces_sg144_gamma_translation_precision() {
         let gamma = kpoints_of(144, LabelConvention::Cdml)
-            .into_iter()
+            .iter()
             .find(|kpoint| kpoint.labels.cdml == "GM")
             .expect("SG 144 Gamma k-point");
         let irreps = irreps_of(144);
@@ -1355,7 +1457,7 @@ mod tests {
             let irreps = super::irreps_of(sg);
             let kps = super::kpoints_of(sg, LabelConvention::Cdml);
             let mut covered = vec![false; irreps.len()];
-            for kp in &kps {
+            for kp in kps {
                 assert!(
                     !kp.irreps.is_empty(),
                     "SG{} k-point {} empty",

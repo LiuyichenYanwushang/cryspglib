@@ -53,36 +53,60 @@ fn generic_point() -> Vec3R {
 
 #[test]
 fn packed_and_static_archive_inputs_agree() {
+    use rayon::prelude::*;
+
     let catalogue = packed::Catalogue::embedded().unwrap();
     // Only P1 uses the dedicated volume API. Every other packed identity must
     // be reachable through the public binary search, in native archive order.
     assert_eq!(catalogue.index_of(1, 9), Some(0));
     assert_eq!(archive_data::SOURCES.len() + 1, catalogue.len());
-    for (i, source) in archive_data::SOURCES.iter().enumerate() {
-        let decoded = catalogue.get(i + 1).unwrap();
-        assert_eq!((source.sg, source.pir), (decoded.sg, decoded.pir));
-        assert!(std::ptr::eq(
-            parametric_source(source.sg, source.pir).unwrap(),
-            source
-        ));
-        assert_eq!(source.sign_width, decoded.sign_width);
-        assert_eq!(source.affine, decoded.affine);
-        assert_eq!(source.operations.len(), decoded.operations.len());
-        for (op, packed) in source.operations.iter().zip(&decoded.operations) {
-            assert_eq!(op.rotation, packed.rotation);
-            assert_eq!(op.tau, packed.tau);
-            assert_eq!(op.irtranslation, packed.irtranslation);
-            assert_eq!(op.traces, packed.traces);
-        }
-        let ops = operations(&decoded);
-        let (record, embedding) = context(source.sg);
-        assert_eq!((decoded.label, decoded.rank), (source.label, source.rank));
-        for p in [Vec3R::zero(), generic_point()] {
-            let direct = subduce_parametric_with_embedding(&record, &embedding, source, p).unwrap();
-            let decoded = restrict_archive(&record, &embedding, input(&decoded, &ops), p).unwrap();
-            assert_eq!(format!("{:?}", direct.restriction), format!("{decoded:?}"));
-        }
+
+    // The context depends only on the parent SG. Prepare it once, then keep
+    // the archive index (not worker completion order) as the source identity.
+    let mut contexts = BTreeMap::new();
+    for source in archive_data::SOURCES {
+        contexts
+            .entry(source.sg)
+            .or_insert_with(|| context(source.sg));
     }
+    archive_data::SOURCES
+        .par_iter()
+        .enumerate()
+        .for_each(|(i, source)| {
+            let (record, embedding) = &contexts[&source.sg];
+            let row = i + 1;
+            let id = (row, source.sg, source.pir, record.ordinal);
+            let decoded = catalogue
+                .get(row)
+                .unwrap_or_else(|| panic!("bad packed row {id:?}"));
+            assert_eq!((source.sg, source.pir), (decoded.sg, decoded.pir));
+            assert!(std::ptr::eq(
+                parametric_source(source.sg, source.pir).unwrap(),
+                source
+            ));
+            assert_eq!(source.sign_width, decoded.sign_width);
+            assert_eq!(source.affine, decoded.affine);
+            assert_eq!(source.operations.len(), decoded.operations.len());
+            for (op, packed) in source.operations.iter().zip(&decoded.operations) {
+                assert_eq!(op.rotation, packed.rotation);
+                assert_eq!(op.tau, packed.tau);
+                assert_eq!(op.irtranslation, packed.irtranslation);
+                assert_eq!(op.traces, packed.traces);
+            }
+            let ops = operations(&decoded);
+            assert_eq!((decoded.label, decoded.rank), (source.label, source.rank));
+            for p in [Vec3R::zero(), generic_point()] {
+                let direct = subduce_parametric_with_embedding(record, embedding, source, p)
+                    .unwrap_or_else(|e| panic!("static {id:?} at {p:?}: {e:?}"));
+                let decoded = restrict_archive(record, embedding, input(&decoded, &ops), p)
+                    .unwrap_or_else(|e| panic!("packed {id:?} at {p:?}: {e:?}"));
+                assert_eq!(
+                    format!("{:?}", direct.restriction),
+                    format!("{decoded:?}"),
+                    "(row, sg, pir, ordinal) = {id:?} at {p:?}",
+                );
+            }
+        });
 }
 
 #[test]

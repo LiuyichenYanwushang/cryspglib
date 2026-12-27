@@ -13,7 +13,7 @@ use crate::mathfunc::{
     mat_get_determinant_i3, mat_get_similar_matrix_d3, mat_multiply_matrix_d3,
     mat_multiply_matrix_vector_d3, mat_multiply_matrix_vector_id3,
 };
-use crate::spg_database::{Centering, get_operation_by_index, get_operation_index};
+use crate::spg_database::{Centering, decoded_operations, get_operation_index};
 use crate::symmetry::Symmetry;
 
 // ============================================================================
@@ -1392,6 +1392,8 @@ static CUBIC_GENERATORS: [[[i32; 9]; 3]; 10] = [
     ],
 ];
 
+/// Match a Hall setting to paired rotations and translations. A length
+/// mismatch returns `false` before the origin shift is touched.
 pub fn hal_match_hall_symbol_db(
     origin_shift: &mut Vec3,
     bravais_lattice: &Mat3,
@@ -1400,6 +1402,9 @@ pub fn hal_match_hall_symbol_db(
     symmetry: &Symmetry,
     symprec: f64,
 ) -> bool {
+    if symmetry.rot.len() != symmetry.trans.len() {
+        return false;
+    }
     find_hall_symbol(
         origin_shift,
         bravais_lattice,
@@ -1842,12 +1847,8 @@ fn is_hall_symbol(
         generators,
         vspu,
     } = candidate;
-    let (op_count, _op_start) = get_operation_index(hall_number as usize);
-    if op_count == 0 {
-        return false;
-    }
-
-    if op_count != symmetry.len() {
+    let (op_count, start) = get_operation_index(hall_number as usize);
+    if op_count == 0 || op_count != symmetry.len() {
         return false;
     }
 
@@ -1858,12 +1859,25 @@ fn is_hall_symbol(
         return false;
     }
 
-    if !get_origin_shift(shift, hall_number, &rot, &trans, centering, vspu) {
+    // Keep database order: centering can give several slots the same rotation.
+    let Some(operations) = decoded_operations().get(start..start + op_count) else {
+        return false;
+    };
+    if !get_origin_shift(
+        shift,
+        hall_number,
+        &rot,
+        &trans,
+        centering,
+        vspu,
+        operations,
+    ) {
         return false;
     }
 
     is_match_database(
         hall_number,
+        operations,
         shift,
         primitive_lattice,
         centering,
@@ -1921,13 +1935,8 @@ fn get_origin_shift(
     trans: &[[f64; 3]; 3],
     centering: Centering,
     vspu: &[[f64; 9]; 3],
+    operations: &[(Mat3I, Vec3)],
 ) -> bool {
-    // FIX: Handle Option return
-    let (count, start_index) = get_operation_index(hall_number as usize);
-    if count == 0 {
-        return false;
-    }
-
     let mut dw = [0.0; 9];
 
     for i in 0..3 {
@@ -1937,14 +1946,7 @@ fn get_origin_shift(
             }
         } else {
             let mut tmp_dw = [0.0; 3];
-            if set_dw(
-                &mut tmp_dw,
-                count,
-                start_index,
-                &rot[i],
-                &trans[i],
-                centering,
-            ) {
+            if set_dw(&mut tmp_dw, operations, &rot[i], &trans[i], centering) {
                 dw[i * 3] = mat_dmod1(tmp_dw[0]);
                 dw[i * 3 + 1] = mat_dmod1(tmp_dw[1]);
                 dw[i * 3 + 2] = if hall_number > 0 {
@@ -1978,24 +1980,20 @@ fn get_origin_shift(
 
 fn set_dw(
     dw: &mut Vec3,
-    count: usize,
-    start_index: usize,
+    operations: &[(Mat3I, Vec3)],
     rot: &Mat3I,
     trans: &Vec3,
     centering: Centering,
 ) -> bool {
     let trans_prim = transform_translation(centering, trans);
 
-    for i in 0..count {
-        if let Some((rot_db, trans_db)) = get_operation_by_index(start_index + i) {
-            let trans_db_prim = transform_translation(centering, &trans_db);
-
-            if mat_check_identity_matrix_i3(&rot_db, rot) {
-                for j in 0..3 {
-                    dw[j] = trans_prim[j] - trans_db_prim[j];
-                }
-                return true;
+    for (rot_db, trans_db) in operations {
+        if rot_db == rot {
+            let trans_db_prim = transform_translation(centering, trans_db);
+            for j in 0..3 {
+                dw[j] = trans_prim[j] - trans_db_prim[j];
             }
+            return true;
         }
     }
     false
@@ -2041,59 +2039,122 @@ fn transform_rotation(centering: Centering, rot: &Mat3I) -> Mat3 {
 
 fn is_match_database(
     hall_number: i32,
+    operations: &[(Mat3I, Vec3)],
     origin_shift: &Vec3,
     primitive_lattice: &Mat3,
     centering: Centering,
     symmetry: &Symmetry,
     symprec: f64,
 ) -> bool {
-    // FIX: Handle Option return
-    let (count, start_index) = get_operation_index(hall_number as usize);
-    if count == 0 {
-        return false;
-    }
-
-    let mut found_list = vec![false; count];
-    let aperiodic = AperiodicAxis::Z;
-
-    for i in 0..symmetry.len() {
-        let mut is_found = false;
-        for (j, found) in found_list.iter_mut().enumerate() {
-            // FIX: Handle Option return
-            if let Some((rot_db, trans_db)) = get_operation_by_index(start_index + j)
-                && mat_check_identity_matrix_i3(&symmetry.rot[i], &rot_db)
-            {
-                let trans_db_prim = transform_translation(centering, &trans_db);
-
-                let trans_prim = transform_translation(centering, &symmetry.trans[i]);
-
-                let rot_prim = transform_rotation(centering, &rot_db);
-
-                let mut diff = [0.0; 3];
-                for k in 0..3 {
-                    diff[k] = trans_prim[k] - trans_db_prim[k] + origin_shift[k];
-                }
-
-                let shift_rot = mat_multiply_matrix_vector_d3(&rot_prim, origin_shift);
-
-                let overlap = if hall_number > 0 {
-                    is_overlap(&diff, &shift_rot, primitive_lattice, symprec)
-                } else {
-                    layer_is_overlap(&diff, &shift_rot, primitive_lattice, aperiodic, symprec)
-                };
-
-                if overlap && !*found {
-                    *found = true;
-                    is_found = true;
-                    break;
-                }
+    let mut used = vec![false; operations.len()];
+    'input: for i in 0..symmetry.len() {
+        for (j, (rot_db, trans_db)) in operations.iter().enumerate() {
+            if used[j] || symmetry.rot[i] != *rot_db {
+                continue;
+            }
+            let trans_db_prim = transform_translation(centering, trans_db);
+            let trans_prim = transform_translation(centering, &symmetry.trans[i]);
+            let rot_prim = transform_rotation(centering, rot_db);
+            let mut diff = [0.0; 3];
+            for k in 0..3 {
+                diff[k] = trans_prim[k] - trans_db_prim[k] + origin_shift[k];
+            }
+            let shift_rot = mat_multiply_matrix_vector_d3(&rot_prim, origin_shift);
+            let overlap = if hall_number > 0 {
+                is_overlap(&diff, &shift_rot, primitive_lattice, symprec)
+            } else {
+                layer_is_overlap(
+                    &diff,
+                    &shift_rot,
+                    primitive_lattice,
+                    AperiodicAxis::Z,
+                    symprec,
+                )
+            };
+            if overlap {
+                used[j] = true;
+                continue 'input;
             }
         }
+        return false;
+    }
+    true
+}
 
-        if !is_found {
-            return false;
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::spg_database::get_spacegroup_operations;
+
+    const CUBE: Mat3 = [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]];
+
+    #[test]
+    fn centered_operations_match_once_each_even_in_reverse_order() {
+        let mut sym = get_spacegroup_operations(523).unwrap();
+        assert_eq!(sym.len(), 192);
+        sym.rot.reverse();
+        sym.trans.reverse();
+        let mut shift = [0.25; 3];
+        assert!(hal_match_hall_symbol_db(
+            &mut shift,
+            &CUBE,
+            523,
+            Centering::Face,
+            &sym,
+            1e-5,
+        ));
+        assert_eq!(shift, [0.0; 3]);
+    }
+
+    #[test]
+    fn a_duplicate_cannot_reuse_a_database_slot() {
+        let mut sym = get_spacegroup_operations(2).unwrap();
+        sym.rot[1] = sym.rot[0];
+        sym.trans[1] = sym.trans[0];
+        let mut shift = [0.25; 3];
+        assert!(!hal_match_hall_symbol_db(
+            &mut shift,
+            &CUBE,
+            2,
+            Centering::Primitive,
+            &sym,
+            1e-5,
+        ));
+        // The origin candidate is written before the final matching pass.
+        assert_eq!(shift, [0.0; 3]);
+    }
+
+    #[test]
+    fn inconsistent_operation_lengths_are_rejected_before_matching() {
+        for (hall, length) in [(1, 0), (1, 2), (2, 1), (2, 3)] {
+            let mut sym = get_spacegroup_operations(hall).unwrap();
+            sym.trans.resize(length, [0.0; 3]);
+            let mut shift = [0.25; 3];
+            assert!(!hal_match_hall_symbol_db(
+                &mut shift,
+                &CUBE,
+                hall as i32,
+                Centering::Primitive,
+                &sym,
+                1e-5,
+            ));
+            assert_eq!(shift, [0.25; 3]);
         }
     }
 
-    true
+    #[test]
+    fn missing_database_rows_cannot_match_an_empty_group() {
+        for hall in [-1, 0, 531] {
+            let mut shift = [0.25; 3];
+            assert!(!hal_match_hall_symbol_db(
+                &mut shift,
+                &CUBE,
+                hall,
+                Centering::Primitive,
+                &Symmetry::new(),
+                1e-5,
+            ));
+            assert_eq!(shift, [0.25; 3]);
+        }
+    }
 }

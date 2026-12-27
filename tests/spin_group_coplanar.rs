@@ -32,6 +32,15 @@ fn fixture() -> (Crystal, Vec<[f64; 3]>) {
     (crystal, moments)
 }
 
+fn periodic_chain_two_sites() -> Crystal {
+    Crystal::new(
+        [[1.0, 0.0, 0.0], [0.17, 1.37, 0.0], [0.23, 0.31, 1.91]],
+        vec![[0.0, 0.0, 0.0], [0.5, 0.0, 0.0]],
+        vec![26, 26],
+    )
+    .unwrap()
+}
+
 fn assert_space_group_structure(ssg: &cryspglib::spin_group::CoplanarSpinSpaceGroup) {
     let spatial = ssg.spatial_space_group();
     let spin = ssg.spin_point_group();
@@ -253,4 +262,384 @@ fn rejects_degenerate_and_invalid_coplanar_operations() {
         validate_coplanar_spin_group(&crystal, &moments, &duplicate, tolerance),
         Err(SpinGroupError::Duplicate { .. })
     ));
+}
+
+#[test]
+fn coplanar_detection_uses_orthogonal_fit_and_preserves_moment_magnitudes() {
+    let tolerances = SpinTolerances::default();
+    let crystal = periodic_chain_two_sites();
+    let exact_moments = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]];
+    let exact_group = detect_coplanar_spin_group(&crystal, &exact_moments, tolerances).unwrap();
+    assert_eq!(exact_group.len(), 8);
+
+    // Within-tolerance magnitude noise must not hide a valid O(2) exchange.
+    let noisy_moments = [[1.000008, 0.0, 0.0], [0.0, 1.0, 0.0]];
+    let detected = detect_coplanar_spin_group(&crystal, &noisy_moments, tolerances).unwrap();
+    assert_eq!(detected.len(), 8);
+    let validated = validate_coplanar_spin_group(
+        &crystal,
+        &noisy_moments,
+        exact_group.operations(),
+        tolerances,
+    )
+    .unwrap();
+    assert_eq!(validated.len(), 8);
+
+    // A magnitude gap above the moment tolerance cannot be absorbed by a
+    // slightly non-orthogonal action matrix.
+    let mismatched_moments = [[5.00002, 0.0, 0.0], [0.0, 5.0, 0.0]];
+    let detected_mismatch =
+        detect_coplanar_spin_group(&crystal, &mismatched_moments, tolerances).unwrap();
+    assert_eq!(detected_mismatch.len(), 4);
+    assert!(matches!(
+        validate_coplanar_spin_group(
+            &crystal,
+            &mismatched_moments,
+            exact_group.operations(),
+            tolerances,
+        ),
+        Err(SpinGroupError::MomentMismatch { .. })
+    ));
+
+    let mut stretched = exact_group.operations().to_vec();
+    let swap = stretched
+        .iter_mut()
+        .find(|operation| {
+            operation.kind.is_unitary()
+                && operation.rotation == [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+                && (operation.translation[0] - 0.5).abs() < 1e-12
+                && operation.translation[1].abs() < 1e-12
+                && operation.translation[2].abs() < 1e-12
+        })
+        .unwrap();
+    swap.action = CoplanarAction::from_matrix([[0.0, 1.000004], [0.999996000016, 0.0]]);
+    assert!(matches!(
+        validate_coplanar_spin_group(&crystal, &mismatched_moments, &stretched, tolerances),
+        Err(SpinGroupError::MomentMismatch { .. })
+    ));
+}
+
+#[test]
+fn coplanar_ssg_rejects_a_certificate_for_a_different_crystal() {
+    let tolerances = SpinTolerances::default();
+    let crystal = periodic_chain_two_sites();
+    let moments = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]];
+    let group = detect_coplanar_spin_group(&crystal, &moments, tolerances).unwrap();
+    assert_eq!(group.len(), 8);
+    assert_eq!(
+        coplanar_spin_space_group(&crystal, &group).unwrap().len(),
+        8
+    );
+
+    let other_positions = Crystal::new(
+        crystal.lattice(),
+        vec![[0.0, 0.0, 0.0], [0.31, 0.22, 0.13]],
+        vec![26, 27],
+    )
+    .unwrap();
+    assert!(matches!(
+        coplanar_spin_space_group(&other_positions, &group),
+        Err(CoplanarSpinSpaceGroupError::SpinGroup(
+            SpinGroupError::InvalidInput { .. }
+        ))
+    ));
+
+    let other_lattice = Crystal::new(
+        [[2.0, 0.0, 0.0], [0.0, 2.0, 0.0], [0.0, 0.0, 2.0]],
+        vec![[0.0, 0.0, 0.0], [0.5, 0.0, 0.0]],
+        vec![26, 26],
+    )
+    .unwrap();
+    assert!(matches!(
+        coplanar_spin_space_group(&other_lattice, &group),
+        Err(CoplanarSpinSpaceGroupError::SpinGroup(
+            SpinGroupError::InvalidInput { .. }
+        ))
+    ));
+
+    let shifted_representation = Crystal::new(
+        crystal.lattice(),
+        vec![[0.0, 0.0, 0.0], [1.5, 0.0, 0.0]],
+        vec![26, 26],
+    )
+    .unwrap();
+    assert!(matches!(
+        coplanar_spin_space_group(&shifted_representation, &group),
+        Err(CoplanarSpinSpaceGroupError::SpinGroup(
+            SpinGroupError::InvalidInput { .. }
+        ))
+    ));
+
+    let tiny_moved = Crystal::new(
+        crystal.lattice(),
+        vec![[8e-6, 0.0, 0.0], [0.5 - 8e-6, 0.0, 0.0]],
+        vec![26, 26],
+    )
+    .unwrap();
+    assert!(matches!(
+        coplanar_spin_space_group(&tiny_moved, &group),
+        Err(CoplanarSpinSpaceGroupError::SpinGroup(
+            SpinGroupError::InvalidInput { .. }
+        ))
+    ));
+}
+
+#[test]
+fn coplanar_angle_fallback_intersects_circular_feasible_arcs() {
+    let tolerances = SpinTolerances::default();
+    let lattice = [[1.0, 0.0, 0.0], [0.17, 1.37, 0.0], [0.23, 0.31, 1.91]];
+    let two_sites = Crystal::new(
+        lattice,
+        vec![[0.0, 0.0, 0.0], [0.5, 0.0, 0.0]],
+        vec![26, 26],
+    )
+    .unwrap();
+    let reference_moments = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]];
+    let reference_group =
+        detect_coplanar_spin_group(&two_sites, &reference_moments, tolerances).unwrap();
+
+    let positions = vec![
+        [0.0, 0.0, 0.0],
+        [0.5, 0.0, 0.0],
+        [0.125, 0.25, 0.0],
+        [0.625, 0.25, 0.0],
+        [0.0, 0.125, 0.25],
+        [0.5, 0.125, 0.25],
+    ];
+    let crystal = Crystal::new(lattice, positions, vec![1, 1, 2, 2, 3, 3]).unwrap();
+    for (delta, expected_operations) in [(0.0_f64, 4usize), (14e-6, 4), (18e-6, 4), (21e-6, 2)] {
+        let angles = [0.0, 0.0, 0.0, 0.0, 1.0, delta - 1.0];
+        let moments = angles
+            .into_iter()
+            .map(|angle| [angle.cos(), angle.sin(), 0.0])
+            .collect::<Vec<_>>();
+        let detected = detect_coplanar_spin_group(&crystal, &moments, tolerances);
+        match detected {
+            Ok(group) => assert_eq!(group.len(), expected_operations, "delta={delta}"),
+            Err(error) => panic!("delta={delta}: unexpected detect error {error:?}"),
+        }
+
+        let mut operations = reference_group
+            .operations()
+            .iter()
+            .copied()
+            .filter(|operation| operation.rotation[0][0] == 1)
+            .collect::<Vec<_>>();
+        let (sine, cosine) = (delta / 2.0).sin_cos();
+        for operation in &mut operations {
+            if operation.translation[0] == 0.5 {
+                operation.action = CoplanarAction::from_matrix([[cosine, sine], [sine, -cosine]]);
+            }
+        }
+        let validated =
+            validate_coplanar_spin_space_group(&crystal, &moments, &operations, tolerances);
+        if expected_operations == 4 {
+            match validated {
+                Ok(group) => assert_eq!(group.len(), 4, "delta={delta}"),
+                Err(error) => panic!("delta={delta}: unexpected validation error {error:?}"),
+            }
+        } else {
+            assert!(validated.is_err(), "delta={delta}");
+        }
+    }
+}
+
+#[test]
+fn coplanar_angle_fallback_handles_the_zero_tau_seam() {
+    let tolerances = SpinTolerances::default();
+    let lattice = [[1.0, 0.0, 0.0], [0.17, 1.37, 0.0], [0.23, 0.31, 1.91]];
+    let reference = Crystal::new(
+        lattice,
+        vec![[0.0, 0.0, 0.0], [0.5, 0.0, 0.0]],
+        vec![26, 26],
+    )
+    .unwrap();
+    let reference_moments = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]];
+    let reference_group =
+        detect_coplanar_spin_group(&reference, &reference_moments, tolerances).unwrap();
+
+    let positions = vec![
+        [0.0, 0.0, 0.0],
+        [0.5, 0.0, 0.0],
+        [0.125, 0.25, 0.0],
+        [0.625, 0.25, 0.0],
+        [0.0, 0.125, 0.25],
+        [0.5, 0.125, 0.25],
+        [0.125, 0.375, 0.25],
+        [0.625, 0.375, 0.25],
+    ];
+    let crystal = Crystal::new(lattice, positions, vec![1, 1, 2, 2, 3, 3, 4, 4]).unwrap();
+    let mut operations = reference_group
+        .operations()
+        .iter()
+        .copied()
+        .filter(|operation| operation.rotation[0][0] == 1)
+        .collect::<Vec<_>>();
+    for operation in &mut operations {
+        if operation.translation[0] == 0.5 {
+            operation.action = CoplanarAction::from_matrix([[1.0, 0.0], [0.0, -1.0]]);
+        }
+    }
+
+    for (factor, expected_detect, expect_explicit_ok) in [
+        (0.9_f64, 4usize, true),
+        (0.99999, 4, true),
+        (0.99999999999, 4, true),
+        (1.0, 4, true),
+        (1.00001, 2, false),
+        (1.1, 2, false),
+    ] {
+        let h = tolerances.moment * 0.5 * factor;
+        let moments = vec![
+            [2.0, 0.0, 0.0],
+            [2.0, 0.0, 0.0],
+            [1.0, h, 0.0],
+            [1.0, h, 0.0],
+            [0.5, -h, 0.0],
+            [0.5, -h, 0.0],
+            [0.75, 0.5, 0.0],
+            [0.75, -0.5, 0.0],
+        ];
+        match detect_coplanar_spin_group(&crystal, &moments, tolerances) {
+            Ok(group) => assert_eq!(group.len(), expected_detect, "factor={factor}"),
+            Err(error) => panic!("factor={factor}: unexpected detect error {error:?}"),
+        }
+        let validated =
+            validate_coplanar_spin_space_group(&crystal, &moments, &operations, tolerances);
+        if expect_explicit_ok {
+            match validated {
+                Ok(group) => assert_eq!(group.len(), 4, "factor={factor}"),
+                Err(error) => panic!("factor={factor}: unexpected validation error {error:?}"),
+            }
+        } else {
+            assert!(validated.is_err(), "factor={factor}");
+        }
+    }
+}
+
+#[test]
+fn coplanar_principal_angles_use_exact_matrices_at_the_tolerance_boundary() {
+    let tolerances = SpinTolerances::default();
+    let lattice = [[1.0, 0.0, 0.0], [0.17, 1.37, 0.0], [0.23, 0.31, 1.91]];
+    let reference = Crystal::new(
+        lattice,
+        vec![[0.0, 0.0, 0.0], [0.5, 0.0, 0.0]],
+        vec![26, 26],
+    )
+    .unwrap();
+    let reference_moments = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]];
+    let reference_group =
+        detect_coplanar_spin_group(&reference, &reference_moments, tolerances).unwrap();
+    let positions = vec![
+        [0.0, 0.0, 0.0],
+        [0.5, 0.0, 0.0],
+        [0.125, 0.25, 0.0],
+        [0.625, 0.25, 0.0],
+        [0.0, 0.125, 0.25],
+        [0.5, 0.125, 0.25],
+        [0.125, 0.375, 0.25],
+        [0.625, 0.375, 0.25],
+    ];
+    let crystal = Crystal::new(lattice, positions, vec![1, 1, 2, 2, 3, 3, 4, 4]).unwrap();
+
+    let mut operations = reference_group
+        .operations()
+        .iter()
+        .copied()
+        .filter(|operation| operation.rotation[0][0] == 1)
+        .collect::<Vec<_>>();
+    for operation in &mut operations {
+        if operation.translation[0] == 0.5 {
+            operation.action = CoplanarAction::from_matrix([[-1.0, 0.0], [0.0, 1.0]]);
+        }
+    }
+
+    let near = |x: f64, y: f64| [y, x, 0.0];
+    for factor in [
+        0.9_f64,
+        0.99999,
+        0.9999999999,
+        0.99999999999,
+        0.999999999999,
+        1.0,
+    ] {
+        let h = tolerances.moment * 0.5 * factor;
+        let left = near(1.0, h);
+        let right = near(0.5, -h);
+        let moments = vec![
+            [2.0, 0.0, 0.0],
+            [-2.0, 0.0, 0.0],
+            left,
+            left,
+            right,
+            right,
+            [0.75, 0.5, 0.0],
+            [-0.75, 0.5, 0.0],
+        ];
+        match detect_coplanar_spin_group(&crystal, &moments, tolerances) {
+            Ok(group) => assert_eq!(group.len(), 4, "factor={factor}"),
+            Err(error) => panic!("factor={factor}: unexpected detect error {error:?}"),
+        }
+        match validate_coplanar_spin_space_group(&crystal, &moments, &operations, tolerances) {
+            Ok(group) => assert_eq!(group.len(), 4, "factor={factor}"),
+            Err(error) => panic!("factor={factor}: unexpected validation error {error:?}"),
+        }
+    }
+    for factor in [1.00001_f64, 1.1] {
+        let h = tolerances.moment * 0.5 * factor;
+        let left = near(1.0, h);
+        let right = near(0.5, -h);
+        let moments = vec![
+            [2.0, 0.0, 0.0],
+            [-2.0, 0.0, 0.0],
+            left,
+            left,
+            right,
+            right,
+            [0.75, 0.5, 0.0],
+            [-0.75, 0.5, 0.0],
+        ];
+        match detect_coplanar_spin_group(&crystal, &moments, tolerances) {
+            Ok(group) => assert_eq!(group.len(), 2, "factor={factor}"),
+            Err(error) => panic!("factor={factor}: unexpected detect error {error:?}"),
+        }
+        assert!(
+            validate_coplanar_spin_space_group(&crystal, &moments, &operations, tolerances)
+                .is_err(),
+            "factor={factor}"
+        );
+    }
+
+    // At the machine-precision boundary the conservative interval test
+    // reports NumericalRange instead of silently dropping the reflection.
+    let mut half_pi_operations = operations.clone();
+    for operation in &mut half_pi_operations {
+        if operation.translation[0] == 0.5 {
+            operation.action = CoplanarAction::from_matrix([[0.0, 1.0], [1.0, 0.0]]);
+        }
+    }
+    let near_half_pi = |x: f64, y: f64| [x + y, x - y, 0.0];
+    let factor = 0.999999999999;
+    let h = tolerances.moment * 0.5 * factor;
+    let v = h / std::f64::consts::SQRT_2;
+    let left = near_half_pi(1.0, v);
+    let right = near_half_pi(0.5, -v);
+    let moments = vec![
+        [2.0, 0.0, 0.0],
+        [0.0, 2.0, 0.0],
+        left,
+        left,
+        right,
+        right,
+        [0.75, 0.5, 0.0],
+        [0.5, 0.75, 0.0],
+    ];
+    assert!(matches!(
+        detect_coplanar_spin_group(&crystal, &moments, tolerances),
+        Err(SpinGroupError::NumericalRange { .. })
+    ));
+    assert!(
+        validate_coplanar_spin_space_group(&crystal, &moments, &half_pi_operations, tolerances)
+            .is_err()
+    );
 }

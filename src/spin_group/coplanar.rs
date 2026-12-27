@@ -24,10 +24,13 @@ use crate::mathfunc::{
     Mat3, Mat3I, Vec3, mat_get_determinant_d3, mat_get_metric, mat_inverse_matrix_d3,
 };
 use crate::symmetry::get_lattice_symmetry;
+use rayon::prelude::*;
+use std::collections::HashMap;
 
 const IDENTITY: Mat3I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 const MAX_CELL_INTEGER: f64 = (1_u64 << 52) as f64;
 const MAX_IMAGES: u64 = 4096;
+const ANGLE_NUMERICAL_SLACK: f64 = 512.0 * f64::EPSILON;
 
 /// Net O(2) action on a coplanar magnetic order parameter.
 ///
@@ -143,6 +146,9 @@ pub struct CoplanarOrder {
     basis: [Vec3; 2],
     in_plane: Vec<[f64; 2]>,
     out_of_plane: Vec<f64>,
+    crystal_lattice: Mat3,
+    crystal_positions: Vec<Vec3>,
+    crystal_types: Vec<i32>,
 }
 
 impl CoplanarOrder {
@@ -165,6 +171,13 @@ impl CoplanarOrder {
     pub fn out_of_plane_residuals(&self) -> &[f64] {
         &self.out_of_plane
     }
+
+    pub(crate) fn matches_crystal(&self, crystal: &Crystal) -> bool {
+        crystal.natom() == self.crystal_types.len()
+            && crystal.types() == self.crystal_types.as_slice()
+            && crystal.positions() == self.crystal_positions.as_slice()
+            && crystal.lattice() == self.crystal_lattice
+    }
 }
 
 /// Validated full coplanar spin group (unitary and anti-unitary).
@@ -175,8 +188,9 @@ pub type CoplanarSpinGroup = SpinGroup<CoplanarAction, CoplanarOrder, Vec3>;
 ///
 /// The moments must span a common plane; all-zero, collinear-degenerate, and
 /// non-coplanar inputs are rejected.  The unitary finite quotient is found by
-/// testing every lattice isometry and atom permutation, solving the unique
-/// O(2) action from two independent moments, and validating the complete set.
+/// testing every lattice isometry and atom permutation, fitting the O(2)
+/// action over all moments on both determinant branches and validating the
+/// complete set.
 /// The anti-unitary half is the spin-only partner coset `g A0` with
 /// `A0 = [C2_normal T || E]`, which preserves every coplanar moment pattern.
 pub fn detect_coplanar_spin_group(
@@ -274,8 +288,8 @@ struct Prepared<'a> {
     cell: Cell,
     inverse_row_bounds: Vec3,
     positions: Vec<SplitVector>,
+    targets_by_type: HashMap<i32, Vec<usize>>,
     order: CoplanarOrder,
-    anchors: [usize; 2],
     tolerances: SpinTolerances,
     action_tolerance: f64,
 }
@@ -450,13 +464,22 @@ impl<'a> Prepared<'a> {
             cell,
             inverse_row_bounds,
             positions,
+            targets_by_type: {
+                let mut targets = HashMap::<i32, Vec<usize>>::new();
+                for (index, &atom_type) in crystal.types().iter().enumerate() {
+                    targets.entry(atom_type).or_default().push(index);
+                }
+                targets
+            },
             order: CoplanarOrder {
                 normal,
                 basis: [e1, e2],
                 in_plane,
                 out_of_plane,
+                crystal_lattice: lattice,
+                crystal_positions: crystal.positions().to_vec(),
+                crystal_types: crystal.types().to_vec(),
             },
-            anchors: [largest, second],
             tolerances,
             action_tolerance: tolerances.direction,
         })
@@ -511,6 +534,11 @@ impl<'a> Prepared<'a> {
     }
 
     fn within_position(&self, value: &[Bounded; 3]) -> Result<bool, SpinGroupError> {
+        if let Some(result) =
+            fast_position_decision(&self.cell.lattice, value, self.tolerances.position)
+        {
+            return Ok(result);
+        }
         let cart = self
             .cell
             .lattice
@@ -540,11 +568,46 @@ impl<'a> Prepared<'a> {
         let mut mapping = Vec::with_capacity(self.crystal.natom());
         let mut used = vec![false; self.crystal.natom()];
         let translation = SplitVector::new(operation.translation)?;
+        let types = self.crystal.types();
         for (atom_index, position) in self.positions.iter().enumerate() {
             let integral = rotate_shift(&operation.rotation, position.integral);
+            let predicted = bounded_affine(
+                &operation.rotation,
+                position.fractional,
+                translation.fractional,
+                [0.0; 3],
+            );
             let mut found = None;
-            for (target, target_position) in self.positions.iter().enumerate() {
-                if self.crystal.types()[atom_index] != self.crystal.types()[target] {
+            let Some(targets) = self.targets_by_type.get(&types[atom_index]) else {
+                return Err(SpinGroupError::AtomMappingMissing {
+                    operation_index,
+                    atom_index,
+                });
+            };
+            for &target in targets {
+                let target_position = &self.positions[target];
+                let mut possible = true;
+                for j in 0..3 {
+                    let difference = predicted[j].value - target_position.fractional[j];
+                    let residual = difference - difference.round();
+                    let radius = (self.inverse_row_bounds[j] * self.tolerances.position).next_up()
+                        + predicted[j].error
+                        + (predicted[j].value.abs()
+                            + target_position.fractional[j].abs()
+                            + difference.abs())
+                            * 16.0
+                            * f64::EPSILON
+                        + 32.0 * f64::EPSILON;
+                    if difference.is_finite()
+                        && residual.is_finite()
+                        && radius.is_finite()
+                        && residual.abs() > radius
+                    {
+                        possible = false;
+                        break;
+                    }
+                }
+                if !possible {
                     continue;
                 }
                 let difference = bounded_affine(
@@ -589,9 +652,11 @@ impl<'a> Prepared<'a> {
         Ok(mapping)
     }
 
-    fn translation_equivalent(&self, left: Vec3, right: Vec3) -> Result<bool, SpinGroupError> {
-        let left = SplitVector::new(left)?;
-        let right = SplitVector::new(right)?;
+    fn translation_equivalent_splits(
+        &self,
+        left: SplitVector,
+        right: SplitVector,
+    ) -> Result<bool, SpinGroupError> {
         Ok(self
             .image_bounded(bounded_affine(
                 &IDENTITY,
@@ -606,41 +671,302 @@ impl<'a> Prepared<'a> {
         &self,
         mapping: &[SpinAtomMapping<Vec3>],
     ) -> Result<Option<CoplanarAction>, SpinGroupError> {
-        let [first, second] = self.anchors;
-        let source_first = self.order.in_plane[first];
-        let source_second = self.order.in_plane[second];
-        let target_first = self.order.in_plane[mapping[first].target];
-        let target_second = self.order.in_plane[mapping[second].target];
-        let determinant = source_first[0] * source_second[1] - source_second[0] * source_first[1];
-        if !determinant.is_finite() {
-            return Err(SpinGroupError::NumericalRange {
-                context: "solving a coplanar spin action",
-            });
+        let moment_tolerance = self.tolerances.moment;
+
+        // An orthogonal action cannot change moment magnitudes.  Check this
+        // independently so a near-orthogonal stretch can never absorb a
+        // magnitude mismatch.
+        for (atom_index, atom) in mapping.iter().enumerate() {
+            let source = self.order.in_plane[atom_index];
+            let target = self.order.in_plane[atom.target];
+            let source_magnitude = source[0].hypot(source[1]);
+            let target_magnitude = target[0].hypot(target[1]);
+            if !source_magnitude.is_finite() || !target_magnitude.is_finite() {
+                return Err(SpinGroupError::NumericalRange {
+                    context: "measuring coplanar moment magnitudes",
+                });
+            }
+            let difference = (source_magnitude - target_magnitude).abs();
+            if !difference.is_finite() {
+                return Err(SpinGroupError::NumericalRange {
+                    context: "measuring coplanar moment magnitudes",
+                });
+            }
+            if exceeds(
+                difference,
+                moment_tolerance,
+                "comparing coplanar moment magnitudes",
+            )? {
+                return Ok(None);
+            }
         }
-        if determinant == 0.0 {
-            return Err(SpinGroupError::AmbiguousClassification {
-                reason: "coplanar anchors are linearly dependent",
-            });
+
+        // Orthogonal Procrustes on both determinant branches.  The cross
+        // covariance only needs the in-plane moments; using all atoms avoids
+        // amplifying noise through a two-anchor linear solve.
+        let mut cross = [[0.0_f64; 2]; 2];
+        for (atom_index, atom) in mapping.iter().enumerate() {
+            let source = self.order.in_plane[atom_index];
+            let target = self.order.in_plane[atom.target];
+            for row in 0..2 {
+                for column in 0..2 {
+                    let term = source[row] * target[column];
+                    if !term.is_finite() {
+                        return Err(SpinGroupError::NumericalRange {
+                            context: "solving a coplanar spin action",
+                        });
+                    }
+                    cross[row][column] += term;
+                    if !cross[row][column].is_finite() {
+                        return Err(SpinGroupError::NumericalRange {
+                            context: "solving a coplanar spin action",
+                        });
+                    }
+                }
+            }
         }
-        let inverse = 1.0 / determinant;
-        let matrix = [
-            [
-                (target_first[0] * source_second[1] - target_second[0] * source_first[1]) * inverse,
-                (-target_first[0] * source_second[0] + target_second[0] * source_first[0])
-                    * inverse,
-            ],
-            [
-                (target_first[1] * source_second[1] - target_second[1] * source_first[1]) * inverse,
-                (-target_first[1] * source_second[0] + target_second[1] * source_first[0])
-                    * inverse,
-            ],
+
+        let mut best: Option<(f64, f64, CoplanarAction)> = None;
+        let branches = [
+            (cross[0][0] + cross[1][1], cross[0][1] - cross[1][0], true),
+            (cross[0][0] - cross[1][1], cross[0][1] + cross[1][0], false),
         ];
-        if matrix.iter().flatten().any(|v| !v.is_finite()) {
-            return Err(SpinGroupError::NumericalRange {
-                context: "solving a coplanar spin action",
-            });
+        for (a, b, determinant_positive) in branches {
+            if !a.is_finite() || !b.is_finite() {
+                return Err(SpinGroupError::NumericalRange {
+                    context: "solving a coplanar spin action",
+                });
+            }
+            let norm = a.hypot(b);
+            if !norm.is_finite() {
+                return Err(SpinGroupError::NumericalRange {
+                    context: "solving a coplanar spin action",
+                });
+            }
+            if norm == 0.0 {
+                continue;
+            }
+            let cosine = a / norm;
+            let sine = b / norm;
+            let matrix = if determinant_positive {
+                [[cosine, -sine], [sine, cosine]]
+            } else {
+                [[cosine, sine], [sine, -cosine]]
+            };
+            self.consider_action(mapping, CoplanarAction::from_matrix(matrix), &mut best)?;
         }
-        let action = CoplanarAction::from_matrix(matrix);
+        if let Some((_, _, action)) = best {
+            return Ok(Some(action));
+        }
+
+        // Test exact signed-permutation actions at 0, pi/2, pi and 3pi/2
+        // before interval arithmetic.  Reconstructing these angles through
+        // sin/cos can inject rounding (for example sin(pi) != 0) that flips
+        // a residual sitting exactly on the user tolerance.
+        for action in Self::principal_actions() {
+            self.consider_action(mapping, action, &mut best)?;
+        }
+
+        // Procrustes minimizes the sum of squared residuals.  If its optimum
+        // misses a narrow per-atom feasibility window, intersect the circular
+        // angle constraints exactly and try an interior point of the
+        // intersection.
+        let mut constraints = Vec::new();
+        for (atom_index, atom) in mapping.iter().enumerate() {
+            let source = self.order.in_plane[atom_index];
+            let target = self.order.in_plane[atom.target];
+            let source_magnitude = source[0].hypot(source[1]);
+            let target_magnitude = target[0].hypot(target[1]);
+            if source_magnitude == 0.0 || target_magnitude == 0.0 {
+                continue;
+            }
+            let radial_difference = (source_magnitude - target_magnitude).abs();
+            let numerator =
+                moment_tolerance * moment_tolerance - radial_difference * radial_difference;
+            let denominator = 4.0 * source_magnitude * target_magnitude;
+            if !numerator.is_finite() || !denominator.is_finite() || denominator <= 0.0 {
+                return Err(SpinGroupError::NumericalRange {
+                    context: "solving a coplanar spin action",
+                });
+            }
+            let sine_half_squared = (numerator.max(0.0) / denominator).clamp(0.0, 1.0);
+            if !sine_half_squared.is_finite() {
+                return Err(SpinGroupError::NumericalRange {
+                    context: "solving a coplanar spin action",
+                });
+            }
+            let alpha = 2.0 * sine_half_squared.sqrt().asin();
+            if alpha >= std::f64::consts::PI {
+                continue;
+            }
+            let source_angle = source[1].atan2(source[0]);
+            let target_angle = target[1].atan2(target[0]);
+            if !source_angle.is_finite() || !target_angle.is_finite() {
+                return Err(SpinGroupError::NumericalRange {
+                    context: "solving a coplanar spin action",
+                });
+            }
+            constraints.push((source_angle, target_angle, alpha));
+        }
+        if !constraints.is_empty() {
+            let mut uncertain_feasibility = false;
+            for determinant_positive in [true, false] {
+                let mut intervals = vec![(0.0_f64, std::f64::consts::TAU)];
+                let mut conservative = vec![(0.0_f64, std::f64::consts::TAU)];
+                for &(source_angle, target_angle, alpha) in &constraints {
+                    let center = if determinant_positive {
+                        target_angle - source_angle
+                    } else {
+                        target_angle + source_angle
+                    };
+                    if !center.is_finite() {
+                        return Err(SpinGroupError::NumericalRange {
+                            context: "solving a coplanar spin action",
+                        });
+                    }
+                    let allowed = Self::circular_arc_intervals(center, alpha);
+                    let expanded_alpha = alpha + ANGLE_NUMERICAL_SLACK;
+                    let expanded_allowed = if expanded_alpha >= std::f64::consts::PI {
+                        vec![(0.0_f64, std::f64::consts::TAU)]
+                    } else {
+                        Self::circular_arc_intervals(center, expanded_alpha)
+                    };
+                    intervals = Self::intersect_circular_intervals(&intervals, &allowed);
+                    conservative =
+                        Self::intersect_circular_intervals(&conservative, &expanded_allowed);
+                    if conservative.is_empty() {
+                        break;
+                    }
+                }
+                if !intervals.is_empty() {
+                    let had_best = best.is_some();
+                    self.consider_interval_actions(
+                        mapping,
+                        determinant_positive,
+                        &intervals,
+                        &mut best,
+                    )?;
+                    if !had_best && best.is_none() {
+                        uncertain_feasibility = true;
+                    }
+                } else if !conservative.is_empty() {
+                    uncertain_feasibility = true;
+                    self.consider_interval_actions(
+                        mapping,
+                        determinant_positive,
+                        &conservative,
+                        &mut best,
+                    )?;
+                }
+            }
+            if best.is_none() && uncertain_feasibility {
+                return Err(SpinGroupError::NumericalRange {
+                    context: "resolving a coplanar spin action at the tolerance boundary",
+                });
+            }
+        }
+        Ok(best.map(|(_, _, action)| action))
+    }
+
+    fn circular_arc_intervals(center: f64, alpha: f64) -> Vec<(f64, f64)> {
+        const TAU: f64 = std::f64::consts::TAU;
+        let center = center.rem_euclid(TAU);
+        let low = center - alpha;
+        let high = center + alpha;
+        let mut intervals = Vec::with_capacity(2);
+        if low < 0.0 {
+            intervals.push((0.0, high));
+            intervals.push((low + TAU, TAU));
+        } else if high > TAU {
+            intervals.push((low, TAU));
+            intervals.push((0.0, high - TAU));
+        } else {
+            intervals.push((low, high));
+            if low == 0.0 {
+                intervals.push((TAU, TAU));
+            }
+            if high == TAU {
+                intervals.push((0.0, 0.0));
+            }
+        }
+        intervals
+    }
+
+    fn principal_actions() -> [CoplanarAction; 8] {
+        [
+            CoplanarAction::from_matrix([[1.0, 0.0], [0.0, 1.0]]),
+            CoplanarAction::from_matrix([[0.0, -1.0], [1.0, 0.0]]),
+            CoplanarAction::from_matrix([[-1.0, 0.0], [0.0, -1.0]]),
+            CoplanarAction::from_matrix([[0.0, 1.0], [-1.0, 0.0]]),
+            CoplanarAction::from_matrix([[1.0, 0.0], [0.0, -1.0]]),
+            CoplanarAction::from_matrix([[0.0, 1.0], [1.0, 0.0]]),
+            CoplanarAction::from_matrix([[-1.0, 0.0], [0.0, 1.0]]),
+            CoplanarAction::from_matrix([[0.0, -1.0], [-1.0, 0.0]]),
+        ]
+    }
+
+    fn intersect_circular_intervals(
+        intervals: &[(f64, f64)],
+        allowed: &[(f64, f64)],
+    ) -> Vec<(f64, f64)> {
+        let mut next = Vec::new();
+        for &(lo, hi) in intervals {
+            for &(allowed_lo, allowed_hi) in allowed {
+                let intersection_lo = lo.max(allowed_lo);
+                let intersection_hi = hi.min(allowed_hi);
+                if intersection_lo <= intersection_hi {
+                    next.push((intersection_lo, intersection_hi));
+                }
+            }
+        }
+        next.sort_by(|left, right| left.0.total_cmp(&right.0));
+        let mut merged: Vec<(f64, f64)> = Vec::new();
+        for (lo, hi) in next {
+            if let Some(last) = merged.last_mut()
+                && lo <= last.1
+            {
+                if hi > last.1 {
+                    last.1 = hi;
+                }
+            } else {
+                merged.push((lo, hi));
+            }
+        }
+        merged
+    }
+
+    fn consider_interval_actions(
+        &self,
+        mapping: &[SpinAtomMapping<Vec3>],
+        determinant_positive: bool,
+        intervals: &[(f64, f64)],
+        best: &mut Option<(f64, f64, CoplanarAction)>,
+    ) -> Result<(), SpinGroupError> {
+        for &(lo, hi) in intervals {
+            let midpoint = lo + (hi - lo) * 0.5;
+            let angle = if midpoint == std::f64::consts::TAU {
+                0.0
+            } else {
+                midpoint
+            };
+            let cosine = angle.cos();
+            let sine = angle.sin();
+            let matrix = if determinant_positive {
+                [[cosine, -sine], [sine, cosine]]
+            } else {
+                [[cosine, sine], [sine, -cosine]]
+            };
+            self.consider_action(mapping, CoplanarAction::from_matrix(matrix), best)?;
+        }
+        Ok(())
+    }
+
+    fn consider_action(
+        &self,
+        mapping: &[SpinAtomMapping<Vec3>],
+        action: CoplanarAction,
+        best: &mut Option<(f64, f64, CoplanarAction)>,
+    ) -> Result<(), SpinGroupError> {
         let orthogonality = action.orthogonality_residual();
         if !orthogonality.is_finite() {
             return Err(SpinGroupError::NumericalRange {
@@ -652,9 +978,11 @@ impl<'a> Prepared<'a> {
             self.action_tolerance,
             "certifying a coplanar spin action",
         )? {
-            return Ok(None);
+            return Ok(());
         }
-        let mut fits = true;
+        let moment_tolerance = self.tolerances.moment;
+        let mut max_residual = 0.0_f64;
+        let mut sum_residual = 0.0_f64;
         for (atom_index, atom) in mapping.iter().enumerate() {
             let residual = moment_residual(&self.order, atom_index, atom.target, action);
             if !residual.is_finite() {
@@ -662,16 +990,27 @@ impl<'a> Prepared<'a> {
                     context: "comparing coplanar moments",
                 });
             }
-            if exceeds(
-                residual,
-                self.tolerances.moment,
-                "comparing coplanar moments",
-            )? {
-                fits = false;
-                break;
+            if exceeds(residual, moment_tolerance, "comparing coplanar moments")? {
+                return Ok(());
             }
+            max_residual = max_residual.max(residual);
+            sum_residual += residual;
         }
-        Ok(fits.then_some(action))
+        if !max_residual.is_finite() || !sum_residual.is_finite() {
+            return Err(SpinGroupError::NumericalRange {
+                context: "comparing coplanar moments",
+            });
+        }
+        let replace = match *best {
+            None => true,
+            Some((best_max, best_sum, _)) => {
+                max_residual < best_max || (max_residual == best_max && sum_residual < best_sum)
+            }
+        };
+        if replace {
+            *best = Some((max_residual, sum_residual, action));
+        }
+        Ok(())
     }
 
     fn check_moments(
@@ -682,6 +1021,32 @@ impl<'a> Prepared<'a> {
     ) -> Result<Vec<Vec3>, SpinGroupError> {
         let mut residuals = Vec::with_capacity(mapping.len());
         for (atom_index, atom) in mapping.iter().enumerate() {
+            let source = self.order.in_plane[atom_index];
+            let target = self.order.in_plane[atom.target];
+            let source_magnitude = source[0].hypot(source[1]);
+            let target_magnitude = target[0].hypot(target[1]);
+            if !source_magnitude.is_finite() || !target_magnitude.is_finite() {
+                return Err(SpinGroupError::NumericalRange {
+                    context: "measuring coplanar moment magnitudes",
+                });
+            }
+            let magnitude_residual = (source_magnitude - target_magnitude).abs();
+            if !magnitude_residual.is_finite() {
+                return Err(SpinGroupError::NumericalRange {
+                    context: "measuring coplanar moment magnitudes",
+                });
+            }
+            if exceeds(
+                magnitude_residual,
+                self.tolerances.moment,
+                "comparing coplanar moment magnitudes",
+            )? {
+                return Err(SpinGroupError::MomentMismatch {
+                    operation_index,
+                    atom_index,
+                    residual: magnitude_residual,
+                });
+            }
             let residual = moment_residual(&self.order, atom_index, atom.target, operation.action);
             if !residual.is_finite() {
                 return Err(SpinGroupError::NumericalRange {
@@ -699,8 +1064,6 @@ impl<'a> Prepared<'a> {
                     residual,
                 });
             }
-            let source = self.order.in_plane[atom_index];
-            let target = self.order.in_plane[atom.target];
             let predicted = operation.action.apply(source);
             let delta = [target[0] - predicted[0], target[1] - predicted[1]];
             let basis = self.order.basis;
@@ -772,6 +1135,8 @@ impl<'a> Prepared<'a> {
         }
         let mut mapped = Vec::with_capacity(operations.len());
         let mut identity = None;
+        let mut seen: HashMap<(Mat3I, OperationKind), Vec<usize>> = HashMap::new();
+        let mut translation_splits: Vec<SplitVector> = Vec::with_capacity(operations.len());
         for (operation_index, operation) in operations.iter().enumerate() {
             if operation
                 .translation
@@ -808,18 +1173,25 @@ impl<'a> Prepared<'a> {
                     residual: orthogonality,
                 });
             }
-            for (first_index, earlier) in operations[..operation_index].iter().enumerate() {
-                if earlier.rotation == operation.rotation
-                    && earlier.kind == operation.kind
-                    && earlier.action.residual(operation.action) <= self.action_tolerance
-                    && self.translation_equivalent(earlier.translation, operation.translation)?
-                {
-                    return Err(SpinGroupError::Duplicate {
-                        first_index,
-                        duplicate_index: operation_index,
-                    });
+            let split = SplitVector::new(operation.translation)?;
+            if let Some(earlier_indices) = seen.get(&(operation.rotation, operation.kind)) {
+                for &first_index in earlier_indices {
+                    let earlier = &operations[first_index];
+                    if earlier.action.residual(operation.action) <= self.action_tolerance
+                        && self
+                            .translation_equivalent_splits(translation_splits[first_index], split)?
+                    {
+                        return Err(SpinGroupError::Duplicate {
+                            first_index,
+                            duplicate_index: operation_index,
+                        });
+                    }
                 }
             }
+            translation_splits.push(split);
+            seen.entry((operation.rotation, operation.kind))
+                .or_default()
+                .push(operation_index);
             let mut atom_mapping = self.map_atoms(operation, operation_index)?;
             let residuals = self.check_moments(operation, &atom_mapping, operation_index)?;
             for (atom, residual) in atom_mapping.iter_mut().zip(residuals) {
@@ -851,23 +1223,33 @@ impl<'a> Prepared<'a> {
             mapped.push((*operation, atom_mapping));
         }
         let identity_index = identity.ok_or(SpinGroupError::MissingIdentity)?;
+        let mapping_bounds =
+            MappingBounds::new(&self.cell.lattice, &mapped, self.tolerances.position);
+        let buckets: HashMap<(Mat3I, OperationKind), Vec<usize>> = {
+            let mut buckets = HashMap::<(Mat3I, OperationKind), Vec<usize>>::new();
+            for (index, operation) in operations.iter().enumerate() {
+                buckets
+                    .entry((operation.rotation, operation.kind))
+                    .or_default()
+                    .push(index);
+            }
+            buckets
+        };
         let mut table = Vec::with_capacity(operations.len());
         for (left_index, left) in operations.iter().enumerate() {
             let mut row = Vec::with_capacity(operations.len());
             for (right_index, right) in operations.iter().enumerate() {
                 let product = compose(left, right)?;
                 let mut found = None;
-                for (operation_index, candidate) in operations.iter().enumerate() {
-                    if candidate.rotation != product.operation.rotation
-                        || candidate.kind != product.operation.kind
-                    {
-                        continue;
-                    }
+                let key = (product.operation.rotation, product.operation.kind);
+                let candidates = buckets.get(&key).map(Vec::as_slice).unwrap_or(&[]);
+                for &operation_index in candidates {
+                    let candidate = &operations[operation_index];
                     let action_residual = candidate.action.residual(product.operation.action);
                     if action_residual > self.action_tolerance {
                         continue;
                     }
-                    let candidate_translation = SplitVector::new(candidate.translation)?;
+                    let candidate_translation = translation_splits[operation_index];
                     if let Some((image_shift, translation_residual)) =
                         self.image_bounded(std::array::from_fn(|j| {
                             Bounded {
@@ -899,7 +1281,13 @@ impl<'a> Prepared<'a> {
                     left_index,
                     right_index,
                 })?;
-                self.check_mapping_product(&mapped, left_index, right_index, product)?;
+                self.check_mapping_product(
+                    &mapped,
+                    &mapping_bounds,
+                    left_index,
+                    right_index,
+                    product,
+                )?;
                 row.push(product);
             }
             table.push(row);
@@ -919,28 +1307,12 @@ impl<'a> Prepared<'a> {
                 .ok_or(SpinGroupError::MissingInverse { operation_index: i })?;
             inverse_indices.push(inverse);
         }
-        for g in 0..operations.len() {
-            for h in 0..operations.len() {
-                for k in 0..operations.len() {
-                    let gh = table[g][h];
-                    let hk = table[h][k];
-                    let lhs = table[gh.operation_index][k];
-                    let rhs = table[g][hk.operation_index];
-                    let rotated_shift = rotate_shift(&operations[g].rotation, hk.cell_shift);
-                    if lhs.operation_index != rhs.operation_index
-                        || (0..3).any(|j| {
-                            i128::from(gh.cell_shift[j]) + i128::from(lhs.cell_shift[j])
-                                != rotated_shift[j] + i128::from(rhs.cell_shift[j])
-                        })
-                    {
-                        return Err(SpinGroupError::NotAssociative {
-                            left_index: g,
-                            middle_index: h,
-                            right_index: k,
-                        });
-                    }
-                }
-            }
+        if let Some((g, h, k)) = associativity_violation(&table, operations) {
+            return Err(SpinGroupError::NotAssociative {
+                left_index: g,
+                middle_index: h,
+                right_index: k,
+            });
         }
         Ok(ValidatedCoplanar {
             operations: operations.to_vec(),
@@ -1016,14 +1388,31 @@ impl<'a> Prepared<'a> {
     fn check_mapping_product(
         &self,
         mapped: &[(SpinOperation<CoplanarAction>, Vec<SpinAtomMapping<Vec3>>)],
+        bounds: &MappingBounds,
         g: usize,
         h: usize,
         product: SpinGroupProduct,
     ) -> Result<(), SpinGroupError> {
+        let all_positions_fit = bounds.positions_fit(g, h, product);
         for (atom_index, hi) in mapped[h].1.iter().enumerate() {
             let gi = mapped[g].1[hi.target];
             let pi = mapped[product.operation_index].1[atom_index];
             let shift = rotate_shift(&mapped[g].0.rotation, hi.cell_shift);
+            if gi.target != pi.target
+                || (0..3).any(|j| {
+                    i128::from(gi.cell_shift[j]) + shift[j]
+                        != i128::from(pi.cell_shift[j]) + i128::from(product.cell_shift[j])
+                })
+            {
+                return Err(SpinGroupError::MappingComposition {
+                    left_index: g,
+                    right_index: h,
+                    atom_index,
+                });
+            }
+            if all_positions_fit {
+                continue;
+            }
             let residual = bounded_affine(
                 &mapped[g].0.rotation,
                 hi.position_residual,
@@ -1033,13 +1422,7 @@ impl<'a> Prepared<'a> {
             let residual = std::array::from_fn(|j| {
                 residual[j].add(Bounded::exact(-product.translation_residual[j]))
             });
-            if gi.target != pi.target
-                || (0..3).any(|j| {
-                    i128::from(gi.cell_shift[j]) + shift[j]
-                        != i128::from(pi.cell_shift[j]) + i128::from(product.cell_shift[j])
-                })
-                || !self.within_position(&residual)?
-            {
+            if !self.within_position(&residual)? {
                 return Err(SpinGroupError::MappingComposition {
                     left_index: g,
                     right_index: h,
@@ -1049,6 +1432,73 @@ impl<'a> Prepared<'a> {
         }
         Ok(())
     }
+}
+
+struct MappingBounds {
+    max_residual_norm: Vec<f64>,
+    rotation_bound: Vec<f64>,
+    lattice_bound: f64,
+    tolerance: f64,
+}
+
+impl MappingBounds {
+    fn new(
+        lattice: &Mat3,
+        mapped: &[(SpinOperation<CoplanarAction>, Vec<SpinAtomMapping<Vec3>>)],
+        tolerance: f64,
+    ) -> Self {
+        let slack = 1.0 + 64.0 * f64::EPSILON;
+        let lattice_bound = frobenius_bound(lattice) * slack;
+        let max_residual_norm = mapped
+            .iter()
+            .map(|(_, mapping)| {
+                mapping
+                    .iter()
+                    .map(|atom| norm(&atom.position_residual))
+                    .fold(0.0_f64, f64::max)
+                    * slack
+            })
+            .collect::<Vec<_>>();
+        let rotation_bound = mapped
+            .iter()
+            .map(|(operation, _)| {
+                let mut product = [[0.0_f64; 3]; 3];
+                for row in 0..3 {
+                    for column in 0..3 {
+                        product[row][column] = (0..3)
+                            .map(|inner| {
+                                lattice[row][inner] * f64::from(operation.rotation[inner][column])
+                            })
+                            .sum();
+                    }
+                }
+                frobenius_bound(&product) * slack
+            })
+            .collect::<Vec<_>>();
+        Self {
+            max_residual_norm,
+            rotation_bound,
+            lattice_bound,
+            tolerance,
+        }
+    }
+
+    fn positions_fit(&self, g: usize, h: usize, product: SpinGroupProduct) -> bool {
+        let bound = self.rotation_bound[g] * self.max_residual_norm[h]
+            + self.lattice_bound
+                * (self.max_residual_norm[g] + norm(&product.translation_residual));
+        bound.is_finite() && bound < self.tolerance
+    }
+}
+
+fn frobenius_bound(matrix: &Mat3) -> f64 {
+    let mut sum = 0.0_f64;
+    for row in matrix {
+        for value in row {
+            sum += value * value;
+        }
+    }
+    sum.sqrt()
 }
 
 fn moment_residual(
@@ -1080,6 +1530,35 @@ fn exceeds(value: f64, tolerance: f64, context: &'static str) -> Result<bool, Sp
 
 fn norm(v: &Vec3) -> f64 {
     v[0].hypot(v[1]).hypot(v[2])
+}
+
+fn fast_position_decision(lattice: &Mat3, value: &[Bounded; 3], tolerance: f64) -> Option<bool> {
+    let mut values = [0.0; 3];
+    let mut errors = [0.0; 3];
+    for row in 0..3 {
+        let mut sum = 0.0;
+        let mut error = 0.0;
+        for column in 0..3 {
+            let coefficient = lattice[row][column];
+            let term = coefficient * value[column].value;
+            sum += term;
+            error += coefficient.abs() * value[column].error + term.abs() * 16.0 * f64::EPSILON;
+        }
+        values[row] = sum;
+        errors[row] = error + sum.abs() * 16.0 * f64::EPSILON;
+    }
+    let length = norm(&values);
+    let error = errors[0].hypot(errors[1]).hypot(errors[2]) + length * 16.0 * f64::EPSILON;
+    if !length.is_finite() || !error.is_finite() {
+        return None;
+    }
+    if length + error < tolerance {
+        Some(true)
+    } else if length - error > tolerance {
+        Some(false)
+    } else {
+        None
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -1313,6 +1792,40 @@ fn compose(
         }),
         translation_error: raw_translation.map(|v| v.error),
     })
+}
+
+fn associativity_violation(
+    table: &[Vec<SpinGroupProduct>],
+    operations: &[SpinOperation<CoplanarAction>],
+) -> Option<(usize, usize, usize)> {
+    let n = operations.len();
+    let check = |g: usize| -> Option<(usize, usize, usize)> {
+        let g_rotation = &operations[g].rotation;
+        for h in 0..n {
+            let gh = table[g][h];
+            let gh_row = &table[gh.operation_index];
+            for k in 0..n {
+                let hk = table[h][k];
+                let lhs = gh_row[k];
+                let rhs = table[g][hk.operation_index];
+                let rotated_shift = rotate_shift(g_rotation, hk.cell_shift);
+                if lhs.operation_index != rhs.operation_index
+                    || (0..3).any(|j| {
+                        i128::from(gh.cell_shift[j]) + i128::from(lhs.cell_shift[j])
+                            != rotated_shift[j] + i128::from(rhs.cell_shift[j])
+                    })
+                {
+                    return Some((g, h, k));
+                }
+            }
+        }
+        None
+    };
+    if n >= 64 {
+        (0..n).into_par_iter().filter_map(check).min()
+    } else {
+        (0..n).find_map(check)
+    }
 }
 
 #[cfg(test)]
@@ -1590,5 +2103,26 @@ mod tests {
             detect_coplanar_spin_group(&crystal, &moments, SpinTolerances::default()).unwrap();
         assert_eq!(group.kind(), SpinGroupKind::Coplanar);
         assert_eq!(group.order().out_of_plane_residuals()[1], 0.0);
+    }
+
+    #[test]
+    fn principal_angle_actions_are_exact_signed_permutations() {
+        let expected = [
+            [[1.0, 0.0], [0.0, 1.0]],
+            [[0.0, -1.0], [1.0, 0.0]],
+            [[-1.0, 0.0], [0.0, -1.0]],
+            [[0.0, 1.0], [-1.0, 0.0]],
+            [[1.0, 0.0], [0.0, -1.0]],
+            [[0.0, 1.0], [1.0, 0.0]],
+            [[-1.0, 0.0], [0.0, 1.0]],
+            [[0.0, -1.0], [-1.0, 0.0]],
+        ];
+        let actions = Prepared::<'_>::principal_actions();
+        assert_eq!(actions.len(), expected.len());
+        for (action, expected_matrix) in actions.into_iter().zip(expected) {
+            assert_eq!(action.matrix(), expected_matrix);
+            assert_eq!(action.orthogonality_residual(), 0.0);
+            assert!(action.determinant() == 1.0 || action.determinant() == -1.0);
+        }
     }
 }

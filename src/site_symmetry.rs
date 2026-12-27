@@ -414,26 +414,32 @@ fn get_wyckoff_notation(
     }
 
     let (indices_wyc_start, indices_wyc_count) = ssmdb_get_wyckoff_indices(hall_number as i32);
+    let mut unique_positions: Vec<(Vec3, i32)> = Vec::with_capacity(n);
+    for &position_rot in &pos_rot {
+        if let Some((_, count)) = unique_positions
+            .iter_mut()
+            .find(|(existing, _)| is_overlap(existing, &position_rot, bravais_lattice, symprec))
+        {
+            *count += 1;
+        } else {
+            unique_positions.push((position_rot, 1));
+        }
+    }
     for i in 0..indices_wyc_count {
         let idx = (indices_wyc_start + i) as usize;
         let (rot, trans, multiplicity) = ssmdb_get_coordinate(idx);
+        if multiplicity != ref_multiplicity {
+            continue;
+        }
 
-        for j in 0..n {
-            let mut num_sitesym = 0;
-            for k in 0..n {
-                if is_overlap(&pos_rot[j], &pos_rot[k], bravais_lattice, symprec) {
-                    let mut orbit = mat_multiply_matrix_vector_id3(&rot, &pos_rot[k]);
-                    for l in 0..3 {
-                        orbit[l] += trans[l];
-                    }
-                    if is_overlap(&pos_rot[k], &orbit, bravais_lattice, symprec) {
-                        num_sitesym += 1;
-                    }
-                }
+        for &(position_rot, count) in &unique_positions {
+            let mut orbit = mat_multiply_matrix_vector_id3(&rot, &position_rot);
+            for l in 0..3 {
+                orbit[l] += trans[l];
             }
-
-            // 一致性检查: num_sym == num_sitesym * m 且 m == ref_multiplicity
-            if num_sitesym * multiplicity == n as i32 && multiplicity == ref_multiplicity {
+            if is_overlap(&position_rot, &orbit, bravais_lattice, symprec)
+                && count * multiplicity == n as i32
+            {
                 // 数据库是反序的 (gfedcba), wyckoff 按 a=0, b=1, c=2... 排列
                 let wyckoff_letter = indices_wyc_count - i - 1;
                 let symbol = ssmdb_get_site_symmetry_symbol(idx);
@@ -471,31 +477,31 @@ fn get_layer_wyckoff_notation(
     }
 
     let (indices_wyc_start, indices_wyc_count) = ssmdb_get_wyckoff_indices(hall_number as i32);
+    let mut unique_positions: Vec<(Vec3, i32)> = Vec::with_capacity(n);
+    for &position_rot in &pos_rot {
+        if let Some((_, count)) = unique_positions.iter_mut().find(|(existing, _)| {
+            layer_is_overlap(existing, &position_rot, bravais_lattice, aperiodic, symprec)
+        }) {
+            *count += 1;
+        } else {
+            unique_positions.push((position_rot, 1));
+        }
+    }
     for i in 0..indices_wyc_count {
         let idx = (indices_wyc_start + i) as usize;
         let (rot, trans, multiplicity) = ssmdb_get_coordinate(idx);
+        if multiplicity != ref_multiplicity {
+            continue;
+        }
 
-        for j in 0..n {
-            let mut num_sitesym = 0;
-            for k in 0..n {
-                if layer_is_overlap(
-                    &pos_rot[j],
-                    &pos_rot[k],
-                    bravais_lattice,
-                    aperiodic,
-                    symprec,
-                ) {
-                    let mut orbit = mat_multiply_matrix_vector_id3(&rot, &pos_rot[k]);
-                    for l in 0..3 {
-                        orbit[l] += trans[l];
-                    }
-                    if layer_is_overlap(&pos_rot[k], &orbit, bravais_lattice, aperiodic, symprec) {
-                        num_sitesym += 1;
-                    }
-                }
+        for &(position_rot, count) in &unique_positions {
+            let mut orbit = mat_multiply_matrix_vector_id3(&rot, &position_rot);
+            for l in 0..3 {
+                orbit[l] += trans[l];
             }
-
-            if num_sitesym * multiplicity == n as i32 && multiplicity == ref_multiplicity {
+            if layer_is_overlap(&position_rot, &orbit, bravais_lattice, aperiodic, symprec)
+                && count * multiplicity == n as i32
+            {
                 let wyckoff_letter = indices_wyc_count - i - 1;
                 let symbol = ssmdb_get_site_symmetry_symbol(idx);
                 return Some((

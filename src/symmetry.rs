@@ -14,7 +14,7 @@ use crate::mathfunc::{
     mat_check_identity_matrix_i3, mat_dabs, mat_dmod1, mat_get_determinant_d3,
     mat_get_determinant_i3, mat_get_determinant_i3_wide, mat_get_metric, mat_get_similar_matrix_d3,
     mat_inverse_matrix_d3, mat_is_int_matrix, mat_multiply_matrix_d3, mat_multiply_matrix_di3,
-    mat_multiply_matrix_vector_id3,
+    mat_multiply_matrix_vector_di3, mat_multiply_matrix_vector_id3, mat_norm_squared_d3,
 };
 use crate::overlap::OverlapChecker;
 use std::f64::consts::PI;
@@ -300,11 +300,13 @@ fn reduce_operations(
 
     let mut rot_list = Vec::new();
     let mut trans_list = Vec::new();
+    let mut checker = OverlapChecker::new(primitive)?;
 
     for rot in &point_symmetry.rot {
         for j in 0..symmetry.len() {
             if mat_check_identity_matrix_i3(rot, &symmetry.rot[j])
-                && is_overlap_all_atoms(
+                && check_overlap_all_atoms(
+                    &mut checker,
                     &symmetry.trans[j],
                     &symmetry.rot[j],
                     primitive,
@@ -328,6 +330,18 @@ fn reduce_operations(
 
 fn get_translation(rot: &Mat3I, cell: &Cell, symprec: f64, is_identity: bool) -> Option<Vec<Vec3>> {
     debug::debug_print(format_args!("get_translation (tolerance = {}):\n", symprec));
+    let mut checker = OverlapChecker::new(cell)?;
+    get_translation_with_checker(rot, cell, &mut checker, symprec, is_identity)
+}
+
+fn get_translation_with_checker(
+    rot: &Mat3I,
+    cell: &Cell,
+    checker: &mut OverlapChecker,
+    symprec: f64,
+    is_identity: bool,
+) -> Option<Vec<Vec3>> {
+    debug::debug_print(format_args!("get_translation (tolerance = {}):\n", symprec));
 
     let Some(min_atom_index) = get_index_with_least_atoms(cell) else {
         debug::debug_print(format_args!("spglib: get_index_with_least_atoms failed.\n"));
@@ -336,8 +350,15 @@ fn get_translation(rot: &Mat3I, cell: &Cell, symprec: f64, is_identity: bool) ->
 
     let origin = mat_multiply_matrix_vector_id3(rot, &cell.position[min_atom_index]);
 
-    let (is_found, num_trans) =
-        search_translation_part(cell, rot, min_atom_index, &origin, symprec, is_identity)?;
+    let (is_found, num_trans) = search_translation_part(
+        cell,
+        checker,
+        rot,
+        min_atom_index,
+        &origin,
+        symprec,
+        is_identity,
+    )?;
 
     if num_trans == 0 {
         return None;
@@ -360,13 +381,13 @@ fn get_translation(rot: &Mat3I, cell: &Cell, symprec: f64, is_identity: bool) ->
 
 fn search_translation_part(
     cell: &Cell,
+    checker: &mut OverlapChecker,
     rot: &Mat3I,
     min_atom_index: usize,
     origin: &Vec3,
     symprec: f64,
     is_identity: bool,
 ) -> Option<(Vec<bool>, usize)> {
-    let mut checker = OverlapChecker::new(cell)?;
     let mut atoms_found = vec![false; cell.len()];
     let mut num_trans = 0;
 
@@ -444,18 +465,14 @@ fn search_pure_translations(
     num_trans
 }
 
-fn is_overlap_all_atoms(
+fn check_overlap_all_atoms(
+    checker: &mut OverlapChecker,
     trans: &Vec3,
     rot: &Mat3I,
     cell: &Cell,
     symprec: f64,
     is_identity: bool,
 ) -> Result<bool, SymError> {
-    let mut checker = match OverlapChecker::new(cell) {
-        Some(c) => c,
-        None => return Err(SymError::MathFailed),
-    };
-
     if cell.aperiodic_axis.is_none() {
         checker.check_total_overlap(trans, rot, symprec, is_identity)
     } else {
@@ -495,6 +512,18 @@ fn get_layer_translation(
     is_identity: bool,
 ) -> Option<Vec<Vec3>> {
     debug::debug_print(format_args!("get_translation (tolerance = {}):\n", symprec));
+    let mut checker = OverlapChecker::new(cell)?;
+    get_layer_translation_with_checker(rot, cell, &mut checker, symprec, is_identity)
+}
+
+fn get_layer_translation_with_checker(
+    rot: &Mat3I,
+    cell: &Cell,
+    checker: &mut OverlapChecker,
+    symprec: f64,
+    is_identity: bool,
+) -> Option<Vec<Vec3>> {
+    debug::debug_print(format_args!("get_translation (tolerance = {}):\n", symprec));
 
     let Some(min_atom_index) = get_index_with_least_atoms(cell) else {
         debug::debug_print(format_args!("spglib: get_index_with_least_atoms failed.\n"));
@@ -503,8 +532,15 @@ fn get_layer_translation(
 
     let origin = mat_multiply_matrix_vector_id3(rot, &cell.position[min_atom_index]);
 
-    let (is_found, num_trans) =
-        search_layer_translation_part(cell, rot, min_atom_index, &origin, symprec, is_identity)?;
+    let (is_found, num_trans) = search_layer_translation_part(
+        cell,
+        checker,
+        rot,
+        min_atom_index,
+        &origin,
+        symprec,
+        is_identity,
+    )?;
 
     if num_trans == 0 {
         return None;
@@ -528,13 +564,13 @@ fn get_layer_translation(
 
 fn search_layer_translation_part(
     cell: &Cell,
+    checker: &mut OverlapChecker,
     rot: &Mat3I,
     min_atom_index: usize,
     origin: &Vec3,
     symprec: f64,
     is_identity: bool,
 ) -> Option<(Vec<bool>, usize)> {
-    let mut checker = OverlapChecker::new(cell)?;
     let mut atoms_found = vec![false; cell.len()];
     let mut num_trans = 0;
 
@@ -631,12 +667,13 @@ fn get_space_group_operations(
 
     let mut trans_vecs: Vec<Option<Vec<Vec3>>> = Vec::with_capacity(lattice_sym.len());
     let mut total_num_sym = 0;
+    let mut checker = OverlapChecker::new(primitive)?;
 
     for (i, rotation) in lattice_sym.rot.iter().enumerate().take(lattice_sym.len()) {
         let t = if primitive.aperiodic_axis.is_none() {
-            get_translation(rotation, primitive, symprec, false)
+            get_translation_with_checker(rotation, primitive, &mut checker, symprec, false)
         } else {
-            get_layer_translation(rotation, primitive, symprec, false)
+            get_layer_translation_with_checker(rotation, primitive, &mut checker, symprec, false)
         };
 
         if let Some(ref v) = t {
@@ -685,77 +722,36 @@ pub fn get_lattice_symmetry(cell: &Cell, symprec: f64, angle_symprec: f64) -> Po
 
     let metric_orig = mat_get_metric(&min_lattice);
     let mut angle_tol = angle_symprec;
+    let metric_reference = MetricReference::new(&metric_orig);
+    let candidates = candidate_axes(&min_lattice, &metric_reference, symprec, aperiodic_axis);
 
     // 使用循环标签 'attempt_loop 来模拟 C 代码中的 goto next_attempt 逻辑
     'attempt_loop: for _attempt in 0..NUM_ATTEMPT {
         let mut rot_list = Vec::new();
-        let mut axes = [[0; 3]; 3];
 
-        for i in 0..26 {
-            for j in 0..26 {
-                for k in 0..26 {
-                    set_axes(&mut axes, i, j, k);
+        for axes in candidates.iter() {
+            let lattice_trans = mat_multiply_matrix_di3(&min_lattice, axes);
+            let metric = mat_get_metric(&lattice_trans);
 
-                    // Layer group checks
-                    match aperiodic_axis {
-                        Some(AperiodicAxis::Z) => {
-                            if axes[0][2] != 0
-                                || axes[1][2] != 0
-                                || axes[2][0] != 0
-                                || axes[2][1] != 0
-                            {
-                                continue;
-                            }
-                        }
-                        Some(AperiodicAxis::X) => {
-                            if axes[0][1] != 0
-                                || axes[0][2] != 0
-                                || axes[1][0] != 0
-                                || axes[2][0] != 0
-                            {
-                                continue;
-                            }
-                        }
-                        Some(AperiodicAxis::Y)
-                            if (axes[0][1] != 0
-                                || axes[1][0] != 0
-                                || axes[1][2] != 0
-                                || axes[2][1] != 0) =>
-                        {
-                            continue;
-                        }
-                        _ => {}
+            if metric_reference.matches(&metric, symprec, angle_tol) {
+                if (aperiodic_axis.is_none() && rot_list.len() >= 48)
+                    || (aperiodic_axis.is_some() && rot_list.len() >= 24)
+                {
+                    debug::debug_print(format_args!(
+                        "spglib: Too many lattice symmetries were found.\n"
+                    ));
+                    if angle_tol > 0.0 {
+                        angle_tol *= ANGLE_REDUCE_RATE;
+                        debug::debug_print(format_args!(
+                            "        Reducing angle tolerance to {}\n",
+                            angle_tol
+                        ));
+                        // 重新开始外层循环
+                        continue 'attempt_loop;
                     }
-
-                    let det = mat_get_determinant_i3(&axes);
-                    if det != 1 && det != -1 {
-                        continue;
-                    }
-
-                    let lattice_trans = mat_multiply_matrix_di3(&min_lattice, &axes);
-                    let metric = mat_get_metric(&lattice_trans);
-
-                    if is_identity_metric(&metric, &metric_orig, symprec, angle_tol) {
-                        if (aperiodic_axis.is_none() && rot_list.len() >= 48)
-                            || (aperiodic_axis.is_some() && rot_list.len() >= 24)
-                        {
-                            debug::debug_print(format_args!(
-                                "spglib: Too many lattice symmetries were found.\n"
-                            ));
-                            if angle_tol > 0.0 {
-                                angle_tol *= ANGLE_REDUCE_RATE;
-                                debug::debug_print(format_args!(
-                                    "        Reducing angle tolerance to {}\n",
-                                    angle_tol
-                                ));
-                                // 重新开始外层循环
-                                continue 'attempt_loop;
-                            }
-                            // angle_tol <= 0, continue collecting symmetries
-                        }
-                        rot_list.push(axes);
-                    }
+                    // angle_tol <= 0, continue collecting symmetries
                 }
+                rot_list.push(*axes);
             }
         }
 
@@ -773,44 +769,129 @@ pub fn get_lattice_symmetry(cell: &Cell, symprec: f64, angle_symprec: f64) -> Po
     lattice_sym
 }
 
-fn is_identity_metric(
-    metric_rotated: &Mat3,
-    metric_orig: &Mat3,
+struct MetricReference {
+    lengths: [f64; 3],
+    angles: [f64; 3],
+    cosines: [f64; 3],
+}
+
+const METRIC_PAIRS: [[usize; 2]; 3] = [[0, 1], [0, 2], [1, 2]];
+
+impl MetricReference {
+    fn new(metric: &Mat3) -> Self {
+        let lengths = std::array::from_fn(|i| metric[i][i].sqrt());
+        let angles = std::array::from_fn(|index| {
+            let [j, k] = METRIC_PAIRS[index];
+            get_angle(metric, j, k)
+        });
+        let cosines = std::array::from_fn(|index| {
+            let [j, k] = METRIC_PAIRS[index];
+            metric[j][k] / lengths[j] / lengths[k]
+        });
+        Self {
+            lengths,
+            angles,
+            cosines,
+        }
+    }
+
+    fn matches(&self, metric_rotated: &Mat3, symprec: f64, angle_symprec: f64) -> bool {
+        let length_rot: [f64; 3] = std::array::from_fn(|i| metric_rotated[i][i].sqrt());
+        for i in 0..3 {
+            if mat_dabs(self.lengths[i] - length_rot[i]) > symprec {
+                return false;
+            }
+        }
+
+        for (index, [j, k]) in METRIC_PAIRS.iter().enumerate() {
+            let j = *j;
+            let k = *k;
+            if angle_symprec > 0.0 {
+                if mat_dabs(self.angles[index] - get_angle(metric_rotated, j, k)) > angle_symprec {
+                    return false;
+                }
+            } else {
+                let cos1 = self.cosines[index];
+                let cos2 = metric_rotated[j][k] / length_rot[j] / length_rot[k];
+                let x = cos1 * cos2 + (1.0 - cos1 * cos1).sqrt() * (1.0 - cos2 * cos2).sqrt();
+                let sin_dtheta2 = 1.0 - x * x;
+                let length_ave2 =
+                    ((self.lengths[j] + length_rot[j]) * (self.lengths[k] + length_rot[k])) / 4.0;
+                if sin_dtheta2 > SIN_DTHETA2_CUTOFF && sin_dtheta2 * length_ave2 > symprec * symprec
+                {
+                    return false;
+                }
+            }
+        }
+        true
+    }
+}
+
+// Each candidate column comes from the same 26 directions. Its norm does
+// not depend on the other two columns or on the angle retry. Keep the dot
+// products and the rejection predicate identical to MetricReference::matches.
+fn candidate_axes(
+    lattice: &Mat3,
+    reference: &MetricReference,
     symprec: f64,
-    angle_symprec: f64,
-) -> bool {
-    let elem_sets = [[0, 1], [0, 2], [1, 2]];
-    let mut length_orig = [0.0; 3];
-    let mut length_rot = [0.0; 3];
-
-    for i in 0..3 {
-        length_orig[i] = metric_orig[i][i].sqrt();
-        length_rot[i] = metric_rotated[i][i].sqrt();
-        if mat_dabs(length_orig[i] - length_rot[i]) > symprec {
-            return false;
+    layer: Option<AperiodicAxis>,
+) -> std::borrow::Cow<'static, [Mat3I]> {
+    let lengths = RELATIVE_AXES.map(|axis| {
+        let column = mat_multiply_matrix_vector_di3(lattice, &axis);
+        mat_norm_squared_d3(&column).sqrt()
+    });
+    let mut compatible = [Vec::new(), Vec::new(), Vec::new()];
+    for (col, indices) in compatible.iter_mut().enumerate() {
+        for (i, &length) in lengths.iter().enumerate() {
+            if mat_dabs(reference.lengths[col] - length) > symprec {
+                continue;
+            }
+            // A layer basis cannot mix the non-periodic axis with the plane,
+            // in either direction. Filter columns before forming triples.
+            if let Some(axis) = layer {
+                let normal = axis.axis_index();
+                let v = RELATIVE_AXES[i];
+                if col == normal {
+                    if axis.periodic_indices().iter().any(|&r| v[r] != 0) {
+                        continue;
+                    }
+                } else if v[normal] != 0 {
+                    continue;
+                }
+            }
+            indices.push(i);
         }
     }
 
-    for [j, k] in elem_sets {
-        if angle_symprec > 0.0 {
-            if mat_dabs(get_angle(metric_orig, j, k) - get_angle(metric_rotated, j, k))
-                > angle_symprec
-            {
-                return false;
-            }
-        } else {
-            let cos1 = metric_orig[j][k] / length_orig[j] / length_orig[k];
-            let cos2 = metric_rotated[j][k] / length_rot[j] / length_rot[k];
-            let x = cos1 * cos2 + (1.0 - cos1 * cos1).sqrt() * (1.0 - cos2 * cos2).sqrt();
-            let sin_dtheta2 = 1.0 - x * x;
-            let length_ave2 =
-                ((length_orig[j] + length_rot[j]) * (length_orig[k] + length_rot[k])) / 4.0;
-            if sin_dtheta2 > SIN_DTHETA2_CUTOFF && sin_dtheta2 * length_ave2 > symprec * symprec {
-                return false;
+    // Very loose tolerances can admit all 26³ triples. Once there are more
+    // triples than unimodular matrices, reuse the full catalogue and rely on
+    // the unchanged metric check below. Layers must keep their axis filter.
+    if layer.is_none() && compatible.iter().map(Vec::len).product::<usize>() > 6960 {
+        static ALL: std::sync::LazyLock<Vec<Mat3I>> = std::sync::LazyLock::new(|| {
+            let indices: Vec<_> = (0..RELATIVE_AXES.len()).collect();
+            unimodular_relative_axes([&indices; 3])
+        });
+        return std::borrow::Cow::Borrowed(&ALL);
+    }
+    std::borrow::Cow::Owned(unimodular_relative_axes(
+        compatible.each_ref().map(Vec::as_slice),
+    ))
+}
+
+fn unimodular_relative_axes(compatible: [&[usize]; 3]) -> Vec<Mat3I> {
+    let mut matrices = Vec::new();
+    let mut axes = [[0; 3]; 3];
+    for &i in compatible[0] {
+        for &j in compatible[1] {
+            for &k in compatible[2] {
+                set_axes(&mut axes, i, j, k);
+                if matches!(mat_get_determinant_i3(&axes), 1 | -1) {
+                    matrices.push(axes);
+                }
             }
         }
     }
-    true
+    matrices
 }
 
 fn get_angle(metric: &Mat3, i: usize, j: usize) -> f64 {
@@ -876,6 +957,59 @@ fn set_axes(axes: &mut Mat3I, a1: usize, a2: usize, a3: usize) {
 mod tests {
     use super::*;
     use crate::cell::TensorRank;
+
+    #[test]
+    fn length_prefilter_preserves_order_at_the_tolerance_boundary() {
+        let eps = 1.0_f64 / 1024.0;
+        let lattice = [[1.0, 0.0, 0.0], [0.0, 1.0 + eps, 0.0], [0.0, 0.0, 1.0]];
+        let reference = MetricReference::new(&mat_get_metric(&lattice));
+        for tol in [eps.next_down(), eps, eps.next_up()] {
+            let mut expected = Vec::new();
+            for i in 0..26 {
+                for j in 0..26 {
+                    for k in 0..26 {
+                        let mut axes = [[0; 3]; 3];
+                        set_axes(&mut axes, i, j, k);
+                        if mat_get_determinant_i3(&axes).abs() != 1 {
+                            continue;
+                        }
+                        let metric = mat_get_metric(&mat_multiply_matrix_di3(&lattice, &axes));
+                        if (0..3).all(|c| (reference.lengths[c] - metric[c][c].sqrt()).abs() <= tol)
+                        {
+                            expected.push(axes);
+                        }
+                    }
+                }
+            }
+            assert_eq!(
+                candidate_axes(&lattice, &reference, tol, None).as_ref(),
+                expected
+            );
+        }
+    }
+
+    #[test]
+    fn wide_tolerances_keep_the_layer_axis_and_retry_contract() {
+        let mut cell = Cell::new(1, TensorRank::NoSpin);
+        cell.lattice = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
+        let reference = MetricReference::new(&mat_get_metric(&cell.lattice));
+        assert_eq!(
+            candidate_axes(&cell.lattice, &reference, 0.8, None).len(),
+            6960
+        );
+        for axis in [AperiodicAxis::X, AperiodicAxis::Y, AperiodicAxis::Z] {
+            cell.aperiodic_axis = Some(axis);
+            let rotations = get_lattice_symmetry(&cell, 0.8, -1.0).rot;
+            assert_eq!(rotations.len(), 80);
+            let n = axis.axis_index();
+            for r in rotations {
+                for j in axis.periodic_indices() {
+                    assert_eq!((r[n][j], r[j][n]), (0, 0));
+                }
+            }
+            assert!(get_lattice_symmetry(&cell, 0.8, 0.0).rot.is_empty());
+        }
+    }
 
     #[test]
     fn test_get_pure_translation_identity() {

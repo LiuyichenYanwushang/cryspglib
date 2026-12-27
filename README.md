@@ -203,11 +203,37 @@ allocating new strings for every lookup.
 
 ## Build
 
+The default `irrep` feature includes representation data, coreps and subduction.
+For structural, magnetic or spin-group work, build only the core and select the
+test **target** instead of filtering test names across every target:
+
 ```bash
-# This crate is part of a workspace; run from workspace root:
-cd /home/liuyichen/TB_rs
+cargo test -p cryspglib --no-default-features --test spin_group_coplanar
+cargo test -p cryspglib --no-default-features --test spin_group_collinear
+# Keep irrep enabled when editing the representation queries:
+cargo test -p cryspglib --test irrep_labels
+```
+
+Since 0.4, `query::kpoints_of` and `SpaceGroup::kpoints` return shared slices.
+Use `.iter()` for reads or `.to_vec()` for an independent mutable copy. Projects
+disabling default features must opt into `features = ["irrep"]` for these APIs.
+See the [migration notes and full test matrix](docs/api-feedback.md).
+
+For repeated edits in the source workspace, the optional `feedback` profile
+uses incremental compilation without cross-crate LTO. Run from the parent
+workspace; replace `--all-targets` with `--test irrep_labels` for just one target.
+
+```bash
+cargo --config cryspglib/scripts/feedback.toml test -p cryspglib --profile feedback -j 4 --all-targets
+cargo --config cryspglib/scripts/feedback.toml test -p cryspglib --profile feedback -j 4 --doc
+```
+
+For release verification, use the original release profile:
+
+```bash
 cargo build --package cryspglib
-cargo test --package cryspglib --release
+cargo test --package cryspglib --release --all-targets
+cargo test --package cryspglib --release --doc
 ```
 
 ## Relationship to upstream spglib

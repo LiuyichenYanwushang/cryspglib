@@ -993,8 +993,9 @@ fn match_hall_symbol_db(
     context: &HallMatchContext<'_>,
 ) -> bool {
     // Point-group filter: skip Hall numbers whose point group doesn't match.
-    let spg_type = get_spacegroup_type(hall_number as usize);
-    if context.pointgroup_number != spg_type.pointgroup_number {
+    if context.pointgroup_number
+        != crate::spg_database::get_spacegroup_pointgroup_number(hall_number as usize)
+    {
         return false;
     }
 
@@ -1241,6 +1242,7 @@ mod tests {
         );
     }
 
+    #[cfg(feature = "irrep")]
     #[test]
     fn index_two_centering_matches_independent_rational_inverse_quotients() {
         use crate::irrep::subduction::{Mat3R, Rat};

@@ -509,7 +509,7 @@ fn bc_kpoints_use_stored_prefixes_and_skip_unavailable_rows() {
         bc.iter().map(|kpoint| kpoint.irreps.len()).sum::<usize>(),
         4
     );
-    for kpoint in &bc {
+    for kpoint in bc {
         for &index in &kpoint.irreps {
             let ir = &irreps_of(1)[index];
             assert!(!ir.spinor && ir.bc != "***");
@@ -612,6 +612,25 @@ fn reverse_searches_return_all_source_identities() {
 }
 
 #[test]
+fn concurrent_kpoint_reads_share_storage_but_copies_are_independent() {
+    std::thread::scope(|scope| {
+        let workers: Vec<_> = (0..4)
+            .map(|_| scope.spawn(|| kpoints_of(213, LabelConvention::Bc)))
+            .collect();
+        for worker in workers {
+            let points = worker.join().unwrap();
+            assert!(std::ptr::eq(points, kpoints_of(213, LabelConvention::Bc)));
+        }
+    });
+    let points = kpoints_of(213, LabelConvention::Bc);
+    let mut owned = points.to_vec();
+    owned[0].irreps.clear();
+    owned[0].labels.bc = None;
+    assert!(!points[0].irreps.is_empty());
+    assert!(points[0].labels.bc.is_some());
+}
+
+#[test]
 fn bridge_methods_require_an_explicit_convention() {
     let crystal = cryspglib::Crystal::new(
         [[1.0, 0.0, 0.0], [0.3, 1.1, 0.0], [0.2, 0.4, 0.9]],
@@ -624,8 +643,8 @@ fn bridge_methods_require_an_explicit_convention() {
 
     let cdml: Vec<_> = dataset
         .kpoints(LabelConvention::Cdml)
-        .into_iter()
-        .map(|kpoint| (kpoint.labels.cdml, kpoint.coords, kpoint.irreps))
+        .iter()
+        .map(|kpoint| (kpoint.labels.cdml, kpoint.coords, &kpoint.irreps))
         .collect();
     assert_eq!(cdml.len(), 8); // Eight physical k-points, shared by scalar/spinor rows.
     assert_eq!(
@@ -636,8 +655,8 @@ fn bridge_methods_require_an_explicit_convention() {
     );
     let bc: Vec<_> = dataset
         .kpoints(LabelConvention::Bc)
-        .into_iter()
-        .map(|kpoint| (kpoint.labels.cdml, kpoint.coords, kpoint.irreps))
+        .iter()
+        .map(|kpoint| (kpoint.labels.cdml, kpoint.coords, &kpoint.irreps))
         .collect();
     assert_eq!(bc.len(), 4);
 
@@ -668,4 +687,16 @@ fn bridge_methods_require_an_explicit_convention() {
     assert_eq!(bc_iso[0].0.ml, "GM1");
     assert_eq!(bc_iso[0].1, cdml_iso[0].1);
     assert_eq!(bc_iso[1].0.ml, "Z1");
+
+    // A malformed public dataset must not alias P1 through a narrowing cast.
+    let mut malformed = dataset;
+    malformed.spacegroup_number = 257;
+    assert!(malformed.kpoints(LabelConvention::Cdml).is_empty());
+    assert!(malformed.irreps().is_empty());
+    assert!(
+        malformed
+            .irreps_at_k("GM", LabelConvention::Cdml)
+            .is_empty()
+    );
+    assert!(malformed.sg_info().is_none());
 }

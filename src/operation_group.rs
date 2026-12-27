@@ -9,8 +9,8 @@
 //! translations.
 
 use crate::api::{OperationKind, SymmetryOp, SymmetryOps};
-use crate::irrep::wigner::{SeitzOp, compose_seitz};
 use crate::mathfunc::{Mat3, Mat3I, Vec3, mat_get_determinant_d3};
+use crate::seitz::{SeitzOp, compose_seitz};
 use crate::symmetry::MagneticSymmetry;
 use crate::{HallNumber, MagneticType, SymError};
 

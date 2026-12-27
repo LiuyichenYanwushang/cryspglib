@@ -3,6 +3,7 @@
 
 use crate::mathfunc::{Mat3I, Vec3};
 use crate::symmetry::Symmetry;
+use std::sync::OnceLock;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Centering {
@@ -8600,22 +8601,27 @@ pub fn decode_symmetry(encoded: i32) -> (Mat3I, Vec3) {
 
 /// 根据操作索引直接获取单个对称操作
 pub fn get_operation_by_index(index: usize) -> Option<(Mat3I, Vec3)> {
-    if index < SYMMETRY_OPERATIONS.len() {
-        Some(decode_symmetry(SYMMETRY_OPERATIONS[index]))
-    } else {
-        None
-    }
+    decoded_operations().get(index).copied()
 }
 
 /// 根据 Hall 编号获取单个对称操作
 pub fn get_operation(hall_number: usize) -> Option<(Mat3I, Vec3)> {
     if hall_number > 0 && hall_number <= 530 {
         let idx = SYMMETRY_OPERATION_INDEX[hall_number][1] as usize;
-        let code = SYMMETRY_OPERATIONS[idx];
-        Some(decode_symmetry(code))
+        decoded_operations().get(idx).copied()
     } else {
         None
     }
+}
+
+pub(crate) fn decoded_operations() -> &'static [(Mat3I, Vec3)] {
+    static DECODED: OnceLock<Vec<(Mat3I, Vec3)>> = OnceLock::new();
+    DECODED.get_or_init(|| {
+        SYMMETRY_OPERATIONS
+            .iter()
+            .map(|&code| decode_symmetry(code))
+            .collect()
+    })
 }
 
 /// 获取 Hall 编号对应的操作索引范围 (count, start_index)
@@ -8635,8 +8641,7 @@ pub fn get_spacegroup_operations(hall_number: usize) -> Option<Symmetry> {
         return None;
     }
     let mut symmetry = Symmetry::with_capacity(count);
-    for code in &SYMMETRY_OPERATIONS[start..start + count] {
-        let (rot, trans) = decode_symmetry(*code);
+    for &(rot, trans) in &decoded_operations()[start..start + count] {
         symmetry.push(rot, trans);
     }
     Some(symmetry)
@@ -8693,5 +8698,14 @@ pub fn get_spacegroup_type(hall_number: usize) -> SpacegroupType {
         choice,
         centering: raw.centering,
         pointgroup_number: raw.pointgroup_number,
+    }
+}
+
+#[inline]
+pub(crate) fn get_spacegroup_pointgroup_number(hall_number: usize) -> usize {
+    if hall_number > 0 && hall_number <= 530 {
+        SPACEGROUP_TYPES[hall_number].pointgroup_number
+    } else {
+        SPACEGROUP_TYPES[0].pointgroup_number
     }
 }

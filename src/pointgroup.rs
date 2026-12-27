@@ -943,6 +943,7 @@ fn layer_check_and_sort_axes(axes: &mut [usize; 3], aperiodic_axis: i32) -> bool
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(feature = "irrep")]
     use crate::irrep::subduction::Mat3R;
     use crate::symmetry::{MagneticSymmetry, Symmetry};
 
@@ -1061,6 +1062,7 @@ mod tests {
         }
     }
 
+    #[cfg(feature = "irrep")]
     #[test]
     fn every_database_hall_has_an_integral_nonsingular_point_frame() {
         for hall in 1..=530 {
@@ -1085,6 +1087,7 @@ mod tests {
         }
     }
 
+    #[cfg(feature = "irrep")]
     #[test]
     fn rebased_monoclinic_frames_match_independent_catalog_eigenspaces() {
         let mut counts = [0; 2];

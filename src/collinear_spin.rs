@@ -44,6 +44,8 @@ use crate::mathfunc::{
 };
 use crate::symmetry::get_lattice_symmetry;
 use crate::{Crystal, OperationKind};
+use rayon::prelude::*;
+use std::collections::HashMap;
 
 const IDENTITY: Mat3I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 // Above this bound f64 cannot reliably distinguish neighbouring cell shifts.
@@ -504,6 +506,7 @@ struct Prepared<'a> {
     cell: Cell,
     inverse_row_bounds: Vec3,
     positions: Vec<SplitVector>,
+    targets_by_type: HashMap<i32, Vec<usize>>,
     signed_moments: Vec<f64>,
     moment_errors: Vec<f64>,
     spin_axis: Option<Vec3>,
@@ -688,6 +691,13 @@ impl<'a> Prepared<'a> {
             cell,
             inverse_row_bounds,
             positions,
+            targets_by_type: {
+                let mut targets = HashMap::<i32, Vec<usize>>::new();
+                for (index, &atom_type) in crystal.types().iter().enumerate() {
+                    targets.entry(atom_type).or_default().push(index);
+                }
+                targets
+            },
             signed_moments,
             moment_errors,
             spin_axis,
@@ -749,6 +759,11 @@ impl<'a> Prepared<'a> {
     }
 
     fn within_position(&self, value: &[Bounded; 3]) -> Result<bool, CollinearSpinError> {
+        if let Some(result) =
+            fast_position_decision(&self.cell.lattice, value, self.tolerances.position)
+        {
+            return Ok(result);
+        }
         let cart = self
             .cell
             .lattice
@@ -778,11 +793,46 @@ impl<'a> Prepared<'a> {
         let mut mapping = Vec::with_capacity(self.crystal.natom());
         let mut used = vec![false; self.crystal.natom()];
         let translation = SplitVector::new(operation.translation)?;
+        let types = self.crystal.types();
         for (atom_index, position) in self.positions.iter().enumerate() {
             let integral = rotate_shift(&operation.rotation, position.integral);
+            let predicted = bounded_affine(
+                &operation.rotation,
+                position.fractional,
+                translation.fractional,
+                [0.0; 3],
+            );
             let mut found = None;
-            for (target, target_position) in self.positions.iter().enumerate() {
-                if self.crystal.types()[atom_index] != self.crystal.types()[target] {
+            let Some(targets) = self.targets_by_type.get(&types[atom_index]) else {
+                return Err(CollinearSpinError::AtomMappingMissing {
+                    operation_index,
+                    atom_index,
+                });
+            };
+            for &target in targets {
+                let target_position = &self.positions[target];
+                let mut possible = true;
+                for j in 0..3 {
+                    let difference = predicted[j].value - target_position.fractional[j];
+                    let residual = difference - difference.round();
+                    let radius = (self.inverse_row_bounds[j] * self.tolerances.position).next_up()
+                        + predicted[j].error
+                        + (predicted[j].value.abs()
+                            + target_position.fractional[j].abs()
+                            + difference.abs())
+                            * 16.0
+                            * f64::EPSILON
+                        + 32.0 * f64::EPSILON;
+                    if difference.is_finite()
+                        && residual.is_finite()
+                        && radius.is_finite()
+                        && residual.abs() > radius
+                    {
+                        possible = false;
+                        break;
+                    }
+                }
+                if !possible {
                     continue;
                 }
                 let difference = bounded_affine(
@@ -925,6 +975,8 @@ impl<'a> Prepared<'a> {
         }
         let mut mapped = Vec::with_capacity(operations.len());
         let mut identity = None;
+        let mut seen: HashMap<(Mat3I, SpinChannelAction), Vec<usize>> = HashMap::new();
+        let mut translation_splits: Vec<SplitVector> = Vec::with_capacity(operations.len());
         for (operation_index, operation) in operations.iter().enumerate() {
             if operation
                 .translation
@@ -935,11 +987,11 @@ impl<'a> Prepared<'a> {
             }
             self.validate_rotation(&operation.rotation, operation_index)?;
             let translation = SplitVector::new(operation.translation)?;
-            for (first_index, earlier) in operations[..operation_index].iter().enumerate() {
-                let earlier_translation = SplitVector::new(earlier.translation)?;
-                if earlier.rotation == operation.rotation
-                    && earlier.channel_action == operation.channel_action
-                    && self
+            let bucket_key = (operation.rotation, operation.channel_action);
+            if let Some(earlier_indices) = seen.get(&bucket_key) {
+                for &first_index in earlier_indices {
+                    let earlier_translation = translation_splits[first_index];
+                    if self
                         .image_bounded(bounded_affine(
                             &IDENTITY,
                             [0.; 3],
@@ -947,13 +999,16 @@ impl<'a> Prepared<'a> {
                             translation.fractional,
                         ))?
                         .is_some()
-                {
-                    return Err(CollinearSpinError::Duplicate {
-                        first_index,
-                        duplicate_index: operation_index,
-                    });
+                    {
+                        return Err(CollinearSpinError::Duplicate {
+                            first_index,
+                            duplicate_index: operation_index,
+                        });
+                    }
                 }
             }
+            translation_splits.push(translation);
+            seen.entry(bucket_key).or_default().push(operation_index);
             let mut atom_mapping = self.map_atoms(operation, operation_index)?;
             self.check_moments(operation, &atom_mapping, operation_index)?;
             for (i, atom) in atom_mapping.iter_mut().enumerate() {
@@ -980,21 +1035,26 @@ impl<'a> Prepared<'a> {
             });
         }
         let identity_index = identity.ok_or(CollinearSpinError::MissingIdentity)?;
+        let buckets: HashMap<(Mat3I, SpinChannelAction), Vec<usize>> = {
+            let mut buckets: HashMap<(Mat3I, SpinChannelAction), Vec<usize>> = HashMap::new();
+            for (index, operation) in operations.iter().enumerate() {
+                buckets
+                    .entry((operation.rotation, operation.channel_action))
+                    .or_default()
+                    .push(index);
+            }
+            buckets
+        };
         let mut table = Vec::with_capacity(operations.len());
-        // ponytail: exhaustive finite-set certification, O(|G|^3 + |G|^2 N);
-        // index rotations if measured large-supercell workloads need it.
         for (left_index, left) in operations.iter().enumerate() {
             let mut row = Vec::with_capacity(operations.len());
             for (right_index, right) in operations.iter().enumerate() {
                 let product = compose(left, right)?;
                 let mut found = None;
-                for (operation_index, candidate) in operations.iter().enumerate() {
-                    if candidate.rotation != product.operation.rotation
-                        || candidate.channel_action != product.operation.channel_action
-                    {
-                        continue;
-                    }
-                    let candidate_translation = SplitVector::new(candidate.translation)?;
+                let key = (product.operation.rotation, product.operation.channel_action);
+                let candidates = buckets.get(&key).map(Vec::as_slice).unwrap_or(&[]);
+                for &operation_index in candidates {
+                    let candidate_translation = translation_splits[operation_index];
                     if let Some((image_shift, translation_residual)) =
                         self.image_bounded(std::array::from_fn(|j| {
                             Bounded {
@@ -1046,28 +1106,12 @@ impl<'a> Prepared<'a> {
                 .ok_or(CollinearSpinError::MissingInverse { operation_index: i })?;
             inverse_indices.push(inverse);
         }
-        for g in 0..operations.len() {
-            for h in 0..operations.len() {
-                for k in 0..operations.len() {
-                    let gh = table[g][h];
-                    let hk = table[h][k];
-                    let lhs = table[gh.operation_index][k];
-                    let rhs = table[g][hk.operation_index];
-                    let rotated_shift = rotate_shift(&operations[g].rotation, hk.cell_shift);
-                    if lhs.operation_index != rhs.operation_index
-                        || (0..3).any(|j| {
-                            i128::from(gh.cell_shift[j]) + i128::from(lhs.cell_shift[j])
-                                != rotated_shift[j] + i128::from(rhs.cell_shift[j])
-                        })
-                    {
-                        return Err(CollinearSpinError::NotAssociative {
-                            left_index: g,
-                            middle_index: h,
-                            right_index: k,
-                        });
-                    }
-                }
-            }
+        if let Some((g, h, k)) = associativity_violation(&table, operations) {
+            return Err(CollinearSpinError::NotAssociative {
+                left_index: g,
+                middle_index: h,
+                right_index: k,
+            });
         }
         Ok(ValidatedCollinearSpinGroup {
             operations: mapped,
@@ -1121,6 +1165,35 @@ impl<'a> Prepared<'a> {
 
 fn norm(v: &Vec3) -> f64 {
     v[0].hypot(v[1]).hypot(v[2])
+}
+
+fn fast_position_decision(lattice: &Mat3, value: &[Bounded; 3], tolerance: f64) -> Option<bool> {
+    let mut values = [0.0; 3];
+    let mut errors = [0.0; 3];
+    for row in 0..3 {
+        let mut sum = 0.0;
+        let mut error = 0.0;
+        for column in 0..3 {
+            let coefficient = lattice[row][column];
+            let term = coefficient * value[column].value;
+            sum += term;
+            error += coefficient.abs() * value[column].error + term.abs() * 16.0 * f64::EPSILON;
+        }
+        values[row] = sum;
+        errors[row] = error + sum.abs() * 16.0 * f64::EPSILON;
+    }
+    let length = norm(&values);
+    let error = errors[0].hypot(errors[1]).hypot(errors[2]) + length * 16.0 * f64::EPSILON;
+    if !length.is_finite() || !error.is_finite() {
+        return None;
+    }
+    if length + error < tolerance {
+        Some(true)
+    } else if length - error > tolerance {
+        Some(false)
+    } else {
+        None
+    }
 }
 
 // Local roundoff witnesses, not a general interval/matrix framework. FMA
@@ -1363,6 +1436,40 @@ fn compose(
         }),
         translation_error: raw_translation.map(|v| v.error),
     })
+}
+
+fn associativity_violation(
+    table: &[Vec<CollinearSpinProduct>],
+    operations: &[CollinearSpinOperation],
+) -> Option<(usize, usize, usize)> {
+    let n = operations.len();
+    let check = |g: usize| -> Option<(usize, usize, usize)> {
+        let g_rotation = &operations[g].rotation;
+        for h in 0..n {
+            let gh = table[g][h];
+            let gh_row = &table[gh.operation_index];
+            for k in 0..n {
+                let hk = table[h][k];
+                let lhs = gh_row[k];
+                let rhs = table[g][hk.operation_index];
+                let rotated_shift = rotate_shift(g_rotation, hk.cell_shift);
+                if lhs.operation_index != rhs.operation_index
+                    || (0..3).any(|j| {
+                        i128::from(gh.cell_shift[j]) + i128::from(lhs.cell_shift[j])
+                            != rotated_shift[j] + i128::from(rhs.cell_shift[j])
+                    })
+                {
+                    return Some((g, h, k));
+                }
+            }
+        }
+        None
+    };
+    if n >= 64 {
+        (0..n).into_par_iter().filter_map(check).min()
+    } else {
+        (0..n).find_map(check)
+    }
 }
 
 #[cfg(test)]

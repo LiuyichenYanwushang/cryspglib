@@ -282,6 +282,13 @@ pub fn coplanar_spin_space_group(
     crystal: &Crystal,
     group: &CoplanarSpinGroup,
 ) -> Result<CoplanarSpinSpaceGroup, CoplanarSpinSpaceGroupError> {
+    if !group.order().matches_crystal(crystal) {
+        return Err(CoplanarSpinSpaceGroupError::SpinGroup(
+            SpinGroupError::InvalidInput {
+                reason: "the spin group certificate does not belong to the supplied crystal",
+            },
+        ));
+    }
     build(crystal.lattice(), group)
 }
 

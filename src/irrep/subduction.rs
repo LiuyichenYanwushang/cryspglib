@@ -480,8 +480,8 @@ impl Rat {
     /// `target/logs/perf-rat/ab2/summary.txt`), where the shared factor is one:
     /// `a/1 + c/d = (a*d + c) / d`.  The general path would compute
     /// `gcd(1, d) = 1` and then divide by one twice, so the shortcut drops a gcd
-    /// and two divisions and keeps the same two products, the same sum, the same
-    /// [`Rat::new`] normalization and the same errors.
+    /// and two divisions. Because gcd(a*d + c, d) = gcd(c, d) = 1, the sum
+    /// is already canonical. Both checked operations still run in order.
     pub fn checked_add(self, other: Self) -> Result<Self, SubductionError> {
         if self.den == other.den {
             let num = self
@@ -508,7 +508,9 @@ impl Rat {
                 )
             };
             let num = num.ok_or(SubductionError::RationalOverflow { operation: "add" })?;
-            return Self::new(num, den);
+            debug_assert_ne!(num, 0);
+            debug_assert_eq!(gcd_positive(num.unsigned_abs(), den.unsigned_abs()), 1);
+            return Ok(Self { num, den });
         }
         let shared = gcd_positive(self.den.unsigned_abs(), other.den.unsigned_abs());
         let shared = i128::try_from(shared)
@@ -527,6 +529,21 @@ impl Rat {
             .checked_mul(other.den)
             .ok_or(SubductionError::RationalOverflow { operation: "add" })?;
         Self::new(num, den)
+    }
+
+    // Both factors are already evaluated canonical rationals. A zero factor
+    // cannot fail or change the accumulator. Keep every other operation in
+    // its original order, including overflow checks before later products.
+    fn checked_add_product(self, lhs: Self, rhs: Self) -> Result<Self, SubductionError> {
+        if lhs.is_zero() || rhs.is_zero() {
+            return Ok(self);
+        }
+        let product = lhs.checked_mul(rhs)?;
+        if self.is_zero() {
+            Ok(product)
+        } else {
+            self.checked_add(product)
+        }
     }
 
     /// Checked subtraction.
@@ -563,13 +580,9 @@ impl Rat {
     /// factors of `num` and both factors of `den`, so the product is already
     /// normalized.
     ///
-    /// The `num == 0` branch is **defensive rather than necessary**: `Rat` is
-    /// canonical, so a zero numerator already has `den == 1`, and the general
-    /// path then finds `left = other.den`, `right = 1`, `num = 0`, `den = 1` by
-    /// itself (deleting the branch is behaviour-neutral, measured by the
-    /// external review of `4159f32`).  It is kept so that a constructor which
-    /// broke the invariant could not leak a non-canonical `0 / den` through a
-    /// product.
+    /// For an integer times a non-integer, zero and one need no arithmetic.
+    /// Other integers are reduced against the fractional denominator before
+    /// the checked product, including -1 to preserve its overflow error.
     pub fn checked_mul(self, other: Self) -> Result<Self, SubductionError> {
         if self.den == 1 && other.den == 1 {
             let num = self
@@ -596,36 +609,29 @@ impl Rat {
             // performs, so the product is normalized for the same reason: the
             // removed factor `gcd(a, d)` leaves `gcd(a/left, d/left) = 1`, and any
             // other common prime would divide both numerator and denominator of one
-            // of the two canonical inputs.  The multiplications -- and so the
-            // overflow behaviour -- are the same two products in the same order.
-            let (num, den) = if self.den == 1 {
-                // `a/1 * c/d = (a / gcd(a, d)) * c / (d / gcd(a, d))`.
-                let left = gcd_positive(self.num.unsigned_abs(), other.den.unsigned_abs());
-                let left = i128::try_from(left).map_err(|_| SubductionError::RationalOverflow {
-                    operation: "multiply",
-                })?;
-                (
-                    div_exact(self.num, left).checked_mul(other.num),
-                    div_exact(other.den, left),
-                )
+            // of the two canonical inputs. Reduce before the checked product.
+            // Preserve the same overflow error regardless of operand order.
+            let (integer, fraction) = if self.den == 1 {
+                (self.num, other)
             } else {
-                // `a/b * c/1 = a * (c / gcd(c, b)) / (b / gcd(c, b))`.
-                let right = gcd_positive(other.num.unsigned_abs(), self.den.unsigned_abs());
-                let right =
-                    i128::try_from(right).map_err(|_| SubductionError::RationalOverflow {
-                        operation: "multiply",
-                    })?;
-                (
-                    self.num.checked_mul(div_exact(other.num, right)),
-                    div_exact(self.den, right),
-                )
+                (other.num, self)
             };
-            let num = num.ok_or(SubductionError::RationalOverflow {
+            match integer {
+                0 => return Ok(Self::ZERO),
+                1 => return Ok(fraction),
+                // -1 still goes through checked_mul: MIN must report "multiply".
+                _ => {}
+            }
+            let common = gcd_positive(integer.unsigned_abs(), fraction.den.unsigned_abs());
+            let common = i128::try_from(common).map_err(|_| SubductionError::RationalOverflow {
                 operation: "multiply",
             })?;
-            if num == 0 {
-                return Ok(Self::ZERO);
-            }
+            let num = div_exact(integer, common).checked_mul(fraction.num).ok_or(
+                SubductionError::RationalOverflow {
+                    operation: "multiply",
+                },
+            )?;
+            let den = div_exact(fraction.den, common);
             debug_assert_eq!(
                 gcd_positive(num.unsigned_abs(), den.unsigned_abs()),
                 1,
@@ -916,9 +922,8 @@ impl Mat3R {
             for (column, cell) in out_row.iter_mut().enumerate() {
                 let mut sum = Rat::ZERO;
                 for inner in 0..3 {
-                    sum = sum.checked_add(
-                        self.0[row_index][inner].checked_mul(other.0[inner][column])?,
-                    )?;
+                    sum =
+                        sum.checked_add_product(self.0[row_index][inner], other.0[inner][column])?;
                 }
                 *cell = sum;
             }
@@ -932,7 +937,7 @@ impl Mat3R {
         for (row, cell) in out.iter_mut().enumerate() {
             let mut sum = Rat::ZERO;
             for (column, value) in self.0[row].iter().enumerate() {
-                sum = sum.checked_add(value.checked_mul(vector.0[column])?)?;
+                sum = sum.checked_add_product(*value, vector.0[column])?;
             }
             *cell = sum;
         }
@@ -950,6 +955,9 @@ impl Mat3R {
         Self(out)
     }
 
+    /// The two indices other than the given row or column, in increasing order.
+    const OTHER: [[usize; 2]; 3] = [[1, 2], [0, 2], [0, 1]];
+
     /// The unsigned 2x2 minor `M(row, column)`: the determinant of `self` with
     /// `row` and `column` removed.
     ///
@@ -961,9 +969,7 @@ impl Mat3R {
     /// exact operations below are the same ones in the same order, so the value
     /// and every error path are unchanged; only the allocation is gone.
     fn minor(&self, row: usize, column: usize) -> Result<Rat, SubductionError> {
-        /// The two indices other than the row/column index, in increasing order.
-        const OTHER: [[usize; 2]; 3] = [[1, 2], [0, 2], [0, 1]];
-        let (rows, columns) = (OTHER[row], OTHER[column]);
+        let (rows, columns) = (Self::OTHER[row], Self::OTHER[column]);
         let first = self.0[rows[0]][columns[0]].checked_mul(self.0[rows[1]][columns[1]])?;
         let second = self.0[rows[0]][columns[1]].checked_mul(self.0[rows[1]][columns[0]])?;
         first.checked_sub(second)
@@ -990,6 +996,44 @@ impl Mat3R {
     /// `RationalOverflow` names `normalize` rather than `negate`, so the errors
     /// are unchanged as well.
     pub fn inverse(&self) -> Result<Self, SubductionError> {
+        match self.to_int_matrix() {
+            Ok(matrix) => Self::integer_inverse(matrix),
+            Err(_) => self.rational_inverse(),
+        }
+    }
+
+    // With i32 inputs the 2x2 minors are bounded by 2^63 and the determinant
+    // by 6 * 2^93. Widen before multiplying and never narrow the inverse: an
+    // integral input can have large or fractional inverse entries.
+    fn integer_inverse(matrix: Mat3I) -> Result<Self, SubductionError> {
+        let det = crate::mathfunc::mat_get_determinant_i3_wide(&matrix);
+        if det == 0 {
+            return Err(SubductionError::SingularMatrix);
+        }
+        let m = matrix.map(|row| row.map(i128::from));
+        let mut out = [[Rat::ZERO; 3]; 3];
+        for (row, values) in out.iter_mut().enumerate() {
+            for (column, cell) in values.iter_mut().enumerate() {
+                // adjugate[row, column] = cofactor[column, row].
+                let [i, j] = Self::OTHER[column];
+                let [k, l] = Self::OTHER[row];
+                let minor = m[i][k] * m[j][l] - m[i][l] * m[j][k];
+                let cofactor = if (row + column) % 2 == 0 {
+                    minor
+                } else {
+                    -minor
+                };
+                *cell = match det {
+                    1 => Rat::from_integer(cofactor),
+                    -1 => Rat::from_integer(-cofactor),
+                    _ => Rat::new(cofactor, det)?,
+                };
+            }
+        }
+        Ok(Self(out))
+    }
+
+    fn rational_inverse(&self) -> Result<Self, SubductionError> {
         let determinant = self.determinant()?;
         if determinant.is_zero() {
             return Err(SubductionError::SingularMatrix);
@@ -1263,7 +1307,9 @@ impl Lattice {
     /// (`h1 + h2` even for C-centring, and so on), which is why wave vector
     /// equality must use this lattice rather than per-coordinate reduction.
     pub fn reciprocal(&self) -> Result<Self, SubductionError> {
-        Self::new(self.rows.inverse()?.transpose())
+        // The inverse transpose was checked when this lattice was built.
+        // Keep the second inversion fallible for extreme rational bases.
+        Self::new(self.coordinates)
     }
 
     /// Whether a direct-space rotation `R` fixes the wave vector `k` modulo
@@ -1339,7 +1385,7 @@ impl Lattice {
 
     /// Whether `vector` lies in the lattice.
     pub fn contains(&self, vector: &Vec3R) -> Result<bool, SubductionError> {
-        Ok(self.reduce(vector)?.representative.is_zero())
+        Ok(vector.is_zero() || self.reduce(vector)?.representative.is_zero())
     }
 
     /// Whether two vectors agree modulo the lattice.
@@ -3331,9 +3377,8 @@ mod tests {
     /// divisions by one the general path performs.  The grid above already walks
     /// such pairs, so this adds what the grid cannot: literal expectations for the
     /// reduction the shortcut itself performs (`2/3 * 6 = 4`, not `12/3`), the zero
-    /// numerator on either side, and the overflow cases.  The shortcut computes the
-    /// same two products in the same order, so it must report the same
-    /// [`SubductionError::RationalOverflow`] as the general path.
+    /// numerator on either side, and the overflow cases. Shortcuts must preserve
+    /// the exact [`SubductionError::RationalOverflow`] operation name.
     #[test]
     fn the_one_integer_shortcuts_agree_and_keep_their_errors() {
         let cases = [
@@ -3353,7 +3398,37 @@ mod tests {
         assert_eq!(rat(3, 4).checked_mul(rat(0, 1)), Ok(Rat::ZERO));
         assert_eq!(rat(0, 1).checked_add(rat(3, 4)), Ok(rat(3, 4)));
         assert_eq!(rat(3, 4).checked_add(rat(0, 1)), Ok(rat(3, 4)));
+        let min = rat(i128::MIN, 3);
+        for (integer, expected) in [
+            (Rat::ZERO, Ok(Rat::ZERO)),
+            (Rat::ONE, Ok(min)),
+            (
+                rat(-1, 1),
+                Err(SubductionError::RationalOverflow {
+                    operation: "multiply",
+                }),
+            ),
+        ] {
+            assert_eq!(min.checked_mul(integer), expected);
+            assert_eq!(integer.checked_mul(min), expected);
+        }
+        // Intermediate multiplication overflow, then overflow only in the sum.
+        for (integer, fraction) in [
+            (Rat::from_integer(1_i128 << 126), rat(-1, 2)),
+            (Rat::ONE, rat(i128::MAX, 2)),
+        ] {
+            for (a, b) in [(integer, fraction), (fraction, integer)] {
+                assert_eq!(
+                    a.checked_add(b),
+                    Err(SubductionError::RationalOverflow { operation: "add" })
+                );
+            }
+        }
         let big = Rat::new(i128::MAX, 3).expect("a canonical fraction");
+        let three = Rat::from_integer(3);
+        let max = Ok(Rat::from_integer(i128::MAX));
+        assert_eq!(big.checked_mul(three), max);
+        assert_eq!(three.checked_mul(big), max);
         assert_eq!(
             big.checked_mul(Rat::from_integer(4)),
             Err(SubductionError::RationalOverflow {
@@ -3571,12 +3646,96 @@ mod tests {
         );
     }
 
+    #[test]
+    fn integer_rotation_inverse_matches_the_general_path() {
+        let mut counts = [0usize; 4];
+        for mut code in 0..3_i32.pow(9) {
+            let rows = std::array::from_fn(|_| {
+                std::array::from_fn(|_| {
+                    let entry = code % 3 - 1;
+                    code /= 3;
+                    entry
+                })
+            });
+            let m = Mat3R::from_ints(rows);
+            let det = m.determinant().unwrap().to_integer().unwrap();
+            counts[match det {
+                0 => 0,
+                1 => 1,
+                -1 => 2,
+                _ => 3,
+            }] += 1;
+            let inverse = m.inverse();
+            assert_eq!(inverse, m.rational_inverse(), "{rows:?}");
+            if det != 0 {
+                let inverse = inverse.unwrap();
+                assert_eq!(m.checked_mul(&inverse), Ok(Mat3R::identity()));
+                assert_eq!(inverse.checked_mul(&m), Ok(Mat3R::identity()));
+            }
+        }
+        assert_eq!(counts, [7875, 3480, 3480, 4848]);
+    }
+
+    #[test]
+    fn integer_inverse_does_not_narrow_or_change_fallback_errors() {
+        let matrix = Mat3R::from_ints([[1, i32::MIN, 0], [0, 1, i32::MAX], [0, 0, -1]]);
+        let inverse = matrix.inverse().unwrap();
+        assert_eq!(inverse, matrix.rational_inverse().unwrap());
+        assert_eq!(inverse.rows()[0][1], Rat::from_integer(1 << 31));
+        assert_eq!(
+            inverse.rows()[0][2],
+            Rat::from_integer((1_i128 << 31) * i128::from(i32::MAX))
+        );
+        assert_eq!(matrix.checked_mul(&inverse), Ok(Mat3R::identity()));
+        assert_eq!(inverse.checked_mul(&matrix), Ok(Mat3R::identity()));
+
+        let n = i32::MAX;
+        let cancellation = Mat3R::from_ints([[n, n - 1, 1], [n - 1, n - 2, 1], [n - 2, 0, n]]);
+        assert_eq!(cancellation.determinant(), Ok(rat(-2, 1)));
+        assert_eq!(cancellation.inverse().unwrap().rows()[0][2], rat(-1, 2));
+        assert_eq!(cancellation.inverse(), cancellation.rational_inverse());
+
+        for rows in [
+            [[i32::MIN, 0, 0], [0, i32::MIN, 0], [0, 0, i32::MIN]],
+            [[i32::MIN, 0, 0], [0, i32::MAX, 0], [0, 0, i32::MAX]],
+            [
+                [i32::MAX, i32::MAX - 1, 0],
+                [i32::MAX - 1, i32::MAX - 2, 0],
+                [0, 0, 1],
+            ],
+            [[i32::MIN, i32::MAX, 0], [i32::MIN, i32::MAX, 0], [1, 0, 1]],
+        ] {
+            let m = Mat3R::from_ints(rows);
+            assert_eq!(m.inverse(), m.rational_inverse());
+        }
+
+        let mut fractional = Mat3R::identity();
+        fractional.0[0][1] = rat(1, 2);
+        let mut large = Mat3R::identity();
+        large.0[0][1] = Rat::from_integer(1_i128 << 50);
+        for (matrix, expected) in [
+            (fractional, rat(-1, 2)),
+            (large, Rat::from_integer(-(1_i128 << 50))),
+        ] {
+            assert!(matrix.to_int_matrix().is_err());
+            assert_eq!(matrix.inverse().unwrap().rows()[0][1], expected);
+        }
+        let mut overflow = Mat3R::from_ints([[1, 1, 0], [0, -1, 0], [0, 0, 1]]);
+        overflow.0[1][2] = Rat::from_integer(i128::MIN);
+        assert_eq!(
+            overflow.inverse(),
+            Err(SubductionError::RationalOverflow {
+                operation: "normalize"
+            })
+        );
+    }
+
     /// **Performance round of `9c8b12b`: the unit-determinant inverse.**
     ///
     /// [`Mat3R::inverse`] now answers a determinant of `±1` without dividing
     /// (27,323,380 of 28,748,476 calls in the corpus, and 245,910,420 divisions by
-    /// `±1` removed -- `target/logs/perf-rat/ab2/summary.txt`).  The `3^9` grid
-    /// above reaches unit determinants only incidentally, if at all, so this fixes
+    /// `±1` removed -- `target/logs/perf-rat/ab2/summary.txt`).  The fractional
+    /// grid reaches unit determinants only incidentally, if at all, so this fixes
     /// literal inverses for **both** signs of the shortcut -- an upper
     /// unitriangular matrix (`det = +1`) and a transposition matrix (`det = -1`,
     /// whose inverse is itself and whose entries the shortcut negates) -- and the
@@ -3701,6 +3860,36 @@ mod tests {
             Rat::from_grid(1.0, 0),
             Err(SubductionError::InvalidGrid { .. })
         ));
+    }
+
+    #[test]
+    fn matrix_products_keep_the_first_overflow_and_zero_terms() {
+        let min = Rat::from_integer(i128::MIN);
+        let max = Rat::from_integer(i128::MAX);
+        let mut a = Mat3R::identity();
+        a.0[0] = [max, Rat::ONE, min];
+        // MAX + 1 fails before MIN * -1 can fail. The dot product must
+        // not evaluate all its products before starting the sum.
+        let v = Vec3R::from_ints([1, 1, -1]);
+        let b = Mat3R::from_ints([[1, 0, 0], [1, 0, 0], [-1, 0, 0]]);
+        let error = SubductionError::RationalOverflow { operation: "add" };
+        assert_eq!(a.checked_mul_vector(&v).unwrap_err(), error);
+        assert_eq!(a.checked_mul(&b).unwrap_err(), error);
+        assert_eq!(a.checked_mul_vector(&Vec3R::zero()), Ok(Vec3R::zero()));
+        assert_eq!(a.checked_mul(&Mat3R::identity()), Ok(a));
+        a.0[0] = [max, Rat::from_integer(-i128::MAX), rat(i128::MIN, 3)];
+        assert_eq!(
+            a.checked_mul_vector(&Vec3R::from_ints([1, 1, 1]))
+                .unwrap()
+                .get(0),
+            rat(i128::MIN, 3)
+        );
+        assert_eq!(
+            a.checked_mul_vector(&v),
+            Err(SubductionError::RationalOverflow {
+                operation: "multiply"
+            })
+        );
     }
 
     #[test]
@@ -3890,6 +4079,41 @@ mod tests {
             Lattice::new(Mat3R::diagonal([1, 1, 0])),
             Err(SubductionError::SingularMatrix)
         );
+    }
+
+    #[test]
+    fn lattice_membership_and_reciprocals_keep_checked_errors() {
+        let v = Vec3R::new([Rat::from_integer(i128::MIN), Rat::ZERO, Rat::ZERO]);
+        let negate = SubductionError::RationalOverflow {
+            operation: "negate",
+        };
+        let lattice = Lattice::integer();
+        assert_eq!(lattice.contains(&v).unwrap_err(), negate);
+        assert_eq!(lattice.same_mod(&v, &v).unwrap_err(), negate);
+        // The cached inverse transpose is representable, but inverting it
+        // again forms a minor with MIN - MIN, which must still fail.
+        let mut rows = Mat3R::from_ints([[1, 2, 0], [0, 1, 0], [0, 0, 1]]);
+        let t = Rat::from_integer(1_i128 << 126);
+        let large = Vec3R::new([t, Rat::ZERO, Rat::ZERO]);
+        let shear = Lattice::new(rows).unwrap();
+        assert!(
+            shear
+                .coordinates(&large)
+                .unwrap()
+                .0
+                .iter()
+                .all(|v| v.is_integer())
+        );
+        assert_eq!(
+            shear.contains(&large),
+            Err(SubductionError::RationalOverflow {
+                operation: "multiply"
+            })
+        );
+        rows.0[1][2] = t.checked_neg().unwrap();
+        let extreme = Lattice::new(rows).unwrap();
+        assert_eq!(extreme.contains(&Vec3R::zero()), Ok(true));
+        assert_eq!(extreme.reciprocal().unwrap_err(), negate);
     }
 
     #[test]
