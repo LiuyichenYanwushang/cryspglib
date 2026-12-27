@@ -304,7 +304,7 @@ fn reflection_projection(
     rotation: [[i32; 3]; 3],
     shift: f64,
     position: f64,
-) -> CoplanarSpinSpaceGroup {
+) -> Result<CoplanarSpinSpaceGroup, cryspglib::spin_group::CoplanarSpinSpaceGroupError> {
     let x = shift * 0.5;
     let cell = Crystal::new(lattice, vec![[x, 0., 0.], [x, 0., 0.5]], vec![1, 2]).unwrap();
     let operations = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], rotation]
@@ -326,24 +326,36 @@ fn reflection_projection(
             ..SpinTolerances::default()
         },
     )
-    .unwrap()
 }
 
 #[test]
 fn projection_does_not_erase_a_small_but_resolved_offset() {
     let t = 2.0_f64.powi(-41);
-    let ssg = reflection_projection(
-        [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]],
-        [[-1, 0, 0], [0, 1, 0], [0, 0, 1]],
-        t,
-        1e-13,
+    let lattice = [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]];
+    let reflection = [[-1, 0, 0], [0, 1, 0], [0, 0, 1]];
+    for (input, expected) in [(t, t), (-t, 1. - t)] {
+        let ssg = reflection_projection(lattice, reflection, input, 1e-13).unwrap();
+        ssg.with_scope(|g| {
+            let s = g.spatial(g.elements().nth(1).unwrap());
+            let r = ssg.spatial_space_group().operations()[s.index()];
+            assert_eq!(r.translation, [expected, 0., 0.]);
+            assert_eq!(g.spatial_product(s, s), g.spatial(g.identity()));
+        });
+    }
+}
+
+#[test]
+fn projection_checks_loss_when_rounding_up_to_one() {
+    use cryspglib::spin_group::{CoplanarSpinSpaceGroupError, SpinGroupError};
+    let t = -2.0_f64.powi(-55);
+    let lattice = [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]];
+    let reflection = [[-1, 0, 0], [0, 1, 0], [0, 0, 1]];
+    assert!(reflection_projection(lattice, reflection, t, 1e-13).is_ok());
+    assert!(
+        matches!(reflection_projection(lattice, reflection, t, 1e-18),
+            Err(CoplanarSpinSpaceGroupError::SpinGroup(SpinGroupError::NumericalRange{context})) if context.contains("normalizing a spatial representative")
+        )
     );
-    ssg.with_scope(|g| {
-        let s = g.spatial(g.elements().nth(1).unwrap());
-        let r = ssg.spatial_space_group().operations()[s.index()];
-        assert_eq!(r.translation, [t, 0., 0.]);
-        assert_eq!(g.spatial_product(s, s), g.spatial(g.identity()));
-    });
 }
 
 #[test]
@@ -354,7 +366,8 @@ fn projection_allows_cancellation_in_a_skew_basis() {
         [[50000, 49999, 0], [-50001, -50000, 0], [0, 0, 1]],
         0.,
         1e-5,
-    );
+    )
+    .unwrap();
     ssg.with_scope(|g| {
         let s = g.spatial(g.elements().nth(1).unwrap());
         assert_ne!(s, g.spatial(g.identity()));

@@ -335,6 +335,19 @@ fn build(
             rotation: operation.rotation,
             translation: normalize_translation(operation.translation),
         };
+        // Close to 1 there may be no f64 in [0, 1) as accurate as the
+        // original signed translation. Do not certify a different operation.
+        if !translation_equivalent(
+            operation.translation,
+            spatial.translation,
+            &lattice,
+            position_tolerance,
+        ) {
+            return Err(SpinGroupError::NumericalRange {
+                context: "normalizing a spatial representative exceeds the position tolerance",
+            }
+            .into());
+        }
         let index = spatial_operations
             .iter()
             .position(|existing| {
@@ -559,11 +572,12 @@ fn normalize_translation(value: Vec3) -> Vec3 {
 fn translation_equivalent(left: Vec3, right: Vec3, lattice: &Mat3, tolerance: f64) -> bool {
     let mut difference = [0.0f64; 3];
     for axis in 0..3 {
-        let mut delta = (left[axis] - right[axis]).rem_euclid(1.0);
-        if delta > 0.5 {
-            delta -= 1.0;
-        }
-        difference[axis] = delta;
+        // Reduce before subtracting. rem_euclid(1) loses small negative
+        // differences when 1 + delta rounds to 1, breaking symmetry.
+        let l = left[axis] - left[axis].round();
+        let r = right[axis] - right[axis].round();
+        let delta = l - r;
+        difference[axis] = delta - delta.round();
     }
     let cartesian =
         lattice.map(|row| row[0] * difference[0] + row[1] * difference[1] + row[2] * difference[2]);
