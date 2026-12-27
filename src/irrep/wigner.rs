@@ -831,7 +831,7 @@ pub(crate) fn find_spin_in_db(op: &SeitzOp, spin_seitz: &[SeitzOp]) -> Option<(u
 
 /// Infer the central parity eta_ebar = chi(Ebar) / chi(E) for a spinor irrep.
 ///
-/// Looks for both identity lifts (E = [1,0,0,0] and Ebar = [-1,0,0,0]) in
+/// Looks for both identity lifts (`E = [1,0,0,0]` and `Ebar = [-1,0,0,0]`) in
 /// `spin_lg_op_indices`.  If both are present, returns eta = chi(Ebar)/chi(E),
 /// which is +1.0 for single-valued and -1.0 for genuine spinor irreps.
 /// Returns `None` if one or both lifts are missing from the LG character table.
@@ -3503,7 +3503,7 @@ fn reduce01_with_lattice(t: &[f64; 3]) -> ([f64; 3], [i32; 3]) {
 /// This is the only scalar character-operation pairing helper. Both operation
 /// universes must be complete and equal-sized; rotations must match exactly
 /// and fractional translations must match directly within
-/// [`SEITZ_TRANS_TOL`]. Integer-lattice shifts and rotation-only matches are
+/// `SEITZ_TRANS_TOL`. Integer-lattice shifts and rotation-only matches are
 /// intentionally rejected because they can carry a different Bloch phase.
 pub fn build_h_to_irrep_op_map(
     h_seitz: &[SeitzOp],
@@ -3813,7 +3813,7 @@ fn spin_seitz_at(idx: usize, spin_op_rots: &[i32], spin_op_trans: &[f64]) -> Opt
     Some(SeitzOp::new(r, t, false))
 }
 
-/// Extract Pauli coefficients [u₀,u₁,u₂,u₃] from the spin-op flat array.
+/// Extract Pauli coefficients `[u₀,u₁,u₂,u₃]` from the spin-op flat array.
 pub fn spin_su2_at(spin_op_su2: &[f64], idx: usize) -> Option<[f64; 4]> {
     if 4 * idx + 3 >= spin_op_su2.len() {
         return None;
@@ -4056,7 +4056,7 @@ pub(crate) fn build_phase_aligned_spin_character_candidates(
         .collect()
 }
 
-/// Build a Vec<SeitzOp> from the spin-op flat arrays (public for testing).
+/// Build a `Vec<SeitzOp>` from the spin-op flat arrays (public for testing).
 pub fn build_spin_seitz(spin_op_rots: &[i32], spin_op_trans: &[f64]) -> Vec<SeitzOp> {
     let n = (spin_op_rots.len() / 9).min(spin_op_trans.len() / 3);
     (0..n)

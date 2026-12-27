@@ -845,7 +845,7 @@ impl<'a> PhysicalLinePartition<'a> {
         self.boundary(parameter)
             .map_or(PhysicalLineKind::DistinctMomenta, |b| b.kind)
     }
-    /// Open interval endpoints in [0,period]. All interiors have DistinctMomenta content;
+    /// Open interval endpoints in `[0, period]`. All interiors have DistinctMomenta content;
     /// endpoints must be evaluated as point cells, not by an interior sample.
     pub fn intervals(&self) -> Vec<(Rat, Rat)> {
         self.boundaries

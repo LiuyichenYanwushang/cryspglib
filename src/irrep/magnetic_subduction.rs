@@ -1,7 +1,7 @@
 //! R26: the first restricted scalar Γ magnetic subduction.
 //!
 //! [`subduce_scalar_gamma`] consumes the verified R25
-//! [`ScalarGammaModel`](crate::irrep::magnetic_input::ScalarGammaModel) — one
+//! [`ScalarGammaModel`] — one
 //! parent's real `±1` Γ character restricted to an embedded magnetic group `M` —
 //! and identifies the **Γ magnetic co-representation of `M`** that the restriction
 //! is equivalent to, reconstructs that target's operators on the one-dimensional

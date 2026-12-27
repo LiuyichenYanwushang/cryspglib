@@ -69,17 +69,17 @@
   <rect x="52" y="654" width="7" height="121" rx="3" fill="#4262ae"/>
   <rect x="77" y="671" width="47" height="28" rx="7" fill="#e7edfc"/>
   <text x="87" y="692" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#4262ae" font-weight="bold">P1</text>
-  <text x="136" y="693" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" fill="#163249" font-weight="bold">自旋空间群</text>
-  <text x="78" y="727" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#223d56">已验证的有限群与两个投影</text>
-  <text x="78" y="756" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#50677a">表示元携带晶格平移和残差</text>
+  <text x="136" y="693" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" fill="#163249" font-weight="bold">有限自旋群</text>
+  <text x="78" y="727" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#223d56">共线与共面均有完整群运算</text>
+  <text x="78" y="756" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#50677a">乘积给出代表元、晶格平移和残差</text>
   <path d="M498 714h28m-8 -8 8 8-8 8" fill="none" stroke="#678199" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
   <rect x="538" y="654" width="469" height="121" rx="14" fill="#e3f2f0"/>
-  <text x="560" y="704" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" fill="#0c504c" font-weight="bold">核对同态、纤维与平移复合关系</text>
+  <text x="560" y="704" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" fill="#0c504c" font-weight="bold">共面空间群另验双投影、核与纤维</text>
   <text x="560" y="739" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#315b5b">不同作用域或不同角色不可互用</text>
   <path d="M1017 714h28m-8 -8 8 8-8 8" fill="none" stroke="#678199" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
   <rect x="1057" y="654" width="491" height="121" rx="14" fill="#e8eefb"/>
-  <text x="1079" y="703" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="20" fill="#213d79" font-weight="bold">Elem&lt;'g, Full | Spatial | Spin&gt;</text>
-  <text x="1079" y="739" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#314b76">原群乘法、两个投影、核及全部提升</text>
+  <text x="1079" y="703" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="20" fill="#213d79" font-weight="bold">Elem&lt;'g, Role&gt;</text>
+  <text x="1079" y="739" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#314b76">Full 原群；共面投影 Spatial 与 Spin</text>
   </g>
   <g>
   <rect x="52" y="790" width="437" height="121" rx="14" fill="#ffffff"/>

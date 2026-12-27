@@ -264,9 +264,9 @@ pub struct SpaceGroup {
     pub origin_shift: Vec3,
     /// 对称操作数量
     pub n_operations: usize,
-    /// 旋转矩阵 [n_operations][3][3]
+    /// 旋转矩阵 `[n_operations][3][3]`
     pub rotations: Vec<Mat3I>,
-    /// 平移矢量 [n_operations][3]
+    /// 平移矢量 `[n_operations][3]`
     pub translations: Vec<Vec3>,
     /// 原子数
     pub n_atoms: usize,

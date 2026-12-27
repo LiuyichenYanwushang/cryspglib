@@ -1,8 +1,8 @@
 # cryspglib
 
-A pure-Rust port of [spglib](https://github.com/spglib/spglib) (2.x) with zero external dependencies, **ported entirely with the assistance of AI (DeepSeek-V4-Pro, driven by Claude Code)**.
+A pure-Rust port of [spglib](https://github.com/spglib/spglib) (2.x) without a native spglib dependency, **ported entirely with the assistance of AI (DeepSeek-V4-Pro, driven by Claude Code)**.
 
-> **Disclaimer:** cryspglib is **not** intended to replace or compete with spglib. It exists to give Rust projects a zero-dependency, pure-Rust alternative that compiles without a C toolchain. It will continue to track upstream spglib as both evolve.
+> **Disclaimer:** cryspglib is **not** intended to replace or compete with spglib. It exists to give Rust projects a pure-Rust alternative that does not compile or link the C library. It will continue to track upstream spglib as both evolve.
 
 ## Background
 
@@ -52,9 +52,9 @@ The current public API implements the collinear and coplanar finite groups and t
 
 | System | Non-magnetic SG | Magnetic structure | Magnetic SG |
 |--------|----------------|-------------------|-------------|
-| Fe BCC AFM [111] | Im-3m (#229) | AFM along [111] | UNI=1331, BNS=166.101 |
+| Fe BCC AFM [111] | Im-3m (#229) | AFM along [111] | UNI=1338, BNS=167.108 |
 | Fe SC [001] | Pm-3m (#221) | FM along [001] | UNI=1005, BNS=123.345 |
-| FCC FM [001] | Fm-3m (#225) | FM along [001] | UNI=1005, BNS=123.345 |
+| FCC FM [001] | Fm-3m (#225) | FM along [001] | UNI=1197, BNS=139.537 |
 | FCC FM [111] | Fm-3m (#225) | FM along [111] | UNI=1331, BNS=166.101 |
 | CoF₃ AFM [001] | R-3c (#167) | Cr AFM alternating ±z | UNI=1333, BNS=167.103 |
 | Graphene | P6/mmm (#191) | — | — |
@@ -69,46 +69,47 @@ The current public API implements the collinear and coplanar finite groups and t
 ### Non-magnetic
 
 ```rust
-use cryspglib::Crystal;
+fn main() -> Result<(), cryspglib::SymError> {
+    use cryspglib::Crystal;
 
-// FCC Al (space group Fm-3m, #225)
-let al = Crystal::new(
-    [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
-    vec![[0.0, 0.0, 0.0], [0.5, 0.5, 0.0], [0.5, 0.0, 0.5], [0.0, 0.5, 0.5]],
-    vec![13, 13, 13, 13],
-)?;
-let ds = al.analyze().symprec(1e-5).dataset()?;
-// → SpaceGroup { spacegroup_number: 225, international_symbol: "Fm-3m", ... }
-# Ok::<(), cryspglib::SymError>(())
+    // FCC Al (space group Fm-3m, #225)
+    let al = Crystal::new(
+        [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+        vec![[0.0, 0.0, 0.0], [0.5, 0.5, 0.0], [0.5, 0.0, 0.5], [0.0, 0.5, 0.5]],
+        vec![13, 13, 13, 13],
+    )?;
+    let ds = al.analyze().symprec(1e-5).dataset()?;
+    assert_eq!(ds.spacegroup_number, 225);
+    Ok(())
+}
 ```
 
 ### Magnetic
 
 ```rust
-use cryspglib::Crystal;
+fn main() -> Result<(), cryspglib::SymError> {
+    use cryspglib::Crystal;
 
-// BCC AFM [111]: Fe at [0,0,0] and [0.5,0.5,0.5], opposite spins along [111]
-let n = (3.0_f64).sqrt();
-let fe = Crystal::new(
-    [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
-    vec![[0.0, 0.0, 0.0], [0.5, 0.5, 0.5]],
-    vec![26, 26],
-)?
-.with_magnetic(vec![
-    [1.0/n, 1.0/n, 1.0/n],
-    [-1.0/n, -1.0/n, -1.0/n],
-])?;
+    // BCC AFM [111]: Fe at [0,0,0] and [0.5,0.5,0.5], opposite spins along [111]
+    let n = (3.0_f64).sqrt();
+    let fe = Crystal::new(
+        [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+        vec![[0.0, 0.0, 0.0], [0.5, 0.5, 0.5]],
+        vec![26, 26],
+    )?
+    .with_magnetic(vec![
+        [1.0/n, 1.0/n, 1.0/n],
+        [-1.0/n, -1.0/n, -1.0/n],
+    ])?;
 
-let result = fe.analyze().symprec(1e-5).magnetic_dataset().unwrap();
-// → MagneticSymmetry {
-//     spacegroup_number: 229 (Im-3m),
-//     uni_number: 1331,
-//     bns_number: "166.101",
-//     magnetic_type: BlackWhite (Type-3),
-//     num_operations: 24,
-//     ...
-//   }
-# Ok::<(), cryspglib::SymError>(())
+    let result = fe.analyze().symprec(1e-5).magnetic_dataset()?;
+    assert_eq!(result.spacegroup_number, 229);
+    assert_eq!(result.uni_number, 1338);
+    assert_eq!(result.bns_number.trim(), "167.108");
+    assert_eq!(result.magnetic_type, cryspglib::MagneticType::AntiTranslation);
+    assert_eq!(result.num_operations, 24);
+    Ok(())
+}
 ```
 
 ### Key API
@@ -135,6 +136,11 @@ let result = fe.analyze().symprec(1e-5).magnetic_dataset().unwrap();
 | `MagneticSpaceGroupType::from_uni(n)` | Look up magnetic SG type by UNI number (`Result`) |
 | `HallNumber`, `UniNumber`, `SpaceGroupNumber` | Validated, non-zero database identifiers |
 | `OperationKind` | Explicit `Unitary` / `Antiunitary` magnetic-operation semantics |
+| `SpaceGroup::input_to_standard()` | Affine change of frame for points, displacements and reciprocal covectors |
+| `ValidatedMagneticOperationSet` | Finite table with unique products, identity, inverses and associativity |
+| `CoplanarSpinSpaceGroup::with_scope` | Group operations, projections, kernel and lifts tied to one view |
+| `irrep::query::character_table` | Selected-arm characters paired with complete Seitz columns; absent entries are not zero |
+| `SubgroupEmbedding::with_scope` | Restrict a verified parent probe in the actual embedding |
 | `spin_group::detect_collinear_spin_group` | Full unitary+antiunitary collinear finite group from a crystal and moments |
 | `spin_group::database::SpinSpaceGroupNumber` | Pinned collinear SSG identifier `G0.L0.k_index.map_index.L` |
 | `spin_group::identify_collinear_spin_space_group` | General-cell collinear SSG identification from a crystal and detected group |
@@ -217,7 +223,11 @@ cargo test -p cryspglib --test irrep_labels
 Since 0.4, `query::kpoints_of` and `SpaceGroup::kpoints` return shared slices.
 Use `.iter()` for reads or `.to_vec()` for an independent mutable copy. Projects
 disabling default features must opt into `features = ["irrep"]` for these APIs.
-See the [migration notes and full test matrix](docs/api-feedback.md).
+Use `point.records()` to borrow the original records and `point.ids()` for
+global IDs. Match `record.kind()` or use `record.as_single_valued()` before
+reading isotropy subgroups. See the [migration examples](docs/typed-migration.md),
+[design and verification route](docs/typed-symmetry.md) and
+[test matrix](docs/api-feedback.md).
 
 For repeated edits in the source workspace, the optional `feedback` profile
 uses incremental compilation without cross-crate LTO. Run from the parent

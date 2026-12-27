@@ -605,7 +605,7 @@ impl From<OperationKind> for bool {
     }
 }
 
-/// A single symmetry operation {R|t}[θ] with optional time reversal.
+/// A single symmetry operation `{R|t}[θ]` with optional time reversal.
 #[derive(Debug, Clone, Copy)]
 pub struct SymmetryOp {
     /// Integer rotation matrix (3×3)

@@ -5083,7 +5083,7 @@ def generate_rust_data(data):
         lines.append(f"    {vals},")
     lines.append("];")
     lines.append("")
-    lines.append(f"/// Pinned SU(2) Pauli coefficients [u₀,u₁,u₂,u₃] per Hall operation.")
+    lines.append(f"/// Pinned SU(2) Pauli coefficients `[u₀,u₁,u₂,u₃]` per Hall operation.")
     lines.append(f"/// U = u₀·I + i(u₁·σx + u₂·σy + u₃·σz).")
     lines.append(f"/// Verified 229/229 SGs at 100% closure.")
     lines.append(f"pub static SPIN_OP_SU2: [f64; {len(spin_op_su2)}] = [")

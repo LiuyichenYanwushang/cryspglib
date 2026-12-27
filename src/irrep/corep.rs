@@ -2633,7 +2633,7 @@ pub struct UnitarySubgroupInfo {
     pub sg: usize,
     /// Hall setting identified by spglib (may differ from ISOTROPY data Hall).
     pub hall: usize,
-    /// ISOTROPY data Hall (= SG_DATA_HALL[sg]).
+    /// ISOTROPY data Hall (= `SG_DATA_HALL[sg]`).
     pub data_hall: usize,
     /// Unitary ops extracted from the MSG itself (MSG frame).
     pub ops_from_msg: SymmetryOps,

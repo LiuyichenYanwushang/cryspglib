@@ -10,7 +10,7 @@ use crate::irrep::query::{IsotropyEntry, MagneticIsotropyEntry};
 use crate::irrep::types::IrrepRecord;
 use crate::{SpaceGroup, SpaceGroupNumber, SymmetryOps};
 
-/// Get H_ops in the final Hall setting used by PIR operation metadata.
+/// Get H_ops in the data Hall setting used by PIR metadata, without fallback.
 ///
 /// For most SGs this matches the spglib default Hall setting.
 /// This is suitable for operation mapping. Legacy [`IrrepRecord::characters`]
@@ -35,7 +35,7 @@ impl SpaceGroup {
         query::irreps_of(self.irrep_query_number())
     }
 
-    /// Unique k-points and their irrep indices under an explicit label
+    /// Unique k-points, borrowed records and global IDs under an explicit label
     /// convention, with both label spellings on every summary.
     ///
     /// CDML keeps the literal `"GM"` Γ symbol; BC reads the stored

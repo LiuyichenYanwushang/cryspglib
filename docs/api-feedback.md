@@ -44,10 +44,12 @@ cargo test -p cryspglib --release --doc --features test-utils
 
 ## 公开 API 迁移
 
+[类型化接口迁移指南](typed-migration.md)包含表示身份、单值子群查询、特征标单元、坐标与作用域的完整示例。
+
 | 变更 | 迁移方式 |
 | --- | --- |
 | `irrep` 成为默认启用的 Cargo 功能 | 默认调用者不必改清单。关闭默认功能的表示层消费者请显式开启 `features = ["irrep"]`。`debug-corep` 隐含 `irrep`。 |
-| `irrep::query::kpoints_of`、`SpaceGroup::kpoints` | `Vec<KPointSummary>` 改为 `&'static [KPointSummary]`。`for p in &points` 改为 `for p in points`，内部索引借用 `&p.irreps`。 |
+| `irrep::query::kpoints_of`、`SpaceGroup::kpoints` | `Vec<KPointSummary>` 改为 `&'static [KPointSummary]`。直接遍历 `for p in points`。旧 `p.irreps` 是组内下标，改用 `p.records()` 取记录或 `p.ids()` 取全局编号。 |
 | `irrep::query::data_hall_number(sg: SpaceGroupNumber) -> Option<HallNumber>` | 从原始数组直索引改用已校验的编号；无数据时返回 `None`，不回落到同群第一个 Hall。 |
 | `SpaceGroup::symmetry_ops()`、Seitz 组合 | 结构操作在核心可用；`irrep::wigner` 原有导出不变。 |
 | `hal_match_hall_symbol_db` | 旋转与平移列表长度不相等时返回 `false` 且不改原点；旧版可能越界或忽略多余平移。 |
@@ -65,7 +67,7 @@ owned.reverse();
 
 缓存只针对 230 个空间群和两种标签约定。最多 460 个 `OnceLock` 槽，按需初始化、保留至进程退出。
 无效 u8 返回空切片，数据集中不能表示为 u8 的编号不再截断到另一个群。保留同名异坐标、缺失的 BC 标签、
-局部索引顺序及原有 BTreeMap 分组。磁摘要按原序并行借用，只有确实要持有的 BC 字符串才复制。
+原群内记录顺序及原有 BTreeMap 分组。磁摘要按原序并行借用，只有确实要持有的 BC 字符串才复制。
 
 ### Rustb
 
@@ -73,17 +75,19 @@ owned.reverse();
 cryspglib = { path = "../cryspglib", version = "0.4.0", optional = true, default-features = false, features = ["irrep"] }
 ```
 
-`character_table_operations()` 返回经过严格校验的数据 Hall 设置下的整群。旧版的校验和取表曾使用两种设置；
+旧 `character_table_operations()` 已改为 `data_hall_operations()`，返回经过严格校验的数据 Hall 设置下的整群。
+旧版的校验和取表曾使用两种设置；
 230 群中有 24 组首 Hall 与数据 Hall 不同。操作取表改正是可观察变更。
-`character_table_at(label)` 的列按指定 k 点逐行合并 Seitz 操作，不保证与整群同序、同数量或同平移代表；
+计算用 `structured_character_table_at(label)` 和 `row.entries()`，文本用 `character_table_at(label)`。
+列按指定 k 点逐行合并 Seitz 操作，不保证与整群同序、同数量或同平移代表；
 不要按位置配对，也不要将格式化文本中的舍入小数作为精确相位输入。
 SG48 的路由夹具接受数据设置 229，拒绝首设置 228。它没有实现从原胞到该设置的自动变换。
 外场降群、非法编号、非数据设置和歧义标签仍显式报错。
 
 ## 设计与审核取舍
 
-- 27 个公开顶层模块中，约 77 MiB 源码里的 68 MiB 属于表示层。经独立审核，优先以现有 Cargo 功能隔离
-  而不拆分发布包或改写科学数据。默认保留所有目标；50 个测试和 25 个示例需要表示层，其余保持自动发现。
+- 在当时统计的 27 个公开顶层模块中，约 77 MiB 源码里的 68 MiB 属于表示层。经独立审核，优先以现有 Cargo 功能隔离
+  而不拆分发布包或改写科学数据。当前清单中 50 个集成测试和 22 个示例要求表示层，其余保持自动发现。
 - 只缓存静态数据，不缓存带任意浮点容差的晶体或磁结构。两份 API 审核推动了显式 `Clone`、验证后转换、
   数据 Hall 严格路由、完整 SG48 正反例以及区分表头与整群的说明。
 - 晶格搜索对 26 种候选方向各计算一次轴长，按原 i/j/k 顺序组合。层轴不混入周期平面；三维组合特别多时
@@ -97,6 +101,8 @@ SG48 的路由夹具接受数据设置 229，拒绝首设置 228。它没有实�
   两种归档输入和全部逐字比较。多处同时失败时，最先报告的错误可能不同。
 
 ## 实测：改动到反馈
+
+以下为当时的构建对照，不是类型化 API 迁移后的重新计时。
 
 合并后的 `9d1f4a4` 工作区（含原有未提交修改），rustc 1.100.0。两边均为 test opt-level=2、含调试信息、
 4 个编译作业。独立副本用索引、数组解构和局部矩阵变量等价改写 `CoplanarAction::determinant`，再恢复原式。

@@ -1119,10 +1119,10 @@ fn resolve_magnetic_request<'a>(
 /// Answer one [`MagneticSubductionRequest`].
 ///
 /// The source dimension decides which verified engine is called: dimension one
-/// goes through [`magnetic_input::verify_scalar_gamma_input`] then
-/// [`magnetic_subduction::subduce_scalar_gamma`]; dimension two goes through
-/// [`magnetic_matrix_subduction::verify_matrix_gamma_input`] then
-/// [`magnetic_matrix_subduction::subduce_matrix_gamma`].  Any other dimension is
+/// goes through [`magnetic_input::verify_scalar_gamma_input`](crate::irrep::magnetic_input::verify_scalar_gamma_input) then
+/// [`magnetic_subduction::subduce_scalar_gamma`](crate::irrep::magnetic_subduction::subduce_scalar_gamma); dimension two goes through
+/// [`magnetic_matrix_subduction::verify_matrix_gamma_input`](crate::irrep::magnetic_matrix_subduction::verify_matrix_gamma_input) then
+/// [`magnetic_matrix_subduction::subduce_matrix_gamma`](crate::irrep::magnetic_matrix_subduction::subduce_matrix_gamma).  Any other dimension is
 /// refused by name, because neither engine's mathematical scope contains it.
 pub fn subduce(
     request: &MagneticSubductionRequest<'_>,

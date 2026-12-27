@@ -1459,10 +1459,9 @@ pub struct SgHallOperations {
 /// Load `sg`'s operations from the recorded data Hall setting, without any
 /// fallback.
 ///
-/// Unlike [`crate::irrep::bridge::canonical_hall_ops`], a missing or unreadable
-/// Hall setting is an error: the isotropy tables and the character data are
-/// indexed in this frame, so silently switching to the first Hall setting would
-/// mix frames.
+/// Like [`crate::irrep::bridge::canonical_hall_ops`], this rejects missing or
+/// unreadable settings. It also returns the Hall number and converts the
+/// translations to the exact source grid for subduction.
 pub fn strict_sg_hall_ops(sg: u8) -> Result<SgHallOperations, SubductionError> {
     if sg == 0 || sg > 230 {
         return Err(SubductionError::InvalidSpaceGroup { sg });

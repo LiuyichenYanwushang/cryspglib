@@ -1728,7 +1728,7 @@ fn source_lattice_lands_in_parent_checked(
 /// lattice ([`full_translation_lattice`]) maps into the record's row lattice
 /// (`(M^-1)^T v` integral, the row convention).  Reverse: every row of the
 /// record's lattice pulls back through `A^-1` into `L_M` (membership modulo the
-/// cell translations, via [`in_lattice`]).  Round 20 replaced the earlier test,
+/// cell translations, via `in_lattice`).  Round 20 replaced the earlier test,
 /// which looked only at the listed generators in the forward direction and was
 /// therefore vacuously true whenever the set lists no pure translation.
 ///

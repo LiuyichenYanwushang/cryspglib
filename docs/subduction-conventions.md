@@ -220,10 +220,10 @@ full-star 行：任务 7 的 selected-arm 结果必须用**独立名称**，任�
 - **来源身份 ≠ 显示标签**。`ml`/`bc` 是显示标签（112 个母群 irrep 的旧拼写官方二进制
   不接受）；稳定身份来自 CIR/PIR 来源编号与冻结 provenance 串。输出条目必须带来源
   身份，不能合成标签。
-- **`bridge::canonical_hall_ops()` 不是严格 API**：它有 `hall == 0 → from_sg` 与
-  `from_database` 失败 → `from_sg` **两处** first-Hall 回退。新引擎用私有
-  `strict_sg_hall_ops(sg)`（只读 `SG_DATA_HALL[sg]`，为 0 或加载失败即报
-  `StrictHallUnavailable`），公共 bridge 行为不变。
+- **两条操作入口都不回退到首个 Hall**。`bridge::canonical_hall_ops(sg)` 只加载该群记录的 data Hall，
+  返回带浮点平移的整群。`subduction::strict_sg_hall_ops(sg)` 另给出 Hall 编号，并把平移转为下述精确格点。
+  后者对缺失设置返回 `StrictHallUnavailable`，加载失败返回 `HallLoadFailed`，不能精确表示时传播转换错误。
+  两者都不是任意 k 点的特征标表头。分析实测数据时另用 `SpaceGroup::data_hall_setting()` 验证检测设置。
 - **精度**：`wigner.rs::ExactSeitzOp` 把平移固定为分母 12 的网格
   （`ExactSeitzError::TranslationOffTwelfthGrid`），而 pinned origin 的分母包含
   **16**、变换过程还会产生新分母（如 1/8、1/16 的组合）。因此引擎使用**本模块局部**
@@ -249,10 +249,10 @@ Mat3R / Vec3R                   // 3×3 / 3 向量；inverse3 -> Result<_, Singu
 | `IrrepRecord::compound_selected_arm_view() -> Result<CompoundSelectedArmCharacter, CharacterViewError>` | 同上 | `ConjugateRealification{seed, block_trace}` / `DistinctComponentSum{first, second, block_trace}`；constituent 各自 `dimension` | 必须按 `semantics` 分支，不得把 `block_trace` 当单个复 irrep |
 | `IrrepRecord::spinor_selected_arm_view() -> Result<SpinCharacterRow, CharacterViewError>` | 同上 + SU(2) lift | `SpinSeitzOperation{seitz, pauli}` | 任务 11 之后单独处理，首版不用 |
 | `CharacterRow::{representation_space, dimension, len, values, get, entry, operations, operation}` | 行自带 | `Complex64` + `SeitzOperation{rotation:[i32;9], translation:[f64;3]}` | 构造函数已校验 identity 唯一/维数/有限性；平移是 f64，精确化需走 §7 的 checked 转换 |
-| `irrep::isotropy::isotropy_subgroup_for_direction(sg, ml, IsotropyDirection) -> Result<IsotropySubgroup, IsotropyError>` | 记录为 pinned 数据 | `record.basis: [[i32;3];3]`、`record.origin: [i32;4]` | 字段 public；嵌入层必须重新校验（§4.5） |
+| `irrep::isotropy::isotropy_subgroup_for_direction(sg, label, convention, direction) -> Result<IsotropySubgroup, IsotropyError>` | 记录为 pinned 数据 | `record.basis: [[i32;3];3]`、`record.origin: [i32;4]` | 字段 public；嵌入层必须重新校验（§4.5） |
 | `irrep::isotropy::{parent_primitive_basis, basis_in_parent_conventional, origin_shift_in_parent_conventional, subgroup_size}` | primitive → conventional 换算 | f64 / `u32` | 只承诺帧换算与 Size；不代表官方 Basis/Origin 列（见 `docs/isotropy-data-semantics.md` §3） |
 | `SymmetryOps::from_database(hall: usize) -> Result<Self, SymError>` | 指定 Hall setting | 精确整数 R + f64 t | 新引擎的严格来源，经 `SG_DATA_HALL[sg]` |
-| `bridge::canonical_hall_ops(sg) -> Result<SymmetryOps, SymError>` | data-Hall，**有回退** | — | 不得当作严格 API（§7） |
+| `bridge::canonical_hall_ops(sg) -> Result<SymmetryOps, SymError>` | data-Hall，**不回退** | 浮点平移 | 分导使用 `subduction::strict_sg_hall_ops` 取得精确代表元（§7） |
 | `wigner::{ExactSeitzOp, exact_seitz_table, ExactSeitzReduction}` | canonical Hall 表 | 分母 12 网格、`lattice_shift: [i32;3]` | 不能承载 1/16 origin；按 L_H 泛化的部分在 `subduction.rs` 内实现 |
 | `query::k_vectors_agree(a: KVector, b: KVector) -> bool` | — | i8 窄整数 | `d = 0` 返回 false；折叠 k 的等价判定要按子群倒格做（任务 7） |
 

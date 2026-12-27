@@ -461198,7 +461198,7 @@ pub static SPIN_OP_TRANS: [f64; 13275] = [
     0.25, 0.25, 0.75,
 ];
 
-/// Pinned SU(2) Pauli coefficients [u₀,u₁,u₂,u₃] per Hall operation.
+/// Pinned SU(2) Pauli coefficients `[u₀,u₁,u₂,u₃]` per Hall operation.
 /// U = u₀·I + i(u₁·σx + u₂·σy + u₃·σz).
 /// Verified 229/229 SGs at 100% closure.
 pub static SPIN_OP_SU2: [f64; 17700] = [
