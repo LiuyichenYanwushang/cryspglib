@@ -82,7 +82,7 @@ oracle 5,756 条 w 行对 pinned 5,756 条 w 行、0 不匹配**，其中 144 �
 `rows_with_frozen_table=5756 rows_blocked=0`。其中 65 个源由 Γ 兼容行唯一确定，
 SG 202/203/209/210 的 `DT3`/`DT4`（348 行）由小群配对路线闭合（Γ 方程定出配对和、
 pinned 源次序给出拆分，并用归档 CIR 在 X 点的字符逐操作交叉核对；详见
-`docs/isotropy-data-semantics.md` §4 与 `docs/task9-remaining-work.md`）。
+[数据语义](isotropy-data-semantics.md) §4）。
 锚点回归：`tests/w_little_characters.rs`（6 项）。此后的轮次已在引擎侧完成
 Mackey/特征标求和（R5 的 `line_trivial_content_via_blocks` 只建 Γ 块，R6.1 起改用
 `subduce_line_at_parameter` 的完整分解，两者都走既有 `build_block` 折叠/解块流程），

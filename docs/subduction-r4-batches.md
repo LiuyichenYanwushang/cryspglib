@@ -1,7 +1,6 @@
 # R4 批次卡（按可验证的目标族扩展）
 
-R4 的规则来自 [subduction-next-milestones.md](subduction-next-milestones.md) §R4：一次只做
-一个明确目标族，每批先离线证明特征标、代表元与相位，再接生产求解，并给出该批
+R4 每次只做一个明确目标族，每批先离线证明特征标、代表元与相位，再接生产求解，并给出该批
 **原缺口 probe 的完整入口成功数 / 仍缺数据数 / 新错误数**；既有成功集合不得退化。
 批次顺序以 R3 的可行性为准（[subduction-gap-sources.md](subduction-gap-sources.md)）。
 
@@ -197,7 +196,7 @@ R2 只对子群 #1 构造目标（`child_sg != 1` 直接返回空，保持 `Miss
 判词 `VERDICT complete scope=global gates=--require-complete,--require-full-decomposition
 full_decomposition=complete`、**exit 0**；恒等正项 94,271/0 不匹配、Γ Frobenius
 1,895/1,895、w 行 5,756/0 错误、`production_checks` 全 0 —— 即
-[subduction-next-milestones.md](subduction-next-milestones.md) §R5 的验收清单全部满足
+[全表审计](subduction-audit.md)中 R5 的验收清单全部满足
 （由 R4 的三个批次达成）。
 
 **结构（离线先钉死，脚本可复算）**：58 组的 326 个缺失星只有两个族：

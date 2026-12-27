@@ -1,5 +1,5 @@
 //! Full-star induction and folded child-star geometry for ordinary scalar
-//! probes (task 8a of `docs/full-irrep-subduction-plan.md`).
+//! probes.
 //!
 //! This stage is deliberately narrow:
 //!

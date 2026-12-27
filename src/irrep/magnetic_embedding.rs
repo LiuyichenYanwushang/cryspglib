@@ -1,8 +1,7 @@
 //! R9 stage 1: the magnetic operation set of one UNI, exactly, as a **group**.
 //!
-//! Milestone `docs/subduction-next-milestones.md` R9 ("磁输入契约与真实嵌入")
-//! starts by fixing the input contract: an ordinary space-group irrep label does
-//! not determine the antiunitary action, so a magnetic request has to name a
+//! An ordinary space-group irrep label does not determine the antiunitary
+//! action, so a magnetic request has to name a
 //! magnetic space group (UNI number) whose operations are then *verified*, never
 //! guessed.  This module is the first layer of that:
 //!

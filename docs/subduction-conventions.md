@@ -1,8 +1,8 @@
 # 完整分导的坐标、表示与来源约定（任务 1）
 
 本文件是 `src/irrep/subduction.rs`（任务 3–12）的契约。它固定坐标帧、表示语义、
-来源身份、精度与首版不支持边界；**不含数值算法**。配套任务卡见
-`docs/full-irrep-subduction-plan.md`。下面所有数字都取自 pinned
+来源身份、精度与首版不支持边界；**不含数值算法**。全表验收见
+[分导审计](subduction-audit.md)。下面所有数字都取自 pinned
 `isotropy_subgroup/iso.zip`（`data_isotropy.txt`）与随包 `iso` 9.6.1 在
 `SET I ALL OR 1` 下的输出，逐条可复现。
 
@@ -562,8 +562,8 @@ isotropy 记录（如 `--parent 2 --ordinal 0`），现在直接报 `empty scope
 ## 16. R6.0/R6.1 契约：参数化 k 的完整分解（显式参数值）
 
 **能力 A（本轮交付）**：给定 `(isotropy 记录, 母群参数化源, 有理参数 t)`，算**这一个
-参数点**的完整分解；不承诺任何参数区间上的结论。能力 B（整个参数族的覆盖说明）留到
-R6.2，见 [subduction-r6-plan.md](subduction-r6-plan.md) §1。
+参数点**的完整分解；不承诺任何参数区间上的结论。整个参数族的覆盖说明见
+[参数化 k 族覆盖报告](subduction-r6-coverage.md) §1。
 
 ```rust
 pub const OFFICIAL_LINE_PARAMETER: (i128, i128) = (1, 4);

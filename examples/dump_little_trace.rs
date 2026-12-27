@@ -6,8 +6,8 @@
 //! irrep it restricts to (`X3+: DT3` for SG 202), and the block trace printed
 //! here *is* that little representation on the little group's operations.
 //! Dividing out the Bloch phase at the point gives the line irrep's Gamma
-//! characters, which is the route `docs/task9-remaining-work.md` records for the
-//! eight sources the Gamma compatibility system cannot separate.
+//! characters, which distinguish the eight sources the Gamma compatibility
+//! system cannot separate (see `docs/isotropy-data-semantics.md` §4).
 //!
 //! Usage: `cargo run --release -p cryspglib --example dump_little_trace -- 202 X3+`
 

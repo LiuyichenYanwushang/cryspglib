@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pin the subgroup operation embeddings against the ISO `iso` program.
 
-Task 2 of `docs/full-irrep-subduction-plan.md`.  The geometry gate
+The geometry gate
 (`verify_isotropy_oracle.py`) pins *which* subgroup a condensing direction
 selects and its lattice/origin; this gate pins the **operations** of that
 subgroup in the parent frame, which is what the full-subduction engine

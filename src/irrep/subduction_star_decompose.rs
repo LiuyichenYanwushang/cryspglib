@@ -1,5 +1,4 @@
-//! Staged full-star decomposition of a scalar parent irrep (tasks 8b/8c of
-//! `docs/full-irrep-subduction-plan.md`).
+//! Full-star decomposition of a scalar parent irrep.
 //!
 //! [`subduce_full_star_with_embedding`] takes the full parent star built by
 //! [`ScalarStar`], folds its arms into the embedding with
@@ -1082,13 +1081,8 @@ fn line_direction(table: &LittleCharacterTable) -> Result<Vec3R, FullStarError> 
 /// of one parametric-k parent source (`other_wave_vector_subduction`).
 ///
 /// Delegates to [`line_trivial_content_via_blocks`], which folds the line's arms
-/// through the same `build_block` stage the discrete probes use.  The earlier
-/// hand-written per-arm sum is gone, and with it the possibility of a caller
-/// picking whichever of two answers it liked: that implementation disagreed with
-/// the pinned rows on 1,599 values and returned errors on 241 more (measured
-/// during the R5 review round and recorded in `docs/task9-remaining-work.md`,
-/// "Review fixes (post-113)"; the code itself has since been deleted, so the two
-/// numbers are a historical record rather than a recomputable check).
+/// through the same `build_block` stage the discrete probes use. The former
+/// per-arm sum disagreed with the pinned rows; there is no second evaluation path.
 pub fn line_trivial_content_with_embedding(
     subgroup: &IsotropySubgroup,
     embedding: &SubgroupEmbedding,
@@ -1363,7 +1357,7 @@ pub fn line_trivial_content_via_blocks(
 /// point enforces (dimension conservation, integral multiplicities, per-arm
 /// reconstruction of the parent character).  It is **not** a statement about a
 /// parameter range: a different `t` is a different parent representation and has
-/// to be asked for separately (see `docs/subduction-r6-plan.md` §1).
+/// to be asked for separately (see `docs/subduction-r6-coverage.md` §1).
 /// A successful result reports whether this is an actual frozen-line irrep
 /// (`ParameterKind::LineIrrep`) or a formal induction at an enhanced-symmetry
 /// parameter (`ParameterKind::Formal`).

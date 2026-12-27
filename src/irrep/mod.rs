@@ -114,7 +114,7 @@ pub mod setting;
 pub mod wigner;
 
 // Exact rational affine/lattice layer, the concrete star decomposition and the
-// parametric-k line engine (docs/full-irrep-subduction-plan.md, tasks 3-12).
+// parametric-k line engine (see docs/subduction-conventions.md).
 // Promoted by milestone R8: the supported entry point is `subduction_api`, and
 // the types its signatures use are public here.
 pub mod subduction;
@@ -146,8 +146,7 @@ pub mod direction_descriptors_data;
 // R9 stage 1: the magnetic input contract.  One magnetic space group (UNI)
 // turned into exact operations with the time-reversal flag preserved, and a
 // proof that the set really is a group whose unitary part is a subgroup and
-// whose antiunitary part is one coset of it.  See
-// `docs/subduction-next-milestones.md` R9.
+// whose antiunitary part is one coset of it. See docs/magnetic-gamma-input.md.
 pub mod magnetic_embedding;
 
 // R25 card 1: the input contract of a scalar Gamma magnetic subduction.  One

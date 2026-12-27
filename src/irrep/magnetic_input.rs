@@ -1,10 +1,8 @@
 //! Round 25 card 1: the **input contract** of a scalar Γ magnetic subduction.
 //!
-//! Milestone `docs/subduction-next-milestones.md` R10 ("先实现 Γ 磁共表示分导")
-//! prescribes the order of work: first the unitary restriction, then the
-//! antiunitary pairing "按母群表示真实的反幺正作用", and only then one scalar Γ
-//! example with an explicit time parity.  R10 explicitly forbids replacing that
-//! action with a summary classification: the classification is computed *from*
+//! The scalar Γ construction starts with the unitary restriction, then pairs
+//! via the actual antiunitary action with an explicit time parity. A summary
+//! classification is computed *from*
 //! an action, it is not a substitute for one.
 //!
 //! This module delivers **only that input layer**, and deliberately not the

@@ -1,7 +1,6 @@
 //! Exact rational affine and lattice layer for full irrep subduction.
 //!
-//! Staging area for tasks 3-12 of `docs/full-irrep-subduction-plan.md`; the
-//! conventions implemented here are pinned in `docs/subduction-conventions.md`.
+//! Coordinate and source conventions are pinned in `docs/subduction-conventions.md`.
 //! Promoted by milestone R8: the supported entry point for ordinary
 //! subduction is [`crate::irrep::subduction_api`], which resolves a request
 //! into one of these contexts; the engine documented here is the layer below

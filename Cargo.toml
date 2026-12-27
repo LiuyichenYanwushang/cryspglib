@@ -318,15 +318,3 @@ required-features = ["irrep"]
 [[example]]
 name = "w_arm_count"
 required-features = ["irrep"]
-
-[[example]]
-name = "zz_diag24"
-required-features = ["irrep"]
-
-[[example]]
-name = "zz_embed"
-required-features = ["irrep"]
-
-[[example]]
-name = "zz_setting"
-required-features = ["irrep"]

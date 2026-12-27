@@ -2,8 +2,7 @@
 
 `irrep::magnetic_input` turns one verified magnetic embedding into the exact
 corepresentation a scalar Γ magnetic subduction starts from.  It is the input
-layer of R10 (`docs/subduction-next-milestones.md`, "先实现 Γ 磁共表示分导"), not
-the subduction.
+layer, not the subduction itself.
 
 ## The model
 
