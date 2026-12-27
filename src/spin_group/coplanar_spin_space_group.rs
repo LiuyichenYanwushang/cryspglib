@@ -164,7 +164,6 @@ impl CoplanarSpinPointGroup {
 #[derive(Debug, Clone)]
 pub struct CoplanarSpinSpaceGroup {
     group: CoplanarSpinGroup,
-    lattice: Mat3,
     spatial_space_group: CoplanarSpatialSpaceGroup,
     spin_point_group: CoplanarSpinPointGroup,
     spatial_projection: Vec<usize>,
@@ -237,7 +236,7 @@ impl CoplanarSpinSpaceGroup {
 
     /// Input lattice matrix, layout `[cart][vec]`.
     pub fn lattice(&self) -> Mat3 {
-        self.lattice
+        self.group.input_cell.lattice
     }
 }
 
@@ -277,19 +276,28 @@ pub enum CoplanarSpinSpaceGroupError {
     TranslationNotAbelian { left: usize, right: usize },
 }
 
-/// Decompose a validated coplanar finite spin group into the coplanar SSG layer.
+impl CoplanarSpinGroup {
+    /// Decompose this group into its spatial and spin projections in the certified input cell.
+    pub fn spin_space_group(&self) -> Result<CoplanarSpinSpaceGroup, CoplanarSpinSpaceGroupError> {
+        build(self)
+    }
+}
+
+/// Like `group.spin_space_group()`, checking that the 3D lattice,
+/// ordered species and exact fractional position representatives match the input.
+/// The group uses its explicit moments, not any moments attached to `crystal`.
 pub fn coplanar_spin_space_group(
     crystal: &Crystal,
     group: &CoplanarSpinGroup,
 ) -> Result<CoplanarSpinSpaceGroup, CoplanarSpinSpaceGroupError> {
-    if !group.order().matches_crystal(crystal) {
+    if !group.input_cell.matches_crystal(crystal) {
         return Err(CoplanarSpinSpaceGroupError::SpinGroup(
             SpinGroupError::InvalidInput {
                 reason: "the spin group certificate does not belong to the supplied crystal",
             },
         ));
     }
-    build(crystal.lattice(), group)
+    group.spin_space_group()
 }
 
 /// Detect the full coplanar spin group and return its validated SSG decomposition.
@@ -299,7 +307,7 @@ pub fn detect_coplanar_spin_space_group(
     tolerances: SpinTolerances,
 ) -> Result<CoplanarSpinSpaceGroup, CoplanarSpinSpaceGroupError> {
     let group = detect_coplanar_spin_group(crystal, moments, tolerances)?;
-    coplanar_spin_space_group(crystal, &group)
+    group.spin_space_group()
 }
 
 /// Validate an explicit coplanar operation set and return its SSG decomposition.
@@ -310,13 +318,11 @@ pub fn validate_coplanar_spin_space_group(
     tolerances: SpinTolerances,
 ) -> Result<CoplanarSpinSpaceGroup, CoplanarSpinSpaceGroupError> {
     let group = validate_coplanar_spin_group(crystal, moments, operations, tolerances)?;
-    coplanar_spin_space_group(crystal, &group)
+    group.spin_space_group()
 }
 
-fn build(
-    lattice: Mat3,
-    group: &CoplanarSpinGroup,
-) -> Result<CoplanarSpinSpaceGroup, CoplanarSpinSpaceGroupError> {
+fn build(group: &CoplanarSpinGroup) -> Result<CoplanarSpinSpaceGroup, CoplanarSpinSpaceGroupError> {
+    let lattice = group.input_cell.lattice;
     if group.is_empty() {
         return Err(CoplanarSpinSpaceGroupError::EmptyGroup);
     }
@@ -324,7 +330,7 @@ fn build(
         return Err(CoplanarSpinSpaceGroupError::NotCoplanar);
     }
     let tolerances = group.tolerances();
-    let action_tolerance = tolerances.direction;
+    let action_tolerance = tolerances.coplanar_action_tolerance();
     let position_tolerance = tolerances.position;
 
     let mut spatial_operations: Vec<CoplanarSpatialOperation> = Vec::new();
@@ -536,7 +542,6 @@ fn build(
 
     Ok(CoplanarSpinSpaceGroup {
         group: group.clone(),
-        lattice,
         spatial_space_group: CoplanarSpatialSpaceGroup {
             operations: spatial_operations,
             multiplication_table: spatial_table,

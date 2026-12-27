@@ -5,23 +5,27 @@
 //! 2022 version).  Data is stored as static arrays and compiled directly into
 //! the binary — no runtime I/O required.
 //!
-//! ## Coverage
+//! ## Stored data
 //!
-//! | Data | Entries | Coverage |
-//! |------|---------|----------|
-//! | Irreps | 4,777 | 100% |
-//! | Character tables χ(g) | ~50,000 f64 values | 100% |
-//! | Full matrices D(g) | ~580,000 f64 values | 100% |
-//! | Non-magnetic isotropy subgroups | 15,239 | 100% |
-//! | Magnetic isotropy subgroups | 16,721 | 100% |
+//! | Array | Entries |
+//! |-------|--------:|
+//! | Irrep records, including spinors and physical compound records | 8,388 |
+//! | `CHARACTERS` | 142,150 scalar values |
+//! | `MATRICES` | 1,448,568 scalar values |
+//! | Non-magnetic isotropy records | 15,239 |
+//! | Magnetic isotropy records | 16,721 |
+//!
+//! These counts describe storage, not the availability of a matrix or a label
+//! for every record. Separate arrays hold selected-arm and spinor data.
 //!
 //! Data sources: `PIR_data.txt` (physical / real irreps), `CIR_data.txt`
 //! (complex irreps, used as fallback), `data_irreps.txt` (metadata),
 //! `data_isotropy.txt` (non-mag subgroups), `data_magnetic.txt` (mag subgroups).
 //!
-//! ## Three labeling conventions
+//! ## Labels
 //!
-//! Each irrep is labeled in three widely-used conventions:
+//! Queries select CDML or Bradley & Cracknell. A missing BC mapping stays
+//! absent. Records also expose Kovalev metadata where available.
 //!
 //! | Convention | Reference | Example |
 //! |-----------|-----------|---------|
@@ -47,17 +51,16 @@
 //!
 //! ## Programmatic access
 //!
-//! The [`query`] module provides the main entry point:
+//! Start with a [`Catalog`] for one group and convention. Use [`gamma`] for
+//! ordinary Γ matrix operations, or [`query`] for direct access to shared tables.
 //!
-//! ```rust,no_run
-//! use cryspglib::irrep::query::*;
+//! ```
+//! use cryspglib::{SpaceGroupNumber, irrep::LabelConvention::Cdml};
 //!
-//! // SG 221 (Pm-3m) at Γ point
-//! let irreps = irreps_of(221);
-//! let gm4m = irreps.iter().find(|r| r.ml == "GM4-").unwrap();
-//!
-//! // Complete Seitz columns are specific to the selected k point.
-//! let table = character_table(cryspglib::SpaceGroupNumber::new(221).unwrap(), gm4m.k_vector())?;
+//! let db = SpaceGroupNumber::try_from(221)?.catalog(Cdml);
+//! let point = db.point("GM")?;
+//! let gm4m = point.irrep("GM4-")?;
+//! let table = point.character_table()?;
 //! for row in table.rows() {
 //!     for (op, value) in row.entries() {
 //!         println!("{op:?}: {value:?}");
@@ -90,6 +93,8 @@
 //! [`IsotropyRecord`]: crate::irrep::types::IsotropyRecord
 //! [`MagneticIsotropyRecord`]: crate::irrep::types::MagneticIsotropyRecord
 //! [`KPointSummary`]: crate::irrep::query::KPointSummary
+//! [`Catalog`]: crate::irrep::Catalog
+//! [`gamma`]: crate::irrep::gamma
 //! [`query`]: crate::irrep::query
 //! [`types`]: crate::irrep::types
 //! [`triclinic`]: crate::irrep::triclinic
@@ -103,7 +108,10 @@
 pub mod types;
 pub use types::generated_data;
 pub mod bridge;
+pub mod catalog;
+pub use catalog::{BoundEmbedding, Catalog, CatalogError, CatalogPoint};
 pub mod corep;
+pub mod gamma;
 pub mod isotropy;
 pub mod labels;
 pub use labels::{IrrepLabels, LabelConvention};
@@ -200,8 +208,8 @@ pub mod line_monodromy;
 // type, one computation entry, and a report carrying its own provenance.
 pub mod subduction_api;
 pub use subduction_api::{
-    BlockView, CondensingIdentity, DirectionIdentity, SubductionApiError, SubductionReport,
-    SubductionRequest, TargetView, subduce, subduction_for_direction,
+    BlockView, CondensingIdentity, DirectionIdentity, SubductionApiError, SubductionProbe,
+    SubductionReport, SubductionRequest, TargetView, subduce, subduction_for_direction,
 };
 
 pub mod cubic;

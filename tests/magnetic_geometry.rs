@@ -12,12 +12,14 @@
 
 use cryspglib::irrep::magnetic_embedding::canonical_translation;
 use cryspglib::irrep::magnetic_embedding::{
-    EmbeddingKind, GeometryAgreement, GeometryError, MagneticGeometry, MagneticOperation,
-    MagneticOperationSet, basis_in_parent_conventional, compare_with_ordinary_geometry,
-    conventional_lattice_index, embed_in_parent_conventional, embedded_translation_lattice,
-    embedding_shift_components, full_translation_lattice, geometry_of, magnetic_operations,
-    measure_parent_containment, origin_in_parent_conventional, parent_embedding_verdict,
-    search_parent_setting, translation_lattice, verify_embedding,
+    EmbeddingKind, EmbeddingMap, GeometryAgreement, GeometryError, MagneticContractError,
+    MagneticGeometry, MagneticOperationSet, basis_in_parent_conventional,
+    compare_with_ordinary_geometry, conventional_lattice_index, embed_in_parent_conventional,
+    embed_via_primitive_lattices, embedded_translation_lattice, embedding_shift_components,
+    full_translation_lattice, geometry_of, magnetic_operations, measure_parent_containment,
+    origin_in_parent_conventional, parent_embedding_verdict, realises_record_lattice_checked,
+    search_parent_setting, translation_lattice, verify_against_database, verify_embedding,
+    verify_group,
 };
 use cryspglib::irrep::query;
 use cryspglib::irrep::subduction::{Lattice, Mat3R, Rat, Vec3R};
@@ -1553,28 +1555,9 @@ fn the_public_door_distinguishes_limits_from_refutations() {
 /// The round-24 invariant at the **production** verdict
 /// ([`parent_embedding_verdict`]): an exact-arithmetic limit leaves candidates
 /// undecided, so a row can never be certified on a system that was not actually
-/// decided.  The two controls below are genuine refutations -- a source-lattice
-/// image that cannot land in the parent lattice, and a rotation that is not a
-/// parent rotation -- and must still be counted as exclusions, not as undecided.
+/// decided. Synthetic exclusion controls exercise the internal search directly.
 #[test]
 fn the_verdict_never_certifies_a_row_with_an_arithmetic_limit() {
-    let unit_rotation = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
-    let identity_operation = MagneticOperation {
-        rotation: unit_rotation,
-        translation: [Rat::ZERO; 3],
-        time_reversal: false,
-    };
-    let integer_geometry = MagneticGeometry {
-        parent_sg: 1,
-        uni: 999,
-        basis: [
-            [Rat::ONE, Rat::ZERO, Rat::ZERO],
-            [Rat::ZERO, Rat::ONE, Rat::ZERO],
-            [Rat::ZERO, Rat::ZERO, Rat::ONE],
-        ],
-        origin: [Rat::ZERO; 3],
-        index: 1,
-    };
     let real_set = magnetic_operations(1).expect("operations");
 
     // Synthetic geometry, `parent_sg = 1` so the frame conversion is the
@@ -1609,136 +1592,193 @@ fn the_verdict_never_certifies_a_row_with_an_arithmetic_limit() {
             );
         }
     }
-
-    // Control 1: a genuine source-lattice refutation that also kills the `Plain`
-    // (identity) base.  The synthetic set is C centred: its full source lattice
-    // is `Z^3 + (1/2,1/2,0)Z`, and for the `P1` parent (`L_P = Z^3`) a signed
-    // permutation sends that centring vector to `(+-1/2,+-1/2,0)`, never into
-    // `Z^3`.  Every candidate is refuted by the containment gate, so the row is
-    // certified with no undecided residual.
-    let centred = MagneticOperationSet {
-        uni: 998,
-        operations: vec![
-            identity_operation,
-            MagneticOperation {
-                rotation: unit_rotation,
-                translation: [
-                    Rat::new(1, 2).expect("half"),
-                    Rat::new(1, 2).expect("half"),
-                    Rat::ZERO,
-                ],
-                time_reversal: false,
-            },
-        ],
-        classes: vec![identity_operation],
-        unitary_count: 2,
-        antiunitary_count: 0,
-        unitary_classes: 1,
-        antiunitary_classes: 0,
-    };
-    let verdict = parent_embedding_verdict(&integer_geometry, &centred).expect("decided");
-    assert!(
-        verdict.embeddings.is_empty(),
-        "the centring vector cannot be pushed into Z^3 by a signed permutation"
-    );
-    assert_eq!(
-        verdict.candidates_without_witness, 0,
-        "no arithmetic limit here"
-    );
-    assert!(
-        verdict.excluded_by_source_lattice > 0,
-        "the centring is refuted by the containment gate"
-    );
-    assert!(verdict.absence_is_certified);
-
-    // Control 2: a genuine rotation refutation.  `P1` has only the identity
-    // rotation, and `A (-I) A^-1 = -I` for every map, so a set with an inversion
-    // class is refuted by the rotation screen for every candidate.
-    let inversion = MagneticOperation {
-        rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
-        translation: [Rat::ZERO; 3],
-        time_reversal: false,
-    };
-    let inverting = MagneticOperationSet {
-        uni: 997,
-        operations: vec![identity_operation, inversion],
-        classes: vec![identity_operation, inversion],
-        unitary_count: 2,
-        antiunitary_count: 0,
-        unitary_classes: 2,
-        antiunitary_classes: 0,
-    };
-    let verdict = parent_embedding_verdict(&integer_geometry, &inverting).expect("decided");
-    assert_eq!(verdict.embeddings, Vec::new());
-    assert_eq!(
-        verdict.candidates_without_witness, 0,
-        "no arithmetic limit here"
-    );
-    assert!(
-        verdict.excluded_by_rotation > 0,
-        "the inversion is refuted by the rotation screen"
-    );
-    assert!(verdict.absence_is_certified);
 }
 
-/// The per-class placeability **pre-screen** must not read an exact-arithmetic
-/// failure in its right-hand side `tau_p - A tau` as "this class is
-/// unplaceable": that control flow used to fall through every matching parent
-/// operation, leave `any == false`, and book the map in
-/// `excluded_by_anchor_congruence` -- a refutation manufactured from a
-/// computation that never finished (round-24 review 696f4ec6).
-///
-/// The synthetic class below carries `tau = (0,0,-i128::MAX)` under the twofold
-/// rotation of `P2_1` (SG 4), whose listed operation has translation
-/// `(0,0,1/2)`: `1/2 - (-MAX)` overflows, while the map passes both map screens
-/// (the source lattice is `Z^3` because the huge translation belongs to a
-/// non-identity rotation, and `A R A^-1 = R`).  The verdict may report the limit
-/// directly or leave a positive residual; it must never certify the row from
-/// that failed subtraction.
+fn z1_geometry() -> MagneticGeometry {
+    let row = query::magnetic_isotropy_subgroups_of(1)
+        .into_iter()
+        .find(|row| row.ml_label == "Z1" && row.subgroup.mag_sg == 3)
+        .unwrap();
+    geometry_of(1, &row.subgroup).unwrap()
+}
+
 #[test]
-fn the_placeability_screen_never_reads_an_arithmetic_limit_as_a_refutation() {
-    let huge = Rat::from_integer(-i128::MAX);
-    let operations = vec![MagneticOperation {
-        rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
-        translation: [Rat::ZERO, Rat::ZERO, huge],
-        time_reversal: false,
-    }];
-    let set = MagneticOperationSet {
-        uni: 996,
-        operations: operations.clone(),
-        classes: operations,
-        unitary_count: 1,
-        antiunitary_count: 0,
-        unitary_classes: 1,
-        antiunitary_classes: 0,
+fn database_maps_reuse_all_classes_without_requiring_lattice_equality() {
+    let geometry = z1_geometry();
+    let set = magnetic_operations(3).unwrap();
+    let zero = [Rat::ZERO; 3];
+    let identity = EmbeddingMap::new(&geometry, Mat3R::identity()).unwrap();
+    assert!(
+        identity
+            .shift_components()
+            .unwrap()
+            .representatives
+            .is_empty()
+    );
+    assert!(matches!(
+        identity.verify_shift(zero),
+        Err(GeometryError::NotInParent { uni: 3, .. })
+    ));
+    assert_eq!(
+        verify_embedding(&geometry, &set, Mat3R::identity(), zero),
+        identity.verify_shift(zero)
+    );
+
+    for (map, exact) in [
+        (geometry.map_matrix(), true),
+        (Mat3R::from_ints([[2, 0, 0], [0, 2, 0], [0, 0, 2]]), false),
+    ] {
+        let candidate = EmbeddingMap::new(&geometry, map).unwrap();
+        assert_eq!(candidate.realises_record_lattice().unwrap(), exact);
+        let shifts = candidate.shift_components().unwrap();
+        assert_eq!(shifts.representatives, vec![zero]);
+        assert_eq!(shifts.kernel.len(), 3);
+        for shift in [zero, [Rat::new(1, 7).unwrap(); 3]] {
+            candidate.verify_shift(shift).unwrap();
+            verify_embedding(&geometry, &set, map, shift).unwrap();
+        }
+    }
+    // X1 names the very same UNI but requires a different doubled axis.
+    let x1 = query::magnetic_isotropy_subgroups_of(1)
+        .into_iter()
+        .find(|row| row.ml_label == "X1" && row.subgroup.mag_sg == 3)
+        .unwrap();
+    let other = geometry_of(1, &x1.subgroup).unwrap();
+    let candidate = EmbeddingMap::new(&other, geometry.map_matrix()).unwrap();
+    candidate.verify_shift(zero).unwrap();
+    assert!(!candidate.realises_record_lattice().unwrap());
+}
+
+#[test]
+fn database_verdicts_require_the_entire_ordered_source_for_the_geometry_uni() {
+    let geometry = z1_geometry();
+    let set = magnetic_operations(3).unwrap();
+    let zero = [Rat::ZERO; 3];
+    let map = geometry.map_matrix();
+    let reject = |bad: &MagneticOperationSet| {
+        let expected = GeometryError::InvalidSource(verify_against_database(bad).unwrap_err());
+        assert_eq!(
+            verify_embedding(&geometry, bad, map, zero).unwrap_err(),
+            expected
+        );
+        assert_eq!(
+            embedding_shift_components(&geometry, bad, map).unwrap_err(),
+            expected
+        );
+        assert_eq!(
+            realises_record_lattice_checked(&geometry, bad, &map).unwrap_err(),
+            expected
+        );
+        assert_eq!(
+            parent_embedding_verdict(&geometry, bad).unwrap_err(),
+            expected
+        );
+        assert_eq!(
+            embed_in_parent_conventional(&geometry, bad).unwrap_err(),
+            expected
+        );
+        assert!(matches!(
+            embed_via_primitive_lattices(&geometry, bad),
+            Err(GeometryError::PrimitiveBridgeUnavailable { .. })
+        ));
     };
+    let mut bad = set.clone();
+    bad.classes.clear();
+    assert!(matches!(
+        verify_embedding(&geometry, &bad, Mat3R::identity(), zero),
+        Err(GeometryError::InvalidSource(
+            MagneticContractError::MetadataMismatch { .. }
+        ))
+    ));
+    reject(&bad);
+    bad.operations.clear();
+    reject(&bad);
+    let mut bad = set.clone();
+    bad.classes.retain(|op| !op.time_reversal);
+    bad.antiunitary_classes = 0;
+    reject(&bad);
+    let mut bad = set.clone();
+    bad.classes[1] = bad.classes[0];
+    reject(&bad);
+    let mut bad = set.clone();
+    bad.classes.swap(0, 1);
+    reject(&bad);
+    let mut bad = set.clone();
+    bad.classes[0].time_reversal ^= true;
+    reject(&bad);
+    let mut bad = set.clone();
+    bad.antiunitary_count += 1;
+    reject(&bad);
+    let mut bad = set.clone();
+    bad.operations.swap(0, 1);
+    reject(&bad);
+
+    // UNI 2 has the same counts and rotations as UNI 3 but lacks the anti-translation.
+    let mut grey = magnetic_operations(2).unwrap();
+    let mismatch = GeometryError::UniMismatch {
+        geometry_uni: 3,
+        set_uni: 2,
+    };
+    assert_eq!(
+        verify_embedding(&geometry, &grey, map, zero).unwrap_err(),
+        mismatch
+    );
+    assert_eq!(
+        embedding_shift_components(&geometry, &grey, map).unwrap_err(),
+        mismatch
+    );
+    assert_eq!(
+        realises_record_lattice_checked(&geometry, &grey, &map).unwrap_err(),
+        mismatch
+    );
+    assert_eq!(
+        parent_embedding_verdict(&geometry, &grey).unwrap_err(),
+        mismatch
+    );
+    let mut bad = set.clone();
+    bad.classes = grey.classes.clone();
+    reject(&bad);
+    grey.uni = 3;
+    verify_group(&grey).unwrap();
+    reject(&grey);
+    verify_embedding(&geometry, &set, map, zero).unwrap();
+    for uni in [0, usize::MAX] {
+        let mut unknown = geometry.clone();
+        unknown.uni = uni;
+        assert_eq!(
+            EmbeddingMap::new(&unknown, map).unwrap_err(),
+            GeometryError::InvalidSource(MagneticContractError::UnknownUni { uni })
+        );
+    }
+}
+
+#[test]
+fn even_a_lattice_equivalent_class_substitution_loses_database_provenance() {
     let geometry = MagneticGeometry {
-        parent_sg: 4,
-        uni: 996,
-        basis: [
-            [Rat::ONE, Rat::ZERO, Rat::ZERO],
-            [Rat::ZERO, Rat::ONE, Rat::ZERO],
-            [Rat::ZERO, Rat::ZERO, Rat::ONE],
-        ],
+        parent_sg: 5,
+        uni: 20,
+        basis: *Mat3R::identity().rows(),
         origin: [Rat::ZERO; 3],
         index: 1,
     };
-    match parent_embedding_verdict(&geometry, &set) {
-        Err(GeometryError::Arithmetic) => {}
-        Err(other) => panic!("an arithmetic limit must be reported as one: {other}"),
-        Ok(verdict) => {
-            assert!(
-                !verdict.absence_is_certified,
-                "a failed right-hand side must not certify the row"
-            );
-            assert!(
-                verdict.candidates_without_witness > 0,
-                "the limit has to show up as the undecided residual"
-            );
-            assert_eq!(
-                verdict.excluded_by_anchor_congruence, 0,
-                "no map may be refuted by a subtraction that overflowed"
-            );
-        }
-    }
+    let mut set = magnetic_operations(20).unwrap();
+    let first = set.classes[0];
+    set.classes[0] = set
+        .operations
+        .iter()
+        .copied()
+        .find(|op| {
+            op.rotation == first.rotation && op.time_reversal == first.time_reversal && *op != first
+        })
+        .unwrap();
+    assert_eq!(
+        verify_embedding(&geometry, &set, Mat3R::identity(), [Rat::ZERO; 3]),
+        Err(GeometryError::InvalidSource(
+            MagneticContractError::DatabaseMismatch {
+                uni: 20,
+                index: 0,
+                field: "class representative",
+            }
+        ))
+    );
 }

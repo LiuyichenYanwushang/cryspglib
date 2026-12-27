@@ -19,10 +19,10 @@
 //!   keeps its own separate entry points
 //!   ([`trivial_content`](crate::irrep::subduction::star::decompose::trivial_content_with_embedding)
 //!   and its line counterpart); it is never substituted for a decomposition.
-//! * **Parameterized k is explicit.** A request may carry an exact
-//!   [`Rat`] parameter along the direction's own line; it is only accepted for
-//!   the frozen line sources, and the report says whether the result is a line
-//!   irrep or a formal induction ([`ParameterKind`]).
+//! * **Parameterized k is explicit.** [`Catalog::subduction_request`] takes a
+//!   [`SubductionProbe`]: a fixed record or a line with a required exact [`Rat`].
+//!   A frozen source label alone never selects its owner's fixed k point. The
+//!   report distinguishes line irreps from formal inductions ([`ParameterKind`]).
 //!
 //! ## Migrating from the Γ-only entry points
 //!
@@ -60,7 +60,7 @@ use crate::irrep::subduction::star::decompose::{
 };
 use crate::irrep::subduction::{Rat, SubductionComponent, SubductionError, SubgroupEmbedding};
 use crate::irrep::types::IrrepRecord;
-use crate::irrep::{isotropy, w_little_characters_data::LittleCharacterTable};
+use crate::irrep::{Catalog, isotropy, w_little_characters_data::LittleCharacterTable};
 
 /// The parameter classification carried by a parameterized report.
 pub use crate::irrep::subduction::star::decompose::ParameterKind as ReportedParameterKind;
@@ -89,6 +89,8 @@ pub enum SubductionApiError {
         convention: LabelConvention,
         candidates: Vec<&'static str>,
     },
+    /// The label denotes only a frozen line, not a fixed parent record.
+    MissingLineParameter { sg: u8, source: &'static str },
     /// A parameter was requested for a parent irrep that is not one of the
     /// frozen parametric-k line sources.
     NotAParameterizedLine { sg: u8, cdml: &'static str },
@@ -169,6 +171,10 @@ impl std::fmt::Display for SubductionApiError {
                  select one by its CDML label",
                 candidates.len(),
                 candidates.join(", ")
+            ),
+            Self::MissingLineParameter { sg, source } => write!(
+                f,
+                "space group {sg}: frozen line source {source} requires an exact parameter"
             ),
             Self::NotAParameterizedLine { sg, cdml } => write!(
                 f,
@@ -253,32 +259,79 @@ impl From<FullStarError> for SubductionApiError {
     }
 }
 
-/// One subduction request: which parent irrep, along which direction, at which
-/// exact parameter.
-///
-/// `parameter` is `None` for the direction's own (pinned) k point.  `Some(t)`
-/// asks for the frozen parametric-k line at `t` and is only valid for the
-/// sources of [`crate::irrep::line_monodromy::line_table`].
+/// Which representation to restrict at the selected isotropy context.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SubductionProbe<'a> {
+    /// A catalogue irrep at its stored k point.
+    Fixed(&'a str),
+    /// A frozen source at the unreduced parameter. The label may also name a
+    /// condensing irrep if its selected subgroup determines a unique line.
+    Line { label: &'a str, parameter: Rat },
+}
+
+impl SubductionProbe<'_> {
+    fn parameter(self) -> Option<Rat> {
+        match self {
+            Self::Fixed(_) => None,
+            Self::Line { parameter, .. } => Some(parameter),
+        }
+    }
+}
+
+impl Catalog {
+    /// Build a request in this catalogue's group and label convention. Frozen
+    /// source names are literal; the direction and ordinal select the carrier.
+    ///
+    /// ```
+    /// use cryspglib::{SpaceGroupNumber, irrep::LabelConvention::Cdml};
+    /// use cryspglib::irrep::{isotropy::IsotropyDirection::Label, subduction::Rat};
+    /// use cryspglib::irrep::subduction_api::{SubductionProbe, subduce};
+    ///
+    /// let db = SpaceGroupNumber::new(196).unwrap().catalog(Cdml);
+    /// let line = SubductionProbe::Line { label: "DT1", parameter: Rat::new(1, 4)? };
+    /// let request = db.subduction_request(line).direction(Label("4D1")).ordinal(10038);
+    /// let report = subduce(&request)?;
+    /// assert_eq!(report.condensing().cdml, "W1");
+    /// assert_eq!(report.probe(), line);
+    /// let fixed = db.subduction_request(SubductionProbe::Fixed("W1"));
+    /// let owner = subduce(&fixed.direction(Label("4D1")).ordinal(10038))?;
+    /// assert_eq!(owner.direction(), report.direction());
+    /// assert_eq!(owner.parameter(), None);
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    ///
+    /// ```compile_fail,E0063
+    /// use cryspglib::irrep::subduction_api::SubductionProbe;
+    /// let _ = SubductionProbe::Line { label: "DT1" };
+    /// ```
+    pub fn subduction_request(self, probe: SubductionProbe<'_>) -> SubductionRequest<'_> {
+        SubductionRequest::from_probe(self.group().get() as u8, self.convention(), probe)
+    }
+}
+
+/// One subduction request, with an optional direction and ordinal selector.
 #[derive(Debug, Clone, Copy)]
 pub struct SubductionRequest<'a> {
     parent_sg: u8,
-    condensing: &'a str,
+    probe: SubductionProbe<'a>,
     convention: LabelConvention,
     direction: IsotropyDirection<'a>,
-    parameter: Option<Rat>,
     ordinal: Option<usize>,
 }
 
 impl<'a> SubductionRequest<'a> {
-    /// A request for the irrep `condensing` of `parent_sg`, read under
-    /// `convention`, along the direction `direction`.
+    /// Request a fixed record. Calling [`Self::parameter`] selects a line
+    /// instead. See also [`Catalog::subduction_request`].
     pub fn new(parent_sg: u8, condensing: &'a str, convention: LabelConvention) -> Self {
+        Self::from_probe(parent_sg, convention, SubductionProbe::Fixed(condensing))
+    }
+
+    fn from_probe(parent_sg: u8, convention: LabelConvention, probe: SubductionProbe<'a>) -> Self {
         Self {
             parent_sg,
-            condensing,
+            probe,
             convention,
             direction: IsotropyDirection::Index(0),
-            parameter: None,
             ordinal: None,
         }
     }
@@ -292,7 +345,10 @@ impl<'a> SubductionRequest<'a> {
 
     /// Ask for the exact parameter `t` on this direction's frozen line.
     pub fn parameter(mut self, parameter: Rat) -> Self {
-        self.parameter = Some(parameter);
+        self.probe = SubductionProbe::Line {
+            label: self.condensing_label(),
+            parameter,
+        };
         self
     }
 
@@ -312,9 +368,11 @@ impl<'a> SubductionRequest<'a> {
         self.parent_sg
     }
 
-    /// The condensing label as requested.
+    /// The condensing or frozen source label as requested.
     pub fn condensing_label(&self) -> &'a str {
-        self.condensing
+        match self.probe {
+            SubductionProbe::Fixed(label) | SubductionProbe::Line { label, .. } => label,
+        }
     }
 
     /// The requested label convention.
@@ -329,7 +387,7 @@ impl<'a> SubductionRequest<'a> {
 
     /// The requested exact parameter, if any.
     pub fn requested_parameter(&self) -> Option<Rat> {
-        self.parameter
+        self.probe.parameter()
     }
 
     /// The requested isotropy ordinal, if any.
@@ -435,7 +493,7 @@ pub struct BlockView {
 pub struct SubductionReport {
     condensing: CondensingIdentity,
     direction: DirectionIdentity,
-    parameter: Option<Rat>,
+    probe: SubductionProbe<'static>,
     parameter_kind: Option<ParameterKind>,
     blocks: Vec<BlockView>,
     covered_dimension: u32,
@@ -452,9 +510,14 @@ impl SubductionReport {
         &self.direction
     }
 
+    /// Resolved CDML record or actual frozen source, distinct from its carrier.
+    pub fn probe(&self) -> SubductionProbe<'static> {
+        self.probe
+    }
+
     /// The exact parameter this report is for, if the request had one.
     pub fn parameter(&self) -> Option<Rat> {
-        self.parameter
+        self.probe.parameter()
     }
 
     /// Whether the result is a real line irrep or a formal induction from the
@@ -540,10 +603,10 @@ fn index_in_irrep(subgroup: &IsotropySubgroup) -> Result<usize, SubductionApiErr
 /// without it every direction is considered (used to locate the owning irrep
 /// for a whole-table sweep).
 fn resolve_line_sources(
-    parent_sg: u8,
-    label: &str,
+    table: &LittleCharacterTable,
     direction: Option<IsotropyDirection<'_>>,
 ) -> Vec<(&'static IrrepRecord, IsotropySubgroup)> {
+    let parent_sg = table.space_group;
     let mut out = Vec::new();
     for record in query::irreps_of(parent_sg) {
         if record
@@ -572,10 +635,7 @@ fn resolve_line_sources(
             let Ok(rows) = subgroup.other_wave_vector_subduction() else {
                 continue;
             };
-            if rows
-                .iter()
-                .any(|row| row.parent_ml == label && line_table(parent_sg, row.parent_ml).is_some())
-            {
+            if rows.iter().any(|row| row.parent_ml == table.label) {
                 out.push((record, subgroup));
             }
         }
@@ -606,53 +666,56 @@ fn ordinal_is_a_context_at(
     })
 }
 
-/// Apply the request's explicit ordinal selector to the resolved candidates.
-fn select_context(
+/// Only a name absent from the requested record catalogue reaches this path.
+fn select_line_context(
     request: &SubductionRequest<'_>,
-    mut matches: Vec<(&'static IrrepRecord, IsotropySubgroup)>,
-    source: Option<&'static str>,
+    table: &'static LittleCharacterTable,
+    direction: Option<IsotropyDirection<'_>>,
 ) -> Result<(&'static IrrepRecord, IsotropySubgroup), SubductionApiError> {
+    let sg = request.parent_sg;
+    let source = table.label;
+    if matches!(request.probe, SubductionProbe::Fixed(_)) {
+        return Err(SubductionApiError::MissingLineParameter { sg, source });
+    }
+    let mut matches = resolve_line_sources(table, direction);
+    if matches.is_empty()
+        && direction.is_some()
+        && let Some((_, elsewhere)) = resolve_line_sources(table, None).first()
+    {
+        return Err(SubductionApiError::LineSourceNotInDirection {
+            sg,
+            source,
+            elsewhere_subgroup_sg: elsewhere.record.sg as u8,
+        });
+    }
     if let Some(ordinal) = request.ordinal {
-        return match matches
-            .iter()
-            .position(|(_, subgroup)| subgroup.ordinal == ordinal)
-        {
-            Some(position) => Ok(matches.swap_remove(position)),
-            None => {
-                // Two different misses: the ordinal is a real subgroup at this
-                // direction that simply does not carry the source (the sweep's
-                // normal per-entry case), or it is not a context here at all.
-                if ordinal_is_a_context_at(request.parent_sg, request.direction, ordinal) {
-                    Err(SubductionApiError::LineSourceNotInContext {
-                        sg: request.parent_sg,
-                        source: source.unwrap_or(request.condensing).to_string(),
-                        ordinal,
-                    })
-                } else {
-                    Err(SubductionApiError::UnknownContext {
-                        sg: request.parent_sg,
-                        ordinal,
-                    })
-                }
-            }
+        if let Some(pair) = matches.into_iter().find(|(_, row)| row.ordinal == ordinal) {
+            return Ok(pair);
+        }
+        // An existing subgroup at this direction may not carry this line.
+        return if ordinal_is_a_context_at(sg, request.direction, ordinal) {
+            Err(SubductionApiError::LineSourceNotInContext {
+                sg,
+                source: source.to_string(),
+                ordinal,
+            })
+        } else {
+            Err(SubductionApiError::UnknownContext { sg, ordinal })
         };
     }
     match matches.len() {
         1 => Ok(matches.pop().expect("exactly one candidate")),
         0 => Err(SubductionApiError::CondensingNotFound {
-            sg: request.parent_sg,
-            label: request.condensing.to_string(),
+            sg,
+            label: source.to_string(),
             convention: request.convention,
         }),
         _ => {
-            let mut candidates: Vec<usize> = matches
-                .iter()
-                .map(|(_, subgroup)| subgroup.ordinal)
-                .collect();
+            let mut candidates: Vec<usize> = matches.iter().map(|(_, row)| row.ordinal).collect();
             candidates.sort_unstable();
             Err(SubductionApiError::AmbiguousLineContext {
-                sg: request.parent_sg,
-                source: source.unwrap_or(request.condensing).to_string(),
+                sg,
+                source: source.to_string(),
                 candidates,
             })
         }
@@ -724,8 +787,9 @@ pub fn subduce(request: &SubductionRequest<'_>) -> Result<SubductionReport, Subd
     // parametric-k **line source** label, whose spelling (`"DT1"`) need not be
     // the CDML label of the condensing irrep it belongs to.  The source-label
     // path never picks between several matching subgroups.
+    let label = request.condensing_label();
     let (record, subgroup, line_source) =
-        match resolve_condensing(request.parent_sg, request.condensing, request.convention) {
+        match resolve_condensing(request.parent_sg, label, request.convention) {
             Ok(record) => {
                 let subgroup = isotropy::isotropy_subgroup_for_direction(
                     request.parent_sg,
@@ -743,42 +807,11 @@ pub fn subduce(request: &SubductionRequest<'_>) -> Result<SubductionReport, Subd
                 }
                 (record, subgroup, line_table(request.parent_sg, record.ml))
             }
-            Err(SubductionApiError::CondensingNotFound { .. }) => {
-                let matches = resolve_line_sources(
-                    request.parent_sg,
-                    request.condensing,
-                    Some(request.direction),
-                );
-                if matches.is_empty() {
-                    // Distinguish "no such name at all" from "that frozen
-                    // source exists, but not along this direction": the latter
-                    // is a request error with a clear answer.
-                    let Some(table) = line_table(request.parent_sg, request.condensing) else {
-                        return Err(SubductionApiError::CondensingNotFound {
-                            sg: request.parent_sg,
-                            label: request.condensing.to_string(),
-                            convention: request.convention,
-                        });
-                    };
-                    let anywhere =
-                        resolve_line_sources(request.parent_sg, request.condensing, None);
-                    return match anywhere.first() {
-                        Some((_, elsewhere)) => Err(SubductionApiError::LineSourceNotInDirection {
-                            sg: request.parent_sg,
-                            source: table.label,
-                            elsewhere_subgroup_sg: elsewhere.record.sg as u8,
-                        }),
-                        None => Err(SubductionApiError::CondensingNotFound {
-                            sg: request.parent_sg,
-                            label: request.condensing.to_string(),
-                            convention: request.convention,
-                        }),
-                    };
-                }
-                let table = line_table(request.parent_sg, request.condensing);
-                let source = table.map(|table| table.label);
-                let (record, subgroup) = select_context(request, matches, source)?;
-                (record, subgroup, table)
+            Err(error @ SubductionApiError::CondensingNotFound { .. }) => {
+                let table = line_table(request.parent_sg, label).ok_or(error)?;
+                let (record, subgroup) =
+                    select_line_context(request, table, Some(request.direction))?;
+                (record, subgroup, Some(table))
             }
             Err(other) => return Err(other),
         };
@@ -796,22 +829,18 @@ pub fn subduce(request: &SubductionRequest<'_>) -> Result<SubductionReport, Subd
         ],
     };
     let direction = direction_identity(&subgroup)?;
-    let mut report = SubductionReport {
-        condensing,
-        direction,
-        parameter: request.parameter,
-        parameter_kind: None,
-        blocks: Vec::new(),
-        covered_dimension: 0,
-    };
-    match request.parameter {
-        None => {
+    let (probe, parameter_kind, covered_dimension, blocks) = match request.probe {
+        SubductionProbe::Fixed(_) => {
             let result: FullStarSubduction =
                 subduce_full_star_with_embedding(&subgroup, &embedding, record)?;
-            report.covered_dimension = result.covered_dimension();
-            report.blocks = result.blocks().iter().map(block_view).collect();
+            (
+                SubductionProbe::Fixed(record.ml),
+                None,
+                result.covered_dimension(),
+                result.blocks().iter().map(block_view).collect(),
+            )
         }
-        Some(parameter) => {
+        SubductionProbe::Line { parameter, .. } => {
             // A direction can carry several frozen lines through the same
             // subgroup (SG 196 `W1` `4D1` carries `DT1`, `DT2` and `SM1`), so
             // naming the irrep is not enough unless exactly one of them is a
@@ -848,12 +877,25 @@ pub fn subduce(request: &SubductionRequest<'_>) -> Result<SubductionReport, Subd
             };
             let result: LineSubduction =
                 subduce_line_at_parameter(&subgroup, &embedding, table, parameter)?;
-            report.parameter_kind = Some(result.parameter_kind());
-            report.covered_dimension = result.covered_dimension();
-            report.blocks = result.blocks().iter().map(block_view).collect();
+            (
+                SubductionProbe::Line {
+                    label: result.label(),
+                    parameter,
+                },
+                Some(result.parameter_kind()),
+                result.covered_dimension(),
+                result.blocks().iter().map(block_view).collect(),
+            )
         }
-    }
-    Ok(report)
+    };
+    Ok(SubductionReport {
+        condensing,
+        direction,
+        probe,
+        parameter_kind,
+        blocks,
+        covered_dimension,
+    })
 }
 
 /// One entry of a whole-table sweep: the direction's position in the parent
@@ -883,14 +925,12 @@ pub fn subduce_table(
     // the sweep covers every direction), then answer each direction through the
     // same entry point.  A frozen source that runs through several subgroups is
     // refused here too unless the request pins one by ordinal.
-    let record = match resolve_condensing(request.parent_sg, request.condensing, request.convention)
-    {
+    let label = request.condensing_label();
+    let record = match resolve_condensing(request.parent_sg, label, request.convention) {
         Ok(record) => record,
-        Err(SubductionApiError::CondensingNotFound { .. }) => {
-            let matches = resolve_line_sources(request.parent_sg, request.condensing, None);
-            let table = line_table(request.parent_sg, request.condensing);
-            let source = table.map(|table| table.label);
-            select_context(request, matches, source)?.0
+        Err(error @ SubductionApiError::CondensingNotFound { .. }) => {
+            let table = line_table(request.parent_sg, label).ok_or(error)?;
+            select_line_context(request, table, None)?.0
         }
         Err(other) => return Err(other),
     };
@@ -903,13 +943,9 @@ pub fn subduce_table(
         // at the same direction (round-15e finding), and passing the request's
         // single ordinal would fail on every other direction; the local ordinal
         // is exactly the context this entry is about.
-        let mut direction_request =
-            SubductionRequest::new(request.parent_sg, request.condensing, request.convention)
-                .direction(IsotropyDirection::Index(index))
-                .ordinal(subgroup.ordinal);
-        if let Some(parameter) = request.parameter {
-            direction_request = direction_request.parameter(parameter);
-        }
+        let direction_request = request
+            .direction(IsotropyDirection::Index(index))
+            .ordinal(subgroup.ordinal);
         entries.push(TableEntry {
             index,
             label: subgroup.record.direction_label,

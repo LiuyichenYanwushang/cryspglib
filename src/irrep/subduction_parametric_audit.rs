@@ -4,6 +4,14 @@ use super::*;
 use crate::irrep::{LabelConvention, isotropy, query};
 use std::collections::BTreeMap;
 
+fn coeff([a, b, c, d]: [i16; 4]) -> f64 {
+    (f64::from(a)
+        + f64::from(b) * std::f64::consts::SQRT_2
+        + f64::from(c) * 3.0_f64.sqrt()
+        + f64::from(d) * 6.0_f64.sqrt())
+        / 8.0
+}
+
 fn operations<'a>(source: &'a packed::PackedSource<'_>) -> Vec<ArchiveOperation<'a>> {
     source
         .operations

@@ -46,6 +46,8 @@ use super::preamble;
 use super::types::generated_data::*;
 use super::types::*;
 
+pub mod scoped;
+
 type CharacterTableCache = HashMap<(u8, i8, i8, i8, i8), String>;
 type SubgroupCache = HashMap<(usize, LabelConvention), Vec<&'static IrrepRecord>>;
 
@@ -256,16 +258,19 @@ pub fn kpoints_of(sg: u8, convention: LabelConvention) -> &'static [KPointSummar
 /// Returns an empty vector for invalid SG numbers and for a label that only
 /// exists in the other convention.
 pub fn find_irreps(sg: u8, label: &str, convention: LabelConvention) -> Vec<&'static IrrepRecord> {
-    match convention {
-        LabelConvention::Cdml => irreps_of(sg).iter().filter(|ir| ir.ml == label).collect(),
-        LabelConvention::Bc => {
-            let wanted = normalize_bc_label(label);
-            irreps_of(sg)
-                .iter()
-                .filter(|ir| ir.label(LabelConvention::Bc).as_deref() == Some(wanted.as_str()))
-                .collect()
-        }
-    }
+    matching_irreps(irreps_of(sg).iter(), label, convention).collect()
+}
+
+pub(super) fn matching_irreps(
+    records: impl Iterator<Item = &'static IrrepRecord>,
+    label: &str,
+    convention: LabelConvention,
+) -> impl Iterator<Item = &'static IrrepRecord> {
+    let bc = (convention == LabelConvention::Bc).then(|| normalize_bc_label(label));
+    records.filter(move |ir| match bc.as_deref() {
+        Some(wanted) => ir.label(LabelConvention::Bc).as_deref() == Some(wanted),
+        None => ir.ml == label,
+    })
 }
 
 /// All irreps of `sg` at the k-point named `label` under `convention`.
@@ -625,16 +630,24 @@ pub fn character_table(
     sg: crate::SpaceGroupNumber,
     k: KVector,
 ) -> Result<CharacterTable, CharacterTableError> {
+    let records = irreps_of(sg.get() as u8)
+        .iter()
+        .filter(|ir| ir.k_vector() == k);
+    character_table_from_records(sg, k, records)
+}
+
+pub(super) fn character_table_from_records(
+    sg: crate::SpaceGroupNumber,
+    k: KVector,
+    records: impl Iterator<Item = &'static IrrepRecord>,
+) -> Result<CharacterTable, CharacterTableError> {
     if k.denominator <= 0 {
         return Err(CharacterTableError::InvalidKVector { sg, k });
     }
     let mut columns = Vec::new();
     let mut column_indices = BTreeMap::new();
     let mut rows = Vec::new();
-    for irrep in irreps_of(sg.get() as u8)
-        .iter()
-        .filter(|ir| ir.k_vector() == k)
-    {
+    for irrep in records {
         let row = typed_character_table_row(irrep).map_err(|source| CharacterTableError::Row {
             sg,
             id: irrep.id(),

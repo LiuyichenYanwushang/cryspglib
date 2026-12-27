@@ -1199,6 +1199,35 @@ struct CertifiedTable {
     matrices: Vec<Vec<f64>>,
 }
 
+/// Row checks alone are not a group-law certificate.
+pub(super) struct MatrixRows {
+    pub(super) operations: Vec<(Mat3I, [Rat; 3])>,
+    pub(super) matrices: Vec<Vec<f64>>,
+}
+
+pub(super) fn gamma_rows(
+    irrep: &'static IrrepRecord,
+) -> Result<(MatrixRows, Option<[CompoundConstituentCharacter; 2]>), MatrixSubductionError> {
+    if irrep.compound_metadata().is_some() {
+        let (table, components) = compound_sources::certify(irrep)?;
+        return Ok((
+            MatrixRows {
+                operations: table.operations,
+                matrices: table.matrices,
+            },
+            Some(components),
+        ));
+    }
+    let rows = read_matrix_rows(irrep, irrep.dim.into(), None).map_err(|problem| {
+        MatrixSubductionError::SourceMatrixUncertified {
+            sg: irrep.sg,
+            label: irrep.ml,
+            problem,
+        }
+    })?;
+    Ok((rows, None))
+}
+
 impl CertifiedTable {
     fn dimension(&self) -> usize {
         self.dimension
@@ -1508,6 +1537,32 @@ fn certify_stored_matrices(
     expected_dimension: usize,
     compound_trace: Option<&CharacterRow>,
 ) -> Result<CertifiedTable, MatrixCertificationProblem> {
+    let MatrixRows {
+        operations,
+        matrices,
+    } = read_matrix_rows(irrep, expected_dimension, compound_trace)?;
+    let mut lattice = Vec::new();
+    for &(rotation, translation) in &operations {
+        if rotation == identity_rotation()
+            && translation.iter().any(|value| !value.is_zero())
+            && !lattice.contains(&translation)
+        {
+            lattice.push(translation);
+        }
+    }
+    check_stored_matrix_law(&operations, &matrices, expected_dimension, &lattice)?;
+    Ok(CertifiedTable {
+        dimension: expected_dimension,
+        operations,
+        matrices,
+    })
+}
+
+fn read_matrix_rows(
+    irrep: &IrrepRecord,
+    expected_dimension: usize,
+    compound_trace: Option<&CharacterRow>,
+) -> Result<MatrixRows, MatrixCertificationProblem> {
     let declared = irrep.dim as usize;
     if declared != expected_dimension {
         return Err(MatrixCertificationProblem::DeclaredDimensionMismatch {
@@ -1547,9 +1602,7 @@ fn certify_stored_matrices(
         });
     }
 
-    // Exact operation table and its own translation lattice.
     let mut operations: Vec<(Mat3I, [Rat; 3])> = Vec::with_capacity(operators);
-    let mut lattice: Vec<[Rat; 3]> = Vec::new();
     for index in 0..operators {
         let cell = &rotations[index * 9..index * 9 + 9];
         let rotation = [
@@ -1565,12 +1618,6 @@ fn certify_stored_matrices(
             }
             translation[axis] = exact_fraction(value)
                 .ok_or(MatrixCertificationProblem::TranslationOffGrid { operation: index })?;
-        }
-        if rotation == identity_rotation()
-            && translation.iter().any(|value| !value.is_zero())
-            && !lattice.contains(&translation)
-        {
-            lattice.push(translation);
         }
         operations.push((rotation, translation));
     }
@@ -1629,12 +1676,6 @@ fn certify_stored_matrices(
             operation: identity,
         });
     }
-
-    // Complete ordered-pair group law on the stored operation list, modulo its
-    // own translation lattice.  Redundant rows of one coset are allowed, but
-    // they must carry the same matrix at Γ — otherwise the storage is not a
-    // well-defined function of the group element.
-    check_stored_matrix_law(&operations, &table, expected_dimension, &lattice)?;
 
     // Irreducibility over the reals: the real commutant is one-dimensional.
     // (`hom_rows` treats the real and imaginary parts of a *complex* unknown as
@@ -1705,8 +1746,7 @@ fn certify_stored_matrices(
         }
     }
 
-    Ok(CertifiedTable {
-        dimension: expected_dimension,
+    Ok(MatrixRows {
         operations,
         matrices: table,
     })
@@ -1724,7 +1764,6 @@ fn check_stored_matrix_law(
     dimension: usize,
     lattice: &[[Rat; 3]],
 ) -> Result<(), MatrixCertificationProblem> {
-    let entries = dimension * dimension;
     let operators = operations.len();
     for left in 0..operators {
         for right in 0..operators {
@@ -1761,15 +1800,26 @@ fn check_stored_matrix_law(
                     products: matches.len(),
                 });
             }
-            let found = matrix_product(&matrices[left], &matrices[right], dimension);
-            if (0..entries).any(|index| !close(found[index], expected[index])) {
-                return Err(MatrixCertificationProblem::LawViolated {
-                    left,
-                    right,
-                    product: matches[0],
-                });
-            }
+            check_matrix_product(matrices, dimension, left, right, matches[0])?;
         }
+    }
+    Ok(())
+}
+
+pub(super) fn check_matrix_product(
+    matrices: &[Vec<f64>],
+    dimension: usize,
+    left: usize,
+    right: usize,
+    product: usize,
+) -> Result<(), MatrixCertificationProblem> {
+    let found = matrix_product(&matrices[left], &matrices[right], dimension);
+    if !matrices_close(&found, &matrices[product]) {
+        return Err(MatrixCertificationProblem::LawViolated {
+            left,
+            right,
+            product,
+        });
     }
     Ok(())
 }

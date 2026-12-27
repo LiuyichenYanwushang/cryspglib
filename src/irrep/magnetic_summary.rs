@@ -11,33 +11,26 @@
 //!
 //! # Example
 //!
-//! Query UNI 2 / BNS 1.2 (grey P1) and list its high-symmetry k-points
-//! with their co-representations:
+//! Select spinor rows of grey P1 (UNI 2) before checking their character columns.
 //!
 //! ```
-//! use cryspglib::irrep::magnetic_summary::*;
+//! use cryspglib::UniNumber;
 //!
-//! let s = magnetic_irrep_summary_by_uni(2).unwrap();
-//! println!("BNS {}  UNI={}  type={:?}  H=SG{}",
-//!     s.bns_label, s.uni, s.magnetic_type, s.unitary_sg);
-//!
-//! for kp in &s.kpoints {
-//!     let (kx, ky, kz, kd) = kp.coords;
-//!     println!();
-//!     println!("k-point {}  ({}/{}, {}/{}, {}/{})  |LG|={} ({}U+{}A)  coreps={}",
-//!         kp.label, kx, kd, ky, kd, kz, kd,
-//!         kp.little_group_order, kp.unitary_order, kp.antiunitary_order,
-//!         kp.coreps.len());
-//!
-//!     for (row, c) in kp.coreps.iter().enumerate() {
-//!         let srcs: Vec<&str> = c.source_irreps.iter().map(|s| s.ml).collect();
-//!         println!("  {:20}  type={:?}  dim={}  src=[{}]",
-//!             c.label, c.corep_type, c.dim, srcs.join(", "));
-//!         for cell in kp.character_cells(row).unwrap() {
-//!             println!("    column {}: {:?}", cell.operation().column, cell.character());
+//! # fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let summary = UniNumber::try_from(2)?.irrep_summary()?;
+//! for point in &summary.kpoints {
+//!     for row in point.rows().filter(|row| {
+//!         let sources = &row.corep().source_irreps;
+//!         !sources.is_empty() && sources.iter().all(|source| source.spinor)
+//!     }) {
+//!         println!("{} row {}: {}", point.label, row.index(), row.corep().label);
+//!         for cell in row.cells()? {
+//!             println!("  column {}: {:?}", cell.operation().column, cell.character());
 //!         }
 //!     }
 //! }
+//! # Ok(())
+//! # }
 //! ```
 
 use std::collections::{BTreeSet, HashMap};
@@ -45,29 +38,41 @@ use std::collections::{BTreeSet, HashMap};
 use num_complex::Complex64;
 use rayon::prelude::*;
 
-use crate::SymmetryOps;
 use crate::irrep::{IrrepLabels, LabelConvention};
+use crate::{SymmetryOps, UniNumber};
+
+mod alignment;
+pub mod scoped;
+pub use alignment::{AlignedColumn, AlignedPoint, AlignedSummary, AlignmentError, MagneticHall};
 
 // ── Error type ─────────────────────────────────────────────────────────────────
 
 /// Errors that can occur during magnetic irrep summary computation.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum MagneticIrrepError {
     /// UNI number out of valid range (1–1651).
+    #[error("UNI number {0} is outside 1..=1651")]
     InvalidUni(usize),
     /// BNS label not found in the magnetic space group database.
+    #[error("unknown BNS label {0:?}")]
     UnknownBns(String),
     /// Could not retrieve magnetic symmetry operations for this UNI.
+    #[error("missing magnetic operations for UNI {0}")]
     MissingMagneticOperations(usize),
     /// Explicit operations do not match this UNI's standard BNS setting.
+    #[error("operations do not match the BNS setting of UNI {uni}: {reason}")]
     OperationsInconsistentWithUni { uni: usize, reason: String },
     /// Could not identify the unitary subgroup H for this UNI.
+    #[error("could not identify the unitary subgroup of UNI {0}")]
     MissingUnitarySubgroup(usize),
     /// Magnetic operations could not be transformed to H's data-Hall frame.
+    #[error("could not transform UNI {0} operations to the unitary subgroup's data-Hall frame")]
     OperationSettingTransformFailed(usize),
     /// No irrep data available for this space group.
+    #[error("missing irrep data for SG {sg}")]
     MissingIrrepData { sg: u8 },
     /// Corep computation failed for a specific source H-irrep.
+    #[error("UNI {uni}, SG {sg}, k-point {k_label}: corep from {source_irrep} failed: {reason}")]
     CorepComputationFailed {
         uni: usize,
         sg: u8,
@@ -302,7 +307,56 @@ pub enum MagneticCharacterCellError {
     InvalidCharacter { row: usize, column: usize },
 }
 
+/// A borrowed corepresentation row bound to its own k-point and operation list.
+/// Only [`MagneticKPointSummary::rows`] can issue rows.
+///
+/// ```compile_fail,E0451
+/// use cryspglib::irrep::magnetic_summary::{MagneticCharacterRow, MagneticKPointSummary};
+/// fn forge(point: &MagneticKPointSummary) -> MagneticCharacterRow<'_> {
+///     MagneticCharacterRow { point, index: 0 }
+/// }
+/// ```
+#[derive(Debug, Clone, Copy)]
+pub struct MagneticCharacterRow<'a> {
+    point: &'a MagneticKPointSummary,
+    index: usize,
+}
+
+impl<'a> MagneticCharacterRow<'a> {
+    /// Original zero-based index in [`MagneticKPointSummary::coreps`], even after filtering.
+    pub fn index(self) -> usize {
+        self.index
+    }
+
+    /// Borrow the original corepresentation without checking its character columns.
+    pub fn corep(self) -> &'a MagneticCorepSummary {
+        &self.point.coreps[self.index]
+    }
+
+    /// Check this entire row, then pair its characters with the original operation columns.
+    /// Defined antiunitary zeroes remain distinct from [`MagneticCharacter::AntiunitaryPending`].
+    ///
+    /// # Errors
+    /// Returns the same structural errors as [`MagneticKPointSummary::character_cells`].
+    pub fn cells(
+        self,
+    ) -> Result<
+        impl ExactSizeIterator<Item = MagneticCharacterCell<'a>> + DoubleEndedIterator + 'a,
+        MagneticCharacterCellError,
+    > {
+        self.point.character_cells(self.index)
+    }
+}
+
 impl MagneticKPointSummary {
+    /// Borrow rows in stored order without allocating or checking their columns.
+    /// Filter by [`MagneticCharacterRow::corep`] before calling [`MagneticCharacterRow::cells`].
+    pub fn rows(
+        &self,
+    ) -> impl ExactSizeIterator<Item = MagneticCharacterRow<'_>> + DoubleEndedIterator {
+        (0..self.coreps.len()).map(move |index| MagneticCharacterRow { point: self, index })
+    }
+
     /// Pair every operation with its character in `self.coreps[row]`.
     ///
     /// The zero-based row selects a corep at this k-point, not an external
@@ -311,8 +365,9 @@ impl MagneticKPointSummary {
     ///
     /// # Errors
     /// Returns [`MagneticCharacterCellError`] for an absent row, inconsistent
-    /// lengths, indices, orders or flags, or an invalid character or pending
-    /// status. These structural checks do not recompute the corepresentation.
+    /// lengths, column order, counts or flags, or an invalid character or pending
+    /// status. This checks the layout, not the Seitz data or the corepresentation.
+    /// Full-list indices must increase; their bounds require the original operation list.
     pub fn character_cells(
         &self,
         row: usize,
@@ -960,6 +1015,17 @@ pub fn magnetic_irrep_summary(
     }
 }
 
+impl UniNumber {
+    /// Compute the strict little-group summary for this validated UNI number.
+    ///
+    /// # Errors
+    /// Like [`magnetic_irrep_summary_by_uni`], return the first failure rather
+    /// than omitting unresolved corepresentations.
+    pub fn irrep_summary(self) -> Result<MagneticIrrepSummary, MagneticIrrepError> {
+        magnetic_irrep_summary_by_uni(self.get())
+    }
+}
+
 /// Compute magnetic irrep summary from a UNI number (1–1651).
 ///
 /// Independent high-symmetry k points are evaluated with Rayon. The returned
@@ -1342,11 +1408,12 @@ struct MagneticOperationKey {
     time_reversal: bool,
 }
 
+const TRANSLATION_TOLERANCE: f64 = 1e-5;
+
 fn magnetic_operation_keys(
     uni: usize,
     ops: &SymmetryOps,
 ) -> Result<Vec<MagneticOperationKey>, MagneticIrrepError> {
-    const TRANSLATION_TOLERANCE: f64 = 1e-5;
     let mut keys = Vec::with_capacity(ops.len());
     for (index, operation) in ops.operations.iter().enumerate() {
         let mut translation_twelfths = [0; 3];
@@ -1851,6 +1918,42 @@ mod tests {
     }
 
     #[test]
+    fn filtered_rows_keep_original_indices_and_defer_column_checks() {
+        let mut gm = UniNumber::try_from(2)
+            .unwrap()
+            .irrep_summary()
+            .unwrap()
+            .kpoints
+            .into_iter()
+            .find(|point| point.label == "GM")
+            .unwrap();
+        assert_eq!(gm.rows().len(), 2);
+        gm.coreps[1].timerev[1] ^= true;
+
+        let scalar = gm.rows().rfind(|row| row.corep().label == "GM1").unwrap();
+        assert_eq!(scalar.index(), 0);
+        let mut cells = scalar.cells().unwrap();
+        assert_eq!(cells.len(), 2);
+        let last = cells.next_back().unwrap();
+        assert_eq!(last.operation().column, 1);
+        assert!(std::ptr::eq(last.operation(), &gm.operations[1]));
+
+        let spinor = gm
+            .rows()
+            .find(|row| {
+                let sources = &row.corep().source_irreps;
+                !sources.is_empty() && sources.iter().all(|source| source.spinor)
+            })
+            .unwrap();
+        assert_eq!(spinor.index(), 1);
+        assert!(std::ptr::eq(spinor.corep(), &gm.coreps[1]));
+        assert_eq!(
+            spinor.cells().err(),
+            Some(MagneticCharacterCellError::TimeReversalMismatch { row: 1, column: 1 })
+        );
+    }
+
+    #[test]
     fn character_cells_reject_forged_layouts_before_iteration() {
         use MagneticCharacterCellError as Error;
 
@@ -1929,7 +2032,10 @@ mod tests {
 
     #[test]
     fn invalid_uni_returns_error() {
-        assert!(magnetic_irrep_summary_by_uni(0).is_err());
+        let error = magnetic_irrep_summary_by_uni(0).unwrap_err();
+        assert_eq!(format!("{error:?}"), "InvalidUni(0)");
+        let reported: &dyn std::error::Error = &error;
+        assert_eq!(reported.to_string(), "UNI number 0 is outside 1..=1651");
         assert!(magnetic_irrep_summary_by_uni(1652).is_err());
     }
 
@@ -2110,8 +2216,12 @@ mod tests {
                             .all(|value| periodic_translation_key(*value) == 0)
                 })
                 .expect("little group must contain identity");
-            for (row, corep) in kpoint.coreps.iter().enumerate() {
-                let cells = kpoint.character_cells(row).unwrap();
+            assert_eq!(kpoint.rows().len(), kpoint.coreps.len());
+            for (row, view) in kpoint.rows().enumerate() {
+                let corep = &kpoint.coreps[row];
+                assert_eq!(view.index(), row);
+                assert!(std::ptr::eq(view.corep(), corep));
+                let cells = view.cells().unwrap();
                 assert_eq!(cells.len(), kpoint.operations.len());
                 for (col, cell) in cells.enumerate() {
                     let op = &kpoint.operations[col];
@@ -2300,18 +2410,18 @@ mod tests {
             .iter()
             .position(|operation| operation.time_reversal)
             .expect("UNI 3 must contain an antiunitary operation");
-        let type_a = pending_gm
-            .coreps
-            .iter()
-            .position(|corep| corep.corep_type == CorepType::A)
+        let pending = pending_gm
+            .rows()
+            .find(|row| row.corep().corep_type == CorepType::A)
             .expect("missing Type-A corepresentation");
+        let type_a = pending.index();
         assert_eq!(
             pending_gm.coreps[type_a].characters[pending_antiunitary],
             None
         );
         assert_eq!(
-            pending_gm
-                .character_cells(type_a)
+            pending
+                .cells()
                 .unwrap()
                 .nth(pending_antiunitary)
                 .unwrap()
@@ -2355,18 +2465,17 @@ mod tests {
             .iter()
             .position(|operation| operation.time_reversal)
             .expect("grey P1 must contain time reversal");
-        let type_b = defined_gm
-            .coreps
-            .iter()
-            .position(|corep| corep.corep_type == CorepType::B)
+        let defined = defined_gm
+            .rows()
+            .find(|row| row.corep().corep_type == CorepType::B)
             .expect("missing Type-B corepresentation");
         assert_eq!(
-            defined_gm.coreps[type_b].characters[defined_antiunitary],
+            defined_gm.coreps[defined.index()].characters[defined_antiunitary],
             Some(Complex64::new(0.0, 0.0))
         );
         assert_eq!(
-            defined_gm
-                .character_cells(type_b)
+            defined
+                .cells()
                 .unwrap()
                 .nth(defined_antiunitary)
                 .unwrap()
@@ -2492,8 +2601,12 @@ mod tests {
         ];
         let mut amplified_noise_count = 0usize;
         for &uni in &unis {
-            match magnetic_irrep_summary_by_uni(uni) {
+            match UniNumber::try_from(uni)
+                .map_err(|_| MagneticIrrepError::InvalidUni(uni))
+                .and_then(UniNumber::irrep_summary)
+            {
                 Ok(summary) => {
+                    assert_eq!(summary.uni, uni);
                     assert_well_formed_summary(&summary);
                     assert_source_dimension_relations(&summary);
                     amplified_noise_count += summary

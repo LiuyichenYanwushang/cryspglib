@@ -44,6 +44,10 @@ name = "direction_descriptors"
 required-features = ["irrep"]
 
 [[test]]
+name = "gamma_algebra"
+required-features = ["irrep"]
+
+[[test]]
 name = "irrep_labels"
 required-features = ["irrep"]
 

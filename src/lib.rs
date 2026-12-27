@@ -73,6 +73,7 @@
 pub mod api;
 pub mod arithmetic;
 pub mod cell;
+pub mod characters;
 #[allow(dead_code)]
 // proven collinear engine, now private; public entry points live in `spin_group`
 mod collinear_spin;
@@ -80,6 +81,7 @@ pub mod coordinates;
 pub mod debug;
 pub mod delaunay;
 pub mod determination;
+pub mod exact;
 pub mod hall_symbol;
 mod identifiers;
 /// Irreducible representations and subduction (default feature `irrep`).

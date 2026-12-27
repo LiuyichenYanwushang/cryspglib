@@ -1,15 +1,16 @@
 //! End-to-end tests for general-cell collinear spin-space-group identification.
 //!
-//! The public entry point takes the crystal and the detected group.  It handles
-//! non-standard cells, origin shifts, supercells and the conventional versus
-//! primitive descriptions of centred lattices.  The standard-cell exact matcher
-//! is deliberately test-only and is exercised in the `test-utils` test files.
+//! Identification uses the certified input cell, optionally cross-checked against
+//! a supplied crystal. It handles non-standard cells, origin shifts, supercells
+//! and the conventional versus primitive descriptions of centred lattices.
+//! The standard-cell exact matcher is exercised only with `test-utils`.
 
 use cryspglib::Crystal;
+use cryspglib::cell::AperiodicAxis;
 use cryspglib::spin_group::{
     CollinearMoments, SpinSpaceGroupIdentificationError, SpinTolerances,
     detect_collinear_spin_group, identify_collinear_spin_space_group,
-    identify_collinear_spin_space_group_with_tolerance,
+    identify_collinear_spin_space_group_with_tolerance, validate_collinear_spin_group,
 };
 
 fn cubic_ferromagnet(lattice: [[f64; 3]; 3], position: [f64; 3]) -> Crystal {
@@ -149,6 +150,68 @@ fn bcc_antiferromagnet_distinguishes_the_type_ii_record() {
     .unwrap();
     let moments = [[0.0, 0.0, 2.0], [0.0, 0.0, -2.0]];
     assert_eq!(identify(&crystal, &moments), "229.221.2.1.L");
+}
+
+#[test]
+fn collinear_identification_uses_only_the_certified_input_cell() {
+    let lattice = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
+    let cubic = cubic_ferromagnet(lattice, [0.0; 3]);
+    let bcc = Crystal::new(lattice, vec![[0.0; 3], [0.5; 3]], vec![26; 2])
+        .unwrap()
+        .with_magnetic(vec![[0.0, 0.0, 2.0]; 2])
+        .unwrap();
+    let tolerances = SpinTolerances::default();
+    let moments = CollinearMoments::Signed(&[2.0]);
+    let group = detect_collinear_spin_group(&cubic, moments, tolerances).unwrap();
+    let validated =
+        validate_collinear_spin_group(&cubic, moments, group.operations(), tolerances).unwrap();
+    let bcc_moments = CollinearMoments::Signed(&[2.0; 2]);
+    let bcc_group = detect_collinear_spin_group(&bcc, bcc_moments, tolerances).unwrap();
+    assert_eq!(bcc_group.identify().unwrap().identifier(), "229.229.1.1.L");
+    assert!(matches!(
+        identify_collinear_spin_space_group(&bcc, &group),
+        Err(SpinSpaceGroupIdentificationError::StandardizationFailed { .. })
+    ));
+    assert!(matches!(
+        identify_collinear_spin_space_group(&cubic, &bcc_group),
+        Err(SpinSpaceGroupIdentificationError::StandardizationFailed { .. })
+    ));
+
+    let reordered = Crystal::new(lattice, vec![[0.5; 3], [0.0; 3]], vec![26; 2]).unwrap();
+    assert!(matches!(
+        identify_collinear_spin_space_group(&reordered, &bcc_group),
+        Err(SpinSpaceGroupIdentificationError::StandardizationFailed { .. })
+    ));
+    let same_cell = Crystal::new(lattice, vec![[0.0; 3]], vec![26]).unwrap();
+    let different_cells = [
+        bcc,
+        cubic.clone().with_layer(AperiodicAxis::Z),
+        cubic_ferromagnet(lattice, [1.0, 0.0, 0.0]),
+        cubic_ferromagnet(lattice, [1e-9, 0.0, 0.0]),
+        Crystal::new(lattice, vec![[0.0; 3]], vec![27]).unwrap(),
+        cubic_ferromagnet([[2.0, 0.0, 0.0], lattice[1], lattice[2]], [0.0; 3]),
+    ];
+    for certified in [&group, &validated] {
+        let found = certified.identify().unwrap();
+        assert_eq!(found.identifier(), "221.221.1.1.L");
+        let checked = identify_collinear_spin_space_group(&same_cell, certified).unwrap();
+        assert_eq!(found.number, checked.number);
+        assert_eq!(
+            certified.identify_with_tolerance(1e-5).unwrap().number,
+            found.number
+        );
+        assert!(matches!(
+            certified.identify_with_tolerance(0.0),
+            Err(SpinSpaceGroupIdentificationError::InvalidTolerance { .. })
+        ));
+        for other in &different_cells {
+            assert!(matches!(
+                identify_collinear_spin_space_group_with_tolerance(other, certified, 1e-2),
+                Err(SpinSpaceGroupIdentificationError::StandardizationFailed { message })
+                    if message.contains("different input cell")
+            ));
+        }
+    }
 }
 
 #[test]

@@ -1,13 +1,14 @@
 //! Public regression tests for the coplanar finite spin group and its
 //! spin-space group (spatial space group + finite spin point group) layer.
 
-use cryspglib::Crystal;
+use cryspglib::cell::AperiodicAxis;
 use cryspglib::spin_group::{
     CoplanarAction, CoplanarSpinSpaceGroupError, SpinAction, SpinGroupError, SpinGroupKind,
-    SpinTolerances, coplanar_spin_space_group, detect_coplanar_spin_group,
+    SpinOperation, SpinTolerances, coplanar_spin_space_group, detect_coplanar_spin_group,
     detect_coplanar_spin_space_group, validate_coplanar_spin_group,
     validate_coplanar_spin_space_group,
 };
+use cryspglib::{Crystal, OperationKind};
 
 fn fixture() -> (Crystal, Vec<[f64; 3]>) {
     let crystal = Crystal::new(
@@ -320,6 +321,127 @@ fn coplanar_detection_uses_orthogonal_fit_and_preserves_moment_magnitudes() {
 }
 
 #[test]
+fn loose_moment_tolerances_cannot_certify_a_projection_as_the_identity() {
+    let crystal = periodic_chain_two_sites();
+    let moments = [[2.0, 0.0, 0.0], [0.0, 2.0, 0.0]];
+    let loose = SpinTolerances {
+        direction: 0.6,
+        moment: 1.5,
+        ..SpinTolerances::default()
+    };
+    let identity = SpinOperation {
+        rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+        translation: [0.0; 3],
+        action: CoplanarAction::IDENTITY,
+        kind: OperationKind::Unitary,
+    };
+    let (three_sites, _) = fixture();
+    let tilted = [moments[0], moments[1], [0.0, 0.0, 0.5]];
+    let valid = validate_coplanar_spin_group(&three_sites, &tilted, &[identity], loose).unwrap();
+    assert_eq!(valid.order().out_of_plane_residuals()[2], 0.5);
+
+    let projection = SpinOperation {
+        action: CoplanarAction::from_matrix([[0.5; 2]; 2]),
+        ..identity
+    };
+    assert_eq!(projection.action.determinant(), 0.0);
+    assert_eq!(
+        projection.action.compose(projection.action),
+        projection.action
+    );
+    assert!(matches!(
+        validate_coplanar_spin_space_group(&crystal, &moments, &[projection], loose),
+        Err(CoplanarSpinSpaceGroupError::SpinGroup(
+            SpinGroupError::NonOrthogonalSpinAction {
+                operation_index: 0,
+                residual
+            }
+        )) if residual == 0.5
+    ));
+    let stretched = SpinOperation {
+        action: CoplanarAction::from_matrix([[1.05, 0.0], [0.0, 1.0]]),
+        ..identity
+    };
+    assert!(matches!(
+        validate_coplanar_spin_group(&crystal, &moments, &[stretched], loose),
+        Err(SpinGroupError::NonOrthogonalSpinAction { .. })
+    ));
+    let noisy = SpinOperation {
+        action: CoplanarAction::from_matrix([[1.000004, 0.0], [0.0, 1.0]]),
+        ..identity
+    };
+    let ssg = validate_coplanar_spin_space_group(&crystal, &moments, &[noisy], loose).unwrap();
+    assert_eq!(ssg.operations(), &[noisy]);
+    assert!(ssg.finite_group().product(0, 0).unwrap().action_residual > 0.0);
+    let strict = SpinTolerances {
+        direction: 1e-6,
+        ..loose
+    };
+    assert!(matches!(
+        validate_coplanar_spin_group(&crystal, &moments, &[noisy], strict),
+        Err(SpinGroupError::NonOrthogonalSpinAction { .. })
+    ));
+
+    let (s, c) = 0.2_f64.sin_cos();
+    let rotated = SpinOperation {
+        action: CoplanarAction::from_matrix([[c, -s], [s, c]]),
+        ..identity
+    };
+    assert!(matches!(
+        validate_coplanar_spin_group(&crystal, &moments, &[rotated], loose),
+        Err(SpinGroupError::MissingIdentity)
+    ));
+    let inversion = SpinOperation {
+        rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+        ..rotated
+    };
+    assert!(matches!(
+        validate_coplanar_spin_group(&crystal, &moments, &[identity, inversion], loose),
+        Err(SpinGroupError::NotClosed {
+            left_index: 1,
+            right_index: 1
+        })
+    ));
+}
+
+#[test]
+fn nonfinite_action_entries_cannot_have_zero_residual() {
+    let crystal = periodic_chain_two_sites();
+    let moments = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]];
+    for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+        let action = CoplanarAction::from_matrix([[1.0, bad], [0.0, 1.0]]);
+        assert!(action.orthogonality_residual().is_infinite());
+        assert!(action.residual(CoplanarAction::IDENTITY).is_infinite());
+        let operation = SpinOperation {
+            rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+            translation: [0.0; 3],
+            action,
+            kind: OperationKind::Unitary,
+        };
+        let tolerances = SpinTolerances::default();
+        assert!(matches!(
+            validate_coplanar_spin_group(&crystal, &moments, &[operation], tolerances),
+            Err(SpinGroupError::NumericalRange { .. })
+        ));
+    }
+}
+
+#[test]
+fn loose_coplanarity_does_not_merge_distinct_spin_point_actions() {
+    let crystal = periodic_chain_two_sites();
+    let moments = [[2.0, 0.0, 0.0], [0.0, 2.0, 0.0]];
+    let tolerances = SpinTolerances {
+        direction: 1.2,
+        ..SpinTolerances::default()
+    };
+    let ssg = detect_coplanar_spin_space_group(&crystal, &moments, tolerances).unwrap();
+    assert_eq!(ssg.tolerances(), tolerances);
+    assert_eq!(ssg.spatial_space_group().len(), 4);
+    assert_eq!(ssg.spin_point_group().len(), 4);
+    assert_space_group_structure(&ssg);
+}
+
+#[test]
 fn coplanar_ssg_rejects_a_certificate_for_a_different_crystal() {
     let tolerances = SpinTolerances::default();
     let crystal = periodic_chain_two_sites();
@@ -330,6 +452,18 @@ fn coplanar_ssg_rejects_a_certificate_for_a_different_crystal() {
         coplanar_spin_space_group(&crystal, &group).unwrap().len(),
         8
     );
+
+    let direct = group.spin_space_group().unwrap();
+    assert_eq!(direct.lattice(), crystal.lattice());
+    assert_eq!(direct.operations(), group.operations());
+    for axis in [AperiodicAxis::X, AperiodicAxis::Y, AperiodicAxis::Z] {
+        assert!(matches!(
+            coplanar_spin_space_group(&crystal.clone().with_layer(axis), &group),
+            Err(CoplanarSpinSpaceGroupError::SpinGroup(
+                SpinGroupError::InvalidInput { .. }
+            ))
+        ));
+    }
 
     let other_positions = Crystal::new(
         crystal.lattice(),

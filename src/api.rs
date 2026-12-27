@@ -22,6 +22,7 @@ use crate::delaunay::delaunay_reduce;
 use crate::determination::determine_all;
 use crate::mathfunc::{
     Mat3, Mat3I, Vec3, mat_get_determinant_d3, mat_inverse_matrix_d3, mat_multiply_matrix_d3,
+    mat_transpose_matrix_i3,
 };
 use crate::niggli::reduce;
 use crate::pointgroup::get_pointgroup;
@@ -403,25 +404,9 @@ impl<'a> SymmetryAnalysis<'a> {
         let rot_reciprocal = crate::kpoint::get_point_group_reciprocal(
             &ds.rotations,
             if time_reversal { 1 } else { 0 },
-        )
-        .ok_or(SymError::SpacegroupSearchFailed)?;
-
-        let mut grid_address = vec![[0i32; 3]; total];
-        let mut mapping_table = vec![0usize; total];
-
-        let num_ir = crate::kpoint::get_irreducible_reciprocal_mesh(
-            &mut grid_address,
-            &mut mapping_table,
-            &mesh,
-            &is_shift,
-            &rot_reciprocal,
         )?;
 
-        Ok(IrMesh {
-            grid_addresses: grid_address,
-            mapping_table,
-            num_ir,
-        })
+        IrMesh::from_reciprocal_actions(mesh, is_shift, total, &rot_reciprocal)
     }
 
     /// Magnetic space group dataset.
@@ -742,6 +727,49 @@ impl SymmetryOps {
         Ok(Self { operations })
     }
 
+    /// Reduce a mesh by these operations alone. The active action on fractional
+    /// wave vectors is `W⁻ᵀ k` for a unitary operation and `−W⁻ᵀ k` for an
+    /// antiunitary one. Only images on the requested grid count.
+    ///
+    /// No pure time reversal is added. If appropriate, call [`Self::grey_extension`]
+    /// on the ordinary operations **before** [`Self::preserving_fields`].
+    /// Translations do not move k points and are ignored. Only the distinct
+    /// signed point actions are checked for closure, not the magnetic Seitz set.
+    ///
+    /// # Errors
+    /// Returns [`SymError::InvalidInput`] for an empty set, a non-unimodular
+    /// rotation, an unrepresentable sign change, a missing action product,
+    /// nonpositive mesh dimensions or shifts other than `0` or `1` (half a step).
+    /// Meshes exceeding one million points return [`SymError::ArraySizeShortage`].
+    ///
+    /// ```
+    /// use cryspglib::SymmetryOps;
+    ///
+    /// let ordinary = SymmetryOps::from_database(1)?; // P1
+    /// let mesh = [3, 1, 1];
+    /// assert_eq!(ordinary.irreducible_mesh(mesh, [0; 3])?.mapping_table, [0, 1, 2]);
+    /// let grey = ordinary.grey_extension()?;
+    /// assert_eq!(grey.irreducible_mesh(mesh, [0; 3])?.mapping_table, [0, 1, 1]);
+    /// # Ok::<(), cryspglib::SymError>(())
+    /// ```
+    pub fn irreducible_mesh(&self, mesh: [i32; 3], is_shift: [i32; 3]) -> Result<IrMesh, SymError> {
+        let total = crate::kgrid::validate_mesh(&mesh)?;
+        crate::kgrid::validate_shift(&is_shift)?;
+        let actions = self.mesh_actions()?;
+        IrMesh::from_reciprocal_actions(mesh, is_shift, total, &actions)
+    }
+
+    fn mesh_actions(&self) -> Result<Vec<Mat3I>, SymError> {
+        crate::kpoint::checked_mesh_actions(self.iter().map(|operation| {
+            let action = mat_transpose_matrix_i3(&operation.rotation);
+            if operation.kind().is_antiunitary() {
+                crate::kpoint::negate_rotation(action)
+            } else {
+                Ok(action)
+            }
+        }))
+    }
+
     /// Build from parallel arrays (structure-of-arrays form).
     ///
     /// # Errors
@@ -985,12 +1013,36 @@ pub fn find_first_hall_for_uni_number(uni: UniNumber) -> Result<HallNumber, crat
 /// Irreducible k-point mesh.
 #[derive(Debug, Clone)]
 pub struct IrMesh {
-    /// Grid point addresses in fractional coordinates
+    /// Integer addresses; fractional coordinates are `(address + is_shift / 2) / mesh`.
     pub grid_addresses: Vec<[i32; 3]>,
-    /// Full grid index → irreducible grid index mapping
+    /// Full grid index → representative index in the same full grid.
     pub mapping_table: Vec<usize>,
     /// Number of irreducible points
     pub num_ir: usize,
+}
+
+impl IrMesh {
+    fn from_reciprocal_actions(
+        mesh: [i32; 3],
+        is_shift: [i32; 3],
+        total: usize,
+        actions: &[Mat3I],
+    ) -> Result<Self, SymError> {
+        let mut grid_addresses = vec![[0; 3]; total];
+        let mut mapping_table = vec![0; total];
+        let num_ir = crate::kpoint::get_irreducible_reciprocal_mesh(
+            &mut grid_addresses,
+            &mut mapping_table,
+            &mesh,
+            &is_shift,
+            actions,
+        )?;
+        Ok(Self {
+            grid_addresses,
+            mapping_table,
+            num_ir,
+        })
+    }
 }
 
 // ── K-point mesh types ────────────────────────────────────────────────────────
@@ -1043,6 +1095,10 @@ pub fn grid_point_from_address(grid_address: [i32; 3], mesh: [i32; 3]) -> Result
 }
 
 /// Generate a stabilized irreducible reciprocal mesh for given q-points.
+/// With nonempty `qpoints`, each image must match a supplied point modulo
+/// integers with component errors `< 0.01 / sum(mesh)`. Returns [`SymError::InvalidInput`]
+/// if the surviving actions do not form a nonempty unimodular group. With
+/// empty `qpoints`, the caller is responsible for providing a complete group.
 ///
 /// # Examples
 ///
@@ -1718,9 +1774,178 @@ mod ordinary_input_contract_tests {
     }
 
     #[test]
+    fn operation_mesh_uses_the_surviving_antiunitary_not_pure_time_reversal() {
+        let fields = ExternalFields {
+            electric: Some([1.0, 2.0, 0.0]),
+            magnetic: Some([1.0, 0.0, 0.0]),
+        };
+        let effective = SymmetryOps::from_database(517)
+            .unwrap()
+            .grey_extension()
+            .unwrap()
+            .preserving_fields(&cubic_lattice(), fields, 1e-10)
+            .unwrap();
+        assert_eq!(effective.len(), 2);
+        assert!(
+            effective.iter().any(|op| {
+                op.time_reversal && op.rotation == [[1, 0, 0], [0, 1, 0], [0, 0, -1]]
+            })
+        );
+
+        // The primed mirror sends (kx, ky, kz) to (-kx, -ky, kz), not to -k.
+        let reduced = effective.irreducible_mesh([4, 3, 5], [1, 0, 1]).unwrap();
+        assert_eq!(reduced.num_ir, 30);
+        for (i, &representative) in reduced.mapping_table.iter().enumerate() {
+            let (x, y, z) = (i % 4, i / 4 % 3, i / 12);
+            let image = 3 - x + 4 * ((3 - y) % 3 + 3 * z);
+            assert_eq!(representative, i.min(image));
+        }
+    }
+
+    const HEXAGONAL_C3: [Mat3I; 3] = [
+        [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+        [[0, -1, 0], [1, -1, 0], [0, 0, 1]],
+        [[-1, 1, 0], [-1, 0, 0], [0, 0, 1]],
+    ];
+
+    #[test]
+    fn stabilized_mesh_rejects_a_tolerance_split_inverse_pair() {
+        let reduce = |x| {
+            stabilized_reciprocal_mesh([3, 3, 1], [0; 3], false, &HEXAGONAL_C3, &[[x, 0.0, 0.0]])
+        };
+        // The two nonidentity residuals are x and 2x, straddling the cutoff 0.01/7.
+        assert!(matches!(reduce(0.001), Err(SymError::InvalidInput)));
+        let all = reduce(0.0005).unwrap();
+        assert_eq!(all.num_ir, 5);
+        assert_eq!(all.mapping_table, [0, 1, 2, 2, 4, 1, 1, 2, 8]);
+        let identity = reduce(0.01 / 7.0).unwrap();
+        assert_eq!(identity.mapping_table, [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+    }
+
+    #[test]
+    fn stabilized_mesh_checks_only_the_actions_retained_by_nonempty_q() {
+        let mesh = [3, 3, 1];
+        let star = [[0.25, 0.0, 0.0], [0.0, 0.75, 0.0], [0.75, 0.25, 0.0]];
+        let reduced = stabilized_reciprocal_mesh(mesh, [0; 3], true, &HEXAGONAL_C3, &star).unwrap();
+        assert_eq!(reduced.mapping_table, [0, 1, 2, 2, 4, 1, 1, 2, 8]);
+
+        let incomplete = &HEXAGONAL_C3[..2];
+        let filtered =
+            stabilized_reciprocal_mesh(mesh, [0; 3], false, incomplete, &star[..1]).unwrap();
+        assert_eq!(filtered.num_ir, 9);
+        assert!(stabilized_reciprocal_mesh(mesh, [0; 3], false, incomplete, &[]).is_ok());
+        assert!(matches!(
+            stabilized_reciprocal_mesh(mesh, [0; 3], false, &[], &star),
+            Err(SymError::InvalidInput)
+        ));
+    }
+
+    #[test]
+    fn operation_mesh_uses_dual_hexagonal_orbits() {
+        let rotations = HEXAGONAL_C3;
+        let ops = SymmetryOps::from_parallel(&rotations, &[[0.0; 3]; 3], &[false; 3]).unwrap();
+        let mesh = [5, 5, 1];
+        let reduced = ops.irreducible_mesh(mesh, [0; 3]).unwrap();
+        assert_eq!(reduced.num_ir, 9);
+        for (i, &representative) in reduced.mapping_table.iter().enumerate() {
+            let (x, y) = (i % 5, i / 5);
+            let t = (10 - x - y) % 5;
+            assert_eq!(representative, i.min(t + 5 * x).min(y + 5 * t));
+        }
+        let grey = ops
+            .grey_extension()
+            .unwrap()
+            .irreducible_mesh(mesh, [0; 3])
+            .unwrap();
+        assert_eq!(grey.num_ir, 5);
+        for (result, tr) in [(reduced, false), (grey, true)] {
+            let legacy = stabilized_reciprocal_mesh(mesh, [0; 3], tr, &rotations, &[]).unwrap();
+            assert_eq!(result.grid_addresses, legacy.grid_addresses);
+            assert_eq!(result.mapping_table, legacy.mapping_table);
+            assert_eq!(result.num_ir, legacy.num_ir);
+        }
+    }
+
+    #[test]
+    fn operation_mesh_deduplicates_signed_actions_and_skips_off_grid_images() {
+        let identity = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+        let inversion = [[-1, 0, 0], [0, -1, 0], [0, 0, -1]];
+        let swap = [[0, 1, 0], [1, 0, 0], [0, 0, 1]];
+        let negative_swap = [[0, -1, 0], [-1, 0, 0], [0, 0, -1]];
+        let ops = SymmetryOps::from_parallel(
+            &[swap, negative_swap, identity, inversion],
+            &[[0.1, 0.2, 0.3]; 4],
+            &[true, false, false, true],
+        )
+        .unwrap();
+        assert_eq!(ops.mesh_actions().unwrap(), [negative_swap, identity]);
+        let shifted = ops.irreducible_mesh([3, 3, 1], [1, 0, 0]).unwrap();
+        assert_eq!(shifted.mapping_table, [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+        let uneven = ops.irreducible_mesh([4, 2, 1], [0; 3]).unwrap();
+        assert_eq!(uneven.mapping_table, [0, 1, 2, 3, 2, 5, 6, 7]);
+    }
+
+    #[test]
+    fn operation_mesh_reduces_wide_integer_images_before_narrowing() {
+        let a = i32::MAX - 1;
+        let identity = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+        let involution = [[a, a + 1, 0], [1 - a, -a, 0], [0, 0, 1]];
+        let ops = SymmetryOps::from_parallel(&[identity, involution], &[[0.0; 3]; 2], &[false; 2])
+            .unwrap();
+        let reduced = ops.irreducible_mesh([5, 5, 1], [0; 3]).unwrap();
+        assert_eq!(reduced.num_ir, 15);
+        // W² = I and a ≡ 1 (mod 5), hence W⁻ᵀ(x, y) ≡ (x, 2x - y).
+        for (i, &representative) in reduced.mapping_table.iter().enumerate() {
+            let (x, y) = (i % 5, i / 5);
+            assert_eq!(representative, i.min(x + 5 * ((2 * x + 5 - y) % 5)));
+        }
+    }
+
+    #[test]
+    fn operation_mesh_rejects_invalid_or_incomplete_point_actions() {
+        assert!(matches!(
+            SymmetryOps::default().irreducible_mesh([1; 3], [0; 3]),
+            Err(SymError::InvalidInput)
+        ));
+        let identity = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+        let unnegatable = [[1, i32::MIN, 0], [0, -1, 0], [0, 0, 1]];
+        assert!(matches!(
+            stabilized_reciprocal_mesh([1; 3], [0; 3], true, &[identity, unnegatable], &[]),
+            Err(SymError::InvalidInput)
+        ));
+        for (rotation, primed) in [
+            ([[0; 3]; 3], false),
+            ([[0, -1, 0], [1, -1, 0], [0, 0, 1]], false),
+            (unnegatable, true),
+            ([[1, i32::MAX, 0], [0, 1, 0], [0, 0, 1]], false),
+        ] {
+            let ops =
+                SymmetryOps::from_parallel(&[identity, rotation], &[[0.0; 3]; 2], &[false, primed])
+                    .unwrap();
+            assert!(matches!(
+                ops.irreducible_mesh([1; 3], [0; 3]),
+                Err(SymError::InvalidInput)
+            ));
+        }
+    }
+
+    #[test]
     fn mesh_apis_reject_invalid_meshes_and_shifts() {
         let identity = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]]];
+        let ops = SymmetryOps::from_parallel(&identity, &[[0.0; 3]], &[false]).unwrap();
+        assert!(matches!(
+            ops.irreducible_mesh([2; 3], [0, 0, 2]),
+            Err(SymError::InvalidInput)
+        ));
+        assert!(matches!(
+            ops.irreducible_mesh([1_000_001, 1, 1], [0; 3]),
+            Err(SymError::ArraySizeShortage)
+        ));
         for mesh in [[0, 2, 2], [-1, 2, 2], [i32::MIN, 1, 1]] {
+            assert!(matches!(
+                ops.irreducible_mesh(mesh, [0; 3]),
+                Err(SymError::InvalidInput)
+            ));
             assert!(matches!(
                 grid_point_from_address([0, 0, 0], mesh),
                 Err(SymError::InvalidInput)

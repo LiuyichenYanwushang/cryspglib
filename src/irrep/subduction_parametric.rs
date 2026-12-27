@@ -5,6 +5,8 @@
 
 use super::super::fold_wave_vector;
 use super::{Mat3I, Rat, SubductionError, strict_sg_hall_ops};
+use crate::exact::{ExactComplex, Surd};
+use crate::irrep::subduction::exact_bloch_phase;
 
 #[path = "subduction_parametric_data.rs"]
 mod archive_data;
@@ -328,12 +330,9 @@ fn wave_vector(arm: &[RationalVector; 4], parameters: &Vec3R) -> Result<Vec3R, S
     Ok(Vec3R::new(v))
 }
 
-fn coeff([a, b, c, d]: [i16; 4]) -> f64 {
-    (f64::from(a)
-        + f64::from(b) * std::f64::consts::SQRT_2
-        + f64::from(c) * 3.0_f64.sqrt()
-        + f64::from(d) * 6.0_f64.sqrt())
-        / 8.0
+fn archive_trace([re, im]: Trace) -> ExactComplex {
+    let coeff = |data: [i16; 4]| Surd::new(data.map(i64::from), 8).expect("i16 eighths fit Surd");
+    ExactComplex::new(coeff(re), coeff(im))
 }
 
 pub(super) struct ArchiveArmSource<'a> {
@@ -417,7 +416,8 @@ impl<'a> ArchiveArmSource<'a> {
             return Err(invalid());
         }
         let delta = dt.checked_add(irtranslation)?;
-        let mut total = Complex64::new(0.0, 0.0);
+        let mut exact = ExactComplex::ZERO;
+        let mut numerical = Complex64::ZERO;
         for i in indices {
             let k = self.arms.get(i).ok_or(StarError::UnknownArmIndex {
                 index: i,
@@ -429,10 +429,23 @@ impl<'a> ArchiveArmSource<'a> {
             if re == [0; 4] && im == [0; 4] {
                 continue;
             }
-            let c = Complex64::new(coeff(re), coeff(im));
-            total += (if i % 2 == 0 { c } else { c.conj() }) * bloch_phase(k, &delta)?;
+            let mut c = archive_trace([re, im]);
+            if i % 2 != 0 {
+                c = c.checked_conj().expect("negated i16 eighths fit Surd");
+            }
+            let phase = exact_bloch_phase(k, &delta)?;
+            if let Some(z) = phase.exact_value() {
+                exact = c
+                    .checked_mul(z)
+                    .and_then(|v| exact.checked_add(v))
+                    .map_err(|_| SubductionError::RationalOverflow {
+                        operation: "exact archive trace",
+                    })?;
+            } else {
+                numerical += c.to_complex() * phase.to_complex();
+            }
         }
-        Ok(total)
+        Ok(exact.to_complex() + numerical)
     }
 }
 

@@ -48,6 +48,7 @@
 use num_complex::Complex64;
 
 use crate::irrep::isotropy::IsotropySubgroup;
+use crate::irrep::line_monodromy;
 use crate::irrep::query;
 use crate::irrep::types::{
     CharacterRow, CompoundCharacterSemantics, CompoundSelectedArmCharacter, IrrepRecord,
@@ -114,20 +115,19 @@ pub enum FullStarError {
         /// Number of folded points in the star.
         points: usize,
     },
-    /// A parametric-k source table does not belong to the embedding it was
-    /// asked to answer for.
+    /// The source belongs to another parent or impersonates a registered line.
     #[error(
-        "ordinal {ordinal}: the frozen line source {label} of space group {source_sg} does not \
-         belong to parent space group {parent}"
+        "ordinal {ordinal}: line source {label} of space group {source_sg} does not \
+         match parent space group {parent} or its registered table"
     )]
     LineSourceMismatch {
         /// Isotropy record ordinal of the embedding.
         ordinal: usize,
         /// Parent space group of the embedding.
         parent: u8,
-        /// Space group the frozen table belongs to.
+        /// Parent claimed by the supplied table.
         source_sg: u8,
-        /// Frozen source label.
+        /// Label claimed by the supplied table.
         label: &'static str,
     },
     /// A frozen line source carries a direction or a rotation the little group
@@ -1209,8 +1209,11 @@ pub(crate) fn validate_line_context(
     // stored one (a mutated basis, origin, subgroup number or irrep context is a
     // `StaleIsotropyRecord`) and the embedding must have been built from it.
     validate_record_and_embedding(subgroup, embedding)?;
-    // The line-specific half: the frozen table has to belong to this parent.
-    if usize::from(table.space_group) != usize::from(subgroup.parent_sg) {
+    // Independent models may use their own names, never a frozen source's identity.
+    if table.space_group != subgroup.parent_sg
+        || line_monodromy::line_table(table.space_group, table.label)
+            .is_some_and(|stored| !std::ptr::eq(stored, table))
+    {
         return Err(FullStarError::LineSourceMismatch {
             ordinal: subgroup.ordinal,
             parent: subgroup.parent_sg,
@@ -1365,8 +1368,11 @@ pub fn line_trivial_content_via_blocks(
 /// Failure semantics are the discrete ones: a folded child star whose little
 /// co-group is outside the constructed families and whose `q` matches no stored
 /// child row is a [`FullStarError::MissingChildStarData`] error, never a zero
-/// result.  A table from another parent is [`FullStarError::LineSourceMismatch`],
-/// and a stale record/embedding pair fails exactly as in the discrete path.
+/// result. Registered `(space_group, label)` pairs require the actual table from
+/// [`line_monodromy::line_table`], not a copy. An independently supplied model
+/// must use its own unregistered name and is not certified as a frozen source.
+/// A borrowed name or a foreign parent gives [`FullStarError::LineSourceMismatch`];
+/// stale record/embedding pairs fail exactly as in the discrete path.
 pub fn subduce_line_at_parameter(
     subgroup: &IsotropySubgroup,
     embedding: &SubgroupEmbedding,
@@ -1484,6 +1490,11 @@ impl LineSubduction {
     /// Parent space group number.
     pub const fn parent_sg(&self) -> u8 {
         self.parent_sg
+    }
+
+    /// The registered W table, or `None` for an independently supplied model.
+    pub fn frozen_source(&self) -> Option<&'static LittleCharacterTable> {
+        line_monodromy::line_table(self.parent_sg, self.label)
     }
 
     /// Compact little-irrep label of the source, e.g. `DT1`.
@@ -2774,7 +2785,6 @@ mod tests {
     use super::*;
     use crate::irrep::LabelConvention;
     use crate::irrep::isotropy::{IsotropyDirection, isotropy_subgroup_for_direction};
-    use crate::irrep::line_monodromy;
     use crate::irrep::subduce_irrep;
     use crate::irrep::subduction::star::FoldedPoint;
     use crate::irrep::subduction::subduce_irrep_with_embedding;

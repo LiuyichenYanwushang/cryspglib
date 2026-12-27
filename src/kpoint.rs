@@ -5,9 +5,9 @@
 use crate::SymError;
 use crate::kgrid;
 use crate::mathfunc::{
-    Mat3I, mat_check_identity_matrix_i3, mat_dabs, mat_get_determinant_d3, mat_multiply_matrix_i3,
-    mat_multiply_matrix_vector_d3, mat_multiply_matrix_vector_i3, mat_multiply_matrix_vector_id3,
-    mat_nint, mat_norm_squared_d3, mat_transpose_matrix_i3,
+    Mat3I, mat_get_determinant_d3, mat_get_determinant_i3_wide, mat_multiply_matrix_vector_d3,
+    mat_multiply_matrix_vector_i3, mat_multiply_matrix_vector_id3, mat_norm_squared_d3, mat_rem1,
+    mat_transpose_matrix_i3,
 };
 
 const KPT_NUM_BZ_SEARCH_SPACE: usize = 125;
@@ -193,25 +193,17 @@ pub(crate) fn get_stabilized_reciprocal_mesh(
 ) -> Result<usize, SymError> {
     kgrid::validate_mesh(mesh)?;
     kgrid::validate_shift(is_shift)?;
-    // 获取倒易空间点群（包含时间反演）
-    let rot_reciprocal = get_point_group_reciprocal(rotations, is_time_reversal)
-        .ok_or(SymError::ArraySizeShortage)?;
-
-    // 计算容差
-    let mesh_sum = i64::from(mesh[0]) + i64::from(mesh[1]) + i64::from(mesh[2]);
-    let tolerance = 0.01 / mesh_sum as f64;
-
-    // 获取稳定化 q 点后的点群
-    let rot_reciprocal_q = get_point_group_reciprocal_with_q(&rot_reciprocal, tolerance, qpoints)
-        .ok_or(SymError::ArraySizeShortage)?;
-
-    get_dense_ir_reciprocal_mesh(
-        grid_address,
-        ir_mapping_table,
-        mesh,
-        is_shift,
-        &rot_reciprocal_q,
-    )
+    let mut actions = get_point_group_reciprocal(rotations, is_time_reversal)?;
+    if !qpoints.is_empty() {
+        let mesh_sum = i64::from(mesh[0]) + i64::from(mesh[1]) + i64::from(mesh[2]);
+        let tolerance = 0.01 / mesh_sum as f64;
+        // Approximate q matching may retain a rotation but discard its inverse.
+        let stabilizer = actions
+            .into_iter()
+            .filter(|action| preserves_qpoints(action, qpoints, tolerance));
+        actions = checked_mesh_actions(stabilizer.map(Ok))?;
+    }
+    get_dense_ir_reciprocal_mesh(grid_address, ir_mapping_table, mesh, is_shift, &actions)
 }
 
 /// 将网格点重定位到第一布里渊区 (First Brillouin Zone)
@@ -315,107 +307,81 @@ pub(crate) fn get_dense_bz_grid_points_by_rotations(
 
 // --- Internal Logic ---
 
+pub(crate) fn negate_rotation(mut rotation: Mat3I) -> Result<Mat3I, SymError> {
+    for entry in rotation.iter_mut().flatten() {
+        *entry = entry.checked_neg().ok_or(SymError::InvalidInput)?;
+    }
+    Ok(rotation)
+}
+
 /// 获取倒易空间点群。
 pub(crate) fn get_point_group_reciprocal(
     rotations: &[Mat3I],
     is_time_reversal: i32,
-) -> Option<Vec<Mat3I>> {
-    let inversion = [[-1, 0, 0], [0, -1, 0], [0, 0, -1]];
-    let size = if is_time_reversal != 0 {
-        rotations.len() * 2
-    } else {
-        rotations.len()
-    };
-
-    let mut rot_reciprocal = vec![[[0; 3]; 3]; size];
-    let mut unique_rot = vec![None; size];
-
-    for i in 0..rotations.len() {
-        // 倒易空间的旋转矩阵是实空间旋转矩阵的转置
-        let t = mat_transpose_matrix_i3(&rotations[i]);
-        rot_reciprocal[i] = t;
-
-        if is_time_reversal != 0 {
-            let inv_rot = mat_multiply_matrix_i3(&inversion, &rot_reciprocal[i]);
-            rot_reciprocal[rotations.len() + i] = inv_rot;
+) -> Result<Vec<Mat3I>, SymError> {
+    // 整群对求逆封闭，故 {Wᵀ} = {W⁻ᵀ}，逐个操作则不一定相同。
+    let mut actions = Vec::new();
+    for rotation in rotations {
+        let action = mat_transpose_matrix_i3(rotation);
+        if !actions.contains(&action) {
+            actions.push(action);
         }
     }
-
-    // 筛选唯一旋转矩阵
-    let mut num_rot = 0;
-    for i in 0..rot_reciprocal.len() {
-        let mut is_unique = true;
-        if unique_rot[..num_rot]
-            .iter()
-            .flatten()
-            .any(|&index| mat_check_identity_matrix_i3(&rot_reciprocal[index], &rot_reciprocal[i]))
-        {
-            is_unique = false;
-        }
-        if is_unique {
-            unique_rot[num_rot] = Some(i);
-            num_rot += 1;
+    if is_time_reversal != 0 {
+        for i in 0..actions.len() {
+            let primed = negate_rotation(actions[i])?;
+            if !actions.contains(&primed) {
+                actions.push(primed);
+            }
         }
     }
-
-    let mut rot_return = vec![[[0; 3]; 3]; num_rot];
-    for (output, &index) in rot_return.iter_mut().zip(&unique_rot).take(num_rot) {
-        let index = index?;
-        *output = rot_reciprocal[index];
-    }
-
-    Some(rot_return)
+    Ok(actions)
 }
 
-/// 考虑 q 点的对称性
-fn get_point_group_reciprocal_with_q(
-    rot_reciprocal: &[Mat3I],
-    symprec: f64,
-    qpoints: &[[f64; 3]],
-) -> Option<Vec<Mat3I>> {
-    let mut ir_rot = vec![None; rot_reciprocal.len()];
-    let mut num_rot = 0;
+fn preserves_qpoints(action: &Mat3I, qpoints: &[[f64; 3]], tolerance: f64) -> bool {
+    qpoints.iter().all(|qpoint| {
+        let image = mat_multiply_matrix_vector_id3(action, qpoint);
+        qpoints
+            .iter()
+            .any(|candidate| (0..3).all(|i| mat_rem1(image[i] - candidate[i]).abs() < tolerance))
+    })
+}
 
-    for (i, rot) in rot_reciprocal.iter().enumerate() {
-        let mut is_all_ok = true;
-        for qpoint in qpoints {
-            let q_rot = mat_multiply_matrix_vector_id3(rot, qpoint);
-
-            let mut found_diff = false;
-            for candidate in qpoints {
-                let mut diff = [0.0; 3];
-                for l in 0..3 {
-                    diff[l] = q_rot[l] - candidate[l];
-                    diff[l] -= mat_nint(diff[l]) as f64;
-                }
-                if mat_dabs(diff[0]) < symprec
-                    && mat_dabs(diff[1]) < symprec
-                    && mat_dabs(diff[2]) < symprec
-                {
-                    found_diff = true;
-                    break;
-                }
-            }
-
-            if !found_diff {
-                is_all_ok = false;
-                break;
-            }
+pub(crate) fn checked_mesh_actions(
+    input: impl Iterator<Item = Result<Mat3I, SymError>>,
+) -> Result<Vec<Mat3I>, SymError> {
+    // The 3D crystallographic bound applies to distinct signed actions, not Seitz entries.
+    const MAX_POINT_GROUP_ORDER: usize = 48;
+    let mut actions = Vec::new();
+    let mut seen = std::collections::HashSet::new();
+    for action in input {
+        let action = action?;
+        if !seen.insert(action.map(|row| row.map(i128::from))) {
+            continue;
         }
-
-        if is_all_ok {
-            ir_rot[num_rot] = Some(i);
-            num_rot += 1;
+        if seen.len() > MAX_POINT_GROUP_ORDER || mat_get_determinant_i3_wide(&action).abs() != 1 {
+            return Err(SymError::InvalidInput);
         }
+        actions.push(action);
+    }
+    if actions.is_empty() {
+        return Err(SymError::InvalidInput);
     }
 
-    let mut rot_reciprocal_q = vec![[[0; 3]; 3]; num_rot];
-    for (output, &index) in rot_reciprocal_q.iter_mut().zip(&ir_rot).take(num_rot) {
-        let index = index?;
-        *output = rot_reciprocal[index];
+    // A finite closed subset of GL(3,Z) contains inverses, so {Aᵀ} = {A⁻ᵀ} for A = ±W.
+    for left in &seen {
+        for right in &seen {
+            let product: [[i128; 3]; 3] = std::array::from_fn(|i| {
+                std::array::from_fn(|j| {
+                    left[i][0] * right[0][j] + left[i][1] * right[1][j] + left[i][2] * right[2][j]
+                })
+            });
+            if !seen.contains(&product) {
+                return Err(SymError::InvalidInput);
+            }
+        }
     }
-
-    Some(rot_reciprocal_q)
+    Ok(actions)
 }
 
 fn get_dense_ir_reciprocal_mesh(
@@ -504,6 +470,7 @@ fn get_dense_ir_reciprocal_mesh_distortion(
         let mut address_double = [0; 3];
         kgrid::get_grid_address_double_mesh(&mut address_double, &grid_address[i], mesh, is_shift)?;
 
+        // Each scaled component is bounded by MAX_GRID_POINTS, so three i32 products fit i64.
         let mut long_address_double = [0i64; 3];
         for j in 0..3 {
             long_address_double[j] = address_double[j] as i64 * divisor[j];
@@ -527,7 +494,10 @@ fn get_dense_ir_reciprocal_mesh_distortion(
                     indivisible = true;
                     break;
                 }
-                address_double_rot[k] = (long_address_double_rot[k] / divisor[k]) as i32;
+                // A large basis change can overflow i32 before reduction modulo two mesh lengths.
+                let coordinate = long_address_double_rot[k] / divisor[k];
+                address_double_rot[k] = i32::try_from(coordinate)
+                    .unwrap_or_else(|_| (coordinate % (2 * i64::from(mesh[k]))) as i32);
 
                 if (address_double_rot[k] % 2 != 0 && is_shift[k] == 0)
                     || (address_double_rot[k] % 2 == 0 && is_shift[k] == 1)
@@ -695,47 +665,35 @@ fn get_tolerance_for_bz_reduction(rec_lattice: &[[f64; 3]; 3], mesh: &[i32; 3]) 
     tolerance * 0.01
 }
 
-/// 检查网格对称性
-///
-/// 注意：提供的 C 代码中此函数存在复制粘贴错误（重复检查 column 0）。
-/// 本 Rust 实现已修正此问题，正确检查 column 0, 1, 2 分别对应 a=b, b=c, c=a 的对称性。
+/// 快路只适用于交换等间距、等偏移轴的带符号置换；其它情况逐点检查网格相容性。
 fn check_mesh_symmetry(mesh: &[i32; 3], is_shift: &[i32; 3], rot_reciprocal: &[Mat3I]) -> bool {
-    let mut eq = [false; 3]; // eq[0]: a=b, eq[1]: b=c, eq[2]: c=a
-
-    for rot in rot_reciprocal {
-        if rot.iter().flatten().map(|x| x.abs()).sum::<i32>() > 3 {
-            return false;
-        }
-    }
-
-    for rot in rot_reciprocal {
-        // 检查 x <-> y 交换 (a=b)
-        // 矩阵应为 [0 1 0; 1 0 0; 0 0 1] 或类似，关注列 0 变为 [0, 1, 0]
-        if rot[0][0] == 0 && rot[1][0] == 1 && rot[2][0] == 0 {
-            eq[0] = true;
-        }
-        // 检查 y <-> z 交换 (b=c)
-        // 关注列 1 变为 [0, 0, 1]
-        if rot[0][1] == 0 && rot[1][1] == 0 && rot[2][1] == 1 {
-            eq[1] = true;
-        }
-        // 检查 z <-> x 交换 (c=a)
-        // 关注列 2 变为 [1, 0, 0]
-        if rot[0][2] == 1 && rot[1][2] == 0 && rot[2][2] == 0 {
-            eq[2] = true;
-        }
-    }
-
-    let cond1 = (eq[0] && mesh[0] == mesh[1] && is_shift[0] == is_shift[1]) || !eq[0];
-    let cond2 = (eq[1] && mesh[1] == mesh[2] && is_shift[1] == is_shift[2]) || !eq[1];
-    let cond3 = (eq[2] && mesh[2] == mesh[0] && is_shift[2] == is_shift[0]) || !eq[2];
-
-    cond1 && cond2 && cond3
+    rot_reciprocal.iter().all(|rotation| {
+        rotation.iter().enumerate().all(|(i, row)| {
+            row.iter().map(|&v| i64::from(v).abs()).sum::<i64>() == 1
+                && row
+                    .iter()
+                    .enumerate()
+                    .all(|(j, &v)| v == 0 || (mesh[i] == mesh[j] && is_shift[i] == is_shift[j]))
+        })
+    })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reciprocal_group_keeps_first_occurrences_then_new_primed_partners() {
+        let identity = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+        let inversion = [[-1, 0, 0], [0, -1, 0], [0, 0, -1]];
+        let mirror = [[1, 0, 0], [0, 1, 0], [0, 0, -1]];
+        let twofold = [[-1, 0, 0], [0, -1, 0], [0, 0, 1]];
+        let rotations = [mirror, identity, mirror, twofold];
+        assert_eq!(
+            get_point_group_reciprocal(&rotations, 1).unwrap(),
+            [mirror, identity, twofold, inversion]
+        );
+    }
 
     #[test]
     fn test_check_mesh_symmetry() {

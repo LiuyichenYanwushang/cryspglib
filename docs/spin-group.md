@@ -20,7 +20,7 @@ API 删除，作为新模块的内部引擎保留；公开入口统一在 `crysp
   代表不共轭自旋块、不产生动量负号；`A0` 反幺正、`k → -k`，但不与 `Swap` 混同。
 - 共面磁序使用同一套空间/原子映射，但有限作用为规范平面基下的 `O(2)` 矩阵；完整群同样包含
   幺正半群与反幺正伙伴 `A0=[C2_normal T||E]`。共面输入拒绝全零、退化为共线和非共面磁矩。
-- 不实现：非共面、不可约表示、SU(2) 提升/中心相位、一般 setting 搜索、自旋子 sewing、
+- 仅求有限商群幺正核的普通复不可约特征标与 Wigner 分类。不实现非共面、连续自旋表示、SU(2) 提升/中心相位、一般 setting 搜索、自旋子 sewing、
   Hamiltonian 投影（Rustb 负责消费该几何证书）。几何证书不是 Hamiltonian 证书；调用者必须自行排除 SOC、外磁场、轨道
   时间反演破缺等前提。
 - 层群、全零磁矩、不可辨识磁轴、非共线输入明确拒绝，不静默选轴或补通道。
@@ -59,7 +59,7 @@ for operation in group.operations() {
 
 - `SpinTolerances { position, moment, direction }`：三个独立绝对容差，默认均 `1e-5`。
   当前共线引擎把 `direction` 用作垂直磁矩残差（Cartesian 范数，与 `moment` 同量纲），
-  不是角度；共面/非共面模式以后可能赋予它方向容差语义。
+  不是角度；共面模式的矩阵上限与磁矩容差不同，见下文。
 - `SpinOperation<A> { rotation, translation, action, kind }`：`rotation`/`translation` 是输入胞
   分数坐标下的空间 Seitz 部分；`action` 是序参量符号；`kind` 是幺正/反幺正。
 - `SpinGroup<A,O,M>`：只读的完整有限群。`len()`、`operations()`、`atom_mappings(g)`、
@@ -102,8 +102,8 @@ assert_eq!(group.kind(), cryspglib::spin_group::SpinGroupKind::Coplanar);
   `CoplanarOrder::plane_basis()`、`plane_normal()`、`in_plane_moments()`、
   `out_of_plane_residuals()` 暴露该基与残差。
 - 每个 `SpinOperation<CoplanarAction>` 的 `action` 是平面坐标下的净 `O(2)` 矩阵，`kind` 独立
-  记录幺正/反幺正。`SpinTolerances::direction` 同时约束平面外矩残差与 `O(2)` 作用矩阵的最大
-  元素误差；`moment` 约束平面内磁矩匹配残差；`position` 约束几何残差。
+  记录幺正/反幺正。`SpinTolerances::direction` 约束面外磁矩残差；`moment` 约束面内磁矩匹配残差；`position` 约束几何残差。
+  `AᵀA − I`、作用匹配、乘积与投影的无量纲逐元素误差上限为 `min(direction, 1e-5)`，不能用宽松的磁矩容差接纳奇异矩阵。
 - `validate_coplanar_spin_group(crystal, moments, operations, tolerances)` 接受任意闭合的共面自旋
   子群（检测得到的完整群、幺正子群、不含 `A0` 的混合子群或零平移点群），保持输入操作顺序，
   不裁剪也不自动扩张成更大群。`detect_coplanar_spin_group` 返回的则是完整群（含 `g A0` 伙伴）。
@@ -150,6 +150,12 @@ assert_eq!(ssg.spin_projection().len(), ssg.len());
 - 边界：这是表示/验证层，**不是**完整 24,788 条共面非共线 SSG 数据库，也不提供一般胞 SSG 的
   标准化匹配或 `G0.L0.ik.map_index.Pn` 编号；空间部分以输入晶格的整数平移取有限商表示，不做
   空间群标准编号识别。
+
+## 群、子群与特征标
+
+`group.identify()` 直接使用共线群验证时的输入晶胞，`group.spin_space_group()` 对共面群做同样的事。仍传 `&crystal, &group` 的入口要求三维周期性、晶格、原子种类和分数位置代表逐项相符。显式传给检测或验证器的磁矩决定群；不会再用 `Crystal` 上可选的磁矩替代。
+
+`group.with_scope(|g| …)` 中调用 `g.with_characters(|h| …)` 求完整有限商群的幺正核特征标。共面 `ssg.with_scope` 还可分别用 `with_spatial_characters` 求忘掉自旋和分级的空间像，用 `with_spin_characters` 求保留分级的自旋像的幺正核。三者的 `h.source(x)` 分别返回 `Full`、`Spatial`、`Spin` 元素；不同表的行与列不能互用。`h.corepresentations()` 仅在有反幺正陪集时给出 Wigner 分类与幺正限制。数值候选与根式验证的区别见[数学契约](typed-symmetry.md)，子群限制与诱导见[迁移示例](typed-migration.md)。
 
 ## 有限群证书
 

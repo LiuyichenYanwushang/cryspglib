@@ -144,6 +144,7 @@ fn order_from_legacy(group: &crate::collinear_spin::ValidatedCollinearSpinGroup)
 }
 
 fn group_from_legacy(
+    crystal: &Crystal,
     full: LegacyFullGroup,
     order: CollinearOrder,
     tolerances: SpinTolerances,
@@ -198,6 +199,7 @@ fn group_from_legacy(
         );
     }
     SpinGroup {
+        input_cell: InputCell::new(crystal),
         kind: SpinGroupKind::Collinear,
         operations,
         atom_mappings,
@@ -230,7 +232,7 @@ pub fn detect_collinear_spin_group(
     )?;
     let order = order_from_legacy(&unitary);
     let full = unitary.with_spin_only_time_reversal();
-    Ok(group_from_legacy(full, order, tolerances))
+    Ok(group_from_legacy(crystal, full, order, tolerances))
 }
 
 /// Validate an explicit full collinear operation set.
@@ -273,7 +275,7 @@ pub fn validate_collinear_spin_group(
     )?;
     let order = order_from_legacy(&validated);
     let full = validated.with_spin_only_time_reversal();
-    let group = group_from_legacy(full, order, tolerances);
+    let group = group_from_legacy(crystal, full, order, tolerances);
     debug_assert_eq!(group.len(), 2 * unitary_target.len());
     // Every anti-unitary target must be a unique companion of a unitary target.
     let mut matched = vec![false; group.len()];

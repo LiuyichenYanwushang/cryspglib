@@ -80,10 +80,10 @@ pub use identification::{
 /// (perpendicular-to-axis) moment residual used by the collinear engine; that
 /// residual is compared as a Cartesian vector norm, so for collinear detection
 /// `direction` has the same units as `moment` and is not an angle.  For the
-/// coplanar engine it bounds both the out-of-plane Cartesian moment residual
-/// and the maximum entry error of an `O(2)` spin action matrix; the action
-/// residual is dimensionless.  No tolerance is borrowed from a quantity with
-/// different units.
+/// coplanar engine it bounds the out-of-plane Cartesian moment residual.
+/// The dimensionless error per entry in `AᵀA − I` and in comparisons of spin
+/// actions (including products and projections) is capped at `1e-5`; a smaller
+/// `direction` tightens that cap. `moment` never relaxes the matrix checks.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SpinTolerances {
     pub position: f64,
@@ -102,6 +102,11 @@ impl Default for SpinTolerances {
 }
 
 impl SpinTolerances {
+    fn coplanar_action_tolerance(self) -> f64 {
+        // A 2×2 Gram defect bounded entrywise by δ puts both squared singular values in 1 ± 2δ.
+        self.direction.min(1e-5)
+    }
+
     fn validate(self) -> Result<(), SpinGroupError> {
         for (name, value, strictly_positive) in [
             ("position", self.position, true),
@@ -174,6 +179,31 @@ pub trait SpinAction: Copy + core::fmt::Debug + PartialEq {
     fn residual(self, other: Self) -> f64;
 }
 
+// Both detectors require 3D periodicity and take the moments separately from the structure.
+#[derive(Debug, Clone)]
+struct InputCell {
+    lattice: crate::mathfunc::Mat3,
+    positions: Vec<Vec3>,
+    types: Vec<i32>,
+}
+
+impl InputCell {
+    fn new(crystal: &crate::Crystal) -> Self {
+        Self {
+            lattice: crystal.lattice(),
+            positions: crystal.positions().to_vec(),
+            types: crystal.types().to_vec(),
+        }
+    }
+
+    fn matches_crystal(&self, crystal: &crate::Crystal) -> bool {
+        crystal.aperiodic_axis().is_none()
+            && crystal.lattice() == self.lattice
+            && crystal.types() == self.types.as_slice()
+            && crystal.positions() == self.positions.as_slice()
+    }
+}
+
 /// Immutable finite spin-group certificate.
 ///
 /// `A` is the category action, `O` the validated order-parameter metadata and
@@ -181,6 +211,7 @@ pub trait SpinAction: Copy + core::fmt::Debug + PartialEq {
 /// through the `detect_*`/`validate_*` entry points of the category modules.
 #[derive(Debug, Clone)]
 pub struct SpinGroup<A: SpinAction, O, M> {
+    input_cell: InputCell,
     kind: SpinGroupKind,
     operations: Vec<SpinOperation<A>>,
     atom_mappings: Vec<Vec<SpinAtomMapping<M>>>,

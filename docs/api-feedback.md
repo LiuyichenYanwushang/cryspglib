@@ -10,6 +10,8 @@
 | 共面自旋群 | `cargo test -p cryspglib --no-default-features --test spin_group_coplanar` |
 | 共线自旋群 | `cargo test -p cryspglib --no-default-features --test spin_group_collinear` |
 | 普通、磁性晶格或共享群运算 | `cargo test -p cryspglib --no-default-features --all-targets` |
+| 有理相位、根式与幺正特征标 | `cargo test -p cryspglib --no-default-features --test exact --test typed_characters` |
+| Γ 矩阵、根式表与完整嵌入 | `cargo test -p cryspglib --release --test gamma_algebra --test typed_characters -- --include-ignored` |
 | 两套标签、不可约表示查询 | `cargo test -p cryspglib --test irrep_labels` |
 | 精确矩阵和分导算术 | `cargo test -p cryspglib --release --lib irrep::subduction::tests::` |
 
@@ -87,7 +89,7 @@ SG48 的路由夹具接受数据设置 229，拒绝首设置 228。它没有实�
 ## 设计与审核取舍
 
 - 在当时统计的 27 个公开顶层模块中，约 77 MiB 源码里的 68 MiB 属于表示层。经独立审核，优先以现有 Cargo 功能隔离
-  而不拆分发布包或改写科学数据。当前清单中 50 个集成测试和 22 个示例要求表示层，其余保持自动发现。
+  而不拆分发布包或改写科学数据。当前清单中 51 个集成测试和 22 个示例要求表示层，其余保持自动发现。
 - 只缓存静态数据，不缓存带任意浮点容差的晶体或磁结构。两份 API 审核推动了显式 `Clone`、验证后转换、
   数据 Hall 严格路由、完整 SG48 正反例以及区分表头与整群的说明。
 - 晶格搜索对 26 种候选方向各计算一次轴长，按原 i/j/k 顺序组合。层轴不混入周期平面；三维组合特别多时

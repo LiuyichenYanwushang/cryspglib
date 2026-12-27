@@ -35,9 +35,10 @@
 use super::corep::CorepType;
 use super::types::KVector;
 use crate::SymmetryOps;
+use crate::exact::Phase;
 use crate::mathfunc::{
-    Mat3, Mat3I, mat_get_determinant_i3, mat_inverse_matrix_d3, mat_multiply_matrix_d3,
-    mat_multiply_matrix_i3,
+    Mat3, Mat3I, mat_get_determinant_i3, mat_get_determinant_i3_wide, mat_inverse_matrix_d3,
+    mat_multiply_matrix_d3, mat_multiply_matrix_i3, mat_transpose_matrix_i3,
 };
 use num_complex::Complex64;
 
@@ -1009,6 +1010,17 @@ impl std::fmt::Display for ExactSeitzError {
 
 impl std::error::Error for ExactSeitzError {}
 
+fn seitz_i32(value: i128) -> Result<i32, ExactSeitzError> {
+    i32::try_from(value).map_err(|_| ExactSeitzError::ArithmeticOverflow)
+}
+
+fn wide_dot(row: &[i32; 3], column: &[i32; 3]) -> i128 {
+    row.iter()
+        .zip(column)
+        .map(|(&a, &b)| i128::from(a) * i128::from(b))
+        .sum()
+}
+
 impl ExactSeitzOp {
     /// Convert a materialized database operation to the exact denominator-12
     /// domain.  The tolerance is used only to recognize the pinned decimal
@@ -1021,15 +1033,15 @@ impl ExactSeitzOp {
             }
             let scaled = value * EXACT_SEITZ_TRANSLATION_DENOMINATOR as f64;
             let rounded = scaled.round();
-            if (scaled - rounded).abs() > 2.0e-8
-                || rounded < i32::MIN as f64
-                || rounded > i32::MAX as f64
-            {
+            if !(f64::from(i32::MIN)..=f64::from(i32::MAX)).contains(&rounded) {
+                return Err(ExactSeitzError::ArithmeticOverflow);
+            }
+            if (scaled - rounded).abs() > 2.0e-8 {
                 return Err(ExactSeitzError::TranslationOffTwelfthGrid);
             }
             *target = rounded as i32;
         }
-        let determinant = mat_get_determinant_i3(&operation.rot);
+        let determinant = mat_get_determinant_i3_wide(&operation.rot);
         if determinant != 1 && determinant != -1 {
             return Err(ExactSeitzError::NonUnimodularRotation);
         }
@@ -1042,20 +1054,16 @@ impl ExactSeitzOp {
 
     /// Compose without reducing the translation modulo the conventional cell.
     pub fn compose_raw(&self, right: &Self) -> Result<Self, ExactSeitzError> {
-        let rot = mat_multiply_matrix_i3(&self.rot, &right.rot);
-        let mut translation_numerator = [0i32; 3];
-        for (axis, target) in translation_numerator.iter_mut().enumerate() {
-            let mut value = self.translation_numerator[axis];
-            for inner in 0..3 {
-                value = value
-                    .checked_add(
-                        self.rot[axis][inner]
-                            .checked_mul(right.translation_numerator[inner])
-                            .ok_or(ExactSeitzError::ArithmeticOverflow)?,
-                    )
-                    .ok_or(ExactSeitzError::ArithmeticOverflow)?;
+        let columns = mat_transpose_matrix_i3(&right.rot);
+        let mut rot = [[0; 3]; 3];
+        let mut translation_numerator = [0; 3];
+        for (i, row) in self.rot.iter().enumerate() {
+            for (j, column) in columns.iter().enumerate() {
+                rot[i][j] = seitz_i32(wide_dot(row, column))?;
             }
-            *target = value;
+            let rotated = wide_dot(row, &right.translation_numerator);
+            translation_numerator[i] =
+                seitz_i32(i128::from(self.translation_numerator[i]) + rotated)?;
         }
         Ok(Self {
             rot,
@@ -1068,38 +1076,13 @@ impl ExactSeitzOp {
     pub fn inverse_raw(&self) -> Result<Self, ExactSeitzError> {
         let inverse_transpose = inverse_transpose_unimodular(&self.rot)
             .ok_or(ExactSeitzError::NonUnimodularRotation)?;
-        let inverse = [
-            [
-                inverse_transpose[0][0],
-                inverse_transpose[1][0],
-                inverse_transpose[2][0],
-            ],
-            [
-                inverse_transpose[0][1],
-                inverse_transpose[1][1],
-                inverse_transpose[2][1],
-            ],
-            [
-                inverse_transpose[0][2],
-                inverse_transpose[1][2],
-                inverse_transpose[2][2],
-            ],
-        ];
-        let mut translation_numerator = [0i32; 3];
-        for (axis, target) in translation_numerator.iter_mut().enumerate() {
-            let mut value = 0i32;
-            for (coefficient, numerator) in
-                inverse[axis].iter().zip(self.translation_numerator.iter())
-            {
-                value = value
-                    .checked_sub(
-                        coefficient
-                            .checked_mul(*numerator)
-                            .ok_or(ExactSeitzError::ArithmeticOverflow)?,
-                    )
-                    .ok_or(ExactSeitzError::ArithmeticOverflow)?;
+        let mut inverse = [[0; 3]; 3];
+        let mut translation_numerator = [0; 3];
+        for (i, row) in inverse.iter_mut().enumerate() {
+            for (entry, column) in row.iter_mut().zip(&inverse_transpose) {
+                *entry = seitz_i32(column[i])?;
             }
-            *target = value;
+            translation_numerator[i] = seitz_i32(-wide_dot(row, &self.translation_numerator))?;
         }
         Ok(Self {
             rot: inverse,
@@ -1130,14 +1113,14 @@ pub fn reduce_exact_seitz(
         let mut lattice_shift = [0i32; 3];
         let mut matches = true;
         for (axis, shift) in lattice_shift.iter_mut().enumerate() {
-            let difference = raw.translation_numerator[axis]
-                .checked_sub(operation.translation_numerator[axis])
-                .ok_or(ExactSeitzError::ArithmeticOverflow)?;
-            if difference % EXACT_SEITZ_TRANSLATION_DENOMINATOR != 0 {
+            let difference = i128::from(raw.translation_numerator[axis])
+                - i128::from(operation.translation_numerator[axis]);
+            let denominator = i128::from(EXACT_SEITZ_TRANSLATION_DENOMINATOR);
+            if difference % denominator != 0 {
                 matches = false;
                 break;
             }
-            *shift = difference / EXACT_SEITZ_TRANSLATION_DENOMINATOR;
+            *shift = seitz_i32(difference / denominator)?;
         }
         if !matches {
             continue;
@@ -1332,11 +1315,12 @@ pub fn filter_little_group_with_transform(
         .collect()
 }
 
-fn inverse_transpose_unimodular(r: &Mat3I) -> Option<Mat3I> {
-    let det = mat_get_determinant_i3(r);
+fn inverse_transpose_unimodular(r: &Mat3I) -> Option<[[i128; 3]; 3]> {
+    let det = mat_get_determinant_i3_wide(r);
     if det != 1 && det != -1 {
         return None;
     }
+    let r = r.map(|row| row.map(i128::from));
     let cofactors = [
         [
             r[1][1] * r[2][2] - r[1][2] * r[2][1],
@@ -1354,7 +1338,7 @@ fn inverse_transpose_unimodular(r: &Mat3I) -> Option<Mat3I> {
             r[0][0] * r[1][1] - r[0][1] * r[1][0],
         ],
     ];
-    Some(cofactors.map(|row| row.map(|value| value / det)))
+    Some(cofactors.map(|row| row.map(|value| value * det)))
 }
 
 fn seitz_preserves_k(
@@ -1372,10 +1356,10 @@ fn seitz_preserves_k(
     let Some(reciprocal_rotation) = inverse_transpose_unimodular(r) else {
         return false;
     };
-    let kd_i = kd as i32;
-    let k = [kx as i32, ky as i32, kz as i32];
+    let kd_i = i128::from(kd);
+    let k = [kx, ky, kz].map(i128::from);
     let sign = if time_reversal { -1 } else { 1 };
-    let mut reciprocal_shift = [0i32; 3];
+    let mut reciprocal_shift = [0i128; 3];
     for i in 0..3 {
         let transformed = sign
             * (reciprocal_rotation[i][0] * k[0]
@@ -1389,9 +1373,19 @@ fn seitz_preserves_k(
     }
 
     pure_translations.iter().all(|translation| {
-        let phase = reciprocal_shift[0] as f64 * translation[0]
-            + reciprocal_shift[1] as f64 * translation[1]
-            + reciprocal_shift[2] as f64 * translation[2];
+        let phase: f64 = reciprocal_shift
+            .iter()
+            .zip(translation)
+            .map(|(&shift, &t)| {
+                // Preserve centering parity even when the reciprocal shift exceeds 2^53.
+                let d = EXACT_SEITZ_TRANSLATION_DENOMINATOR;
+                if (t * f64::from(d)).fract() == 0.0 {
+                    (shift % i128::from(d)) as f64 * t
+                } else {
+                    shift as f64 * t
+                }
+            })
+            .sum();
         (phase - phase.round()).abs() < 1e-8
     })
 }
@@ -1477,15 +1471,17 @@ pub fn find_seitz(rot: &Mat3I, trans: &[f64; 3], ops: &[SeitzOp]) -> Option<Seit
 /// $$\phi = e^{+2\pi i\,\mathbf{k}\cdot\mathbf{L}}$$
 ///
 /// where $$\mathbf{k} = (k_x,k_y,k_z)/k_d$$ in reciprocal lattice units and
-/// $$\mathbf{L}$$ is an integer lattice vector.
+/// $$\mathbf{L}$$ is an integer lattice vector. This raw interface treats a zero
+/// denominator as unity. For checked exact arithmetic use [`KVector::translation_phase`].
 pub fn bloch_phase(kx: i8, ky: i8, kz: i8, kd: i8, lattice: &[i32; 3]) -> Complex64 {
-    bloch_phase_f64(
-        kx,
-        ky,
-        kz,
-        kd,
-        &[lattice[0] as f64, lattice[1] as f64, lattice[2] as f64],
-    )
+    let turns = [kx, ky, kz]
+        .into_iter()
+        .zip(lattice)
+        .map(|(k, &l)| i128::from(k) * i128::from(l))
+        .sum();
+    Phase::from_turns(turns, i128::from(kd))
+        .unwrap_or(Phase::ONE)
+        .to_complex()
 }
 
 /// Compute the Bloch phase for a general translation, including fractional
@@ -1820,6 +1816,87 @@ pub fn wigner_classify_cir(
     }
 }
 
+struct DirectCirInput<'a> {
+    characters: &'a [[f64; 2]],
+    antiunitary_indices: &'a [usize],
+    magnetic_ops: &'a [SeitzOp],
+    unitary_ops: &'a [SeitzOp],
+    k_vector: KVector,
+}
+
+impl<'a> DirectCirInput<'a> {
+    fn new(
+        cir_chars: &'a [f64],
+        antiunitary_indices: &'a [usize],
+        magnetic_ops: &'a [SeitzOp],
+        unitary_ops: &'a [SeitzOp],
+        k_vector: KVector,
+    ) -> Result<Self, WignerClassificationError> {
+        if k_vector.denominator <= 0 {
+            return Err(WignerClassificationError::new(
+                "Wigner k-vector denominator must be positive",
+            ));
+        }
+        if antiunitary_indices.is_empty() {
+            return Err(WignerClassificationError::new(
+                "antiunitary little-group coset is empty",
+            ));
+        }
+        let (characters, remainder) = cir_chars.as_chunks::<2>();
+        if unitary_ops.is_empty() || !remainder.is_empty() || characters.len() != unitary_ops.len()
+        {
+            return Err(WignerClassificationError::new(
+                "CIR character pairs must match the nonempty H operation table",
+            ));
+        }
+        if cir_chars.iter().any(|value| !value.is_finite()) {
+            return Err(WignerClassificationError::new("non-finite CIR character"));
+        }
+        if let Some(index) = unitary_ops.iter().position(|op| op.timerev) {
+            return Err(WignerClassificationError::new(format!(
+                "H operation {index} must be unitary"
+            )));
+        }
+        let mut seen = vec![false; magnetic_ops.len()];
+        for &index in antiunitary_indices {
+            let op = magnetic_ops.get(index).ok_or_else(|| {
+                WignerClassificationError::new(format!(
+                    "antiunitary operation index {index} is out of range"
+                ))
+            })?;
+            if !op.timerev {
+                return Err(WignerClassificationError::new(format!(
+                    "magnetic operation {index} must be antiunitary"
+                )));
+            }
+            if seen[index] {
+                return Err(WignerClassificationError::new(format!(
+                    "duplicate antiunitary operation index {index}"
+                )));
+            }
+            seen[index] = true;
+        }
+        Ok(Self {
+            characters,
+            antiunitary_indices,
+            magnetic_ops,
+            unitary_ops,
+            k_vector,
+        })
+    }
+
+    fn antiunitary(&self) -> impl Iterator<Item = (usize, &SeitzOp)> {
+        self.antiunitary_indices
+            .iter()
+            .map(move |&index| (index, &self.magnetic_ops[index]))
+    }
+
+    fn character(&self, index: usize) -> Complex64 {
+        let [re, im] = self.characters[index];
+        Complex64::new(re, im)
+    }
+}
+
 /// Wigner test evaluated directly over the antiunitary little-group coset.
 ///
 /// This is algebraically equivalent to the `a0 * H` form used by
@@ -1827,6 +1904,12 @@ pub fn wigner_classify_cir(
 /// repeatedly reducing the intermediate product.  That distinction matters
 /// for nonsymmorphic boundary points, where losing an intermediate lattice
 /// translation changes the Bloch phase.
+///
+/// The caller supplies the complete antiunitary little-group coset in the
+/// chosen cell convention, with the selected operations, `h_seitz` and `k_vector`
+/// in a common frame. `cir_chars` contains one (real, imaginary) pair per H
+/// operation; H may include operations outside the little group. This checks
+/// roles, distinct indices and square reductions, not membership or completeness.
 pub fn wigner_classify_cir_direct(
     cir_chars: &[f64],
     antiunitary_mag_indices: &[usize],
@@ -1834,34 +1917,23 @@ pub fn wigner_classify_cir_direct(
     h_seitz: &[SeitzOp],
     k_vector: KVector,
 ) -> Result<CorepType, WignerClassificationError> {
-    let [kx, ky, kz] = k_vector.numerators;
-    let kd = k_vector.denominator;
-    if antiunitary_mag_indices.is_empty() {
-        return Err(WignerClassificationError::new(
-            "antiunitary little-group coset is empty",
-        ));
-    }
-    if cir_chars.len() != 2 * h_seitz.len() {
-        return Err(WignerClassificationError::new(format!(
-            "CIR character count {} does not match unitary little-group order {}",
-            cir_chars.len() / 2,
-            h_seitz.len()
-        )));
-    }
-    let exact_h = exact_seitz_table(h_seitz).map_err(|error| {
+    let input = DirectCirInput::new(
+        cir_chars,
+        antiunitary_mag_indices,
+        mag_seitz,
+        h_seitz,
+        k_vector,
+    )?;
+    let [kx, ky, kz] = input.k_vector.numerators;
+    let kd = input.k_vector.denominator;
+    let exact_h = exact_seitz_table(input.unitary_ops).map_err(|error| {
         WignerClassificationError::new(format!(
             "unitary Hall table cannot enter exact Seitz arithmetic: {error}"
         ))
     })?;
 
     let mut sum = Complex64::ZERO;
-    for &b_idx in antiunitary_mag_indices {
-        let b = mag_seitz.get(b_idx).ok_or_else(|| {
-            WignerClassificationError::new(format!(
-                "antiunitary operation index {} is out of range",
-                b_idx
-            ))
-        })?;
+    for (b_idx, b) in input.antiunitary() {
         let exact_b = ExactSeitzOp::try_from_seitz(b).map_err(|error| {
             WignerClassificationError::new(format!(
                 "antiunitary operation {b_idx} cannot enter exact Seitz arithmetic: {error}"
@@ -1878,10 +1950,10 @@ pub fn wigner_classify_cir_direct(
             ))
         })?;
         let phase = bloch_phase(kx, ky, kz, kd, &reduced.lattice_shift);
-        sum += cir_char_at(cir_chars, reduced.op_index) * phase;
+        sum += input.character(reduced.op_index) * phase;
     }
 
-    let w = sum / antiunitary_mag_indices.len() as f64;
+    let w = sum / input.antiunitary_indices.len() as f64;
     debug_log!(
         "DEBUG wigner_classify_cir_direct: W=({:.8},{:.8}) |W|={:.4} k=({},{},{})/{}",
         w.re,
@@ -1982,7 +2054,9 @@ impl SettingTransform {
         for i in 0..3 {
             for j in 0..3 {
                 let rounded = transformed[i][j].round();
-                if (transformed[i][j] - rounded).abs() > 1e-8 {
+                if !(f64::from(i32::MIN)..=f64::from(i32::MAX)).contains(&rounded)
+                    || (transformed[i][j] - rounded).abs() > 1e-8
+                {
                     return None;
                 }
                 result[i][j] = rounded as i32;
@@ -1991,30 +2065,37 @@ impl SettingTransform {
         Some(result)
     }
 
-    /// Apply the forward transform to a translation vector.
-    /// Returns `None` when the rotation transform fails.
+    /// Transform a translation modulo the destination cell.
     pub fn transform_translation(&self, r_msg: &Mat3I, t_msg: &[f64; 3]) -> Option<[f64; 3]> {
-        let r_hall = self.transform_rotation(r_msg)?;
-        let s = self.origin;
-        // t_hall = s - R_hall·s + T·t_msg
-        let mut t_hall = [0.0f64; 3];
-        for i in 0..3 {
-            let rs: f64 = (0..3).map(|j| r_hall[i][j] as f64 * s[j]).sum();
-            let tt: f64 = (0..3).map(|j| self.basis[i][j] * t_msg[j]).sum();
-            t_hall[i] = (s[i] - rs + tt) % 1.0;
-            if t_hall[i] < 0.0 {
-                t_hall[i] += 1.0;
-            }
-        }
-        Some(t_hall)
+        self.transform_seitz(r_msg, t_msg).map(|(_, t)| t)
     }
 
-    /// Transform a full Seitz operation (R|t). Returns `None` when the basis
-    /// is not invertible or the rotation does not transform to an integer matrix.
+    /// Transform (R|t), reducing the translation modulo the destination cell.
+    /// Returns `None` for a failed rotation transform or non-finite translation.
     pub fn transform_seitz(&self, rot: &Mat3I, trans: &[f64; 3]) -> Option<(Mat3I, [f64; 3])> {
-        let r_hall = self.transform_rotation(rot)?;
-        let t_hall = self.transform_translation(rot, trans)?;
-        Some((r_hall, t_hall))
+        let (rotation, translation) = self.transform_seitz_unreduced(rot, trans)?;
+        Some((rotation, translation.map(|v| v.rem_euclid(1.0))))
+    }
+
+    /// Transform a representative without discarding its integer translation.
+    /// `t' = s − R' s + T t` uses the supplied origin, not a freshly reduced one.
+    /// Returns `None` for a failed rotation transform or non-finite translation.
+    pub fn transform_seitz_unreduced(
+        &self,
+        rot: &Mat3I,
+        trans: &[f64; 3],
+    ) -> Option<(Mat3I, [f64; 3])> {
+        let rotation = self.transform_rotation(rot)?;
+        let s = self.origin;
+        let translation = std::array::from_fn(|i| {
+            let rs: f64 = (0..3).map(|j| f64::from(rotation[i][j]) * s[j]).sum();
+            let tt: f64 = (0..3).map(|j| self.basis[i][j] * trans[j]).sum();
+            s[i] - rs + tt
+        });
+        translation
+            .iter()
+            .all(|t| t.is_finite())
+            .then_some((rotation, translation))
     }
 }
 
@@ -2635,41 +2716,18 @@ pub fn wigner_direct_anti_coset(
     h_seitz: &[SeitzOp],
     k_vector: KVector,
 ) -> Result<Complex64, WignerClassificationError> {
-    let [kx, ky, kz] = k_vector.numerators;
-    let kd = k_vector.denominator;
-    let expected_chars = h_seitz
-        .len()
-        .checked_mul(2)
-        .ok_or_else(|| WignerClassificationError::new("CIR character length overflow"))?;
-    if anti_lg_indices.is_empty() {
-        return Err(WignerClassificationError::new(
-            "antiunitary little-group coset is empty",
-        ));
-    }
-    if cir_chars.len() != expected_chars || cir_chars.iter().any(|value| !value.is_finite()) {
-        return Err(WignerClassificationError::new(
-            "CIR character table does not match H operations",
-        ));
-    }
-    if anti_lg_indices
-        .iter()
-        .any(|&index| index >= mag_seitz.len())
-    {
-        return Err(WignerClassificationError::new(
-            "antiunitary operation index is out of range",
-        ));
-    }
-
+    let input = DirectCirInput::new(cir_chars, anti_lg_indices, mag_seitz, h_seitz, k_vector)?;
+    let [kx, ky, kz] = input.k_vector.numerators;
+    let kd = input.k_vector.denominator;
     let mut sum = Complex64::ZERO;
     #[cfg(feature = "debug-corep")]
     let mut n_plus = 0u32;
     #[cfg(feature = "debug-corep")]
     let mut n_minus = 0u32;
 
-    for &b_idx in anti_lg_indices {
-        let b = &mag_seitz[b_idx];
+    for (b_idx, b) in input.antiunitary() {
         let (sq, lattice_sq) = square_seitz(b);
-        let m = find_seitz(&sq.rot, &sq.trans, h_seitz).ok_or_else(|| {
+        let m = find_seitz(&sq.rot, &sq.trans, input.unitary_ops).ok_or_else(|| {
             WignerClassificationError::new(format!(
                 "direct antiunitary square b[{b_idx}]² was not found in H"
             ))
@@ -2677,7 +2735,7 @@ pub fn wigner_direct_anti_coset(
 
         let total_lattice = add3(&lattice_sq, &m.lattice_shift);
         let phase = bloch_phase(kx, ky, kz, kd, &total_lattice);
-        let chi = cir_char_at(cir_chars, m.op_index);
+        let chi = input.character(m.op_index);
         let contrib = chi * phase;
         sum += contrib;
 
@@ -2698,7 +2756,7 @@ pub fn wigner_direct_anti_coset(
             contrib
         );
     }
-    let w = sum / (anti_lg_indices.len() as f64);
+    let w = sum / input.antiunitary_indices.len() as f64;
     debug_log!("  direct anti stats: +={} -={} W={:.4}", n_plus, n_minus, w);
     Ok(w)
 }
@@ -5014,6 +5072,103 @@ mod tests {
     }
 
     #[test]
+    fn exact_seitz_rejects_wrapped_determinants_and_out_of_range_rotations() {
+        let invalid = [[65_537, 0, 0], [0, 65_535, 0], [0, 0, 1]];
+        let op = SeitzOp::new(invalid, [0.0; 3], false);
+        assert_eq!(
+            ExactSeitzOp::try_from_seitz(&op),
+            Err(ExactSeitzError::NonUnimodularRotation)
+        );
+        let raw = ExactSeitzOp {
+            rot: invalid,
+            translation_numerator: [0; 3],
+            timerev: false,
+        };
+        assert_eq!(
+            raw.inverse_raw(),
+            Err(ExactSeitzError::NonUnimodularRotation)
+        );
+        assert!(!seitz_preserves_k(&invalid, false, &[], 0, 0, 0, 1));
+
+        let shear = [[1, 65_536, 0], [0, 1, 65_536], [0, 0, 1]];
+        let op = ExactSeitzOp::try_from_seitz(&SeitzOp::new(shear, [0.0; 3], false)).unwrap();
+        assert_eq!(
+            op.compose_raw(&op),
+            Err(ExactSeitzError::ArithmeticOverflow)
+        );
+        assert_eq!(op.inverse_raw(), Err(ExactSeitzError::ArithmeticOverflow));
+        assert!(seitz_preserves_k(&shear, false, &[], 1, 0, 0, 2));
+    }
+
+    #[test]
+    fn wide_reciprocal_shift_keeps_centering_parity() {
+        let n = (1 << 29) + 2;
+        let shear = [[1, n, 0], [0, 1, n], [0, 0, 1]];
+        let centered = [[0.5, 0.0, 0.5]];
+        assert!(seitz_preserves_k(&shear, false, &[], 1, 1, 0, 2));
+        assert!(!seitz_preserves_k(&shear, false, &centered, 1, 1, 0, 2));
+        assert!(seitz_preserves_k(&shear, false, &centered, 1, 0, 0, 2));
+    }
+
+    #[test]
+    fn exact_seitz_narrows_after_rotation_and_translation_cancellation() {
+        let n = i32::MAX - 1;
+        let rot = [[n, 1 - n, 0], [n + 1, -n, 0], [0, 0, 1]];
+        let op = ExactSeitzOp::try_from_seitz(&SeitzOp {
+            rot,
+            trans: [178_956_970.0; 3],
+            timerev: true,
+        })
+        .unwrap();
+        let inverse = op.inverse_raw().unwrap();
+        assert_eq!(inverse.rot, rot);
+        assert_eq!(inverse.translation_numerator, [-2_147_483_640; 3]);
+        let identity = ExactSeitzOp {
+            rot: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+            translation_numerator: [0; 3],
+            timerev: false,
+        };
+        assert_eq!(op.compose_raw(&inverse), Ok(identity));
+        assert_eq!(inverse.compose_raw(&op), Ok(identity));
+        assert!(seitz_preserves_k(&rot, false, &[], 127, 127, 0, 2));
+        assert!(!seitz_preserves_k(&rot, false, &[], 1, 0, 0, 2));
+    }
+
+    #[test]
+    fn exact_seitz_distinguishes_numerator_overflow_from_a_valid_lattice_shift() {
+        let rot = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+        let outside = SeitzOp {
+            rot,
+            trans: [178_956_971.0, 0.0, 0.0],
+            timerev: false,
+        };
+        assert_eq!(
+            ExactSeitzOp::try_from_seitz(&outside),
+            Err(ExactSeitzError::ArithmeticOverflow)
+        );
+        let raw = ExactSeitzOp {
+            rot,
+            translation_numerator: [i32::MIN, 0, 0],
+            timerev: false,
+        };
+        assert_eq!(raw.inverse_raw(), Err(ExactSeitzError::ArithmeticOverflow));
+        assert_eq!(
+            raw.compose_raw(&raw),
+            Err(ExactSeitzError::ArithmeticOverflow)
+        );
+        let canonical = ExactSeitzOp {
+            translation_numerator: [4, 0, 0],
+            ..raw
+        };
+        assert_eq!(
+            reduce_exact_seitz(&raw, &[canonical])
+                .unwrap()
+                .lattice_shift,
+            [-178_956_971, 0, 0]
+        );
+    }
+
+    #[test]
     fn exact_reduction_keeps_screw_and_centering_lattice_shifts() {
         let identity = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
         let c2z = [[-1, 0, 0], [0, -1, 0], [0, 0, 1]];
@@ -5219,6 +5374,30 @@ mod tests {
     }
 
     #[test]
+    fn setting_transform_keeps_the_removed_lattice_translation() {
+        let mut xf = SettingTransform::identity();
+        xf.origin = [0.75, -0.5, 0.0];
+        let inversion = [[-1, 0, 0], [0, -1, 0], [0, 0, -1]];
+        let t = [0.25, 0., 0.];
+        assert_eq!(
+            xf.transform_seitz_unreduced(&inversion, &t),
+            Some((inversion, [1.75, -1., 0.]))
+        );
+        assert_eq!(
+            xf.transform_seitz(&inversion, &t),
+            Some((inversion, [0.75, 0., 0.]))
+        );
+        assert!(xf.transform_seitz(&inversion, &[f64::NAN; 3]).is_none());
+        xf.origin[0] = f64::INFINITY;
+        assert!(xf.transform_translation(&inversion, &t).is_none());
+        xf.basis[0][0] = 3.0e9;
+        let swap = [[0, 1, 0], [1, 0, 0], [0, 0, 1]];
+        assert!(xf.transform_rotation(&swap).is_none());
+        xf.basis[0][0] = f64::NAN;
+        assert!(xf.transform_rotation(&inversion).is_none());
+    }
+
+    #[test]
     fn setting_transform_rejects_invalid_identity_origin_candidate() {
         // SG7 Hall 23 and Hall 21 have the same rotation multiset but
         // different glide translations.  A greedy origin solve can pair the
@@ -5371,6 +5550,79 @@ mod tests {
         assert!(cir.reason.contains("absent from the unitary little group"));
     }
 
+    fn data_hall_seitz(uni: usize) -> (Vec<SeitzOp>, Vec<SeitzOp>) {
+        use crate::irrep::corep::{
+            identify_unitary_subgroup_with_hall, operations_in_data_hall_frame,
+        };
+
+        let info = identify_unitary_subgroup_with_hall(uni).unwrap();
+        let ops = SymmetryOps::from_magnetic_database(uni).unwrap();
+        let aligned = operations_in_data_hall_frame(&ops, info.msg_to_data.as_ref()).unwrap();
+        (ops_to_seitz(&aligned), ops_to_seitz(&info.ops_from_hall))
+    }
+
+    #[test]
+    fn direct_cir_uni3_requires_the_anti_translation_at_z() {
+        let (mag, h) = data_hall_seitz(3);
+        let e = mag.iter().position(|op| !op.timerev).unwrap();
+        let b = mag.iter().position(|op| op.timerev).unwrap();
+        assert_eq!(mag[e].rot, mag[b].rot);
+        assert_eq!(mag[b].trans, [0.0, 0.0, 0.5]);
+        let z = KVector::new([0, 0, 1], 2);
+        let row = [1.0, 0.0];
+        let classify =
+            |indices: &[usize], k| wigner_classify_cir_direct(&row, indices, &mag, &h, k);
+        assert_eq!(classify(&[b], gamma()), Ok(CorepType::A));
+        assert_eq!(classify(&[b], z), Ok(CorepType::B));
+        for indices in [&[e][..], &[b, b], &[usize::MAX], &[]] {
+            assert!(classify(indices, z).is_err());
+            assert!(wigner_direct_anti_coset(&row, indices, &mag, &h, z).is_err());
+        }
+        for denominator in [0, -2, i8::MIN] {
+            let k = KVector::new(z.numerators, denominator);
+            assert!(classify(&[b], k).is_err());
+            assert!(wigner_direct_anti_coset(&row, &[b], &mag, &h, k).is_err());
+        }
+    }
+
+    #[test]
+    fn direct_cir_checks_the_entire_selection_before_squaring() {
+        let id = SeitzOp::new([[1, 0, 0], [0, 1, 0], [0, 0, 1]], [0.0; 3], false);
+        let mag = [id.clone(), SeitzOp::new(id.rot, [0.1, 0.0, 0.0], true)];
+        let h = [id];
+        let classify = |indices: &[usize]| {
+            wigner_classify_cir_direct(&[1.0, 0.0], indices, &mag, &h, gamma()).unwrap_err()
+        };
+        assert!(classify(&[1, 0]).reason.contains("must be antiunitary"));
+        assert!(classify(&[1, 1]).reason.contains("duplicate"));
+        assert!(classify(&[1, 2]).reason.contains("out of range"));
+        let error = wigner_classify_cir_direct(&[1.0, 0.0, 0.0, 0.0], &[1], &mag, &mag, gamma())
+            .unwrap_err();
+        assert!(error.reason.contains("must be unitary"));
+    }
+
+    #[test]
+    fn direct_cir_uni21_accepts_centered_v1_with_a_larger_h_table() {
+        let (mag, h) = data_hall_seitz(21);
+        let v1 = crate::irrep::query::irreps_of(5)
+            .iter()
+            .find(|ir| !ir.spinor && ir.ml == "V1")
+            .unwrap();
+        let row = v1.ordinary_scalar_selected_arm_block_trace().unwrap();
+        let map = build_h_to_irrep_op_map(&h, v1.pir_rotations(), v1.pir_translations()).unwrap();
+        let pairs = map
+            .iter()
+            .flat_map(|&i| [row.values()[i].re, row.values()[i].im])
+            .collect::<Vec<_>>();
+        assert_eq!(h.len(), 4);
+        assert_eq!(mag[4].rot, mag[7].rot);
+        assert_ne!(mag[4].trans, mag[7].trans);
+        assert_eq!(
+            wigner_classify_cir_direct(&pairs, &[7, 4], &mag, &h, v1.k_vector()),
+            Ok(CorepType::A)
+        );
+    }
+
     #[test]
     fn direct_anti_coset_rejects_bad_indices_and_characters() {
         let id = SeitzOp::new([[1, 0, 0], [0, 1, 0], [0, 0, 1]], [0.0; 3], false);
@@ -5379,8 +5631,11 @@ mod tests {
         let h = vec![id];
 
         assert!(wigner_direct_anti_coset(&[1.0, 0.0], &[1], &mag, &h, gamma()).is_err());
-        assert!(wigner_direct_anti_coset(&[1.0], &[0], &mag, &h, gamma()).is_err());
         assert!(wigner_direct_anti_coset(&[1.0, 0.0], &[], &mag, &h, gamma()).is_err());
+        for row in [&[1.0][..], &[1.0, 0.0, 2.0], &[1.0, f64::NAN]] {
+            assert!(wigner_direct_anti_coset(row, &[0], &mag, &h, gamma()).is_err());
+            assert!(wigner_classify_cir_direct(row, &[0], &mag, &h, gamma()).is_err());
+        }
     }
 
     #[test]
@@ -5884,6 +6139,16 @@ mod tests {
             ),
             Ok(CorepType::C)
         );
+        let anti = h_c
+            .iter()
+            .map(|op| SeitzOp::new(op.rot, op.trans, true))
+            .collect::<Vec<_>>();
+        let row = [1.0, 0.0, 0.0, 1.0, -1.0, 0.0, 0.0, -1.0];
+        assert_eq!(
+            wigner_classify_cir_direct(&row, &[0, 1, 2, 3], &anti, &h_c, gamma()),
+            Ok(CorepType::C)
+        );
+        assert!(wigner_classify_cir_direct(&row, &[0, 1, 0, 3], &anti, &h_c, gamma()).is_err());
     }
 
     /// Type A: result should not double dimension.

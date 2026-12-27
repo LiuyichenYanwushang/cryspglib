@@ -3,8 +3,8 @@
 use super::{
     Lattice, LittleCoGroup, ProjectiveTarget, Rat, StarError, Vec3R, bloch_phase, little_co_group,
 };
+use crate::exact::{ExactComplex, Phase};
 use crate::irrep::subduction::star::arm_wave_vector;
-use num_complex::Complex64;
 
 #[path = "subduction_catalogue_finite_data.rs"]
 mod data;
@@ -98,17 +98,19 @@ pub(in super::super) fn finite_projective_targets(
             .zip(&phases)
             .zip(row.exponents.chunks_exact(d))
             .map(|((op, phase), exponents)| {
-                let chi: Complex64 = exponents
+                let chi = exponents
                     .iter()
-                    .map(|&a| {
-                        let theta =
-                            std::f64::consts::TAU * f64::from(a) / f64::from(table.root_modulus);
-                        Complex64::from_polar(1.0, theta)
+                    .try_fold(ExactComplex::ZERO, |sum, &a| {
+                        let eigenvalue =
+                            Phase::from_turns(i128::from(a), i128::from(table.root_modulus))
+                                .ok()?
+                                .exact_value()?;
+                        sum.checked_add(eigenvalue).ok()
                     })
-                    .sum();
-                (op.rotation(), chi * phase)
+                    .ok_or_else(|| invalid(q))?;
+                Ok((op.rotation(), chi.to_complex() * phase))
             })
-            .collect();
+            .collect::<Result<_, StarError>>()?;
         targets.push(ProjectiveTarget {
             dimension: row.dimension,
             constants,

@@ -5,10 +5,12 @@
 //! for every input, an explicit parameter semantics, and errors instead of a
 //! silent identity-only answer.
 
-use cryspglib::irrep::subduction::SubductionError;
-use cryspglib::irrep::subduction::star::decompose::ParameterKind;
+use cryspglib::SpaceGroupNumber;
+use cryspglib::irrep::subduction::star::decompose::{self, ParameterKind, official_line_parameter};
+use cryspglib::irrep::subduction::{Rat, SubductionError, SubgroupEmbedding};
 use cryspglib::irrep::subduction_api::{
-    SubductionApiError, SubductionRequest, subduce, subduce_table, subduction_for_direction,
+    SubductionApiError, SubductionProbe, SubductionRequest, subduce, subduce_table,
+    subduction_for_direction,
 };
 use cryspglib::irrep::{
     LabelConvention, isotropy, isotropy::IsotropyDirection, line_monodromy, query, subduce_irrep,
@@ -99,6 +101,13 @@ fn cdml_x2_and_bc_x1_select_the_same_context() {
     assert_eq!(cdml.direction(), bc.direction());
     assert_eq!(cdml.covered_dimension(), bc.covered_dimension());
     assert_eq!(cdml.blocks(), bc.blocks());
+    let request = SpaceGroupNumber::new(213)
+        .unwrap()
+        .catalog(LabelConvention::Bc)
+        .subduction_request(SubductionProbe::Fixed("X1"))
+        .direction(IsotropyDirection::Label("C23"));
+    assert_eq!(subduce(&request).unwrap(), bc);
+    assert_eq!(bc.probe(), SubductionProbe::Fixed("X2"));
 }
 
 /// A BC spelling that names more than one record is an input error, never a
@@ -181,6 +190,120 @@ fn unknown_labels_and_directions_are_errors() {
         unknown_descriptor,
         SubductionApiError::Isotropy(_)
     ));
+}
+
+#[test]
+fn a_frozen_name_without_a_parameter_never_restricts_its_carrier() {
+    let catalog = SpaceGroupNumber::new(196)
+        .unwrap()
+        .catalog(LabelConvention::Cdml);
+    let direction = IsotropyDirection::Label("4D1");
+    let missing = SubductionApiError::MissingLineParameter {
+        sg: 196,
+        source: "DT1",
+    };
+    let request = SubductionRequest::new(196, "DT1", LabelConvention::Cdml)
+        .direction(direction)
+        .ordinal(10038);
+    assert_eq!(subduce(&request).unwrap_err(), missing);
+    assert_eq!(subduce_table(&request).unwrap_err(), missing);
+    assert_eq!(
+        subduction_for_direction(196, "DT1", LabelConvention::Cdml, direction).unwrap_err(),
+        missing
+    );
+    let fixed = catalog
+        .subduction_request(SubductionProbe::Fixed("W1"))
+        .direction(direction)
+        .ordinal(10038);
+    let owner = subduce(&fixed).unwrap();
+    assert_eq!(owner.probe(), SubductionProbe::Fixed("W1"));
+    assert_eq!(owner.parameter(), None);
+    assert_eq!(owner.direction().ordinal, 10038);
+    assert_eq!(
+        owner,
+        subduction_for_direction(196, "W1", LabelConvention::Cdml, direction).unwrap()
+    );
+    let parameter = Rat::new(5, 4).unwrap();
+    let line = SubductionProbe::Line {
+        label: "DT1",
+        parameter,
+    };
+    let typed = catalog.subduction_request(line).direction(direction);
+    assert_eq!(
+        subduce(&typed).unwrap_err(),
+        SubductionApiError::AmbiguousLineContext {
+            sg: 196,
+            source: "DT1".into(),
+            candidates: vec![10038, 10062],
+        }
+    );
+    let result = subduce(&typed.ordinal(10038)).unwrap();
+    assert_eq!(result, subduce(&request.parameter(parameter)).unwrap());
+    assert_eq!(result.direction(), owner.direction());
+    assert_eq!(result.condensing(), owner.condensing());
+    assert_eq!(result.probe(), line);
+    assert_eq!(result.parameter(), Some(parameter));
+    assert_eq!(result.covered_dimension(), 6);
+}
+
+#[test]
+fn frozen_names_require_original_tables_but_distinct_models_remain_legal() {
+    use cryspglib::irrep::subduction::star::line_domain::full_star_partition;
+    use cryspglib::irrep::w_little_characters_data::LittleCharacterTable;
+
+    let subgroup = isotropy::isotropy_subgroup_for_direction(
+        196,
+        "W1",
+        LabelConvention::Cdml,
+        IsotropyDirection::Label("4D1"),
+    )
+    .unwrap();
+    let embedding = SubgroupEmbedding::from_isotropy_subgroup(&subgroup).unwrap();
+    let t = official_line_parameter().unwrap();
+    let dt1 = line_monodromy::line_table(196, "DT1").unwrap();
+    let dt2 = line_monodromy::line_table(196, "DT2").unwrap();
+    let mismatch = decompose::FullStarError::LineSourceMismatch {
+        ordinal: 10038,
+        parent: 196,
+        source_sg: 196,
+        label: "DT1",
+    };
+    for value in [
+        *dt1,
+        LittleCharacterTable {
+            label: "DT1",
+            ..*dt2
+        },
+    ] {
+        let copy: &'static _ = Box::leak(Box::new(value));
+        assert_eq!(
+            decompose::subduce_line_at_parameter(&subgroup, &embedding, copy, t).unwrap_err(),
+            mismatch
+        );
+        assert_eq!(
+            decompose::line_trivial_content_with_embedding(&subgroup, &embedding, copy)
+                .unwrap_err(),
+            mismatch
+        );
+        assert_eq!(
+            decompose::line_star_geometry(&subgroup, &embedding, copy, t).unwrap_err(),
+            mismatch
+        );
+        assert_eq!(
+            full_star_partition(&subgroup, &embedding, copy).unwrap_err(),
+            mismatch
+        );
+    }
+    let registered = decompose::subduce_line_at_parameter(&subgroup, &embedding, dt2, t).unwrap();
+    assert!(std::ptr::eq(registered.frozen_source().unwrap(), dt2));
+    let custom = Box::leak(Box::new(LittleCharacterTable {
+        label: "independent-DT2",
+        ..*dt2
+    }));
+    let supplied = decompose::subduce_line_at_parameter(&subgroup, &embedding, custom, t).unwrap();
+    assert!(supplied.frozen_source().is_none());
+    assert_eq!(supplied.label(), "independent-DT2");
+    assert_eq!(supplied.reconstruction(), registered.reconstruction());
 }
 
 /// A parameter is only meaningful on the frozen parametric-k lines, and when it
@@ -487,6 +610,7 @@ fn the_old_gamma_only_entry_refused_what_the_new_entry_answers() {
 /// a complete decomposition of the wrong subgroup.
 #[test]
 fn a_source_pinned_sweep_never_answers_with_another_record() {
+    let parameter = official_line_parameter().unwrap();
     let mut checked = 0usize;
     let mut wrong: Vec<String> = Vec::new();
     let mut sources = 0usize;
@@ -520,17 +644,38 @@ fn a_source_pinned_sweep_never_answers_with_another_record() {
                 continue;
             };
             sources += 1;
-            let entries = subduce_table(
-                &SubductionRequest::new(parent, source.label, LabelConvention::Cdml)
-                    .ordinal(ordinal),
-            )
-            .unwrap_or_else(|error| {
+            let request = SubductionRequest::new(parent, source.label, LabelConvention::Cdml)
+                .ordinal(ordinal);
+            assert_eq!(
+                subduce_table(&request).unwrap_err(),
+                SubductionApiError::MissingLineParameter {
+                    sg: parent,
+                    source: source.label,
+                }
+            );
+            let entries = subduce_table(&request.parameter(parameter)).unwrap_or_else(|error| {
                 panic!("sg {parent} {} ordinal {ordinal}: {error}", source.label)
             });
-            for entry in &entries {
+            let list = isotropy::isotropy_subgroups(parent, owning, LabelConvention::Cdml).unwrap();
+            assert_eq!(entries.len(), list.len());
+            for (entry, subgroup) in entries.iter().zip(list) {
+                let carries = subgroup
+                    .other_wave_vector_subduction()
+                    .unwrap()
+                    .iter()
+                    .any(|row| row.parent_ml == source.label);
+                assert_eq!(entry.result.is_ok(), carries, "{entry:?}");
                 let Ok(report) = &entry.result else {
                     continue;
                 };
+                assert_eq!(report.direction().ordinal, subgroup.ordinal);
+                assert_eq!(
+                    report.probe(),
+                    SubductionProbe::Line {
+                        label: source.label,
+                        parameter,
+                    }
+                );
                 checked += 1;
                 if report.condensing().cdml != owning
                     || report.direction().index_in_irrep != entry.index
@@ -547,7 +692,7 @@ fn a_source_pinned_sweep_never_answers_with_another_record() {
             }
         }
     }
-    assert!(sources > 0, "the frozen sources must be reachable");
+    assert_eq!(sources, 73, "all frozen sources must be reachable");
     assert_eq!(wrong, Vec::<String>::new(), "{} wrong entries", wrong.len());
     assert!(checked > 0, "the sweep must answer something");
 }
@@ -572,9 +717,9 @@ fn a_non_carrying_entry_names_its_real_reason() {
         })
         .expect("SG 202 W1 has a DT1 direction")
         .ordinal;
-    let entries =
-        subduce_table(&SubductionRequest::new(202, "DT1", LabelConvention::Cdml).ordinal(context))
-            .expect("SG 202 DT1 resolves");
+    let request = SubductionRequest::new(202, "DT1", LabelConvention::Cdml)
+        .parameter(official_line_parameter().unwrap());
+    let entries = subduce_table(&request.ordinal(context)).expect("SG 202 DT1 resolves");
     let mut reported = Vec::new();
     for entry in &entries {
         match &entry.result {
@@ -614,7 +759,7 @@ fn a_non_carrying_entry_names_its_real_reason() {
         .find(|subgroup| subgroup.record.direction_label != carrier_direction)
         .expect("W1 has more than one direction");
     match subduce(
-        &SubductionRequest::new(202, "DT1", LabelConvention::Cdml)
+        &request
             .direction(IsotropyDirection::Label(carrier_direction))
             .ordinal(other.ordinal),
     )

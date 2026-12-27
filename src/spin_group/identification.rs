@@ -1,9 +1,10 @@
 //! Identification of a detected collinear spin group against the pinned
 //! collinear spin-space-group database.
 //!
-//! The public identification entry point takes the [`Crystal`] and the detected
-//! [`CollinearSpinGroup`].  It standardizes the spatial projection of the input
-//! cell, maps the input directly into each candidate database record's frame
+//! A [`CollinearSpinGroup`] uses its certified input cell for `group.identify()`.
+//! The free functions additionally check the supplied [`Crystal`] against it.
+//! Identification standardizes the spatial projection of the input cell,
+//! maps the input directly into each candidate database record's frame
 //! and matches the full quotient signature there.  The record's stored basis is
 //! never shrunk, so type-II / `L0` spin translations remain visible.  The
 //! standard-cell exact matcher and the raw-signature entry points are retained
@@ -88,8 +89,8 @@ pub enum SpinSpaceGroupIdentificationError {
     /// `(0, MAX_COLLINEAR_IDENTIFICATION_TOLERANCE]`.
     #[error("invalid identification tolerance {tolerance}")]
     InvalidTolerance { tolerance: f64 },
-    /// The spatial projection could not be standardized (for example a
-    /// singular or pathological input cell).  Standardization is a prerequisite
+    /// The supplied cell differs from the certified input, or the spatial
+    /// projection could not be standardized. Standardization is a prerequisite
     /// of the general-frame search, not an identification result.
     #[error("failed to standardize the input cell for collinear SSG identification: {message}")]
     StandardizationFailed { message: String },
@@ -389,10 +390,35 @@ fn signature_operations(signature: &Signature) -> Vec<SpinSpaceGroupOperation> {
         .collect()
 }
 
-/// Identify a detected collinear spin group in its crystal cell.
+impl CollinearSpinGroup {
+    /// Identify this group using its certified input cell and the default translation tolerance.
+    pub fn identify(
+        &self,
+    ) -> Result<CollinearSsgIdentification, SpinSpaceGroupIdentificationError> {
+        self.identify_with_tolerance(DEFAULT_COLLINEAR_IDENTIFICATION_TOLERANCE)
+    }
+
+    /// Identify this group with an explicit fractional-translation tolerance in `(0, 1e-2]`.
+    pub fn identify_with_tolerance(
+        &self,
+        tolerance: f64,
+    ) -> Result<CollinearSsgIdentification, SpinSpaceGroupIdentificationError> {
+        let signature = Signature::from_group(self, tolerance)?;
+        let operations = signature_operations(&signature);
+        match_signature(&self.input_cell.lattice, &operations, tolerance)
+            .map(frame_match_to_identification)
+            .map_err(map_frame_error)
+    }
+}
+
+/// Identify a collinear spin group after checking the supplied crystal.
 ///
-/// The crystal supplies the standardization lattice; the group signature
-/// determines the record.  Pass the crystal from which `group` was detected.
+/// Prefer `group.identify()` when the original crystal is not needed.
+/// The supplied crystal must have the same 3D lattice, ordered species and exact
+/// fractional position representatives as the detected or validated group.
+/// Attached crystal moments are ignored: the explicit moments defined the group.
+/// A different input cell gives [`SpinSpaceGroupIdentificationError::StandardizationFailed`].
+///
 /// The routine composes the input and database-record frame maps, matches the
 /// full quotient signature in the record frame, and searches finite
 /// origin/normalizer gauges.  Supercells and primitive descriptions of centred
@@ -419,19 +445,20 @@ pub fn identify_collinear_spin_space_group(
     )
 }
 
-/// Identify a detected collinear spin group in its crystal cell with an
-/// explicit fractional-translation tolerance.
+/// Like [`identify_collinear_spin_space_group`], overriding only the signature
+/// and frame comparison tolerance, never the exact input-cell check.
 pub fn identify_collinear_spin_space_group_with_tolerance(
     crystal: &Crystal,
     group: &CollinearSpinGroup,
     tolerance: f64,
 ) -> Result<CollinearSsgIdentification, SpinSpaceGroupIdentificationError> {
     validate_tolerance(tolerance)?;
-    let signature = Signature::from_group(group, tolerance)?;
-    let operations = signature_operations(&signature);
-    match_signature(&crystal.lattice(), &operations, tolerance)
-        .map(frame_match_to_identification)
-        .map_err(map_frame_error)
+    if !group.input_cell.matches_crystal(crystal) {
+        return Err(SpinSpaceGroupIdentificationError::StandardizationFailed {
+            message: "cannot standardize a spin group with a different input cell".into(),
+        });
+    }
+    group.identify_with_tolerance(tolerance)
 }
 
 /// Standard-cell exact identification retained only for `test-utils`.

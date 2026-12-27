@@ -47,7 +47,7 @@ impl CoplanarAction {
         matrix: [[1.0, 0.0], [0.0, 1.0]],
     };
 
-    /// Construct an action from its 2x2 coordinate matrix.
+    /// Construct an unchecked candidate. Group validation checks `AᵀA − I` per [`SpinTolerances`].
     pub const fn from_matrix(matrix: [[f64; 2]; 2]) -> Self {
         Self { matrix }
     }
@@ -70,27 +70,12 @@ impl CoplanarAction {
         self.matrix[0][0] * self.matrix[1][1] - self.matrix[0][1] * self.matrix[1][0]
     }
 
-    /// Maximum absolute entry of `A^T A - I`.
+    /// Maximum absolute entry of `A^T A - I`, or infinity for a nonfinite result.
     pub fn orthogonality_residual(self) -> f64 {
-        let a = self.matrix;
-        let aa_t = [
-            [
-                a[0][0] * a[0][0] + a[1][0] * a[1][0],
-                a[0][0] * a[0][1] + a[1][0] * a[1][1],
-            ],
-            [
-                a[0][1] * a[0][0] + a[1][1] * a[1][0],
-                a[0][1] * a[0][1] + a[1][1] * a[1][1],
-            ],
-        ];
-        let target = [[1.0, 0.0], [0.0, 1.0]];
-        let mut residual = 0.0_f64;
-        for row in 0..2 {
-            for column in 0..2 {
-                residual = residual.max((aa_t[row][column] - target[row][column]).abs());
-            }
-        }
-        residual
+        let [[a, b], [c, d]] = self.matrix;
+        let cross = a * b + c * d;
+        let gram = Self::from_matrix([[a * a + c * c, cross], [cross, b * b + d * d]]);
+        gram.residual(Self::IDENTITY)
     }
 }
 
@@ -131,8 +116,11 @@ impl SpinAction for CoplanarAction {
         let mut residual = 0.0_f64;
         for row in 0..2 {
             for column in 0..2 {
-                residual =
-                    residual.max((self.matrix[row][column] - other.matrix[row][column]).abs());
+                let difference = self.matrix[row][column] - other.matrix[row][column];
+                if !difference.is_finite() {
+                    return f64::INFINITY;
+                }
+                residual = residual.max(difference.abs());
             }
         }
         residual
@@ -146,9 +134,6 @@ pub struct CoplanarOrder {
     basis: [Vec3; 2],
     in_plane: Vec<[f64; 2]>,
     out_of_plane: Vec<f64>,
-    crystal_lattice: Mat3,
-    crystal_positions: Vec<Vec3>,
-    crystal_types: Vec<i32>,
 }
 
 impl CoplanarOrder {
@@ -170,13 +155,6 @@ impl CoplanarOrder {
     /// Absolute out-of-plane moment residual per atom.
     pub fn out_of_plane_residuals(&self) -> &[f64] {
         &self.out_of_plane
-    }
-
-    pub(crate) fn matches_crystal(&self, crystal: &Crystal) -> bool {
-        crystal.natom() == self.crystal_types.len()
-            && crystal.types() == self.crystal_types.as_slice()
-            && crystal.positions() == self.crystal_positions.as_slice()
-            && crystal.lattice() == self.crystal_lattice
     }
 }
 
@@ -476,12 +454,9 @@ impl<'a> Prepared<'a> {
                 basis: [e1, e2],
                 in_plane,
                 out_of_plane,
-                crystal_lattice: lattice,
-                crystal_positions: crystal.positions().to_vec(),
-                crystal_types: crystal.types().to_vec(),
             },
             tolerances,
-            action_tolerance: tolerances.direction,
+            action_tolerance: tolerances.coplanar_action_tolerance(),
         })
     }
 
@@ -967,14 +942,8 @@ impl<'a> Prepared<'a> {
         action: CoplanarAction,
         best: &mut Option<(f64, f64, CoplanarAction)>,
     ) -> Result<(), SpinGroupError> {
-        let orthogonality = action.orthogonality_residual();
-        if !orthogonality.is_finite() {
-            return Err(SpinGroupError::NumericalRange {
-                context: "certifying a coplanar spin action",
-            });
-        }
         if exceeds(
-            orthogonality,
+            action.orthogonality_residual(),
             self.action_tolerance,
             "certifying a coplanar spin action",
         )? {
@@ -1146,23 +1115,7 @@ impl<'a> Prepared<'a> {
                 return Err(SpinGroupError::InvalidTranslation { operation_index });
             }
             self.validate_rotation(&operation.rotation, operation_index)?;
-            if operation
-                .action
-                .matrix()
-                .iter()
-                .flatten()
-                .any(|v| !v.is_finite())
-            {
-                return Err(SpinGroupError::NumericalRange {
-                    context: "certifying coplanar spin actions",
-                });
-            }
             let orthogonality = operation.action.orthogonality_residual();
-            if !orthogonality.is_finite() {
-                return Err(SpinGroupError::NumericalRange {
-                    context: "certifying coplanar spin actions",
-                });
-            }
             if exceeds(
                 orthogonality,
                 self.action_tolerance,
@@ -1325,6 +1278,7 @@ impl<'a> Prepared<'a> {
 
     fn finish_group(&self, validated: ValidatedCoplanar) -> CoplanarSpinGroup {
         SpinGroup {
+            input_cell: InputCell::new(self.crystal),
             kind: SpinGroupKind::Coplanar,
             operations: validated.operations,
             atom_mappings: validated.atom_mappings,

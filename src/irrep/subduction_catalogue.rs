@@ -926,10 +926,7 @@ fn dihedral_six_targets(
         let traces: Vec<num_complex::Complex64> = psi
             .iter()
             .zip(&values)
-            .map(|(psi, value)| {
-                num_complex::Complex64::from_polar(1.0, std::f64::consts::TAU * psi.to_f64())
-                    * value
-            })
+            .map(|(psi, value)| psi.phase().to_complex() * value)
             .collect();
         // Gate: every projective character has norm one, and the dimensions
         // exhaust the group.
@@ -1096,13 +1093,7 @@ fn dihedral_eight_targets(
     }
     let mut rows: Vec<Vec<num_complex::Complex64>> = Vec::with_capacity(5);
     for psi in &gauge {
-        rows.push(
-            psi.iter()
-                .map(|value| {
-                    num_complex::Complex64::from_polar(1.0, std::f64::consts::TAU * value.to_f64())
-                })
-                .collect(),
-        );
+        rows.push(psi.iter().map(|value| value.phase().to_complex()).collect());
     }
     rows.push(
         gauge[0]
@@ -1116,8 +1107,7 @@ fn dihedral_eight_targets(
                 } else {
                     0.0
                 };
-                num_complex::Complex64::from_polar(1.0, std::f64::consts::TAU * psi.to_f64())
-                    * standard
+                psi.phase().to_complex() * standard
             })
             .collect(),
     );
@@ -1205,10 +1195,7 @@ pub(super) fn character_value(
     for axis in 0..3 {
         turns = turns.checked_add(q.get(axis).checked_mul(operation.translation().get(axis))?)?;
     }
-    Ok(num_complex::Complex64::from_polar(
-        1.0,
-        std::f64::consts::TAU * turns.to_f64(),
-    ))
+    Ok(turns.phase().to_complex())
 }
 
 /// The character of one little-group operation under one table entry:

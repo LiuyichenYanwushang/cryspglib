@@ -58,7 +58,9 @@
 //! operation set item by item with an independent source".
 
 use std::collections::{HashMap, HashSet, VecDeque};
+use std::sync::OnceLock;
 
+use crate::UniNumber;
 use crate::irrep::corep;
 use crate::irrep::subduction::{Mat3I, Mat3R, Rat, SubductionError, Vec3R};
 
@@ -128,7 +130,7 @@ pub struct MagneticOperation {
     pub time_reversal: bool,
 }
 
-/// The operation set of one magnetic space group (UNI number), exactly.
+/// Editable exact data; [`verify_against_database`] checks both lists against the UNI.
 #[derive(Debug, Clone)]
 pub struct MagneticOperationSet {
     /// Magnetic space group UNI number (1–1651).
@@ -643,22 +645,10 @@ fn in_lattice(vector: [Rat; 3], lattice: &[[Rat; 3]]) -> Result<bool, MagneticCo
         .all(|value| value.is_zero()))
 }
 
-/// Prove that `set` is a group (modulo its translation lattice), that its
-/// unitary part is a subgroup and that its antiunitary part is one coset of that
-/// subgroup.
-///
-/// The group claim is a direct check, not a generation shortcut: every pair of
-/// classes must multiply into the class set, the identity class must be present,
-/// and every class must return to the identity under repeated multiplication
-/// (which exhibits its inverse).  The translation lattice must additionally be
-/// invariant under every rotation in the set -- otherwise conjugating a
-/// translation by that rotation leaves the lattice and the quotient is not a
-/// group even if the products of the listed representatives happen to close.
-pub fn verify_group(set: &MagneticOperationSet) -> Result<(), MagneticContractError> {
-    // Re-derive everything from `operations` first: a set whose bookkeeping was
-    // edited after construction must not be verified through the stale copy.
-    let lattice = translation_lattice(set);
-    let derived_classes = classify(set)?;
+fn verify_counts(
+    set: &MagneticOperationSet,
+    derived_classes: &[MagneticOperation],
+) -> Result<(), MagneticContractError> {
     let derived_unitary = set
         .operations
         .iter()
@@ -697,7 +687,27 @@ pub fn verify_group(set: &MagneticOperationSet) -> Result<(), MagneticContractEr
             });
         }
     }
-    let classes = derived_classes;
+    Ok(())
+}
+
+/// Prove that `set` is a group (modulo its translation lattice), that its
+/// unitary part is a subgroup and that its antiunitary part is one coset of that
+/// subgroup.
+///
+/// The group claim is a direct check, not a generation shortcut: every pair of
+/// classes must multiply into the class set, the identity class must be present,
+/// and every class must return to the identity under repeated multiplication
+/// (which exhibits its inverse).  The translation lattice must additionally be
+/// invariant under every rotation in the set -- otherwise conjugating a
+/// translation by that rotation leaves the lattice and the quotient is not a
+/// group even if the products of the listed representatives happen to close.
+///
+/// This proves the group law for `operations` and checks the counts, not the
+/// identity of `classes` or the UNI. Use [`verify_against_database`] for those.
+pub fn verify_group(set: &MagneticOperationSet) -> Result<(), MagneticContractError> {
+    let lattice = translation_lattice(set);
+    let classes = classify(set)?;
+    verify_counts(set, &classes)?;
     let universe: HashMap<MagneticKey, usize> = classes
         .iter()
         .enumerate()
@@ -849,10 +859,16 @@ pub fn verify_group(set: &MagneticOperationSet) -> Result<(), MagneticContractEr
 /// (editing a pure translation so that the set generates a different, equally
 /// consistent magnetic group) is invisible to [`verify_group`]; it is caught
 /// here, exactly as a flipped time-reversal flag, a moved coset representative
-/// or a swapped pair of records is.  Stage 2's parent-frame embedding will use
-/// the same anchor for `basis`/`origin`.
+/// or a swapped pair of records is. Both ordered lists, including the exact
+/// first representative of each class, and all four counts must agree.
 pub fn verify_against_database(set: &MagneticOperationSet) -> Result<(), MagneticContractError> {
-    let fresh = magnetic_operations(set.uni)?;
+    compare_source(set, &magnetic_operations(set.uni)?)
+}
+
+fn compare_source(
+    set: &MagneticOperationSet,
+    fresh: &MagneticOperationSet,
+) -> Result<(), MagneticContractError> {
     if fresh.operations.len() != set.operations.len() {
         return Err(MagneticContractError::DatabaseMismatch {
             uni: set.uni,
@@ -888,6 +904,19 @@ pub fn verify_against_database(set: &MagneticOperationSet) -> Result<(), Magneti
             });
         }
     }
+    verify_counts(set, &fresh.classes)?;
+    if let Some(index) = set
+        .classes
+        .iter()
+        .zip(&fresh.classes)
+        .position(|(recorded, derived)| recorded != derived)
+    {
+        return Err(MagneticContractError::DatabaseMismatch {
+            uni: set.uni,
+            index,
+            field: "class representative",
+        });
+    }
     Ok(())
 }
 
@@ -920,6 +949,44 @@ pub struct MagneticGeometry {
 }
 
 impl MagneticGeometry {
+    fn database_source(&self) -> Result<&'static MagneticOperationSet, GeometryError> {
+        // Only the immutable database populates these slots, never a caller's mutable copy.
+        type Source = Result<MagneticOperationSet, MagneticContractError>;
+        static SOURCES: [OnceLock<Source>; UniNumber::MAX] =
+            [const { OnceLock::new() }; UniNumber::MAX];
+        let uni = UniNumber::try_from(self.uni).map_err(|_| {
+            GeometryError::InvalidSource(MagneticContractError::UnknownUni { uni: self.uni })
+        })?;
+        SOURCES[uni.get() - 1]
+            .get_or_init(|| {
+                let source = magnetic_operations(uni.get())?;
+                verify_group(&source)?;
+                Ok(source)
+            })
+            .as_ref()
+            .map_err(|error| GeometryError::InvalidSource(error.clone()))
+    }
+
+    fn check_uni(&self, set: &MagneticOperationSet) -> Result<(), GeometryError> {
+        if self.uni != set.uni {
+            return Err(GeometryError::UniMismatch {
+                geometry_uni: self.uni,
+                set_uni: set.uni,
+            });
+        }
+        Ok(())
+    }
+
+    fn checked_source(
+        &self,
+        set: &MagneticOperationSet,
+    ) -> Result<&'static MagneticOperationSet, GeometryError> {
+        self.check_uni(set)?;
+        let source = self.database_source()?;
+        compare_source(set, source).map_err(GeometryError::InvalidSource)?;
+        Ok(source)
+    }
+
     /// The coordinate map from the subgroup's primitive frame into the parent's
     /// primitive frame: `M = basis^T` (the rows of `basis` are lattice vectors).
     pub fn map_matrix(&self) -> Mat3R {
@@ -981,6 +1048,10 @@ impl MagneticGeometry {
 /// Why a record's geometry could not be read or does not embed.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum GeometryError {
+    /// The operation set names a different magnetic group than the geometry.
+    UniMismatch { geometry_uni: usize, set_uni: usize },
+    /// The magnetic source is not the verified database set for this UNI.
+    InvalidSource(MagneticContractError),
     /// The parent space-group number is outside 1–230.
     UnknownParentSpaceGroup { sg: u8 },
     /// The origin encoding `[x, y, z, d]` has a non-positive denominator.
@@ -1032,6 +1103,14 @@ pub enum GeometryError {
 impl std::fmt::Display for GeometryError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
+            Self::UniMismatch {
+                geometry_uni,
+                set_uni,
+            } => write!(
+                f,
+                "geometry UNI {geometry_uni} differs from operation set UNI {set_uni}"
+            ),
+            Self::InvalidSource(error) => write!(f, "invalid magnetic source: {error}"),
             Self::UnknownParentSpaceGroup { sg } => write!(f, "parent space group {sg} is unknown"),
             Self::BadOriginEncoding { uni, denominator } => write!(
                 f,
@@ -1105,7 +1184,14 @@ impl std::fmt::Display for GeometryError {
     }
 }
 
-impl std::error::Error for GeometryError {}
+impl std::error::Error for GeometryError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::InvalidSource(error) => Some(error),
+            _ => None,
+        }
+    }
+}
 
 /// Read one magnetic isotropy record's geometry exactly.
 pub fn geometry_of(
@@ -1707,10 +1793,10 @@ fn parent_primitive_basis_exact(sg: u8) -> Result<[[Rat; 3]; 3], GeometryError> 
 /// [`GeometryError::SourceLatticeNotInParent`].
 fn source_lattice_lands_in_parent_checked(
     map: &Mat3R,
-    set: &MagneticOperationSet,
+    source_generators: &[[Rat; 3]],
     parent_lattice: &[[Rat; 3]],
 ) -> Result<bool, GeometryError> {
-    for generator in full_translation_lattice(set) {
+    for &generator in source_generators {
         let image = map
             .checked_mul_vector(&Vec3R::new(generator))
             .map_err(|_| GeometryError::Arithmetic)?;
@@ -1738,10 +1824,18 @@ fn source_lattice_lands_in_parent_checked(
 /// lattice and the `(M^-1)^T` membership matrix once, in one place, because two
 /// earlier versions of this test had the transpose or the frame wrong.
 ///
-/// `Err` is an exact-arithmetic limit or a singular record basis; a singular
-/// **map** is `Ok(false)`, because no shift makes a singular map a change of
+/// `Err` includes an invalid database source, an exact-arithmetic limit or a singular record basis.
+/// A singular **map** is `Ok(false)`, because no shift makes a singular map a change of
 /// basis.
 pub fn realises_record_lattice_checked(
+    geometry: &MagneticGeometry,
+    set: &MagneticOperationSet,
+    map: &Mat3R,
+) -> Result<bool, GeometryError> {
+    lattice_matches(geometry, geometry.checked_source(set)?, map)
+}
+
+fn lattice_matches(
     geometry: &MagneticGeometry,
     set: &MagneticOperationSet,
     map: &Mat3R,
@@ -1772,11 +1866,12 @@ pub fn realises_record_lattice_checked(
         Err(SubductionError::SingularMatrix) => return Ok(false),
         Err(_) => return Err(GeometryError::Arithmetic),
     };
+    let source_lattice = translation_lattice(set);
     for row in &record_lattice {
         let pullback = map_inverse
             .checked_mul_vector(&Vec3R::new(*row))
             .map_err(|_| GeometryError::Arithmetic)?;
-        if !in_lattice(*pullback.as_array(), &translation_lattice(set))
+        if !in_lattice(*pullback.as_array(), &source_lattice)
             .map_err(|_| GeometryError::Arithmetic)?
         {
             return Ok(false);
@@ -1833,6 +1928,7 @@ fn realises_record_lattice(
 /// The parent's operation table lists only the **non-zero** pure translations;
 /// the cell translations `Z^3` stay implicit everywhere, exactly as in
 /// [`canonical_translation`] and [`in_lattice`].
+#[derive(Debug)]
 struct ParentFrame {
     /// `(rotation, translation)` in database order.
     operations: Vec<(Mat3I, [Rat; 3])>,
@@ -1875,26 +1971,13 @@ fn parent_frame(sg: u8) -> Result<ParentFrame, GeometryError> {
     })
 }
 
-/// The conjugated rotation of every class, or `None` when the map is refuted
-/// for a map-only reason: a conjugated rotation that is not integral, or not a
-/// parent rotation, can never be placed by any shift.
-///
-/// All parent operations with a given rotation differ by a lattice vector --
-/// `(R|t_1)(R|t_2)^-1 = (E | t_1 - t_2)` -- so one representative per rotation
-/// is the whole coset modulo `L_P`.
-/// The rotation screen in checked form.
-///
-/// Three answers: `Ok(Some(..))` when every conjugated rotation is integral and
-/// a parent rotation; `Ok(None)` when some conjugated rotation is **not
-/// integral** (a proof: no shift can change a rotation) or lies outside the
-/// parent's rotation set (the same proof); `Err` when the exact arithmetic
-/// cannot decide it -- an unknown answer that must not be read as a refutation.
+/// No shift can change a non-integral or missing rotation; overflow remains undecided.
 fn mapped_class_rotations_checked(
     map: &Mat3R,
     inverse: &Mat3R,
     set: &MagneticOperationSet,
     parent_rotations: &[Mat3I],
-) -> Result<Option<Vec<Mat3I>>, GeometryError> {
+) -> Result<Vec<Mat3I>, GeometryError> {
     let mut mapped = Vec::with_capacity(set.classes.len());
     for operation in &set.classes {
         let rotation = Mat3R::from_ints(operation.rotation);
@@ -1902,19 +1985,18 @@ fn mapped_class_rotations_checked(
             .checked_mul(&rotation)
             .and_then(|product| product.checked_mul(inverse))
             .map_err(|_| GeometryError::Arithmetic)?;
-        let integer = match product.to_int_matrix() {
-            Ok(integer) => integer,
-            // Not an integer matrix: no shift can make `A R A^-1` a parent
-            // rotation, so this is a proof, not an arithmetic limit.
-            Err(SubductionError::NotAnInteger { .. }) => return Ok(None),
+        match product.to_int_matrix() {
+            Ok(integer) if parent_rotations.contains(&integer) => mapped.push(integer),
+            Ok(_) | Err(SubductionError::NotAnInteger { .. }) => {
+                return Err(GeometryError::NotInParent {
+                    uni: set.uni,
+                    rotation: operation.rotation,
+                });
+            }
             Err(_) => return Err(GeometryError::Arithmetic),
-        };
-        if !parent_rotations.contains(&integer) {
-            return Ok(None);
         }
-        mapped.push(integer);
     }
-    Ok(Some(mapped))
+    Ok(mapped)
 }
 
 /// The class equations of one map: `(I - R_p(c)) delta == tau_p(c) - A tau_c`,
@@ -1955,6 +2037,100 @@ fn class_equations(
     Ok(equations)
 }
 
+/// A database-bound map with checked lattice containment and rotations, but no verified shift yet.
+#[derive(Debug)]
+pub struct EmbeddingMap<'a> {
+    geometry: &'a MagneticGeometry,
+    set: &'a MagneticOperationSet,
+    map: Mat3R,
+    parent: ParentFrame,
+    rotations: Vec<Mat3I>,
+}
+
+impl<'a> EmbeddingMap<'a> {
+    /// Load the geometry's UNI directly and prepare one map for multiple origin checks.
+    pub fn new(geometry: &'a MagneticGeometry, map: Mat3R) -> Result<Self, GeometryError> {
+        Self::prepare(geometry, geometry.database_source()?, map)
+    }
+
+    fn prepare(
+        geometry: &'a MagneticGeometry,
+        set: &'a MagneticOperationSet,
+        map: Mat3R,
+    ) -> Result<Self, GeometryError> {
+        let parent = parent_frame(geometry.parent_sg)?;
+        let generators = full_translation_lattice(set);
+        if !source_lattice_lands_in_parent_checked(&map, &generators, &parent.lattice)? {
+            return Err(GeometryError::SourceLatticeNotInParent { uni: set.uni });
+        }
+        let inverse = map.inverse().map_err(|error| match error {
+            SubductionError::SingularMatrix => {
+                GeometryError::SingularConventionalBasis { uni: set.uni }
+            }
+            _ => GeometryError::Arithmetic,
+        })?;
+        let rotations = mapped_class_rotations_checked(&map, &inverse, set, &parent.rotations)?;
+        Ok(Self {
+            geometry,
+            set,
+            map,
+            parent,
+            rotations,
+        })
+    }
+
+    fn candidate(
+        geometry: &'a MagneticGeometry,
+        set: &'a MagneticOperationSet,
+        map: Mat3R,
+    ) -> Result<Option<Self>, GeometryError> {
+        match Self::prepare(geometry, set, map) {
+            Ok(candidate) => Ok(Some(candidate)),
+            Err(
+                GeometryError::SourceLatticeNotInParent { .. }
+                | GeometryError::SingularConventionalBasis { .. }
+                | GeometryError::NotInParent { .. },
+            ) => Ok(None),
+            Err(error) => Err(error),
+        }
+    }
+
+    /// Solve all class congruences jointly, including antiunitary classes.
+    pub fn shift_components(&self) -> Result<ShiftComponents, GeometryError> {
+        let equations = class_equations(
+            &self.map,
+            self.set,
+            &self.rotations,
+            &self.parent.operations,
+        )?;
+        complete_shift::solve_shift_components(&equations, &self.parent.lattice)
+            .map_err(|_| GeometryError::ShiftEnumerationUnavailable { uni: self.set.uni })
+    }
+
+    /// Verify full grey-parent containment; this does not assert record-lattice equality.
+    pub fn verify_shift(&self, shift: [Rat; 3]) -> Result<(), GeometryError> {
+        if !embedding_is_consistent(
+            &self.map,
+            &shift,
+            self.set,
+            &self.rotations,
+            &self.parent.operations,
+            &self.parent.lattice,
+        )? {
+            return Err(GeometryError::NotInParent {
+                uni: self.set.uni,
+                rotation: IDENTITY_ROTATION,
+            });
+        }
+        Ok(())
+    }
+
+    /// Check both lattice inclusions independently of the origin.
+    pub fn realises_record_lattice(&self) -> Result<bool, GeometryError> {
+        lattice_matches(self.geometry, self.set, &self.map)
+    }
+}
+
 /// The complete shift solution set of one fixed candidate map (round 24).
 ///
 /// For a fixed map the set of shifts that place **every** class on a parent
@@ -1985,39 +2161,14 @@ pub fn embedding_shift_components(
     set: &MagneticOperationSet,
     map: Mat3R,
 ) -> Result<ShiftComponents, GeometryError> {
-    let parent = parent_frame(geometry.parent_sg)?;
-    let empty = ShiftComponents {
-        representatives: Vec::new(),
-        kernel: Vec::new(),
-    };
-    // Every step below distinguishes a **proof** (the map is refuted) from an
-    // arithmetic **limit** (the answer is unknown): an empty `ShiftComponents`
-    // is documented as "no shift makes this map an embedding", so it must never
-    // absorb an unknown answer.  The search uses the `bool` wrappers for the same
-    // conditions because its screen counters are pinned measurements; this door
-    // is the conservative reading.
-    if !source_lattice_lands_in_parent_checked(&map, set, &parent.lattice)? {
-        return Ok(empty);
+    let source = geometry.checked_source(set)?;
+    match EmbeddingMap::candidate(geometry, source, map)? {
+        Some(candidate) => candidate.shift_components(),
+        None => Ok(ShiftComponents {
+            representatives: Vec::new(),
+            kernel: Vec::new(),
+        }),
     }
-    let inverse = match map.inverse() {
-        Ok(inverse) => inverse,
-        // A singular map is not a change of basis: no shift can make it an
-        // embedding.  Any other failure is an arithmetic limit.
-        Err(SubductionError::SingularMatrix) => return Ok(empty),
-        Err(_) => return Err(GeometryError::Arithmetic),
-    };
-    let Some(mapped_rotations) =
-        mapped_class_rotations_checked(&map, &inverse, set, &parent.rotations)?
-    else {
-        return Ok(empty);
-    };
-    let equations = class_equations(&map, set, &mapped_rotations, &parent.operations)?;
-    let solution = complete_shift::solve_shift_components(&equations, &parent.lattice)
-        .map_err(|_| GeometryError::ShiftEnumerationUnavailable { uni: geometry.uni })?;
-    Ok(ShiftComponents {
-        representatives: solution.representatives,
-        kernel: solution.kernel,
-    })
 }
 
 /// Check one claimed embedding `(map, shift)` against the parent's operations.
@@ -2038,92 +2189,17 @@ pub fn embedding_shift_components(
 /// group, not merely that its representatives do. An exact-arithmetic limit
 /// (including inversion overflow) returns [`GeometryError::Arithmetic`], not a
 /// certificate of singularity or non-containment.
+/// Success also requires exact UNI, operation, class and count agreement. See [`EmbeddingMap`].
 pub fn verify_embedding(
     geometry: &MagneticGeometry,
     set: &MagneticOperationSet,
     map: Mat3R,
     shift: [Rat; 3],
 ) -> Result<(), GeometryError> {
-    let parent = crate::irrep::query::symmetry_operations_of(geometry.parent_sg).map_err(|_| {
-        GeometryError::UnreadableParent {
-            sg: geometry.parent_sg,
-        }
-    })?;
-    let mut parent_operations: Vec<(Mat3I, [Rat; 3])> = Vec::new();
-    let mut parent_rotations: Vec<Mat3I> = Vec::new();
-    let mut parent_lattice: Vec<[Rat; 3]> = Vec::new();
-    for operation in &parent.operations {
-        let translation = [
-            exact_fraction(operation.translation[0]).ok_or(
-                GeometryError::ParentTranslationOffGrid {
-                    sg: geometry.parent_sg,
-                },
-            )?,
-            exact_fraction(operation.translation[1]).ok_or(
-                GeometryError::ParentTranslationOffGrid {
-                    sg: geometry.parent_sg,
-                },
-            )?,
-            exact_fraction(operation.translation[2]).ok_or(
-                GeometryError::ParentTranslationOffGrid {
-                    sg: geometry.parent_sg,
-                },
-            )?,
-        ];
-        if !parent_rotations.contains(&operation.rotation) {
-            parent_rotations.push(operation.rotation);
-        }
-        if operation.rotation == IDENTITY_ROTATION
-            && translation.iter().any(|value| !value.is_zero())
-            && !parent_lattice.contains(&translation)
-        {
-            parent_lattice.push(translation);
-        }
-        parent_operations.push((operation.rotation, translation));
-    }
-    // Complete containment first: the source lattice is a property of the map
-    // alone, and no per-class equation below can replace this gate.
-    if !source_lattice_lands_in_parent_checked(&map, set, &parent_lattice)? {
-        return Err(GeometryError::SourceLatticeNotInParent { uni: geometry.uni });
-    }
-    let inverse = map.inverse().map_err(|error| match error {
-        SubductionError::SingularMatrix => {
-            GeometryError::SingularConventionalBasis { uni: geometry.uni }
-        }
-        _ => GeometryError::Arithmetic,
-    })?;
-    let mut mapped_rotations = Vec::with_capacity(set.classes.len());
-    for operation in &set.classes {
-        let rotation = Mat3R::from_ints(operation.rotation);
-        let conjugated = map
-            .checked_mul(&rotation)
-            .and_then(|product| product.checked_mul(&inverse))
-            .map_err(|_| GeometryError::Arithmetic)?;
-        let mapped = conjugated
-            .to_int_matrix()
-            .map_err(|_| GeometryError::Arithmetic)?;
-        if !parent_rotations.contains(&mapped) {
-            return Err(GeometryError::NotInParent {
-                uni: geometry.uni,
-                rotation: operation.rotation,
-            });
-        }
-        mapped_rotations.push(mapped);
-    }
-    if !embedding_is_consistent(
-        &map,
-        &shift,
-        set,
-        &mapped_rotations,
-        &parent_operations,
-        &parent_lattice,
-    )? {
-        return Err(GeometryError::NotInParent {
-            uni: geometry.uni,
-            rotation: IDENTITY_ROTATION,
-        });
-    }
-    Ok(())
+    geometry.check_uni(set)?;
+    // Keep geometric failures for auxiliary groups; only an exact database match may pass.
+    EmbeddingMap::prepare(geometry, set, map)?.verify_shift(shift)?;
+    compare_source(set, geometry.database_source()?).map_err(GeometryError::InvalidSource)
 }
 
 /// How a candidate map was built.
@@ -2377,7 +2453,7 @@ fn verified_source_primitive_basis(
         origin: [Rat::ZERO; 3],
         index: 1,
     };
-    if !realises_record_lattice_checked(&source_lattice, set, &Mat3R::identity())? {
+    if !lattice_matches(&source_lattice, set, &Mat3R::identity())? {
         return Err(unavailable(
             "reference primitive basis differs from the full source lattice".into(),
         ));
@@ -2506,13 +2582,16 @@ fn exact_embeddings_for_map(
     map: Mat3R,
     kind: EmbeddingKind,
 ) -> Result<Vec<ParentEmbedding>, GeometryError> {
-    if !realises_record_lattice_checked(geometry, set, &map)? {
+    if !lattice_matches(geometry, set, &map)? {
         return Ok(Vec::new());
     }
-    let components = embedding_shift_components(geometry, set, map)?;
+    let Some(candidate) = EmbeddingMap::candidate(geometry, set, map)? else {
+        return Ok(Vec::new());
+    };
+    let components = candidate.shift_components()?;
     let mut out = Vec::with_capacity(components.representatives.len());
     for shift in components.representatives {
-        verify_embedding(geometry, set, map, shift)?;
+        candidate.verify_shift(shift)?;
         out.push(ParentEmbedding {
             map,
             shift,
@@ -2644,12 +2723,12 @@ pub struct ParentSettingVerdict {
 /// (`excluded_by_joint_congruence`) instead of leaving an unsettled residual.
 /// An empty result therefore no longer depends on a walk at all; see
 /// [`ParentSettingVerdict`].  Use [`embed_in_parent_conventional`] when only the
-/// witnesses are wanted.
+/// witnesses are wanted. A mismatched or edited source cannot certify presence or absence.
 pub fn parent_embedding_verdict(
     geometry: &MagneticGeometry,
     set: &MagneticOperationSet,
 ) -> Result<ParentSettingVerdict, GeometryError> {
-    search_embeddings(geometry, set)
+    search_embeddings(geometry, geometry.checked_source(set)?)
 }
 
 /// The verified embeddings of `set` in the parent, in the order the family
@@ -2814,7 +2893,7 @@ fn search_embeddings(
             // translation lattice must lie in the parent's lattice.  The class
             // loop below cannot see this, and the condition depends on the map
             // only, so it runs once here rather than once per shift.
-            match source_lattice_lands_in_parent_checked(&map, set, parent_lattice) {
+            match source_lattice_lands_in_parent_checked(&map, &source_generators, parent_lattice) {
                 // A proof: the image leaves the parent lattice.
                 Ok(false) => {
                     excluded_by_source_lattice += 1;
@@ -2834,7 +2913,7 @@ fn search_embeddings(
                 match mapped_class_rotations_checked(&map, &inverse, set, parent_rotations) {
                     // A proof: a conjugated rotation that is not integral or not
                     // a parent rotation can never be placed by any shift.
-                    Ok(None) => {
+                    Err(GeometryError::NotInParent { .. }) => {
                         excluded_by_rotation += 1;
                         continue;
                     }
@@ -2842,7 +2921,7 @@ fn search_embeddings(
                         candidates_without_witness += 1;
                         continue;
                     }
-                    Ok(Some(mapped_rotations)) => mapped_rotations,
+                    Ok(mapped_rotations) => mapped_rotations,
                 };
             // Round 23a: per-class placeability, refuted **before** the shift
             // solution is computed.  An embedding has to place every class --
@@ -2955,6 +3034,13 @@ fn search_embeddings(
                     excluded_by_joint_congruence += 1;
                 }
                 Ok(solution) => {
+                    let realises_record_lattice = realises_record_lattice(
+                        &map,
+                        &source_generators,
+                        &source_lattice,
+                        &record_lattice,
+                        &record_inverse_transposed,
+                    );
                     let mut witnessed = false;
                     for shift in solution.representatives {
                         if !embedding_is_consistent(
@@ -2971,22 +3057,11 @@ fn search_embeddings(
                             // witness this map remains unsettled below.
                             continue;
                         }
-                        // The flag is a function of the MAP (and the record),
-                        // not of the candidate's provenance: the map is always
-                        // expressed in the parent's conventional frame, so the
-                        // record's conventional-frame lattice is the target for
-                        // every kind.
                         let entry = ParentEmbedding {
                             map,
                             shift,
                             kind: *kind,
-                            realises_record_lattice: realises_record_lattice(
-                                &map,
-                                &source_generators,
-                                &source_lattice,
-                                &record_lattice,
-                                &record_inverse_transposed,
-                            ),
+                            realises_record_lattice,
                         };
                         if !found.contains(&entry) {
                             found.push(entry);
@@ -3606,6 +3681,139 @@ pub fn embedded_translation_lattice(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn synthetic_lattice_and_rotation_refutations_are_not_undecided() {
+        let identity_operation = MagneticOperation {
+            rotation: IDENTITY_ROTATION,
+            translation: [Rat::ZERO; 3],
+            time_reversal: false,
+        };
+        let integer_geometry = MagneticGeometry {
+            parent_sg: 1,
+            uni: 999,
+            basis: cell_rows(),
+            origin: [Rat::ZERO; 3],
+            index: 1,
+        };
+        // No signed permutation takes the C-centring vector into P1's integer lattice.
+        let centred = MagneticOperationSet {
+            uni: 998,
+            operations: vec![
+                identity_operation,
+                MagneticOperation {
+                    rotation: IDENTITY_ROTATION,
+                    translation: [
+                        Rat::new(1, 2).expect("half"),
+                        Rat::new(1, 2).expect("half"),
+                        Rat::ZERO,
+                    ],
+                    time_reversal: false,
+                },
+            ],
+            classes: vec![identity_operation],
+            unitary_count: 2,
+            antiunitary_count: 0,
+            unitary_classes: 1,
+            antiunitary_classes: 0,
+        };
+        let verdict = search_embeddings(&integer_geometry, &centred).expect("decided");
+        assert!(
+            verdict.embeddings.is_empty(),
+            "the centring vector cannot be pushed into Z^3 by a signed permutation"
+        );
+        assert_eq!(
+            verdict.candidates_without_witness, 0,
+            "no arithmetic limit here"
+        );
+        assert!(
+            verdict.excluded_by_source_lattice > 0,
+            "the centring is refuted by the containment gate"
+        );
+        assert!(verdict.absence_is_certified);
+
+        // Conjugating -I cannot produce P1's sole rotation I.
+        let inversion = MagneticOperation {
+            rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, -1]],
+            translation: [Rat::ZERO; 3],
+            time_reversal: false,
+        };
+        let inverting = MagneticOperationSet {
+            uni: 997,
+            operations: vec![identity_operation, inversion],
+            classes: vec![identity_operation, inversion],
+            unitary_count: 2,
+            antiunitary_count: 0,
+            unitary_classes: 2,
+            antiunitary_classes: 0,
+        };
+        let verdict = search_embeddings(&integer_geometry, &inverting).expect("decided");
+        assert_eq!(verdict.embeddings, Vec::new());
+        assert_eq!(
+            verdict.candidates_without_witness, 0,
+            "no arithmetic limit here"
+        );
+        assert!(
+            verdict.excluded_by_rotation > 0,
+            "the inversion is refuted by the rotation screen"
+        );
+        assert!(verdict.absence_is_certified);
+        for set in [centred, inverting] {
+            assert!(matches!(
+                parent_embedding_verdict(&integer_geometry, &set),
+                Err(GeometryError::UniMismatch { .. })
+            ));
+        }
+    }
+
+    #[test]
+    fn the_placeability_screen_never_reads_an_arithmetic_limit_as_a_refutation() {
+        // SG 4's twofold passes both map screens, but the target 1/2 - (-MAX) overflows.
+        let huge = Rat::from_integer(-i128::MAX);
+        let operations = vec![MagneticOperation {
+            rotation: [[-1, 0, 0], [0, -1, 0], [0, 0, 1]],
+            translation: [Rat::ZERO, Rat::ZERO, huge],
+            time_reversal: false,
+        }];
+        let set = MagneticOperationSet {
+            uni: 996,
+            operations: operations.clone(),
+            classes: operations,
+            unitary_count: 1,
+            antiunitary_count: 0,
+            unitary_classes: 1,
+            antiunitary_classes: 0,
+        };
+        let geometry = MagneticGeometry {
+            parent_sg: 4,
+            uni: 996,
+            basis: cell_rows(),
+            origin: [Rat::ZERO; 3],
+            index: 1,
+        };
+        match search_embeddings(&geometry, &set) {
+            Err(GeometryError::Arithmetic) => {}
+            Err(other) => panic!("an arithmetic limit must be reported as one: {other}"),
+            Ok(verdict) => {
+                assert!(
+                    !verdict.absence_is_certified,
+                    "a failed right-hand side must not certify the row"
+                );
+                assert!(
+                    verdict.candidates_without_witness > 0,
+                    "the limit has to show up as the undecided residual"
+                );
+                assert_eq!(
+                    verdict.excluded_by_anchor_congruence, 0,
+                    "no map may be refuted by a subtraction that overflowed"
+                );
+            }
+        }
+        assert!(matches!(
+            parent_embedding_verdict(&geometry, &set),
+            Err(GeometryError::InvalidSource(_))
+        ));
+    }
 
     #[test]
     fn mod_two_rank_matches_all_binary_row_spans() {

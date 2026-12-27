@@ -24,6 +24,7 @@
 
 use crate::SymError;
 use crate::api::SymmetryOps;
+use crate::exact::Phase;
 use crate::irrep::isotropy::{IsotropySubgroup, parent_primitive_basis};
 use crate::irrep::query;
 use crate::irrep::types::generated_data::{ISOTROPY_SUBGROUPS, SG_DATA_HALL};
@@ -422,6 +423,11 @@ impl Rat {
     /// exact phase angle into a unit complex number.
     pub fn to_f64(self) -> f64 {
         self.num as f64 / self.den as f64
+    }
+
+    /// Interpret this rational as turns, reducing exactly before any floating evaluation.
+    pub fn phase(self) -> Phase {
+        Phase::from_turns(self.num, self.den).expect("Rat has a positive denominator")
     }
 
     /// The same angle reduced into `(-1/2, 1/2]`, exactly.
@@ -2723,15 +2729,7 @@ fn solve_prepared_character_block(
 
 /// An irrep record's wave vector as exact rationals.
 fn inline_k_vector(record: &IrrepRecord) -> Result<Vec3R, SubductionError> {
-    if record.kd <= 0 {
-        return Err(SubductionError::InvalidGrid {
-            denominator: i128::from(record.kd),
-        });
-    }
-    exact_k_vector(KVector {
-        numerators: [record.kx, record.ky, record.kz],
-        denominator: record.kd,
-    })
+    exact_k_vector(record.k_vector())
 }
 
 /// A wave vector as exact rationals; the narrow `i8` fields are widened, never
@@ -3071,32 +3069,40 @@ fn is_gamma(record: &IrrepRecord) -> bool {
     record.kx == 0 && record.ky == 0 && record.kz == 0
 }
 
-/// Bloch phase `exp(+2 pi i k . delta)`.
+impl KVector {
+    /// Evaluate the stored reciprocal coordinate without changing its catalogue key.
+    pub fn exact(self) -> Result<Vec3R, SubductionError> {
+        exact_k_vector(self)
+    }
+
+    /// The positive-sign Bloch factor for a direct translation in the same frame.
+    pub fn translation_phase(self, delta: &Vec3R) -> Result<Phase, SubductionError> {
+        exact_bloch_phase(&self.exact()?, delta)
+    }
+}
+
+/// Exact `exp(+2πi k·δ)`. Whole turns are removed **before** numerical evaluation.
+/// A change of representative by L multiplies χ by this phase, not its conjugate.
 ///
-/// Sign convention, pinned by the shipped data (see
-/// `shipped_rows_carry_the_bloch_phase_of_their_representatives`): a stored row
-/// entry for the representative `t` and the same element represented by
-/// `t + L` (with `L` a lattice vector) satisfy
-/// `chi(t + L) = chi(t) * exp(+2 pi i k . L)`.  The phase is evaluated with
-/// `f64` trigonometry from exact rational angles; the pairing itself stays
-/// exact.
-///
-/// The exact angle is summed as a [`Rat`] and reduced **into `(-1/2, 1/2]` before** the
-/// `f64` conversion.  Converting first used to be enough for the parameters the
-/// corpus enumerated (small `t`), but the domain is closed under integer
-/// translation: at `t = 10^9 + 1/4` -- the same k point as `1/4` -- the angle is
-/// of order `10^9`, one `f64` ulp there is `~1.2e-7` of a turn, and the
-/// `1e-12` character comparison failed with `CharacterMismatch` (external review
-/// of `af51b04`; the permanent regression is
-/// `tests/line_monodromy.rs::the_engine_answers_a_far_translated_parameter`).
-/// The stored wave vector is untouched: only its *evaluation* changed.
-pub fn bloch_phase(wave_vector: &Vec3R, delta: &Vec3R) -> Result<Complex64, SubductionError> {
+/// ```
+/// use cryspglib::{exact::Phase, irrep::{subduction::Vec3R, types::KVector}};
+/// let k = KVector::new([1, 0, 0], 6);
+/// let p = k.translation_phase(&Vec3R::from_ints([1, 0, 0]))?;
+/// assert_eq!(p, Phase::pi_fraction(1, 3)?);
+/// assert_eq!(p.pow(6), Phase::ONE);
+/// # Ok::<_, Box<dyn std::error::Error>>(())
+/// ```
+pub fn exact_bloch_phase(wave_vector: &Vec3R, delta: &Vec3R) -> Result<Phase, SubductionError> {
     let mut angle = Rat::ZERO;
     for axis in 0..3 {
         angle = angle.checked_add(wave_vector.get(axis).checked_mul(delta.get(axis))?)?;
     }
-    let angle = angle.principal_angle().to_f64();
-    Ok(Complex64::from_polar(1.0, std::f64::consts::TAU * angle))
+    Ok(angle.phase())
+}
+
+/// Numerical evaluation of [`exact_bloch_phase`] for complex matrix calculations.
+pub fn bloch_phase(wave_vector: &Vec3R, delta: &Vec3R) -> Result<Complex64, SubductionError> {
+    exact_bloch_phase(wave_vector, delta).map(Phase::to_complex)
 }
 
 /// The character of `operation` in a typed row.

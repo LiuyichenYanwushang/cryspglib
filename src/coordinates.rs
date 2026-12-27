@@ -224,6 +224,16 @@ impl<A, B> Transform<A, B> {
         })
     }
 
+    /// Linear part P of `x_B = P x_A + p`, indexed `[output][input]`.
+    pub const fn matrix(&self) -> &Mat3 {
+        &self.matrix
+    }
+
+    /// Origin shift p in the destination frame, without lattice reduction.
+    pub const fn origin_shift(&self) -> &Vec3 {
+        &self.origin_shift
+    }
+
     fn affine(&self, components: &Vec3) -> Vec3 {
         let linear = mat_multiply_matrix_vector_d3(&self.matrix, components);
         std::array::from_fn(|i| linear[i] + self.origin_shift[i])

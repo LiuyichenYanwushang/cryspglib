@@ -14,7 +14,7 @@ Starting from the C source, the AI-assisted porting effort delivered:
 - Automatic conversion of the **530 Hall symbol database** and **1,651 magnetic space group (UNI) entries**
 - Complete identification pipelines for both **non-magnetic space groups** (230) and **magnetic space groups** (1,651 UNI numbers)
 - Space group search, primitive cell reduction, Bravais lattice classification, Wyckoff position refinement, and more
-- 254 regular release tests + 26 doc tests, covering all 1,651 magnetic groups and representative crystallographic systems
+- Regression tests, compile-fail examples and explicit full-table audits covering all 1,651 magnetic groups
 
 ## Features
 
@@ -47,6 +47,27 @@ Starting from the C source, the AI-assisted porting effort delivered:
 See the [spin-group contract](<docs/spin-group.md>).
 Rustb consumers: see the [Rustb migration guide](<docs/rustb-spin-group-migration.md>).
 The current public API implements the collinear and coplanar finite groups and the coplanar spin-space-group representation/validation layer; full coplanar SSG enumeration/numbering, non-coplanar modes, general setting search, SU(2) phases and Hamiltonian projectors remain out of scope.
+
+### Exact phases and finite characters
+
+`exact` and `characters` also work without default features. Start with integer
+ratios rather than rounding a floating angle to the nearest special value.
+
+```rust
+use cryspglib::exact::{Phase, Surd};
+let z = Phase::pi_fraction(1, 3)?;
+assert_eq!(z.pow(6), Phase::ONE);
+assert_eq!(z.exact_value().unwrap().im, Surd::new([0, 0, 1, 0], 2)?);
+assert_eq!(Surd::SQRT_2.checked_mul(Surd::SQRT_2)?, Surd::from_integer(2));
+# Ok::<_, cryspglib::exact::ExactError>(())
+```
+
+The `with_characters` callback on a validated magnetic or spin-group scope
+solves the ordinary character table of its **unitary kernel**. A Γ scope uses
+its primitive quotient. `table.exact()?` verifies symbolic class equations,
+orthogonality and Wigner pairings when all linear element orders divide 24.
+Numerical candidates are not themselves exact certificates. See the
+[worked examples](<docs/typed-migration.md>) for restriction and induction.
 
 ### Verified physical systems
 
@@ -112,6 +133,29 @@ fn main() -> Result<(), cryspglib::SymError> {
 }
 ```
 
+### Ordinary Γ representations (`irrep`, enabled by default)
+
+The polar vector of Pm-3m gives both the symmetric strain tensor and the axial vector:
+
+```rust
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    use cryspglib::{SpaceGroupNumber, irrep::LabelConvention::Cdml};
+    let db = SpaceGroupNumber::try_from(221)?.catalog(Cdml);
+    let (strain, axial) = db.with_gamma(|g| {
+        let v = g.rep("GM4-")?;
+        Ok((v.symmetric_square()?.content()?, v.exterior_square()?.content()?))
+    })?;
+    assert_eq!(strain.to_string(), "GM1+ ⊕ GM3+ ⊕ GM5+");
+    assert_eq!(axial.to_string(), "GM4+");
+    Ok(())
+}
+```
+
+`content()` returns complex multiplicities. `decompose()` also returns a checked
+unitary change of basis. Group elements and matrices are tied to one view;
+reports can leave it. Space-group induction at Γ requires a witness of equal
+primitive translation lattices. See the [typed API guide](docs/typed-migration.md).
+
 ### Key API
 
 | Type / Method | Description |
@@ -137,7 +181,15 @@ fn main() -> Result<(), cryspglib::SymError> {
 | `HallNumber`, `UniNumber`, `SpaceGroupNumber` | Validated, non-zero database identifiers |
 | `OperationKind` | Explicit `Unitary` / `Antiunitary` magnetic-operation semantics |
 | `SpaceGroup::input_to_standard()` | Affine change of frame for points, displacements and reciprocal covectors |
-| `ValidatedMagneticOperationSet` | Finite table with unique products, identity, inverses and associativity |
+| `ValidatedMagneticOperationSet::with_scope` | Finite magnetic quotient with group-specific elements, products, inverses and the unitary kernel |
+| `SymmetryOps::irreducible_mesh(mesh, shift)` | Use each operation's own antiunitary flag, without adding time reversal |
+| `UniNumber::corep_tables()` | Strict magnetic tables with distinct linear and antiunitary columns at each k |
+| `UniNumber::irrep_summary()` | Magnetic summary for export; `point.rows()` keeps the original row through filters |
+| `scope.with_characters` | Finite linear character table, subgroups, induction and Wigner classification |
+| `exact::{Phase, Surd, ExactComplex}` | Rational phases and exact arithmetic in Q(√2, √3, i) |
+| `SpaceGroupNumber::catalog(convention)` | Read-only points, exact wave-vector keys and source records with explicit label disambiguation |
+| `Catalog::with_gamma` | Ordinary single-valued Γ matrices, direct sums, tensors, duals and complex decomposition |
+| `Catalog::embedding` | Bind a direction once for full-star probes, Γ restriction and same-lattice induction |
 | `CoplanarSpinSpaceGroup::with_scope` | Group operations, projections, kernel and lifts tied to one view |
 | `irrep::query::character_table` | Selected-arm characters paired with complete Seitz columns; absent entries are not zero |
 | `SubgroupEmbedding::with_scope` | Restrict a verified parent probe in the actual embedding |

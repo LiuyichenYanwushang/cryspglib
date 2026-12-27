@@ -87,6 +87,8 @@ use super::{
     CoplanarAction, CoplanarOrder, CoplanarSpinSpaceGroup, SpinAction, SpinAtomMapping, SpinGroup,
     SpinGroupProduct, SpinOperation,
 };
+use crate::OperationKind;
+use crate::characters::{self, CharacterError, Table};
 use crate::mathfunc::Vec3;
 
 // Invariance prevents shortening two distinct scope lifetimes to a common one.
@@ -224,6 +226,22 @@ impl<'id, A: SpinAction, O, M, P> Scope<'id, A, O, M, P> {
         &self.group.operations()[x.index()]
     }
 
+    /// Ordinary complex characters of the full finite spin group's unitary kernel.
+    /// Spin-channel exchange does not imply conjugate linearity. This quotient
+    /// describes neither continuous rotations nor a projective SU(2) action.
+    pub fn with_characters<T>(
+        &self,
+        run: impl for<'h> FnOnce(Table<'h, Elem<'id, Full>>) -> Result<T, CharacterError>,
+    ) -> Result<T, CharacterError> {
+        characters::open(
+            self.elements(),
+            self.identity().index(),
+            |x| self.operation(x).kind,
+            |x, y| self.product(x, y).rep().index(),
+            run,
+        )
+    }
+
     /// Borrow the validated mappings of `x` in source-atom order.
     pub fn atom_mappings(&self, x: Elem<'id, Full>) -> &'id [SpinAtomMapping<M>] {
         &self.group.atom_mappings[x.index()]
@@ -231,6 +249,45 @@ impl<'id, A: SpinAction, O, M, P> Scope<'id, A, O, M, P> {
 }
 
 impl<'id> CoplanarScope<'id> {
+    /// Characters of the spatial image, forgetting both spin action and grade.
+    ///
+    /// ```compile_fail,E0308
+    /// use cryspglib::spin_group::scoped::CoplanarScope;
+    /// fn wrong(g: CoplanarScope<'_>) {
+    ///     let _ = g.with_spatial_characters(|s| {
+    ///         Ok(s.element(g.spin(g.identity())).is_some())
+    ///     });
+    /// }
+    /// ```
+    pub fn with_spatial_characters<T>(
+        &self,
+        run: impl for<'h> FnOnce(Table<'h, Elem<'id, Spatial>>) -> Result<T, CharacterError>,
+    ) -> Result<T, CharacterError> {
+        let group = self.projections.spatial_space_group();
+        characters::open(
+            (0..group.len()).map(Elem::new),
+            group.identity_index(),
+            |_| OperationKind::Unitary,
+            |x, y| self.spatial_product(x, y).index(),
+            run,
+        )
+    }
+
+    /// Characters of the unitary kernel of the spin image, retaining its grading.
+    pub fn with_spin_characters<T>(
+        &self,
+        run: impl for<'h> FnOnce(Table<'h, Elem<'id, Spin>>) -> Result<T, CharacterError>,
+    ) -> Result<T, CharacterError> {
+        let group = self.projections.spin_point_group();
+        characters::open(
+            (0..group.len()).map(Elem::new),
+            group.identity_index(),
+            |x| group.operations()[x.index()].kind,
+            |x, y| self.spin_product(x, y).index(),
+            run,
+        )
+    }
+
     /// Project a full element to the spatial space-group quotient.
     pub fn spatial(&self, x: Elem<'id, Full>) -> Elem<'id, Spatial> {
         Elem::new(self.projections.spatial_projection()[x.index()])

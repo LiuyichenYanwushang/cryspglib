@@ -1,15 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title description">
   <title id="title">cryspglib 0.4.0 · 从数学输入到类型化接口</title>
-  <desc id="description">每行从左到右依次为原始输入、运行时核验、可交给用户的类型化接口。三条 P0 基础路径和两条 P1 作用域路径在底部汇合到 Rustb 与外部验收。P2 只有设计。</desc>
-  <rect x="0" y="0" width="1600" height="1120" rx="0" fill="#f3f6f9"/>
+  <desc id="description">每行从左到右依次为原始输入、运行时核验、类型化接口。P0 提供基础数据，P1 区分作用域，P2 在普通单值 Γ 商群上组合、分解表示，并在验证平移格相等后允许诱导。</desc>
+  <rect x="0" y="0" width="1600" height="1200" rx="0" fill="#f3f6f9"/>
   <rect x="0" y="0" width="1600" height="177" rx="0" fill="#102840"/>
   <text x="58" y="49" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" fill="#8edfd6" font-weight="bold">cryspglib    /    0.4.0                                       API   DESIGN</text>
   <text x="55" y="112" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="46" fill="#ffffff" font-weight="bold">把验证过的数学约束带进 Rust 类型</text>
   <text x="59" y="152" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" fill="#c2d6e5">运行时决定哪些数据可信，编译器限制这些数据能用在哪里。</text>
-  <rect x="1216" y="46" width="145" height="43" rx="21" fill="#15555d"/>
-  <text x="1234" y="75" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#c5fff4" font-weight="bold">P0   基础层</text>
-  <rect x="1380" y="46" width="166" height="43" rx="21" fill="#2c4682"/>
-  <text x="1397" y="75" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#e3eaff" font-weight="bold">P1   作用域层</text>
+  <rect x="1031" y="46" width="145" height="43" rx="21" fill="#15555d"/>
+  <text x="1049" y="75" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#c5fff4" font-weight="bold">P0   基础层</text>
+  <rect x="1195" y="46" width="166" height="43" rx="21" fill="#2c4682"/>
+  <text x="1212" y="75" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#e3eaff" font-weight="bold">P1   作用域层</text>
+  <rect x="1380" y="46" width="166" height="43" rx="21" fill="#754522"/>
+  <text x="1397" y="75" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#ffe2be" font-weight="bold">P2   表示组合</text>
   <text x="59" y="226" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" fill="#223d56" font-weight="bold">01    输入与来源</text>
   <text x="539" y="226" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" fill="#096e67" font-weight="bold">02    构造时验证</text>
   <text x="1061" y="226" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" fill="#304d91" font-weight="bold">03    公开接口与使用边界</text>
@@ -98,10 +100,27 @@
   <text x="1079" y="839" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="20" fill="#213d79" font-weight="bold">SubgroupEmbedding  ·  with_scope</text>
   <text x="1079" y="875" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#314b76">仅允许当前上下文的探针与表示参与</text>
   </g>
+  <g transform="translate(0,926)" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="52" y="0" width="437" height="121" rx="14" fill="#ffffff"/>
+    <rect x="52" y="0" width="7" height="121" rx="3" fill="#97511c"/>
+    <rect x="77" y="17" width="47" height="28" rx="7" fill="#fcebd8"/>
+    <text x="87" y="38" font-size="18" fill="#97511c" font-weight="bold">P2</text>
+    <text x="136" y="39" font-size="24" fill="#163249" font-weight="bold">普通单值 Γ 表示</text>
+    <text x="78" y="73" font-size="21" fill="#223d56">物理记录与复不可约分量</text>
+    <text x="78" y="102" font-size="19" fill="#50677a">组合之前先确定群作用和基底</text>
+    <path d="M498 60h28m-8 -8 8 8-8 8" fill="none" stroke="#678199" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="538" y="0" width="469" height="121" rx="14" fill="#e3f2f0"/>
+    <text x="560" y="50" font-size="22" fill="#0c504c" font-weight="bold">原胞平移商群、矩阵乘法与复字符基</text>
+    <text x="560" y="85" font-size="20" fill="#315b5b">可沿嵌入限制，平移格相等才能在 Γ 诱导</text>
+    <path d="M1017 60h28m-8 -8 8 8-8 8" fill="none" stroke="#678199" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="1057" y="0" width="491" height="121" rx="14" fill="#e8eefb"/>
+    <text x="1079" y="49" font-family="DejaVu Sans Mono, Consolas, monospace" font-size="20" fill="#213d79" font-weight="bold">with_gamma  ·  Rep  ·  decompose</text>
+    <text x="1079" y="85" font-size="21" fill="#314b76">直和、张量、重数与可复核的酉变基</text>
+  </g>
+  <g transform="translate(0,136)">
   <rect x="52" y="933" width="1496" height="95" rx="14" fill="#132e48"/>
   <text x="79" y="974" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" fill="#95eee0" font-weight="bold">交付与验收</text>
   <text x="263" y="974" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" fill="#ffffff" font-weight="bold">Rustb 直接消费结构化结果    /    旧库逐项对照    /    编译正反例    /    核心与表示分开测试</text>
   <text x="263" y="1009" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" fill="#cde0ed">不改变表示数据，不把外场降群当作原群，不用字符串或无来源的序号恢复数学身份。</text>
-  <text x="60" y="1085" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#805021" font-weight="bold">P2    仅设计</text>
-  <text x="235" y="1085" font-family="WenQuanYi Micro Hei, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" fill="#5a5b61">直和、张量积、限制与诱导：先证明空间和来源相容，再开放组合运算。</text>
+  </g>
 </svg>
