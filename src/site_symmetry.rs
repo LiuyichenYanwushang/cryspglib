@@ -10,8 +10,9 @@ use crate::cell::{
     layer_is_overlap_with_same_type,
 };
 use crate::debug;
+use crate::identifiers::{HallNumber, LayerHallNumber};
 use crate::mathfunc::*;
-use crate::sitesym_database::*;
+use crate::sitesym_database::{WyckoffRow, WyckoffSetting};
 use crate::symmetry::Symmetry;
 
 const INCREASE_RATE: f64 = 1.05;
@@ -37,18 +38,21 @@ struct SiteEquivalenceContext<'a> {
     symprec: f64,
 }
 
-/// 获取精确的原子位置和 Wyckoff 标记。
-///
-/// # Returns
-/// A complete set of exact positions, Wyckoff labels, equivalent atoms, and
-/// site-symmetry symbols.
+/// `setting_index` 是正的设置索引；常规层设置以 Z 为非周期轴。
 pub(crate) fn ssm_get_exact_positions(
     conv_prim: &Cell,
     conv_sym: &Symmetry,
     num_pure_trans: i32,
-    hall_number: usize,
+    setting_index: usize,
     symprec: f64,
 ) -> Option<ExactPositions> {
+    let setting = match conv_prim.aperiodic_axis {
+        None => WyckoffSetting::Hall(HallNumber::try_from(setting_index).ok()?),
+        Some(AperiodicAxis::Z) => {
+            WyckoffSetting::Layer(LayerHallNumber::try_from(setting_index).ok()?)
+        }
+        Some(_) => return None,
+    };
     let mut tolerance = symprec;
     for i in 0..NUM_ATTEMPT {
         let ExactSiteData {
@@ -62,7 +66,7 @@ pub(crate) fn ssm_get_exact_positions(
             conv_prim,
             conv_sym,
             num_pure_trans,
-            hall_number,
+            setting,
             symprec,
         ) {
             Some(v) => v,
@@ -318,199 +322,153 @@ fn set_wyckoffs_labels(
     conv_prim: &Cell,
     conv_sym: &Symmetry,
     num_pure_trans: i32,
-    hall_number: usize,
+    setting: WyckoffSetting,
     symprec: f64,
 ) -> Option<(Vec<crate::WyckoffLetter>, Vec<String>)> {
     let n = conv_prim.len();
     let mut nums_equiv_atoms = vec![0i32; n];
-    for i in 0..n {
-        nums_equiv_atoms[equiv_atoms[i]] += 1;
+    for &representative in equiv_atoms {
+        nums_equiv_atoms[representative] += 1;
     }
 
     debug::debug_print(format_args!("num_pure_trans: {}\n", num_pure_trans));
 
-    let mut wyckoffs = vec![crate::WyckoffLetter::default(); n];
-    let mut symbols: Vec<String> = vec![String::new(); n];
-
-    if hall_number > 0 {
-        for i in 0..n {
-            if i == equiv_atoms[i] {
-                debug::debug_print(format_args!(
-                    "num_equiv_atoms[{}]: {}\n",
-                    i, nums_equiv_atoms[i]
-                ));
-                let w = get_wyckoff_notation(
-                    &positions[i],
-                    conv_sym,
-                    nums_equiv_atoms[i] * num_pure_trans,
-                    &conv_prim.lattice,
-                    hall_number,
-                    symprec,
-                );
-                match w {
-                    Some((letter, sym)) => {
-                        wyckoffs[i] = letter;
-                        symbols[i] = sym;
-                    }
-                    None => return None,
-                }
-            }
-        }
-    } else {
-        for i in 0..n {
-            if i == equiv_atoms[i] {
-                let w = get_layer_wyckoff_notation(
-                    &positions[i],
-                    conv_sym,
-                    nums_equiv_atoms[i] * num_pure_trans,
-                    &conv_prim.lattice,
-                    hall_number,
-                    AperiodicAxis::Z,
-                    symprec,
-                );
-                match w {
-                    Some((letter, sym)) => {
-                        wyckoffs[i] = letter;
-                        symbols[i] = sym;
-                    }
-                    None => return None,
-                }
-            }
+    let mut wyckoffs = Vec::with_capacity(n);
+    let mut symbols: Vec<String> = Vec::with_capacity(n);
+    for (i, &representative) in equiv_atoms.iter().enumerate() {
+        if i == representative {
+            debug::debug_print(format_args!(
+                "num_equiv_atoms[{}]: {}\n",
+                i, nums_equiv_atoms[i]
+            ));
+            let row = get_wyckoff_notation(
+                &positions[i],
+                conv_sym,
+                nums_equiv_atoms[i] * num_pure_trans,
+                &conv_prim.lattice,
+                setting,
+                symprec,
+            )?;
+            wyckoffs.push(row.letter());
+            symbols.push(row.site_symmetry_symbol().to_owned());
+        } else {
+            // 等价原子只指向已经处理过的独立原子。
+            wyckoffs.push(wyckoffs[representative]);
+            symbols.push(symbols[representative].clone());
         }
     }
-
-    // 将等价原子的 Wyckoff 标记从独立原子复制过来
-    for i in 0..n {
-        if i != equiv_atoms[i] {
-            wyckoffs[i] = wyckoffs[equiv_atoms[i]];
-            symbols[i] = symbols[equiv_atoms[i]].clone();
-        }
-    }
-
     Some((wyckoffs, symbols))
 }
 
-/// 获取 Wyckoff 字母。
-/// 返回 (Wyckoff 字母编号 0=a, 1=b, ..., 位点对称性符号)
 fn get_wyckoff_notation(
     position: &Vec3,
     conv_sym: &Symmetry,
     ref_multiplicity: i32,
     bravais_lattice: &Mat3,
-    hall_number: usize,
+    setting: WyckoffSetting,
     symprec: f64,
-) -> Option<(crate::WyckoffLetter, String)> {
+) -> Option<WyckoffRow> {
     debug::debug_print(format_args!("get_Wyckoff_notation\n"));
 
-    let n = conv_sym.len();
-
-    // 计算所有对称操作作用在 position 上的结果
-    let mut pos_rot: Vec<Vec3> = vec![[0.0; 3]; n];
-    for (i, rotated_position) in pos_rot.iter_mut().enumerate().take(n) {
-        *rotated_position = mat_multiply_matrix_vector_id3(&conv_sym.rot[i], position);
-        for (coordinate, translation) in rotated_position.iter_mut().zip(&conv_sym.trans[i]) {
-            *coordinate += translation;
+    let overlaps = |a: &Vec3, b: &Vec3| match setting {
+        WyckoffSetting::Hall(_) => is_overlap(a, b, bravais_lattice, symprec),
+        WyckoffSetting::Layer(_) => {
+            layer_is_overlap(a, b, bravais_lattice, AperiodicAxis::Z, symprec)
         }
-    }
-
-    let (indices_wyc_start, indices_wyc_count) = ssmdb_get_wyckoff_indices(hall_number as i32);
+    };
+    let n = conv_sym.len();
     let mut unique_positions: Vec<(Vec3, i32)> = Vec::with_capacity(n);
-    for &position_rot in &pos_rot {
+    for (rotation, translation) in conv_sym.rot.iter().zip(&conv_sym.trans) {
+        let mut position_rot = mat_multiply_matrix_vector_id3(rotation, position);
+        for (coordinate, shift) in position_rot.iter_mut().zip(translation) {
+            *coordinate += shift;
+        }
         if let Some((_, count)) = unique_positions
             .iter_mut()
-            .find(|(existing, _)| is_overlap(existing, &position_rot, bravais_lattice, symprec))
+            .find(|(existing, _)| overlaps(existing, &position_rot))
         {
             *count += 1;
         } else {
             unique_positions.push((position_rot, 1));
         }
     }
-    for i in 0..indices_wyc_count {
-        let idx = (indices_wyc_start + i) as usize;
-        let (rot, trans, multiplicity) = ssmdb_get_coordinate(idx);
-        if multiplicity != ref_multiplicity {
+
+    for row in setting.rows() {
+        if row.multiplicity() != ref_multiplicity {
             continue;
         }
-
+        let rot = row.rotation();
+        let trans = row.translation_f64();
         for &(position_rot, count) in &unique_positions {
             let mut orbit = mat_multiply_matrix_vector_id3(&rot, &position_rot);
             for l in 0..3 {
                 orbit[l] += trans[l];
             }
-            if is_overlap(&position_rot, &orbit, bravais_lattice, symprec)
-                && count * multiplicity == n as i32
-            {
-                // 数据库是反序的 (gfedcba), wyckoff 按 a=0, b=1, c=2... 排列
-                let wyckoff_letter = indices_wyc_count - i - 1;
-                let symbol = ssmdb_get_site_symmetry_symbol(idx);
-                return Some((
-                    crate::WyckoffLetter::from_index(wyckoff_letter).ok()?,
-                    symbol,
-                ));
+            if overlaps(&position_rot, &orbit) && count * ref_multiplicity == n as i32 {
+                return Some(row);
             }
         }
     }
-
     None
 }
 
-/// 层状结构的 Wyckoff 字母获取。
-fn get_layer_wyckoff_notation(
-    position: &Vec3,
-    conv_sym: &Symmetry,
-    ref_multiplicity: i32,
-    bravais_lattice: &Mat3,
-    hall_number: usize,
-    aperiodic: AperiodicAxis,
-    symprec: f64,
-) -> Option<(crate::WyckoffLetter, String)> {
-    debug::debug_print(format_args!("get_layer_Wyckoff_notation\n"));
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::cell::TensorRank;
+    use crate::spg_database::{
+        LAYER_SYMMETRY_OPERATION_INDEX, SYMMETRY_OPERATION_INDEX, get_operation_by_index,
+    };
 
-    let n = conv_sym.len();
+    const UNIT: Mat3 = [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]];
 
-    let mut pos_rot: Vec<Vec3> = vec![[0.0; 3]; n];
-    for (i, rotated_position) in pos_rot.iter_mut().enumerate().take(n) {
-        *rotated_position = mat_multiply_matrix_vector_id3(&conv_sym.rot[i], position);
-        for (coordinate, translation) in rotated_position.iter_mut().zip(&conv_sym.trans[i]) {
-            *coordinate += translation;
-        }
-    }
-
-    let (indices_wyc_start, indices_wyc_count) = ssmdb_get_wyckoff_indices(hall_number as i32);
-    let mut unique_positions: Vec<(Vec3, i32)> = Vec::with_capacity(n);
-    for &position_rot in &pos_rot {
-        if let Some((_, count)) = unique_positions.iter_mut().find(|(existing, _)| {
-            layer_is_overlap(existing, &position_rot, bravais_lattice, aperiodic, symprec)
-        }) {
-            *count += 1;
-        } else {
-            unique_positions.push((position_rot, 1));
-        }
-    }
-    for i in 0..indices_wyc_count {
-        let idx = (indices_wyc_start + i) as usize;
-        let (rot, trans, multiplicity) = ssmdb_get_coordinate(idx);
-        if multiplicity != ref_multiplicity {
-            continue;
-        }
-
-        for &(position_rot, count) in &unique_positions {
-            let mut orbit = mat_multiply_matrix_vector_id3(&rot, &position_rot);
-            for l in 0..3 {
-                orbit[l] += trans[l];
+    #[test]
+    fn matches_a_representative_from_every_hall_and_layer_row() {
+        for id in (1..=530).chain(-116..=-1) {
+            let setting = WyckoffSetting::from_signed(id).unwrap();
+            let [count, start] = match setting {
+                WyckoffSetting::Hall(hall) => SYMMETRY_OPERATION_INDEX[hall.get()],
+                WyckoffSetting::Layer(layer) => LAYER_SYMMETRY_OPERATION_INDEX[layer.get()],
+            };
+            let mut symmetry = Symmetry::new();
+            for i in start..start + count {
+                let (rot, trans) = get_operation_by_index(i as usize).unwrap();
+                symmetry.push(rot, trans);
             }
-            if layer_is_overlap(&position_rot, &orbit, bravais_lattice, aperiodic, symprec)
-                && count * multiplicity == n as i32
-            {
-                let wyckoff_letter = indices_wyc_count - i - 1;
-                let symbol = ssmdb_get_site_symmetry_symbol(idx);
-                return Some((
-                    crate::WyckoffLetter::from_index(wyckoff_letter).ok()?,
-                    symbol,
-                ));
+            for row in setting.rows() {
+                let mut p = mat_multiply_matrix_vector_id3(&row.rotation(), &[0.123, 0.271, 0.374]);
+                for (x, t) in p.iter_mut().zip(row.translation_f64()) {
+                    *x += t;
+                }
+                let found =
+                    get_wyckoff_notation(&p, &symmetry, row.multiplicity(), &UNIT, setting, 1e-7);
+                assert_eq!(found, Some(row));
             }
         }
     }
 
-    None
+    #[test]
+    fn labels_equivalent_atoms_without_aliasing_the_layer_setting() {
+        let mut cell = Cell::new(3, TensorRank::NoSpin);
+        cell.lattice = UNIT;
+        cell.position = vec![[0.5, 0.5, 0.0], [0.1, 0.2, 0.3], [-0.1, -0.2, -0.3]];
+        let inversion = crate::spg_database::get_spacegroup_operations(2).unwrap();
+        for (axis, letters, invalid) in [(None, "eii", 531), (Some(AperiodicAxis::Z), "dee", 117)] {
+            cell.aperiodic_axis = axis;
+            let result = ssm_get_exact_positions(&cell, &inversion, 1, 2, 1e-7).unwrap();
+            assert_eq!(result.equivalent_atoms, [0, 1, 1]);
+            assert_eq!(result.site_symmetry_symbols, ["-1", "1", "1"]);
+            let labels: String = result.wyckoffs.iter().map(|l| l.as_char()).collect();
+            assert_eq!(labels, letters);
+            for id in [0, invalid, usize::MAX] {
+                assert!(ssm_get_exact_positions(&cell, &inversion, 1, id, 1e-7).is_none());
+            }
+        }
+        cell.position[0] = [0.5; 3];
+        cell.aperiodic_axis = Some(AperiodicAxis::Z);
+        assert!(ssm_get_exact_positions(&cell, &inversion, 1, 2, 1e-7).is_none());
+        cell.aperiodic_axis = None;
+        let bulk = ssm_get_exact_positions(&cell, &inversion, 1, 2, 1e-7).unwrap();
+        assert_eq!(bulk.wyckoffs[0].as_char(), 'h');
+    }
 }

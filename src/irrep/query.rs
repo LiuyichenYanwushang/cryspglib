@@ -1222,8 +1222,10 @@ mod tests {
     fn empty_catalogue_does_not_change_a_records_family() {
         // This release has no empty ordinary rows. Exercise the boundary on
         // a local copy, not by looking up its ID (which resolves the original).
-        let mut row = IRREPS[0];
-        row._iso_count = 0;
+        let row = IrrepRecord {
+            _iso_count: 0,
+            ..IRREPS[0]
+        };
         assert!(row.as_single_valued().unwrap().subgroups().is_empty());
         assert_eq!(subgroups_of(row.id()).unwrap().len(), 1);
     }

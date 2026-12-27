@@ -115,6 +115,12 @@ assert_eq!(group.kind(), cryspglib::spin_group::SpinGroupKind::Coplanar);
   Cartesian 残差；平面外残差由 `CoplanarOrder::out_of_plane_residuals` 单独报告并按
   `direction` 容差约束。共面自旋空间群层见下一节；完整共面 SSG 数据库编号与一般胞识别尚未实现。
 
+### 有理角给定的平面作用
+
+已知角度可用 `ExactCoplanarAction::rotation(PiAngle::ratio::<1, 3>().phase())` 指定 60° 旋转；`reflection_about_axis(u)` 的参数是**不动轴**方向，作用为 `z ↦ u² conj(z)`。两种作用都在 `plane_basis` 定义的平面坐标中。`a.checked_compose(b)?` 先做 b，再做 a；`inverse()` 与 `checked_apply(direction)?` 保留精确相位。`exact_matrix()` 可用时是 `Surd` 矩阵；如七阶旋转超出根式域，仍能精确合成。只有 `.to_numeric()` 才转换为现有验证器接收的 `CoplanarAction`。
+
+平面反射不是 `OperationKind::Antiunitary`。这也不是自旋子的半角提升：例如未经取模的 `2π` 与 `0` 有相同的平面旋转，但 `PiAngle::half_phase()` 的结果差一个负号。实验磁矩仍使用数值残差验证，不从近似矩阵回猜角度。
+
 ## 共面自旋空间群层（空间空间群 + 自旋点群）
 
 `spin_group::coplanar_spin_space_group` 把已验证的 `CoplanarSpinGroup` 分解并重新验证为“空间

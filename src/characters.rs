@@ -41,7 +41,7 @@ mod solver;
 mod subgroup;
 
 pub use corep::{Corepresentation, WignerType};
-pub use exact::ExactTable;
+pub use exact::{ExactInclusion, ExactTable};
 pub use subgroup::Inclusion;
 
 const MAX_ORDER: usize = 512;
@@ -49,7 +49,7 @@ const TOLERANCE: f64 = 1e-8;
 
 type Brand<'t> = PhantomData<fn(&'t ()) -> &'t ()>;
 
-/// Rejected input or a failed numerical certificate. No partial tables are returned.
+/// Rejected input or a failed character certificate. No partial tables are returned.
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum CharacterError {
     #[error("quotient order {order} exceeds the computation limit {limit}")]

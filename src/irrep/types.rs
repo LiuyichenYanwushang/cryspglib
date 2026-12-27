@@ -513,7 +513,26 @@ impl KVector {
 
 /// Compact irrep record for the generated flat array.
 ///
-/// Field names are abbreviated to keep the generated code size manageable.
+/// Keep the borrowed record or its [`IrrepId`], not an editable copy of its fields.
+///
+/// ```compile_fail,E0507
+/// use cryspglib::irrep::types::IrrepId;
+/// let mut copy = *IrrepId::new(0).lookup().unwrap();
+/// copy.sg = 221;
+/// ```
+///
+/// ```compile_fail,E0277
+/// use cryspglib::irrep::types::IrrepId;
+/// let row = IrrepId::new(0).lookup().unwrap();
+/// let mut copy = Clone::clone(row);
+/// copy.dim = 3;
+/// ```
+///
+/// ```compile_fail,E0451
+/// use cryspglib::irrep::types::{IrrepId, IrrepRecord};
+/// let row = IrrepId::new(0).lookup().unwrap();
+/// let _ = IrrepRecord { sg: 221, ..*row };
+/// ```
 ///
 /// # Navigation
 ///
@@ -534,7 +553,7 @@ impl KVector {
 ///     record.magnetic_subgroups();
 /// }
 /// ```
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug)]
 pub struct IrrepRecord {
     /// Stable generated-table identity.
     pub(crate) _id: IrrepId,
@@ -554,8 +573,8 @@ pub struct IrrepRecord {
     pub image: &'static str,
     /// Lifshitz condition satisfied (scalar irreps only)
     pub lifshitz: bool,
-    /// Whether the generated record is double-valued (spinor). Use
-    /// [`Self::kind`] to classify a copy even if this flag has been edited.
+    /// Whether the generated record is double-valued (spinor). Use [`Self::kind`]
+    /// to obtain the corresponding borrowed representation view.
     pub spinor: bool,
 
     /// k-vector numerator x (fractional reciprocal coordinate)
@@ -698,8 +717,11 @@ impl IrrepRecord {
         self._source_identity
     }
 
-    /// Classify the frozen source row, not the editable [`Self::spinor`] flag.
-    /// Each view borrows this record, including when it is a copy.
+    pub(super) fn table_record(&self) -> Option<&'static Self> {
+        self.id().lookup().filter(|row| std::ptr::eq(*row, self))
+    }
+
+    /// Classify the frozen source row and borrow the original record.
     pub const fn kind(&self) -> IrrepKind<'_> {
         match self.source_identity() {
             IrrepSourceIdentity::OrdinaryScalar { .. } | IrrepSourceIdentity::Compound { .. } => {
@@ -1488,8 +1510,14 @@ mod irrep_kind_tests {
     #[test]
     fn editing_a_copy_cannot_change_its_family_or_grant_spinor_isotropy() {
         for original in &IRREPS {
-            let mut edited = *original;
-            edited.spinor = !edited.spinor;
+            let edited = super::IrrepRecord {
+                spinor: !original.spinor,
+                ..*original
+            };
+            if let Some(view) = edited.as_single_valued() {
+                assert!(view.isotropy_id(0).is_none());
+                assert!(view.magnetic_isotropy_id(0).is_none());
+            }
             for record in [original, &edited] {
                 match record.kind() {
                     IrrepKind::SingleValued(view) => {
@@ -1509,7 +1537,7 @@ mod irrep_kind_tests {
 
     #[test]
     fn single_valued_views_preserve_both_static_isotropy_slices() {
-        for &record in IRREPS.iter().filter(|record| !record.spinor) {
+        for record in IRREPS.iter().filter(|record| !record.spinor) {
             let view = record.as_single_valued().unwrap();
             let ordinary: &'static [_] = view.subgroups();
             let start = usize::from(record._iso_start);
@@ -1536,7 +1564,7 @@ mod irrep_kind_tests {
 /// A record describes one possible symmetry lowering of a parent irrep: the
 /// order-parameter direction, the subgroup it stabilises, and the geometry that
 /// places the subgroup inside the parent's coordinate system.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct IsotropyRecord {
     /// Subgroup space group number (1–230)
     pub sg: usize,
@@ -1577,7 +1605,7 @@ pub struct IsotropyRecord {
 /// obtained when the order parameter condenses along a specific direction
 /// for a given non-magnetic irrep.  Magnetic isotropy subgroups describe
 /// the possible magnetic structures that can form.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct MagneticIsotropyRecord {
     /// Magnetic space group UNI number (1–1651)
     pub mag_sg: usize,
@@ -2268,8 +2296,10 @@ mod compound_metadata_tests {
             .iter()
             .find(|irrep| !irrep.spinor)
             .expect("ordinary scalar");
-        let mut malformed = *ordinary;
-        malformed._pir_rot_start += 1;
+        let malformed = super::IrrepRecord {
+            _pir_rot_start: ordinary._pir_rot_start + 1,
+            ..*ordinary
+        };
         assert!(matches!(
             malformed.ordinary_scalar_selected_arm_block_trace(),
             Err(super::CharacterViewError::MisalignedStorage)
@@ -2278,8 +2308,10 @@ mod compound_metadata_tests {
             .iter()
             .find(|irrep| irrep.cir_component_count() > 0)
             .expect("compound scalar");
-        let mut malformed = *compound;
-        malformed._cir_start += 1;
+        let malformed = super::IrrepRecord {
+            _cir_start: compound._cir_start + 1,
+            ..*compound
+        };
         assert!(matches!(
             malformed.compound_selected_arm_view(),
             Err(super::CharacterViewError::MisalignedStorage)

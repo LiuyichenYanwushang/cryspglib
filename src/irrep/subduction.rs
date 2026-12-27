@@ -25,12 +25,12 @@
 use crate::SymError;
 use crate::api::SymmetryOps;
 use crate::exact::Phase;
-use crate::irrep::isotropy::{IsotropySubgroup, parent_primitive_basis};
+use crate::irrep::isotropy::{IsotropyError, IsotropySubgroup, parent_primitive_basis};
 use crate::irrep::query;
-use crate::irrep::types::generated_data::{ISOTROPY_SUBGROUPS, SG_DATA_HALL};
+use crate::irrep::types::generated_data::SG_DATA_HALL;
 use crate::irrep::types::{
-    CharacterRow, CompoundSelectedArmCharacter, IrrepRecord, IrrepSourceIdentity, IsotropyRecord,
-    KVector, SeitzOperation,
+    CharacterRow, CompoundSelectedArmCharacter, IrrepRecord, IrrepSourceIdentity, KVector,
+    SeitzOperation,
 };
 // Re-exported so that the public signatures of this module (`rotation_set`,
 // `FoldedArm`, `StarEvent`, `FullStarPartition`) can be named by an external
@@ -1640,48 +1640,7 @@ impl SubgroupEmbedding {
         explicit: Option<(Mat3I, i32, [i32; 4])>,
     ) -> Result<Self, SubductionError> {
         let parent_sg = subgroup.parent_sg;
-        if parent_sg == 0 || parent_sg > 230 {
-            return Err(SubductionError::InvalidSpaceGroup { sg: parent_sg });
-        }
-        let stored = ISOTROPY_SUBGROUPS.get(subgroup.ordinal).ok_or(
-            SubductionError::IsotropyOrdinalOutOfRange {
-                ordinal: subgroup.ordinal,
-                len: ISOTROPY_SUBGROUPS.len(),
-            },
-        )?;
-        if !same_record(stored, &subgroup.record) {
-            return Err(SubductionError::StaleIsotropyRecord {
-                ordinal: subgroup.ordinal,
-            });
-        }
-        let irrep = query::irreps_of(parent_sg)
-            .iter()
-            .find(|record| record.ml == subgroup.irrep_ml)
-            .ok_or(SubductionError::UnknownParentIrrep {
-                sg: parent_sg,
-                ml: subgroup.irrep_ml,
-            })?;
-        if irrep.as_single_valued().is_none_or(|single| {
-            irrep.k_vector() != subgroup.k
-                || !single
-                    .subgroups()
-                    .iter()
-                    .any(|record| std::ptr::eq(record, stored))
-        }) {
-            return Err(SubductionError::StaleIsotropyRecord {
-                ordinal: subgroup.ordinal,
-            });
-        }
-        let subgroup_sg = u8::try_from(subgroup.record.sg).map_err(|_| {
-            SubductionError::InvalidSubgroupNumber {
-                sg: subgroup.record.sg,
-            }
-        })?;
-        if subgroup_sg == 0 {
-            return Err(SubductionError::InvalidSubgroupNumber {
-                sg: subgroup.record.sg,
-            });
-        }
+        let subgroup_sg = validated_subgroup_number(subgroup)?;
 
         let parent_primitive = exact_primitive_basis(parent_sg)?;
         let subgroup_primitive = exact_primitive_basis(subgroup_sg)?;
@@ -1915,16 +1874,25 @@ impl SubgroupEmbedding {
     }
 }
 
-/// Compare the fields the embedding relies on, so a hand-built record cannot
-/// pass as the stored one.
-fn same_record(left: &IsotropyRecord, right: &IsotropyRecord) -> bool {
-    left.sg == right.sg
-        && left.basis == right.basis
-        && left.origin == right.origin
-        && left.direction_label == right.direction_label
-        && left.direction == right.direction
-        && left.domains == right.domains
-        && left.arms == right.arms
+fn validated_subgroup_number(subgroup: &IsotropySubgroup) -> Result<u8, SubductionError> {
+    let id = subgroup.id().map_err(|error| match error {
+        IsotropyError::InvalidSpaceGroup(sg) => SubductionError::InvalidSpaceGroup { sg },
+        IsotropyError::InvalidIsotropyRecord { ordinal, len } => {
+            SubductionError::IsotropyOrdinalOutOfRange { ordinal, len }
+        }
+        IsotropyError::UnknownIrrep { sg, .. } => SubductionError::UnknownParentIrrep {
+            sg,
+            ml: subgroup.irrep_ml,
+        },
+        _ => SubductionError::StaleIsotropyRecord {
+            ordinal: subgroup.ordinal,
+        },
+    })?;
+    let sg = id.record().sg;
+    u8::try_from(sg)
+        .ok()
+        .filter(|sg| (1..=230).contains(sg))
+        .ok_or(SubductionError::InvalidSubgroupNumber { sg })
 }
 
 /// The stored primitive basis as exact rationals.
@@ -2352,10 +2320,7 @@ fn validate_subduction_context(
     probe: &'static IrrepRecord,
 ) -> Result<(), SubductionError> {
     validate_record_and_embedding(subgroup, embedding)?;
-    if !query::irreps_of(subgroup.parent_sg)
-        .iter()
-        .any(|record| std::ptr::eq(record, probe))
-    {
+    if probe.sg != subgroup.parent_sg || probe.table_record().is_none() {
         return Err(SubductionError::ForeignProbe {
             sg: subgroup.parent_sg,
             ml: probe.ml,
@@ -2376,44 +2341,8 @@ pub(crate) fn validate_record_and_embedding(
     embedding: &SubgroupEmbedding,
 ) -> Result<(), SubductionError> {
     let parent_sg = subgroup.parent_sg;
-    if parent_sg == 0 || parent_sg > 230 {
-        return Err(SubductionError::InvalidSpaceGroup { sg: parent_sg });
-    }
     let ordinal = subgroup.ordinal;
-    let stored =
-        ISOTROPY_SUBGROUPS
-            .get(ordinal)
-            .ok_or(SubductionError::IsotropyOrdinalOutOfRange {
-                ordinal,
-                len: ISOTROPY_SUBGROUPS.len(),
-            })?;
-    if !same_record(stored, &subgroup.record) {
-        return Err(SubductionError::StaleIsotropyRecord { ordinal });
-    }
-    let subgroup_sg = u8::try_from(subgroup.record.sg)
-        .ok()
-        .filter(|sg| *sg != 0)
-        .ok_or(SubductionError::InvalidSubgroupNumber {
-            sg: subgroup.record.sg,
-        })?;
-
-    // Only the named single-valued irrep can own the stored isotropy row.
-    let irrep = query::irreps_of(parent_sg)
-        .iter()
-        .find(|record| record.ml == subgroup.irrep_ml)
-        .ok_or(SubductionError::UnknownParentIrrep {
-            sg: parent_sg,
-            ml: subgroup.irrep_ml,
-        })?;
-    if irrep.as_single_valued().is_none_or(|single| {
-        irrep.k_vector() != subgroup.k
-            || !single
-                .subgroups()
-                .iter()
-                .any(|record| std::ptr::eq(record, stored))
-    }) {
-        return Err(SubductionError::StaleIsotropyRecord { ordinal });
-    }
+    let subgroup_sg = validated_subgroup_number(subgroup)?;
 
     if embedding.parent_sg() != parent_sg
         || embedding.ordinal() != ordinal
@@ -3198,6 +3127,7 @@ fn integral_multiplicity(ml: &str, value: Complex64) -> Result<u32, SubductionEr
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::irrep::types::generated_data::ISOTROPY_SUBGROUPS;
 
     fn rat(num: i128, den: i128) -> Rat {
         Rat::new(num, den).expect("valid rational")
@@ -4979,6 +4909,29 @@ mod tests {
             ISOTROPY_SUBGROUPS.len(),
             "the frozen table must address every pinned isotropy record"
         );
+    }
+
+    #[test]
+    fn an_identical_probe_outside_the_generated_table_is_foreign() {
+        use crate::irrep::LabelConvention::Cdml;
+        use crate::irrep::isotropy::{
+            IsotropyDirection, irrep_by_label, isotropy_subgroup_for_direction,
+        };
+
+        let context =
+            isotropy_subgroup_for_direction(221, "GM4+", Cdml, IsotropyDirection::Label("P1"))
+                .unwrap();
+        let embedding = SubgroupEmbedding::from_isotropy_subgroup(&context).unwrap();
+        let original = irrep_by_label(221, "GM3+", Cdml).unwrap();
+        assert!(subduce_irrep_with_embedding(&context, &embedding, original).is_ok());
+        let copy = Box::leak(Box::new(IrrepRecord { ..*original }));
+        assert!(matches!(
+            subduce_irrep_with_embedding(&context, &embedding, copy),
+            Err(SubductionError::ForeignProbe {
+                sg: 221,
+                ml: "GM3+"
+            })
+        ));
     }
 
     #[test]

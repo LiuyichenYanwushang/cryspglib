@@ -8,8 +8,8 @@
 use crate::SymError;
 use crate::debug;
 use crate::mathfunc::{
-    Mat3, Vec3, mat_cast_matrix_3d_to_3i, mat_dabs, mat_dmod1, mat_get_determinant_d3,
-    mat_get_determinant_i3, mat_inverse_matrix_d3, mat_multiply_matrix_d3,
+    Mat3, Vec3, mat_cast_matrix_3d_to_3i_checked, mat_dabs, mat_dmod1, mat_get_determinant_d3,
+    mat_get_determinant_i3_wide, mat_inverse_matrix_d3, mat_multiply_matrix_d3,
     mat_multiply_matrix_vector_d3, mat_multiply_matrix_vector_id3, mat_nint, mat_norm_squared_d3,
 };
 
@@ -128,18 +128,7 @@ impl Cell {
         position: &[Vec3],
         types: &[i32],
     ) -> Result<(), SymError> {
-        self.validate_input_lengths(position, types)?;
-        self.lattice = *lattice;
-        for (dst, &src) in self.position.iter_mut().zip(position) {
-            for (component, value) in dst.iter_mut().zip(src) {
-                // 确保位置在 [-0.5, 0.5) 区间内，或者 [0, 1) 取决于 mat_nint 实现
-                // C 代码逻辑：position - Nint(position)
-                *component = value - mat_nint(value) as f64;
-            }
-        }
-        self.types.copy_from_slice(types);
-        self.aperiodic_axis = None;
-        Ok(())
+        self.set_layer_cell(lattice, position, types, None)
     }
 
     /// 设置层状 Cell 数据。
@@ -154,11 +143,19 @@ impl Cell {
         aperiodic_axis: Option<AperiodicAxis>,
     ) -> Result<(), SymError> {
         self.validate_input_lengths(position, types)?;
+        if lattice
+            .iter()
+            .chain(position)
+            .flatten()
+            .any(|x| !x.is_finite())
+        {
+            return Err(SymError::InvalidInput);
+        }
         self.lattice = *lattice;
         for (dst, &src) in self.position.iter_mut().zip(position) {
             for (j, component) in dst.iter_mut().enumerate() {
                 if aperiodic_axis.is_none_or(|ap| j != ap.axis_index()) {
-                    *component = src[j] - mat_nint(src[j]) as f64;
+                    *component = src[j] - src[j].round();
                 } else {
                     *component = src[j];
                 }
@@ -183,7 +180,7 @@ impl Cell {
         tensors: &[f64],
     ) -> Result<(), SymError> {
         self.validate_input_lengths(position, types)?;
-        if tensors.len() != self.expected_tensor_len() {
+        if tensors.len() != self.expected_tensor_len() || tensors.iter().any(|x| !x.is_finite()) {
             return Err(SymError::InvalidInput);
         }
         self.set_cell(lattice, position, types)?;
@@ -198,7 +195,7 @@ impl Cell {
     /// [`SymError::InvalidInput`]。
     pub fn set_tensors(&mut self, tensors: &[f64]) -> Result<(), SymError> {
         self.validate_receiver()?;
-        if tensors.len() != self.expected_tensor_len() {
+        if tensors.len() != self.expected_tensor_len() || tensors.iter().any(|x| !x.is_finite()) {
             return Err(SymError::InvalidInput);
         }
         self.tensors.copy_from_slice(tensors);
@@ -208,6 +205,26 @@ impl Cell {
     fn validate_input_lengths(&self, position: &[Vec3], types: &[i32]) -> Result<(), SymError> {
         self.validate_receiver()?;
         if position.len() != self.len() || types.len() != self.len() {
+            return Err(SymError::InvalidInput);
+        }
+        Ok(())
+    }
+
+    pub(crate) fn validate_search(&self, symprec: f64, angle: f64) -> Result<(), SymError> {
+        self.validate_receiver()?;
+        let volume = mat_get_determinant_d3(&self.lattice);
+        if self.is_empty()
+            || !volume.is_normal()
+            || !symprec.is_finite()
+            || symprec <= 0.0
+            || !angle.is_finite()
+            || self
+                .position
+                .iter()
+                .flatten()
+                .chain(&self.tensors)
+                .any(|x| !x.is_finite())
+        {
             return Err(SymError::InvalidInput);
         }
         Ok(())
@@ -370,17 +387,21 @@ pub fn trim_cell(
 ) -> Option<Cell> {
     debug::debug_print(format_args!("trim_cell\n"));
 
+    cell.validate_search(symprec, -1.0).ok()?;
+    if mapping_table.len() < cell.len() {
+        return None;
+    }
     let det_cell = mat_get_determinant_d3(&cell.lattice);
     let det_trimmed = mat_get_determinant_d3(trimmed_lattice);
-    // 计算体积比，必须是整数
-    let ratio = mat_nint(det_cell / det_trimmed).abs();
-
-    // 验证变换矩阵的行列式是否等于体积比
+    let ratio = (det_cell / det_trimmed).abs().round();
+    if !(1.0..=cell.len() as f64).contains(&ratio) {
+        return None;
+    }
+    let ratio = ratio as usize;
     let inv_trimmed = mat_inverse_matrix_d3(trimmed_lattice, symprec).ok()?;
     let tmp_mat = mat_multiply_matrix_d3(&inv_trimmed, &cell.lattice);
-    let tmp_mat_int = mat_cast_matrix_3d_to_3i(&tmp_mat);
-
-    if mat_get_determinant_i3(&tmp_mat_int).abs() != ratio {
+    let tmp_mat_int = mat_cast_matrix_3d_to_3i_checked(&tmp_mat)?;
+    if mat_get_determinant_i3_wide(&tmp_mat_int).abs() != ratio as i128 {
         debug::info_print(format_args!(
             "spglib: Determinant of change of basis matrix has to be same as volume ratio.\n"
         ));
@@ -388,12 +409,12 @@ pub fn trim_cell(
     }
 
     // 检查原子数是否能被比率整除
-    if !cell.len().is_multiple_of(ratio as usize) {
+    if !cell.len().is_multiple_of(ratio) {
         debug::info_print(format_args!("spglib: atom number ratio is inconsistent.\n"));
         return None;
     }
 
-    let trimmed_size = cell.len() / ratio as usize;
+    let trimmed_size = cell.len() / ratio;
     let mut trimmed_cell = Cell::new(trimmed_size, cell.tensor_rank);
 
     // 将原子坐标转换到 trimmed_lattice 坐标系下

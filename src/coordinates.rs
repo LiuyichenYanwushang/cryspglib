@@ -52,17 +52,25 @@
 use std::marker::PhantomData;
 
 use crate::mathfunc::{
-    Mat3, Vec3, mat_get_determinant_d3, mat_multiply_matrix_d3, mat_multiply_matrix_vector_d3,
-    mat_transpose_matrix_d3,
+    Mat3, Vec3, mat_get_determinant_d3, mat_inverse_matrix_d3, mat_multiply_matrix_d3,
+    mat_multiply_matrix_vector_d3, mat_transpose_matrix_d3,
 };
 
 /// Frame of the cell supplied by the caller.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum InputCell {}
 
+/// Frame of the structural primitive cell before standardization.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PrimitiveCell {}
+
 /// Frame of the standardized cell returned by a symmetry analysis.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum StandardCell {}
+
+/// Cartesian axes associated with a particular direct-space frame `F`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Cartesian<F>(PhantomData<F>);
 
 /// Frame of the Hall setting used by a crystallographic data table.
 /// This tag alone does not verify a space-group or Hall number.
@@ -150,7 +158,7 @@ macro_rules! coordinate {
 
 coordinate!(
     Point,
-    "A fractional position relative to the origin of frame `F`."
+    "A position relative to the origin of frame `F` (fractional for cell frames)."
 );
 coordinate!(
     Translation,
@@ -173,7 +181,46 @@ impl KPoint<DataHall> {
     }
 }
 
-/// An affine change of fractional coordinates from frame `A` to frame `B`.
+/// A direct lattice with columns in Cartesian coordinates. Reciprocal basis
+/// vectors do not include `2π`; their dot products with direct vectors are turns.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Lattice<F> {
+    direct: Transform<F, Cartesian<F>>,
+}
+
+impl<F> Lattice<F> {
+    pub fn try_new(columns: Mat3) -> Result<Self, FrameError> {
+        Ok(Self {
+            direct: Transform::try_new(columns, [0.0; 3])?,
+        })
+    }
+
+    pub fn columns(&self) -> &Mat3 {
+        self.direct.matrix()
+    }
+
+    pub fn reciprocal_columns(&self) -> Result<Mat3, FrameError> {
+        Ok(mat_transpose_matrix_d3(self.direct.inverse()?.matrix()))
+    }
+
+    pub fn to_cartesian(&self) -> &Transform<F, Cartesian<F>> {
+        &self.direct
+    }
+
+    /// Transform a fractional wave vector by the inverse transpose.
+    ///
+    /// ```compile_fail,E0308
+    /// use cryspglib::coordinates::{InputCell, StandardCell, KPoint, Lattice};
+    /// fn wrong(input: Lattice<InputCell>, k: KPoint<StandardCell>) {
+    ///     let _ = input.cartesian_k(k);
+    /// }
+    /// ```
+    pub fn cartesian_k(&self, k: KPoint<F>) -> Result<KPoint<Cartesian<F>>, FrameError> {
+        self.direct.inverse()?.pullback_k(k)
+    }
+}
+
+/// An affine change of coordinates from frame `A` to frame `B`.
 ///
 /// With `x_B = P x_A + p`, displacements map as `t_B = P t_A`, whereas
 /// wave vectors pull back as `k_A = Pᵀ k_B`. The origin shift affects only
@@ -263,6 +310,24 @@ impl<A, B> Transform<A, B> {
     pub fn pullback_k(&self, k: KPoint<B>) -> Result<KPoint<A>, FrameError> {
         let transpose = mat_transpose_matrix_d3(&self.matrix);
         KPoint::try_new(mat_multiply_matrix_vector_d3(&transpose, k.as_array()))
+    }
+
+    /// Reverse the change of frame without wrapping the origin shift.
+    pub fn inverse(&self) -> Result<Transform<B, A>, FrameError> {
+        // P = diag(scales) S. Invert S so a change of length units cannot overflow det(P).
+        let scales = self
+            .matrix
+            .map(|row| row.into_iter().map(f64::abs).fold(0., f64::max));
+        let normalized = std::array::from_fn(|i| self.matrix[i].map(|x| x / scales[i]));
+        let mut matrix =
+            mat_inverse_matrix_d3(&normalized, 0.).map_err(|_| FrameError::SingularMatrix)?;
+        for row in &mut matrix {
+            for (entry, scale) in row.iter_mut().zip(scales) {
+                *entry /= scale;
+            }
+        }
+        let shift = mat_multiply_matrix_vector_d3(&matrix, &self.origin_shift).map(|x| -x);
+        Transform::try_new(matrix, shift)
     }
 
     /// Apply `self` first, then `next`. For `(P, p)` followed by `(Q, q)`,

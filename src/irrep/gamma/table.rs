@@ -3,6 +3,7 @@ use std::sync::OnceLock;
 use super::{
     CHARACTER_TOLERANCE, Complex64, ExactSeitz, GAMMA, GammaError, Irrep, IrrepId, SpaceGroupNumber,
 };
+use crate::exact::ExactComplex;
 use crate::irrep::magnetic_matrix_subduction::{
     MatrixRows, MatrixSubductionError, check_matrix_product, gamma_rows,
 };
@@ -15,19 +16,24 @@ pub(super) struct Table {
     pub identity: usize,
     pub inverses: Vec<usize>,
     products: Vec<usize>,
-    pub carriers: Vec<Carrier>,
-    pub basis: Vec<Simple>,
+    pub numeric: Basis<Complex64>,
+    pub exact: OnceLock<Basis<ExactComplex>>,
 }
 
-pub(super) struct Carrier {
+pub(super) struct Basis<C> {
+    pub carriers: Vec<Carrier<C>>,
+    pub simples: Vec<Simple<C>>,
+}
+
+pub(super) struct Carrier<C> {
     pub id: IrrepId,
-    pub matrices: Vec<Complex64>,
+    pub matrices: Vec<C>,
 }
 
-pub(super) struct Simple {
-    pub irrep: Irrep,
-    pub carrier: usize,
-    pub characters: Vec<Complex64>,
+pub struct Simple<C> {
+    pub(super) irrep: Irrep,
+    pub(super) carrier: usize,
+    pub(super) characters: Vec<C>,
 }
 
 pub(super) fn inner(a: &[Complex64], b: &[Complex64]) -> Complex64 {
@@ -100,16 +106,19 @@ impl Table {
             identity,
             inverses,
             products,
-            carriers: Vec::new(),
-            basis: Vec::new(),
+            numeric: Basis {
+                carriers: Vec::new(),
+                simples: Vec::new(),
+            },
+            exact: OnceLock::new(),
         };
         for row in irreps_of(sg) {
             if row.k_vector() == GAMMA && row.as_single_valued().is_some() {
                 table.add_source(row, &lattice)?;
             }
         }
-        for (i, a) in table.basis.iter().enumerate() {
-            for (j, b) in table.basis[..=i].iter().enumerate() {
+        for (i, a) in table.numeric.simples.iter().enumerate() {
+            for (j, b) in table.numeric.simples[..=i].iter().enumerate() {
                 let expected = if i == j { 1.0 } else { 0.0 };
                 let error = (inner(&a.characters, &b.characters) - expected).norm();
                 if !error.is_finite() || error > CHARACTER_TOLERANCE {
@@ -118,7 +127,8 @@ impl Table {
             }
         }
         if table
-            .basis
+            .numeric
+            .simples
             .iter()
             .map(|s| s.irrep.dimension.pow(2))
             .sum::<usize>()
@@ -197,10 +207,10 @@ impl Table {
             source: Box::new(error),
         })?;
         let order = self.certify_action(row, &table, lattice, components.as_ref())?;
-        let carrier = self.carriers.len();
+        let carrier = self.numeric.carriers.len();
         match (row.source_identity(), components) {
             (IrrepSourceIdentity::OrdinaryScalar { cir_irnumber }, None) => {
-                self.basis.push(Simple {
+                self.numeric.simples.push(Simple {
                     irrep: Irrep {
                         owner: id,
                         irnumber: cir_irnumber,
@@ -220,7 +230,7 @@ impl Table {
             }
             (IrrepSourceIdentity::Compound { .. }, Some(parts)) => {
                 for p in parts.iter() {
-                    self.basis.push(Simple {
+                    self.numeric.simples.push(Simple {
                         irrep: Irrep {
                             owner: id,
                             irnumber: p.irnumber,
@@ -234,7 +244,7 @@ impl Table {
             }
             _ => return Err(GammaError::MisalignedSource { id }),
         }
-        self.carriers.push(Carrier {
+        self.numeric.carriers.push(Carrier {
             id,
             matrices: order
                 .iter()

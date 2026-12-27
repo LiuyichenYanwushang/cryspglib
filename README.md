@@ -54,10 +54,12 @@ The current public API implements the collinear and coplanar finite groups and t
 ratios rather than rounding a floating angle to the nearest special value.
 
 ```rust
-use cryspglib::exact::{Phase, Surd};
-let z = Phase::pi_fraction(1, 3)?;
-assert_eq!(z.pow(6), Phase::ONE);
-assert_eq!(z.exact_value().unwrap().im, Surd::new([0, 0, 1, 0], 2)?);
+use cryspglib::exact::{Phase, PiAngle, Surd};
+const SIXTY: PiAngle = PiAngle::ratio::<1, 3>();
+const Z: Phase = SIXTY.phase();
+assert_eq!(Z.pow(6), Phase::ONE);
+assert_eq!(SIXTY.checked_scale(6)?.half_phase(), Phase::NEG_ONE);
+assert_eq!(Z.exact_value().unwrap().im, Surd::new([0, 0, 1, 0], 2)?);
 assert_eq!(Surd::SQRT_2.checked_mul(Surd::SQRT_2)?, Surd::from_integer(2));
 # Ok::<_, cryspglib::exact::ExactError>(())
 ```
@@ -142,7 +144,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     use cryspglib::{SpaceGroupNumber, irrep::LabelConvention::Cdml};
     let db = SpaceGroupNumber::try_from(221)?.catalog(Cdml);
     let (strain, axial) = db.with_gamma(|g| {
-        let v = g.rep("GM4-")?;
+        let v = g.exact()?.rep("GM4-")?;
         Ok((v.symmetric_square()?.content()?, v.exterior_square()?.content()?))
     })?;
     assert_eq!(strain.to_string(), "GM1+ ⊕ GM3+ ⊕ GM5+");
@@ -151,8 +153,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-`content()` returns complex multiplicities. `decompose()` also returns a checked
-unitary change of basis. Group elements and matrices are tied to one view;
+`g.exact()?` certifies the Γ matrices over Q(√2, √3, i). Its `content()` computes
+integer multiplicities without rounding. Call `v.to_numeric().decompose()` to
+obtain a checked numerical unitary basis. Group elements and matrices are tied to one view;
 reports can leave it. Space-group induction at Γ requires a witness of equal
 primitive translation lattices. See the [typed API guide](docs/typed-migration.md).
 
@@ -167,18 +170,24 @@ primitive translation lattices. See the [typed API guide](docs/typed-migration.m
 | `.delaunay_reduce(prec)` | Delaunay lattice reduction |
 | `.niggli_reduce(prec)` | Niggli lattice reduction |
 | `Crystal::from_poscar(data)` | Parse POSCAR-format input |
-| `SymmetryAnalysis::symprec(val)` | Set symmetry tolerance |
-| `.dataset()` | Full space group dataset |
+| `SymmetryAnalysis::symprec(val)` | Set the Cartesian distance tolerance |
+| `.angle_tolerance(angle)` | Explicit degrees, radians, `PiAngle` or automatic; bare numbers are degrees |
+| `.moment_tolerance(val)` | Independent tolerance for site moments |
+| `.detected_dataset()` / `.detected_in(hall)` | Read-only structural detection with typed frames and site correspondences |
+| `.dataset()` | Editable space group report; `ds.symmetry_ops().collect()?` checks its columns |
 | `.symmetry()` | Symmetry operations only |
-| `.primitive_cell()` | Primitive cell |
-| `.standardize(to_prim, no_ideal)` | Standardized cell |
-| `.hall_number()` | Hall number (1-530) |
-| `.international()` | Space group number + symbol |
-| `.magnetic_dataset()` | Magnetic space group |
+| `.primitive_cell()` | Refined structural primitive cell |
+| `.standardize(choice, idealization)` | Choose `CellChoice` and `Idealization` instead of two booleans |
+| `.hall_number()` | `HallNumber` (1–530) |
+| `.international()` | `SpaceGroupNumber` and international symbol |
+| `.detected_magnetic(tol)` | Validated quotient at fractional tolerance `tol`, structural setting and optional magnetic identification |
+| `.magnetic_dataset()` | Editable magnetic report |
 | `.irreducible_mesh(mesh, shift, tr)` | Irreducible k-point grid |
 | `SpaceGroupType::from_hall(n)` | Look up space group type by Hall number |
 | `MagneticSpaceGroupType::from_uni(n)` | Look up magnetic SG type by UNI number (`Result`) |
-| `HallNumber`, `UniNumber`, `SpaceGroupNumber` | Validated, non-zero database identifiers |
+| `HallNumber`, `LayerHallNumber`, `UniNumber`, `SpaceGroupNumber` | Distinct nonzero database identifiers |
+| `sitesym_database::WyckoffSetting::rows()` | Setting-bound rows with translations in exact units of 1/24 |
+| `mesh::Mesh::reduce` | Typed grid, representatives, orbit sizes and integer-translation phases |
 | `OperationKind` | Explicit `Unitary` / `Antiunitary` magnetic-operation semantics |
 | `SpaceGroup::input_to_standard()` | Affine change of frame for points, displacements and reciprocal covectors |
 | `ValidatedMagneticOperationSet::with_scope` | Finite magnetic quotient with group-specific elements, products, inverses and the unitary kernel |
@@ -186,7 +195,8 @@ primitive translation lattices. See the [typed API guide](docs/typed-migration.m
 | `UniNumber::corep_tables()` | Strict magnetic tables with distinct linear and antiunitary columns at each k |
 | `UniNumber::irrep_summary()` | Magnetic summary for export; `point.rows()` keeps the original row through filters |
 | `scope.with_characters` | Finite linear character table, subgroups, induction and Wigner classification |
-| `exact::{Phase, Surd, ExactComplex}` | Rational phases and exact arithmetic in Q(√2, √3, i) |
+| `exact::{PiAngle, Phase, Surd, ExactComplex}` | Unwrapped multiples of π, rational phases and checked arithmetic in Q(√2, √3, i) |
+| `spin_group::ExactCoplanarAction` | Rational planar rotations and reflections, independent of magnetic grading |
 | `SpaceGroupNumber::catalog(convention)` | Read-only points, exact wave-vector keys and source records with explicit label disambiguation |
 | `Catalog::with_gamma` | Ordinary single-valued Γ matrices, direct sums, tensors, duals and complex decomposition |
 | `Catalog::embedding` | Bind a direction once for full-star probes, Γ restriction and same-lattice induction |

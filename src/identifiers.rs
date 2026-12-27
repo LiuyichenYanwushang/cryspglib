@@ -155,6 +155,12 @@ macro_rules! bounded_nonzero_u16 {
 
 bounded_nonzero_u16!(HallNumber, "Hall", 530, "Hall setting number in `1..=530`.");
 bounded_nonzero_u16!(
+    LayerHallNumber,
+    "layer Hall",
+    116,
+    "Positive layer setting index in `1..=116`, distinct from a layer-group number in `1..=80`."
+);
+bounded_nonzero_u16!(
     UniNumber,
     "UNI",
     1651,

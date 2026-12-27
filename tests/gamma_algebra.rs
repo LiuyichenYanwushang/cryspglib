@@ -1,4 +1,5 @@
 use cryspglib::SpaceGroupNumber;
+use cryspglib::exact::{ExactComplex, Phase, Surd};
 use cryspglib::irrep::{
     Catalog,
     LabelConvention::{Bc, Cdml},
@@ -49,8 +50,27 @@ fn complex_basis_resolves_every_ordinary_gamma_record() {
                     assert_eq!(g.product(x, g.inverse(x)), g.identity());
                     assert_eq!(g.product(g.inverse(x), x), g.identity());
                 }
+                let exact = g.exact()?;
+                g.with_characters(|t| {
+                    let proof = t.exact()?;
+                    for row in t.rows() {
+                        assert_eq!(exact.identify_exact(t, &proof, row)?, g.identify(t, row)?);
+                    }
+                    Ok(())
+                })?;
                 let mut squares = 0;
                 for (ir, action) in g.irreps() {
+                    let algebraic = exact.realize(ir)?;
+                    assert_eq!(algebraic.content()?.terms(), &[(ir, 1)]);
+                    for x in g.elements() {
+                        assert!(
+                            algebraic
+                                .matrix(x)
+                                .iter()
+                                .map(|z| z.to_complex())
+                                .eq(action.matrix(x).iter().copied())
+                        );
+                    }
                     assert!(ids.insert(ir.irnumber()));
                     dims[ir.dimension() - 1] += 1;
                     assert_eq!(action.dimension(), ir.dimension());
@@ -69,7 +89,19 @@ fn complex_basis_resolves_every_ordinary_gamma_record() {
                         continue;
                     }
                     owners += 1;
-                    let actual = g.rep(record.ml)?.content()?;
+                    let numerical = g.rep(record.ml)?;
+                    let algebraic = exact.rep(record.ml)?;
+                    let actual = numerical.content()?;
+                    assert_eq!(algebraic.content()?, actual);
+                    for x in g.elements() {
+                        assert!(
+                            algebraic
+                                .matrix(x)
+                                .iter()
+                                .map(|z| z.to_complex())
+                                .eq(numerical.matrix(x).iter().copied())
+                        );
+                    }
                     assert_eq!(actual.dimension(), usize::from(record.dim));
                     let expected = if record.compound_metadata().is_some() {
                         2
@@ -194,6 +226,70 @@ fn complex_pair_uses_two_actual_cir_rows() -> Result<(), GammaError> {
         reconstruct(g, &zero)?;
         reconstruct(g, &pair)?;
         reconstruct(g, &pair.direct_sum(&pair)?.tensor(&a)?)?;
+        Ok(())
+    })
+}
+
+#[test]
+fn exact_actions_keep_conjugates_normalized_pairs_and_zero_spaces() -> Result<(), GammaError> {
+    catalog(143).with_gamma(|g| {
+        let exact = g.exact()?;
+        let pair = exact.rep("GM2GM3")?;
+        let (ir, a) = exact
+            .irreps()
+            .find(|(ir, _)| ir.irnumber() == 7499)
+            .unwrap();
+        let b = a.dual()?;
+        let z = Phase::from_turns(1, 3)?.exact_value().unwrap();
+        let mut repeated = a.direct_sum(&a)?.direct_sum(&a)?;
+        for _ in 0..64 {
+            repeated = repeated.exterior_square()?;
+        }
+        for x in g.elements() {
+            let v = a.character(x)?;
+            if x != g.identity() {
+                assert!(v == z || v == z.checked_conj()?);
+            }
+            assert_eq!(b.character(x)?, v.checked_conj()?);
+            assert_eq!(pair.character(x)?, v.checked_add(b.character(x)?)?);
+            assert_eq!(repeated.character(x)?, v.checked_scale(3)?);
+        }
+        assert_eq!(repeated.content()?.terms(), &[(ir, 3)]);
+        assert_eq!(exact.hom_dim(&a, &b)?, 0);
+        assert_eq!(a.tensor(&b)?.content()?, exact.trivial().content()?);
+        let zero = a.exterior_square()?;
+        assert!(zero.matrix(g.identity()).is_empty());
+        assert_eq!(zero.character(g.identity())?, ExactComplex::ZERO);
+        assert!(zero.tensor(&pair)?.content()?.terms().is_empty());
+        Ok(())
+    })?;
+    catalog(156).with_gamma(|g| {
+        let exact = g.exact()?;
+        let v = exact.rep("GM3")?;
+        let sym = v.symmetric_square()?;
+        let alt = v.exterior_square()?;
+        let mixed = Surd::new([0, 0, 0, 1], 4)?;
+        assert!(
+            g.elements()
+                .any(|x| sym.matrix(x).iter().any(|z| z.re == mixed))
+        );
+        for x in g.elements() {
+            let trace = v.character(x)?;
+            let a = sym.character(x)?;
+            let b = alt.character(x)?;
+            assert_eq!(a.checked_add(b)?, trace.checked_mul(trace)?);
+            assert_eq!(a.checked_sub(b)?, v.character(g.product(x, x))?);
+            assert_eq!(v.dual()?.dual()?.matrix(x), v.matrix(x));
+        }
+        assert_eq!(*sym.to_numeric().decompose()?.content(), sym.content()?);
+        let mut many = v;
+        for _ in 0..4 {
+            many = many.direct_sum(&many)?;
+        }
+        assert!(matches!(
+            many.symmetric_square(),
+            Err(GammaError::TooLarge { dimension: 528 })
+        ));
         Ok(())
     })
 }
@@ -504,12 +600,21 @@ fn every_complex_irrep_pair_has_a_unitary_coupling_basis() -> Result<(), GammaEr
     let mut worst: f64 = 0.;
     for sg in 1..=230 {
         catalog(sg).with_gamma(|g| {
-            for (_, a) in g.irreps() {
-                for (_, b) in g.irreps() {
+            let exact = g.exact()?;
+            for (left, a) in g.irreps() {
+                let ex_a = exact.realize(left)?;
+                for (right, b) in g.irreps() {
+                    let ex_b = exact.realize(right)?;
+                    let ex_ab = ex_a.tensor(&ex_b)?;
                     let ab = a.tensor(&b)?;
                     let dec = ab.decompose()?;
                     assert_eq!(dec.content().dimension(), a.dimension() * b.dimension());
+                    assert_eq!(ex_ab.content()?, *dec.content());
                     for x in g.elements() {
+                        assert_eq!(
+                            ex_ab.character(x)?,
+                            ex_a.character(x)?.checked_mul(ex_b.character(x)?)?
+                        );
                         close(ab.character(x), a.character(x) * b.character(x));
                     }
                     worst = worst.max(dec.residual());
@@ -589,9 +694,12 @@ fn audit_path(path: &cryspglib::irrep::BoundEmbedding) -> Result<Audit, GammaErr
             induced: 0,
             pairs: 0,
         };
+        let (parent, child) = (g.exact()?, h.exact()?);
         for probe in gamma.records().filter(|r| !r.spinor) {
             let down = i.restrict(&g.rep_by_id(probe.id())?)?;
             let dec = down.decompose()?;
+            let restricted = i.restrict(&parent.rep_by_id(probe.id())?)?;
+            assert_eq!(restricted.content()?, *dec.content());
             let report = path.subduce_full_star(probe.ml)?;
             let [block] = report.blocks() else {
                 panic!("#{ordinal}: Γ must remain one child star")
@@ -639,13 +747,19 @@ fn audit_path(path: &cryspglib::irrep::BoundEmbedding) -> Result<Audit, GammaErr
             let (r, k) = cosets.factor(x);
             assert_eq!(g.product(r, i.embed(k)), x);
         }
-        for (_, w) in h.irreps() {
+        for (ir, w) in h.irreps() {
             let up = cosets.induce(&w)?;
             assert_eq!(up.dimension(), w.dimension() * index);
-            up.decompose()?;
+            let exact_w = child.realize(ir)?;
+            let induced = cosets.induce(&exact_w)?;
+            assert_eq!(induced.content()?, *up.decompose()?.content());
             audit.induced += 1;
-            for (_, v) in g.irreps() {
-                assert_eq!(g.hom_dim(&up, &v)?, h.hom_dim(&w, &i.restrict(&v)?)?);
+            for (id, v) in g.irreps() {
+                let n = g.hom_dim(&up, &v)?;
+                assert_eq!(n, h.hom_dim(&w, &i.restrict(&v)?)?);
+                let exact_v = parent.realize(id)?;
+                assert_eq!(n, parent.hom_dim(&induced, &exact_v)?);
+                assert_eq!(n, child.hom_dim(&exact_w, &i.restrict(&exact_v)?)?);
                 audit.pairs += 1;
             }
         }

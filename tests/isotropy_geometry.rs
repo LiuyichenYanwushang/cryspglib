@@ -163,6 +163,7 @@ fn magnetic_bns_symbols_are_indexed_by_uni() {
 #[test]
 fn magnetic_direction_labels_are_unique_within_each_irrep() {
     let mut checked = 0usize;
+    let mut ordinals = Vec::new();
     for sg in 1..=230u8 {
         for irrep in query::irreps_of(sg) {
             if irrep.spinor {
@@ -180,10 +181,35 @@ fn magnetic_direction_labels_are_unique_within_each_irrep() {
                 "SG {sg} {}: duplicate magnetic direction labels",
                 irrep.ml
             );
+            let single = irrep.as_single_valued().unwrap();
+            for (local, row) in subgroups.iter().enumerate() {
+                let id = row.id().unwrap();
+                assert_eq!(single.magnetic_isotropy_id(local), Some(id));
+                assert_eq!((id.ordinal(), id.local_index()), (row.ordinal, local));
+                assert!(std::ptr::eq(id.owner(), irrep));
+                assert!(std::ptr::eq(
+                    id.record(),
+                    &single.magnetic_subgroups()[local]
+                ));
+                assert!(std::ptr::eq(
+                    id.record(),
+                    &MAGNETIC_ISOTROPY_SUBGROUPS[row.ordinal]
+                ));
+                assert_eq!(id.subgroup().id(), Ok(id));
+                ordinals.push(id.ordinal());
+            }
+            assert!(single.magnetic_isotropy_id(total).is_none());
+            assert!(single.magnetic_isotropy_id(usize::MAX).is_none());
             checked += total;
         }
     }
     assert_eq!(checked, MAGNETIC_ISOTROPY_SUBGROUPS.len());
+    ordinals.sort_unstable();
+    assert!(
+        ordinals
+            .into_iter()
+            .eq(0..MAGNETIC_ISOTROPY_SUBGROUPS.len())
+    );
 }
 
 /// Source-indexed values for SG 9 `L1` (magnetic isotropy table): `P1` is
@@ -223,6 +249,93 @@ fn magnetic_direction_selection_uses_the_per_record_label() {
     assert_eq!(c1.record.mag_sg, 3);
     assert_eq!(c1.record.basis, [[1, 1, 1], [-1, -1, 1], [2, 0, 0]]);
     assert_ne!(p3.ordinal, c1.ordinal);
+}
+
+#[test]
+fn typed_ids_accept_real_bc_aliases_but_not_substitutes_or_another_owner() {
+    use LabelConvention::Cdml;
+    let mut ordinary = isotropy_subgroups(1, "GM1", Cdml).unwrap()[0];
+    let mut magnetic = magnetic_isotropy_subgroups(1, "GM1", Cdml).unwrap()[0];
+    let id = ordinary.id().unwrap();
+    let magnetic_id = magnetic.id().unwrap();
+    assert_eq!((id.ordinal(), magnetic_id.ordinal()), (0, 0));
+    assert!(std::ptr::eq(id.owner(), magnetic_id.owner()));
+    ordinary.irrep_bc = "Γ₁";
+    magnetic.irrep_bc = "Γ1";
+    assert_eq!(ordinary.id(), Ok(id));
+    assert_eq!(magnetic.id(), Ok(magnetic_id));
+    assert_eq!(id.subgroup().irrep_bc, "\\Gamma_{1}");
+    assert_eq!(magnetic_id.subgroup().irrep_bc, "\\Gamma_{1}");
+    for false_bc in ["GM1", "***", "Γ1+"] {
+        ordinary.irrep_bc = false_bc;
+        magnetic.irrep_bc = false_bc;
+        assert!(ordinary.id().is_err());
+        assert!(magnetic.id().is_err());
+    }
+
+    let mut missing = isotropy_subgroups(1, "U1", Cdml).unwrap()[0];
+    assert_eq!(missing.id().unwrap().owner().bc, "***");
+    missing.irrep_bc = "U1";
+    assert!(missing.id().is_err());
+    let mut missing = magnetic_isotropy_subgroups(1, "U1", Cdml).unwrap()[0];
+    assert_eq!(missing.id().unwrap().owner().bc, "***");
+    missing.irrep_bc = "U1";
+    assert!(missing.id().is_err());
+
+    // SG 1 GM1 and Z1 even share the same genuine BC spelling and dimension.
+    let mut other = isotropy_subgroups(1, "Z1", Cdml).unwrap()[0];
+    other.record = *id.record();
+    other.ordinal = id.ordinal();
+    assert_eq!(
+        other.id(),
+        Err(IsotropyError::StaleIsotropyRecord { ordinal: 0 })
+    );
+    let mut other = magnetic_isotropy_subgroups(1, "Z1", Cdml).unwrap()[0];
+    other.record = *magnetic_id.record();
+    other.ordinal = magnetic_id.ordinal();
+    assert_eq!(
+        other.id(),
+        Err(IsotropyError::StaleIsotropyRecord { ordinal: 0 })
+    );
+}
+
+#[test]
+fn magnetic_id_checks_all_fields_including_direction_at_the_same_uni() {
+    use cryspglib::irrep::isotropy::MagneticIsotropySubgroup;
+    let rows = magnetic_isotropy_subgroups(9, "L1", LabelConvention::Cdml).unwrap();
+    let original = *rows.iter().find(|h| h.record.direction == "P3").unwrap();
+    let other = rows.iter().find(|h| h.record.direction == "C1").unwrap();
+    assert_eq!(original.record.mag_sg, other.record.mag_sg);
+    assert_ne!(original.id().unwrap(), other.id().unwrap());
+    let mut moved = original;
+    moved.ordinal = other.ordinal;
+    assert!(moved.id().is_err());
+    moved.ordinal = usize::MAX;
+    assert!(matches!(
+        moved.id(),
+        Err(IsotropyError::InvalidIsotropyRecord { .. })
+    ));
+    let edits: &[fn(&mut MagneticIsotropySubgroup)] = &[
+        |h| h.parent_sg = 0,
+        |h| h.parent_symbol = "P1",
+        |h| h.irrep_dim += 1,
+        |h| h.irrep_ml = "NONEXISTENT",
+        |h| h.irrep_bc = "Γ999",
+        |h| h.k.denominator = 0,
+        |h| h.record.mag_sg = 1,
+        |h| h.record.bns_label = "P1",
+        |h| h.record.iso_label = "1.1",
+        |h| h.record.direction = "C1",
+        |h| h.record.direction_dim += 1,
+        |h| h.record.direction_free += 1,
+        |h| h.record.basis[0][0] += 1,
+        |h| h.record.origin[0] += 1,
+    ];
+    for edit in edits {
+        let mut row = original;
+        edit(&mut row);
+        assert!(row.id().is_err(), "{row:?}");
+    }
 }
 
 /// Ordinals are 0-based positions in the flat isotropy table.  Pin a handful
@@ -631,9 +744,22 @@ fn isotropy_ranges_partition_the_table_per_irrep() {
             }
             let subgroups = isotropy_subgroups(sg, irrep.ml, LabelConvention::Cdml)
                 .unwrap_or_else(|error| panic!("SG {sg} {}: {error}", irrep.ml));
-            for subgroup in &subgroups {
+            let single = irrep.as_single_valued().unwrap();
+            for (local, subgroup) in subgroups.iter().enumerate() {
+                let id = subgroup.id().unwrap();
+                assert_eq!(single.isotropy_id(local), Some(id));
+                assert_eq!((id.ordinal(), id.local_index()), (subgroup.ordinal, local));
+                assert!(std::ptr::eq(id.owner(), irrep));
+                assert!(std::ptr::eq(id.record(), &single.subgroups()[local]));
+                assert!(std::ptr::eq(
+                    id.record(),
+                    &ISOTROPY_SUBGROUPS[subgroup.ordinal]
+                ));
+                assert_eq!(id.subgroup().id(), Ok(id));
                 ordinals.push(subgroup.ordinal);
             }
+            assert!(single.isotropy_id(subgroups.len()).is_none());
+            assert!(single.isotropy_id(usize::MAX).is_none());
         }
     }
     ordinals.sort_unstable();

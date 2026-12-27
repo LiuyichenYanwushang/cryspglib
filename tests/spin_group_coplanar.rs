@@ -2,10 +2,11 @@
 //! spin-space group (spatial space group + finite spin point group) layer.
 
 use cryspglib::cell::AperiodicAxis;
+use cryspglib::exact::{ExactError, Phase, PiAngle, Surd};
 use cryspglib::spin_group::{
-    CoplanarAction, CoplanarSpinSpaceGroupError, SpinAction, SpinGroupError, SpinGroupKind,
-    SpinOperation, SpinTolerances, coplanar_spin_space_group, detect_coplanar_spin_group,
-    detect_coplanar_spin_space_group, validate_coplanar_spin_group,
+    CoplanarAction, CoplanarSpinSpaceGroupError, ExactCoplanarAction, SpinAction, SpinGroupError,
+    SpinGroupKind, SpinOperation, SpinTolerances, coplanar_spin_space_group,
+    detect_coplanar_spin_group, detect_coplanar_spin_space_group, validate_coplanar_spin_group,
     validate_coplanar_spin_space_group,
 };
 use cryspglib::{Crystal, OperationKind};
@@ -121,6 +122,121 @@ fn assert_space_group_structure(ssg: &cryspglib::spin_group::CoplanarSpinSpaceGr
                 .any(|&lift| ssg.spin_projection()[lift] == kernel_index)
         );
     }
+}
+
+#[test]
+fn exact_rotations_and_mirrors_use_the_moment_angle_and_fixed_axis() -> Result<(), ExactError> {
+    const SIXTY: ExactCoplanarAction =
+        ExactCoplanarAction::rotation(PiAngle::ratio::<1, 3>().phase());
+    let half = Surd::new([1, 0, 0, 0], 2)?;
+    let sine = Surd::SQRT_3.checked_mul(half)?;
+    assert!(!SIXTY.is_reflection());
+    assert_eq!(
+        SIXTY.exact_matrix(),
+        Some([[half, sine.checked_neg()?], [sine, half]])
+    );
+
+    let axis = PiAngle::ratio::<1, 8>().phase();
+    let normal = axis.checked_mul(Phase::I)?;
+    let mirror = ExactCoplanarAction::reflection_about_axis(axis);
+    assert!(mirror.is_reflection());
+    assert_eq!(mirror.multiplier(), Phase::pi_fraction(1, 4)?);
+    assert_eq!(mirror.checked_apply(axis)?, axis);
+    assert_eq!(
+        mirror.checked_apply(normal)?,
+        normal.checked_mul(Phase::NEG_ONE)?
+    );
+    assert_eq!(
+        mirror,
+        ExactCoplanarAction::reflection_about_axis(axis.checked_mul(Phase::NEG_ONE)?)
+    );
+    let s = Surd::SQRT_2.checked_mul(half)?;
+    assert_eq!(mirror.exact_matrix(), Some([[s, s], [s, s.checked_neg()?]]));
+    assert_ne!(
+        mirror.checked_compose(SIXTY)?,
+        SIXTY.checked_compose(mirror)?
+    );
+    assert_eq!(
+        mirror.checked_compose(SIXTY)?.checked_compose(mirror)?,
+        SIXTY.inverse()
+    );
+    Ok(())
+}
+
+#[test]
+fn exact_actions_support_order_seven_but_reject_overflow() -> Result<(), ExactError> {
+    let seventh = Phase::from_turns(1, 7)?;
+    let rotation = ExactCoplanarAction::rotation(seventh);
+    let mirror = ExactCoplanarAction::reflection_about_axis(seventh);
+    assert_eq!(rotation.exact_matrix(), None);
+    assert_eq!(mirror.exact_matrix(), None);
+    assert_eq!(mirror.inverse(), mirror);
+    let identity = ExactCoplanarAction::IDENTITY;
+    assert_eq!(mirror.checked_compose(mirror)?, identity);
+    let mut power = identity;
+    for _ in 0..7 {
+        power = power.checked_compose(rotation)?;
+    }
+    assert_eq!(power, identity);
+    assert_eq!(power.to_numeric(), CoplanarAction::IDENTITY);
+    let (s, c) = (std::f64::consts::TAU / 7.0).sin_cos();
+    let expected = CoplanarAction::from_matrix([[c, -s], [s, c]]);
+    assert!(rotation.to_numeric().residual(expected) < 1e-15);
+
+    let tiny = ExactCoplanarAction::rotation(Phase::pi_fraction(1, i128::MAX)?);
+    assert_ne!(tiny, identity);
+    assert_eq!(tiny.checked_compose(tiny.inverse())?, identity);
+    assert_eq!(
+        tiny.checked_compose(ExactCoplanarAction::rotation(Phase::I)),
+        Err(ExactError::Overflow)
+    );
+    Ok(())
+}
+
+#[test]
+fn exact_actions_match_the_graded_three_site_group() -> Result<(), Box<dyn std::error::Error>> {
+    let (crystal, moments) = fixture();
+    let mut exact = Vec::new();
+    let mut operations = Vec::new();
+    for kind in [OperationKind::Unitary, OperationKind::Antiunitary] {
+        for n in 0..3 {
+            let turn = ExactCoplanarAction::rotation(Phase::from_turns(n, 3)?);
+            let mirror = ExactCoplanarAction::reflection_about_axis(Phase::pi_fraction(n, 3)?);
+            for (sign, action) in [(1, turn), (-1, mirror)] {
+                exact.push(action);
+                operations.push(SpinOperation {
+                    rotation: [[sign, 0, 0], [0, sign, 0], [0, 0, sign]],
+                    translation: [n as f64 / 3.0, 0.0, 0.0],
+                    action: action.to_numeric(),
+                    kind,
+                });
+            }
+        }
+    }
+    let tolerances = SpinTolerances::default();
+    let group = validate_coplanar_spin_group(&crystal, &moments, &operations, tolerances)?;
+    assert_eq!(group.operations(), operations);
+    for (i, &left) in exact.iter().enumerate() {
+        assert_eq!(exact[group.inverse_index(i).unwrap()], left.inverse());
+        for (j, &right) in exact.iter().enumerate() {
+            let k = group.product(i, j).unwrap().operation_index;
+            assert_eq!(exact[k], left.checked_compose(right)?);
+            assert_eq!(
+                operations[k].kind,
+                operations[i].kind.compose(operations[j].kind)
+            );
+        }
+    }
+
+    operations[1].action = ExactCoplanarAction::reflection_about_axis(Phase::I).to_numeric();
+    assert!(matches!(
+        validate_coplanar_spin_group(&crystal, &moments, &operations, tolerances),
+        Err(SpinGroupError::MomentMismatch {
+            operation_index: 1,
+            ..
+        })
+    ));
+    Ok(())
 }
 
 #[test]

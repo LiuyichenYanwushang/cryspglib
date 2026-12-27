@@ -79,16 +79,40 @@ fn nonnormal_subgroup_cosets_and_frobenius_reciprocity() -> Result<(), Character
                     assert_eq!(g.product(r, i.embed(y)), x);
                     assert_eq!(h.element(i.embed(y)), Some(y));
                 }
+                let child = h.exact()?;
+                let inc = i.exact(&exact, &child);
                 for rho in g.rows() {
-                    let restricted = i.restrict(rho)?;
+                    let restricted = inc.restrict(rho)?;
+                    assert_eq!(restricted, i.restrict(rho)?);
+                    for y in h.elements() {
+                        assert_eq!(
+                            child.content_character(&restricted, y)?,
+                            exact.character(rho, i.embed(y))
+                        );
+                    }
                     for sigma in h.rows() {
                         assert_eq!(
                             restricted.multiplicity(sigma),
-                            i.induce(sigma)?.multiplicity(rho)
+                            inc.induce(sigma)?.multiplicity(rho)
                         );
                     }
                 }
-                i.induce(h.trivial())
+                for sigma in h.rows() {
+                    let induced = inc.induce(sigma)?;
+                    assert_eq!(induced, i.induce(sigma)?);
+                    for x in g.elements() {
+                        let mut sum = ExactComplex::ZERO;
+                        for y in g.elements() {
+                            let z = g.product(g.inverse(y), g.product(x, y));
+                            if let Some(u) = h.element(z) {
+                                sum = sum.checked_add(child.character(sigma, u))?;
+                            }
+                        }
+                        let value = exact.content_character(&induced, x)?;
+                        assert_eq!(value.checked_scale(h.order() as i64)?, sum);
+                    }
+                }
+                inc.induce(h.trivial())
             })?;
             assert_eq!(induced.multiplicity(g.trivial()), 1);
             assert_eq!(induced.multiplicity(standard), 1);
@@ -97,16 +121,22 @@ fn nonnormal_subgroup_cosets_and_frobenius_reciprocity() -> Result<(), Character
                 assert_eq!(h.order(), 3);
                 assert!(i.is_normal());
                 let x = h.element(s).unwrap();
-                let pair = i.restrict(standard)?;
-                assert_eq!(pair.terms().len(), 2);
                 let folded = h.exact()?;
+                let inc = i.exact(&exact, &folded);
+                let pair = inc.restrict(standard)?;
+                assert_eq!(pair, i.restrict(standard)?);
+                assert_eq!(pair.terms().len(), 2);
                 for &(row, count) in pair.terms() {
                     assert_eq!(count, 1);
-                    assert_ne!(row.dual()?, row);
+                    let dual = folded.dual(row)?;
+                    assert_eq!(dual, row.dual()?);
+                    assert_ne!(dual, row);
+                    assert_eq!(folded.dual(dual)?, row);
                     assert_eq!(
                         folded.character(row, x).checked_conj()?,
-                        folded.character(row.dual()?, x)
+                        folded.character(dual, x)
                     );
+                    assert_eq!(inc.induce(row)?.terms(), &[(standard, 1)]);
                     assert_eq!(i.induce(row)?.terms(), &[(standard, 1)]);
                 }
                 Ok(())
@@ -125,9 +155,69 @@ fn nonnormal_subgroup_cosets_and_frobenius_reciprocity() -> Result<(), Character
             ));
             g.with_generated_subgroup([], |h, i| {
                 assert!(i.is_normal());
-                let regular = i.induce(h.trivial())?;
+                let regular = i.exact(&exact, &h.exact()?).induce(h.trivial())?;
+                assert_eq!(regular, i.induce(h.trivial())?);
                 for row in g.rows() {
                     assert_eq!(regular.multiplicity(row), row.dimension());
+                }
+                for x in g.elements() {
+                    let expected = if x == g.identity() { 6 } else { 0 };
+                    assert_eq!(
+                        exact.content_character(&regular, x)?,
+                        ExactComplex::from_integer(expected)
+                    );
+                }
+                Ok(())
+            })
+        })
+    })
+}
+
+#[test]
+fn cyclic_restriction_and_induction_reconstruct_radical_phases() -> Result<(), CharacterError> {
+    let translations = group(
+        (0..24)
+            .map(|i| SymmetryOp::new(ID, [i as f64 / 24., 0., 0.], OperationKind::Unitary))
+            .collect(),
+    );
+    let phase = |k| Phase::from_turns(k, 24).unwrap().exact_value().unwrap();
+    translations.with_scope(|source| {
+        source.with_characters(|g| {
+            let parent = g.exact()?;
+            let generator = g.elements().next().unwrap();
+            let rho = g
+                .rows()
+                .find(|&r| parent.character(r, generator) == phase(1))
+                .unwrap();
+            let dual = parent.dual(rho)?;
+            let square = parent.tensor(rho, rho)?;
+            g.with_generated_subgroup([g.product(generator, generator)], |h, i| {
+                assert_eq!(h.order(), 12);
+                let child = h.exact()?;
+                let inc = i.exact(&parent, &child);
+                let down = inc.restrict(rho)?;
+                assert_eq!(down.dimension(), 1);
+                let sigma = down.terms()[0].0;
+                let up = inc.induce(sigma)?;
+                assert_eq!(up.terms().len(), 2);
+                for r in g.rows() {
+                    assert_eq!(inc.restrict(r)?.multiplicity(sigma), up.multiplicity(r));
+                }
+                let mut x = g.identity();
+                for k in 0..24 {
+                    assert_eq!(parent.character(dual, x), phase(-k));
+                    assert_eq!(parent.content_character(&square, x)?, phase(2 * k));
+                    let expected = if k % 2 == 0 {
+                        assert_eq!(
+                            child.content_character(&down, h.element(x).unwrap())?,
+                            phase(k)
+                        );
+                        phase(k).checked_scale(2)?
+                    } else {
+                        ExactComplex::ZERO
+                    };
+                    assert_eq!(parent.content_character(&up, x)?, expected);
+                    x = g.product(x, generator);
                 }
                 Ok(())
             })
@@ -187,6 +277,13 @@ fn conjugate_linear_cosets_distinguish_all_three_wigner_types() -> Result<(), Ch
                     }
                     for x in h.elements() {
                         assert_eq!(c.character(x), down.character(x));
+                        if c.kind() == WignerType::C {
+                            let value = if x == h.identity() { 2 } else { -1 };
+                            assert_eq!(
+                                table.content_character(&down, x)?,
+                                ExactComplex::from_integer(value)
+                            );
+                        }
                     }
                 }
                 assert_eq!(seen, [1, 1, 1]);
@@ -222,6 +319,10 @@ fn conjugate_linear_cosets_distinguish_all_three_wigner_types() -> Result<(), Ch
                 exact.character(down.terms()[0].0, square),
                 ExactComplex::from_integer(-1)
             );
+            assert_eq!(
+                exact.content_character(&down, square)?,
+                ExactComplex::from_integer(-2)
+            );
             assert_eq!(b.dimension(), 2);
             assert!((b.indicator() + 1.).norm() < 1e-12);
             Ok(())
@@ -241,6 +342,13 @@ fn rational_phases_outside_the_24th_roots_do_not_get_fitted() -> Result<(), Char
             assert_eq!(h.rows().len(), 5);
             assert!(matches!(
                 h.exact(),
+                Err(CharacterError::UnsupportedOrder { order: 5, .. })
+            ));
+            assert!(matches!(
+                h.with_generated_subgroup([], |k, i| {
+                    let child = k.exact()?;
+                    i.exact(&h.exact()?, &child).induce(k.trivial())
+                }),
                 Err(CharacterError::UnsupportedOrder { order: 5, .. })
             ));
             let point = h.elements().find(|&x| x != h.identity()).unwrap();
@@ -276,7 +384,17 @@ fn real_collinear_and_coplanar_groups_bind_distinct_projection_images()
                     .unwrap()
                     .all(|c| c.kind() == WignerType::A)
             );
-            Ok(())
+            t.with_subgroup(t.elements().rev(), |h, i| {
+                let child = h.exact()?;
+                let inc = i.exact(&exact, &child);
+                assert_eq!(i.index(), 1);
+                for row in t.rows() {
+                    let down = inc.restrict(row)?;
+                    assert_eq!(down.terms().len(), 1);
+                    assert_eq!(inc.induce(down.terms()[0].0)?.terms(), &[(row, 1)]);
+                }
+                Ok(())
+            })
         })
     })?;
     let chain = Crystal::new(

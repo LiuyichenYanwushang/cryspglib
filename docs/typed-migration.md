@@ -63,6 +63,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+`IrrepRecord` 不再实现 `Copy` 或 `Clone`。保存静态引用或 `row.id()`，不要复制后修改 k、维数或自旋标记。已弃用的 `magnetic_isotropy_coreps_of_sg_k` 也返回记录的静态借用。单值视图的 `isotropy_id(local)` 与 `magnetic_isotropy_id(local)` 分别构造 `IsotropyId` 和 `MagneticIsotropyId`。两个全局表各自独立，`local` 是母记录内的位置，不是方向标签中的数字。比如 SG221 的 `GM4+` 普通表依次有 `P3`、`P1`、`P2`；`isotropy_id(1)` 取到的是 `P1`，全表序号 12400。
+
+用 `id.owner()` 和 `id.record()` 查看原始来源，`id.subgroup()` 恢复上下文。拿到的是可编辑上下文时，`subgroup.id()?` 先核验所属记录及全部描述。普通表的 `identity_subduction()` 与 `other_wave_vector_subduction()` 不再只信可修改的序号；仍接收裸 `usize` 的低层自由函数只检查范围。
+
 ## 用表做计算，用 Display 做展示
 
 ```rust
@@ -149,6 +153,38 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+## 检测、标准化与站点身份
+
+`detected_dataset()` 只从真实三维分析生成。`with_sites` 中的输入、搜索原胞与精修标准胞各有自己的站点类型。`input_image` 和 `standard_image` 指向同一个原胞；`equivalent` 是实际输入胞对称性下的代表，`crystallographic_orbit` 是完整晶体学轨道代表。检索 Wyckoff 位置要同时看 Hall 设置，不能只用字母。
+
+```rust
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    use cryspglib::{Crystal, CellChoice, Idealization, exact::PiAngle};
+    let iron = Crystal::new([[1.,0.,0.],[0.,1.,0.],[0.,0.,1.]],
+        vec![[0.;3], [0.5;3]], vec![26,26])?;
+    let search = iron.analyze().angle_tolerance(PiAngle::ratio::<1, 720>());
+    let data = search.detected_dataset()?;
+    assert_eq!(data.group().get(), 229);
+    data.with_sites(|s| {
+        let a = s.input().next().unwrap();
+        let row = s.wyckoff(a);
+        assert_eq!(row.letter().as_char(), 'a');
+        assert_eq!(s.input_image(a), s.primitive().next().unwrap());
+    });
+    let primitive = search.standardize(CellChoice::Primitive, Idealization::Refine)?;
+    assert_eq!(primitive.natom(), 1);
+    assert_eq!(data.operations().len(), data.raw().n_operations);
+    Ok(())
+}
+```
+
+- `angle_tolerance(0.25)` 的旧数字单位是**度**。`AngleTolerance::Radians(x)` 显式用弧度，`AngleTolerance::Auto` 自动决定。原始非正有限数仍表示自动；显式指定的宽度必须为正。普通和磁性搜索采用同一角度设置。`moment_tolerance(x)` 只比较磁矩，默认跟随 `symprec` 的数值，与外场的 `field_tolerance` 不同。
+- `standardize(to_primitive, no_idealize)` 改为 `standardize(CellChoice::{Primitive, Conventional}, Idealization::{Preserve, Refine})`，原来的 `true, false` 对应 `Primitive, Refine`。返回结构晶胞，不输运磁序。`hall_number()` 和 `international()` 中的序号改为 `HallNumber`、`SpaceGroupNumber`。
+- `dataset()` 仍返回可编辑的 `SpaceGroup`。原来的 `ds.symmetry_ops()` 现在是借用视图；迭代用 `ds.symmetry_ops().iter()?`，获取原来的 `SymmetryOps` 用 `.collect()?`。继续链式 `.preserving_fields(...)` 无需修改。损坏的平行数组不再越界或被截短。`data.into_raw()` 是单向的，不接受可编辑报告回转为检测证明。
+- `detected_in(hall)` 明确请求一个三维 Hall 设置。`Lattice<F>::reciprocal_columns()` 为逆转置，**不含** `2π`；`to_cartesian()` 返回有方向的变换。`Transform::inverse()` 保留原点所含整格，不取模。
+- `determination::determine_all` 成功时直接返回 `Determination`，用 `spacegroup()`、`primitive()` 和 `refined()` 查看，不再逐层解包。`Primitive::len()` 是原胞原子数，`input_to_primitive().len()` 是输入原子数。`sitesym_database::WyckoffSetting::{Hall, Layer}` 严格区分两张表；旧 `ssmdb_get_*` 要处理 `Option`。层设置的表查询不代表支持任意层群识别。
+- POSCAR 的元素行使用已知元素或实际原子序数，种类数与计数列一致；正尺度同时作用于晶格及笛卡尔坐标，负尺度代表目标体积。支持选择性动力学标记，但不存储约束；不支持尾部速度块。若有磁矩列，某一站点整组三个分量省略时沿用零磁矩约定，只填一两个分量则报错。
+
 ## 让变换方向可见
 
 ```rust
@@ -170,6 +206,28 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 已有目录点和原始 `SpaceGroup` 数据集时，`point.input_coordinate(&dataset)?` 一次检查所属群、Hall 及变换，返回 `KPoint<InputCell>`。没有自动原点转换：SG48 检测到 228 时明确报错，不能假装是 229。
 
 ## 磁性表列如何对齐到模型？
+
+从实测晶胞出发，`detected_magnetic(fractional_tolerance)` 用完整乘法表验证归约代表，再从空间投影确定家族。没传磁矩时 `magnetic()` 为 `None`，显式传全零磁矩则可以得到带纯时间反演的灰群。结构母群、家族与磁表匹配设置分别读取。若实际匹配设置不是该 UNI 的首个磁性 Hall，`input_to_first()` 返回 `Ok(None)`；不能把 `input_to_matched()` 当作到首设置的变换。
+
+```rust
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    use cryspglib::Crystal;
+    let fe = Crystal::new([[1.,0.,0.],[0.,1.,0.],[0.,0.,1.]],
+        vec![[0.5;3]], vec![26])?.with_magnetic(vec![[0.,0.,1.]])?;
+    let data = fe.analyze().detected_magnetic(1e-8)?;
+    let setting = data.magnetic().unwrap();
+    assert_eq!(data.structural_group().get(), 221);
+    assert_eq!(setting.family().get(), 123);
+    assert_eq!(setting.uni().get(), 1005);
+    let frame = setting.input_to_first()?.unwrap();
+    data.operations().with_scope(|g| {
+        let summary = g.bind_irreps(setting.uni(), &frame, 1e-8)?;
+        assert!(summary.points().any(|p| p.summary().label == "GM"));
+        Ok::<_, cryspglib::irrep::magnetic_summary::AlignmentError>(())
+    })?;
+    Ok(())
+}
+```
 
 `set.with_scope(|g| …)` 中的 `g.bind_irreps(uni, &frame, tolerance)` 将严格 UNI 摘要与实际操作一一配对。`frame` 的终点必须是该 UNI 的**首个磁性 Hall**，不是任意识别输出的标准 Hall，也不是幺正子群的数据 Hall。线性部分须为整数幺模矩阵；负行列式表示显式的被动换基，不证明晶体具有反射对称。首 Hall 下逐分量平移容差须为正且不超过 `1e-5`，舍入误差足以改变匹配结论时拒绝。这里不做超胞展开或设置搜索。下面把数据库操作倒序，观察同一个表列如何定位到新的输入序号。
 
@@ -227,13 +285,18 @@ fn check(ssg: &CoplanarSpinSpaceGroup) {
 
 ## 精确参数与有限群特征标
 
-`Phase` 表示单位圆上的点，**不是**未经取模的角度。用 `pi_fraction(1, 3)` 表示 exp(iπ/3)，用 `from_turns(1, 3)` 表示 exp(2πi/3)。不从浮点数猜分母。`Surd` 的四个整数按 `1, √2, √3, √6` 排列，共用正分母，自动约分；与 `ExactComplex` 一起支持受检加减乘和共轭。`Surd` 的系数为 `i64`、分母为 `u64`，相位周期为 `u128`。零分母和中间量超界分别报错。
+`PiAngle` 保留 π 的有理倍数及整圈数，适合角度相加、相减、整数倍和取半角相位。编译期写 `PiAngle::ratio::<1, 3>()`；运行期写 `PiAngle::new(n, d)?`。`Phase` 表示单位圆上的点，**不是**未经取模的角度。用 `pi_fraction(1, 3)` 表示 exp(iπ/3)，用 `from_turns(1, 3)` 表示 exp(2πi/3)。不从浮点数猜分母。`Surd` 的四个整数按 `1, √2, √3, √6` 排列，共用正分母，自动约分；与 `ExactComplex` 一起支持受检加减乘和共轭。`Surd` 的系数为 `i64`、分母为 `u64`，相位周期为 `u128`。零分母和中间量超界分别报错。
 
 ```rust
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    use cryspglib::exact::{Phase, Surd, ExactComplex};
-    let z = Phase::pi_fraction(1, 3)?;
-    let c = z.exact_value().unwrap();
+    use cryspglib::exact::{PiAngle, Phase, Surd, ExactComplex};
+    const THIRD: PiAngle = PiAngle::ratio::<1, 3>();
+    const ROOT: ExactComplex = THIRD.phase().exact_value().unwrap();
+    let turn = THIRD.checked_scale(6)?;
+    assert_ne!(turn, PiAngle::ZERO);
+    assert_eq!(turn.phase(), Phase::ONE);
+    assert_eq!(turn.half_phase(), Phase::NEG_ONE);
+    let c = ROOT;
     assert_eq!(c.im, Surd::new([0,0,1,0], 2)?);
     assert_eq!(c.checked_mul(c.checked_conj()?)?, ExactComplex::ONE);
     assert_eq!(Surd::SQRT_2.checked_mul(Surd::SQRT_3)?, Surd::SQRT_6);
@@ -261,10 +324,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let regular = g.with_generated_subgroup([], |h, i| {
             assert_eq!(i.index(), 2);
             assert_eq!(i.embed(h.identity()), g.identity());
-            assert_eq!(i.restrict(odd)?.multiplicity(h.trivial()), 1);
-            i.induce(h.trivial())
+            let child = h.exact()?;
+            let inclusion = i.exact(&exact, &child);
+            assert_eq!(inclusion.restrict(odd)?.multiplicity(h.trivial()), 1);
+            inclusion.induce(h.trivial())
         })?;
         assert_eq!(regular.multiplicity(odd), 1);
+        assert_eq!(exact.content_character(&regular, g.identity())?,
+                   cryspglib::exact::ExactComplex::from_integer(2));
         Ok(())
     }))?;
     Ok(())
@@ -288,6 +355,24 @@ fn main() -> Result<(), cryspglib::SymError> {
 
 `ops.irreducible_mesh(mesh, shift)` 使用每个操作自己的分级：幺正为 `W⁻ᵀ`，反幺正为 `−W⁻ᵀ`。平移不移动 k 点。若物理上允许纯时间反演，在筛外场前显式建立灰群；不能在筛选后无条件补入 `−k`。此入口只核验动量作用构成群，不认证完整磁操作集。旧的 `stabilized_reciprocal_mesh` 接收非空 q 列表时，若容差筛出的作用不闭合，将报 `InvalidInput`。
 
+频繁迭代时先把半移和分母存入 `Mesh`。`with_scope` 中只能把代表点传给 `multiplicity`。`with_bz` 额外给出 BZ 像，`bz.source(image)` 回到原网格，`bz.at_address(...)` 查不到时返回 `None`。BZ 重定位沿用有限候选搜索，不证明任意倾斜晶格的全局最近像。原始 `dense_grid_points_by_rotations` 与 `dense_bz_grid_points_by_rotations` 需要**倒空间作用矩阵**，遇到离网的像报错，不再按整数下标舍入。
+
+```rust
+fn main() -> Result<(), cryspglib::SymError> {
+    use cryspglib::{SymmetryOps, exact::PiAngle, mesh::{HalfShift, Mesh}};
+    let grid = Mesh::try_new([4, 1, 1], HalfShift::new([true, false, false]))?;
+    let ops = SymmetryOps::from_database(1)?.grey_extension()?;
+    let reduced = grid.reduce(&ops)?;
+    reduced.with_scope(|g| {
+        let p = g.at_address([0; 3]);
+        assert_eq!(g.momentum(p).fractions()[0], (1, 8));
+        assert_eq!(g.momentum(p).bloch_phase([1,0,0]), PiAngle::ratio::<1,4>().phase());
+        assert_eq!(g.multiplicity(g.representative(p)), 2);
+    });
+    Ok(())
+}
+```
+
 ## 普通单值 Γ：何时要变基？
 
 只想知道极矢量和自己相乘能得到哪些不可约表示时，调用 `content()`；还要实际的对称适配向量时，再用 `decompose()`。后者的 `basis()` 是按行存储的方阵，每个**列**向量用输入基底表示。`blocks()` 按副本给出列范围。相位和重复副本之间的基底并不唯一。
@@ -308,6 +393,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     for (ir, columns) in result.blocks() {
         println!("{} #{}: {:?}", ir.cdml(), ir.irnumber(), columns);
     }
+    Ok(())
+}
+```
+
+要保留 `√3/2`、归一化对称积里的 `√2` 和复相位，用 `g.exact()?` 切换同一组元素上的系数域。它先按数据库的有限取值集解码，再在根式域复证全部矩阵群律、酉性、复分量迹和正交完备性。精确表示的 `character(x)` 和 `dual()` 需用 `?` 传播受检算术错误。精确与数值表示不能直接张量；显式调用 `to_numeric()` 后才有 `decompose()`，不把一般酉变基宣称为根式解。
+
+```rust
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    use cryspglib::{SpaceGroupNumber, irrep::LabelConvention::Cdml, exact::Surd};
+    let db = SpaceGroupNumber::try_from(156)?.catalog(Cdml);
+    db.with_gamma(|g| {
+        let plane = g.exact()?.rep("GM3")?;
+        let strain = plane.symmetric_square()?;
+        let mixed = Surd::new([0,0,0,1], 4)?; // √6/4
+        assert!(g.elements().any(|x| strain.matrix(x).iter().any(|z| z.re == mixed)));
+        assert_eq!(strain.content()?, *strain.to_numeric().decompose()?.content());
+        Ok(())
+    })?;
     Ok(())
 }
 ```

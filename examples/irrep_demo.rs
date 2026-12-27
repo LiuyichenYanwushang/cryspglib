@@ -35,21 +35,22 @@ fn main() {
     let gm4m = gm_irreps.iter().find(|r| r.ml == "GM4-").unwrap();
     println!("  {}: dim={}, image={}", gm4m.ml, gm4m.dim, gm4m.image);
 
-    // 对称操作 — spglib Hall 顺序
-    let ops = ds.symmetry_ops();
-    println!("  {} ops in spglib order", ops.len());
-
-    // 特征标 — 直接在 spglib Hall 顺序中, chars[i] ↔ ops[i]
-    let chars = gm4m.characters();
-    println!();
-    println!("  idx  χ(GM4-)");
-    println!("  ---  -------");
-    for i in 0..ops.len().min(6) {
-        match chars.get(i) {
-            Some(value) => println!("  {:3}  {:6.1}", i, value),
-            None => println!("  {:3}  missing", i),
-        }
-    }
+    let ops = ds.symmetry_ops().iter().unwrap();
+    println!("  {} input-cell operations", ops.len());
+    let catalog = ds
+        .data_hall_setting()
+        .unwrap()
+        .catalog(LabelConvention::Cdml);
+    catalog
+        .with_gamma(|g| {
+            let action = g.exact()?.rep_by_id(gm4m.id())?;
+            println!("  {} primitive translation classes", g.elements().len());
+            for x in g.elements().take(6) {
+                println!("  {:?}  χ(GM4-) = {}", g.operation(x), action.character(x)?);
+            }
+            Ok(())
+        })
+        .unwrap();
 
     // ━━━ 方式二: 直接按 SG 编号查询 (不需要 Crystal) ━━━
     // 适合: 已知空间群编号, 直接查 irrep 数据
@@ -61,7 +62,7 @@ fn main() {
         .find(|r| r.ml == "GM4-")
         .unwrap();
 
-    // characters() 返回 spglib Hall 顺序的特征标 (100% 覆盖)
+    // 原始记录的顺序不是检测得到的操作顺序。
     println!(
         "\n  Direct lookup characters: {:?}",
         &gm4m_direct.characters()[..gm4m_direct.characters().len().min(6)]

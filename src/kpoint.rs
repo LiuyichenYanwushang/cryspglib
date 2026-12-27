@@ -258,15 +258,12 @@ pub(crate) fn get_dense_grid_points_by_rotations(
     if rot_grid_points.len() < rot_reciprocal.len() {
         return Err(SymError::ArraySizeShortage);
     }
-    let mut address_double_orig = [0i32; 3];
-    kgrid::get_grid_address_double_mesh(&mut address_double_orig, address_orig, mesh, is_shift)?;
-    for (output, rotation) in rot_grid_points
-        .iter_mut()
-        .zip(rot_reciprocal)
-        .take(rot_reciprocal.len())
-    {
-        let address_double = mat_multiply_matrix_vector_i3(rotation, &address_double_orig);
-        *output = kgrid::get_dense_grid_point_double_mesh(&address_double, mesh)?;
+    let divisor = mesh_divisors(mesh);
+    let scaled = scaled_address(address_orig, mesh, is_shift, &divisor)?;
+    for (output, rotation) in rot_grid_points.iter_mut().zip(rot_reciprocal) {
+        let image = rotated_double_address(rotation, &scaled, &divisor, is_shift, mesh)
+            .ok_or(SymError::InvalidInput)?;
+        *output = kgrid::get_dense_grid_point_double_mesh(&image, mesh)?;
     }
     Ok(())
 }
@@ -286,20 +283,13 @@ pub(crate) fn get_dense_bz_grid_points_by_rotations(
     if rot_grid_points.len() < rot_reciprocal.len() || bz_map.len() < num_bz_map {
         return Err(SymError::ArraySizeShortage);
     }
-    let mut address_double_orig = [0i32; 3];
-    let bzmesh = [
-        mesh[0].checked_mul(2).ok_or(SymError::ArraySizeShortage)?,
-        mesh[1].checked_mul(2).ok_or(SymError::ArraySizeShortage)?,
-        mesh[2].checked_mul(2).ok_or(SymError::ArraySizeShortage)?,
-    ];
-    kgrid::get_grid_address_double_mesh(&mut address_double_orig, address_orig, mesh, is_shift)?;
-    for (output, rotation) in rot_grid_points
-        .iter_mut()
-        .zip(rot_reciprocal)
-        .take(rot_reciprocal.len())
-    {
-        let address_double = mat_multiply_matrix_vector_i3(rotation, &address_double_orig);
-        let bz_index = kgrid::get_dense_grid_point_double_mesh(&address_double, &bzmesh)?;
+    let bzmesh = mesh.map(|n| 2 * n);
+    let divisor = mesh_divisors(mesh);
+    let scaled = scaled_address(address_orig, mesh, is_shift, &divisor)?;
+    for (output, rotation) in rot_grid_points.iter_mut().zip(rot_reciprocal) {
+        let image = rotated_double_address(rotation, &scaled, &divisor, is_shift, &bzmesh)
+            .ok_or(SymError::InvalidInput)?;
+        let bz_index = kgrid::get_dense_grid_point_double_mesh(&image, &bzmesh)?;
         *output = bz_map[bz_index];
     }
     Ok(())
@@ -449,6 +439,48 @@ fn get_dense_ir_reciprocal_mesh_normal(
     get_dense_num_ir(ir_mapping_table, total_pts)
 }
 
+fn mesh_divisors(mesh: &[i32; 3]) -> [i64; 3] {
+    let [x, y, z] = mesh.map(i64::from);
+    [y * z, z * x, x * y]
+}
+
+// In units of 1/(2 Nx Ny Nz), every centered component is bounded by MAX_GRID_POINTS.
+fn scaled_address(
+    address: &[i32; 3],
+    mesh: &[i32; 3],
+    is_shift: &[i32; 3],
+    divisor: &[i64; 3],
+) -> Result<[i64; 3], SymError> {
+    let mut doubled = [0; 3];
+    kgrid::get_grid_address_double_mesh(&mut doubled, address, mesh, is_shift)?;
+    Ok(std::array::from_fn(|i| i64::from(doubled[i]) * divisor[i]))
+}
+
+// The BZ map doubles the output period, not the reciprocal coordinates being rotated.
+fn rotated_double_address(
+    rotation: &Mat3I,
+    scaled: &[i64; 3],
+    divisor: &[i64; 3],
+    is_shift: &[i32; 3],
+    period: &[i32; 3],
+) -> Option<[i32; 3]> {
+    let [x, y, z] = *scaled;
+    let mut image = [0; 3];
+    for (i, &[a, b, c]) in rotation.iter().enumerate() {
+        let value = i64::from(a) * x + i64::from(b) * y + i64::from(c) * z;
+        if value % divisor[i] != 0 {
+            return None;
+        }
+        let coordinate = value / divisor[i];
+        if coordinate.rem_euclid(2) != i64::from(is_shift[i]) {
+            return None;
+        }
+        image[i] = i32::try_from(coordinate)
+            .unwrap_or_else(|_| (coordinate % (2 * i64::from(period[i]))) as i32);
+    }
+    Some(image)
+}
+
 /// 畸变网格约化（适用于非正交网格或低对称性）
 fn get_dense_ir_reciprocal_mesh_distortion(
     grid_address: &mut [[i32; 3]],
@@ -459,60 +491,18 @@ fn get_dense_ir_reciprocal_mesh_distortion(
 ) -> Result<usize, SymError> {
     kgrid::get_all_grid_addresses(grid_address, mesh)?;
 
-    let divisor = [
-        i64::from(mesh[1]) * i64::from(mesh[2]),
-        i64::from(mesh[2]) * i64::from(mesh[0]),
-        i64::from(mesh[0]) * i64::from(mesh[1]),
-    ];
+    let divisor = mesh_divisors(mesh);
     let total_pts = kgrid::validate_mesh(mesh)?;
 
     for i in 0..total_pts {
-        let mut address_double = [0; 3];
-        kgrid::get_grid_address_double_mesh(&mut address_double, &grid_address[i], mesh, is_shift)?;
-
-        // Each scaled component is bounded by MAX_GRID_POINTS, so three i32 products fit i64.
-        let mut long_address_double = [0i64; 3];
-        for j in 0..3 {
-            long_address_double[j] = address_double[j] as i64 * divisor[j];
-        }
-
+        let scaled = scaled_address(&grid_address[i], mesh, is_shift, &divisor)?;
         ir_mapping_table[i] = i;
 
         for rot in rot_reciprocal {
-            let mut long_address_double_rot = [0i64; 3];
-            for (k, rotated) in long_address_double_rot.iter_mut().enumerate() {
-                *rotated = rot[k][0] as i64 * long_address_double[0]
-                    + rot[k][1] as i64 * long_address_double[1]
-                    + rot[k][2] as i64 * long_address_double[2];
-            }
-
-            let mut indivisible = false;
-            let mut address_double_rot = [0; 3];
-
-            for k in 0..3 {
-                if long_address_double_rot[k] % divisor[k] != 0 {
-                    indivisible = true;
-                    break;
-                }
-                // A large basis change can overflow i32 before reduction modulo two mesh lengths.
-                let coordinate = long_address_double_rot[k] / divisor[k];
-                address_double_rot[k] = i32::try_from(coordinate)
-                    .unwrap_or_else(|_| (coordinate % (2 * i64::from(mesh[k]))) as i32);
-
-                if (address_double_rot[k] % 2 != 0 && is_shift[k] == 0)
-                    || (address_double_rot[k] % 2 == 0 && is_shift[k] == 1)
-                {
-                    indivisible = true;
-                    break;
-                }
-            }
-
-            if indivisible {
+            let Some(image) = rotated_double_address(rot, &scaled, &divisor, is_shift, mesh) else {
                 continue;
-            }
-
-            let grid_point_rot =
-                kgrid::get_dense_grid_point_double_mesh(&address_double_rot, mesh)?;
+            };
+            let grid_point_rot = kgrid::get_dense_grid_point_double_mesh(&image, mesh)?;
 
             if grid_point_rot < ir_mapping_table[i] {
                 ir_mapping_table[i] = grid_point_rot;

@@ -269,10 +269,15 @@ pub fn mat_cast_matrix_3d_to_3i(a: &Mat3) -> Mat3I {
 /// 计算逆矩阵 m = a^-1。
 ///
 /// # Errors
-/// 行列式绝对值小于 `precision` 时返回 [`crate::SymError::MathFailed`]。
+/// 行列式为零、非有限或绝对值小于 `precision`，或逆矩阵不能表示时返回 [`crate::SymError::MathFailed`]。
 pub fn mat_inverse_matrix_d3(a: &Mat3, precision: f64) -> Result<Mat3, crate::SymError> {
     let det = mat_get_determinant_d3(a);
-    if det.abs() < precision {
+    if det == 0.0
+        || !det.is_finite()
+        || !precision.is_finite()
+        || precision < 0.0
+        || det.abs() < precision
+    {
         debug::debug_print(format_args!("spglib: No inverse matrix (det={})\n", det));
         return Err(crate::SymError::MathFailed);
     }
@@ -287,7 +292,9 @@ pub fn mat_inverse_matrix_d3(a: &Mat3, precision: f64) -> Result<Mat3, crate::Sy
     c[0][2] = (a[0][1] * a[1][2] - a[0][2] * a[1][1]) / det;
     c[1][2] = (a[0][2] * a[1][0] - a[0][0] * a[1][2]) / det;
     c[2][2] = (a[0][0] * a[1][1] - a[0][1] * a[1][0]) / det;
-
+    if c.iter().flatten().any(|x| !x.is_finite()) {
+        return Err(crate::SymError::MathFailed);
+    }
     Ok(c)
 }
 
@@ -501,6 +508,11 @@ mod tests {
 
         let singular: Mat3 = [[0.0; 3]; 3];
         assert!(mat_inverse_matrix_d3(&singular, 1e-10).is_err());
+        assert!(mat_inverse_matrix_d3(&singular, 0.0).is_err());
+        for x in [f64::NAN, f64::INFINITY, f64::from_bits(1)] {
+            let invalid = [[x, 0., 0.], [0., 1., 0.], [0., 0., 1.]];
+            assert!(mat_inverse_matrix_d3(&invalid, 0.).is_err());
+        }
     }
 
     #[test]

@@ -1,4 +1,4 @@
-use super::{Element, Gamma, GammaError, Rep};
+use super::{Coefficient, Element, Gamma, GammaError, Rep};
 use crate::SpaceGroupNumber;
 use crate::irrep::BoundEmbedding;
 use crate::irrep::subduction::{Mat3R, SeitzTransform, SubgroupEmbedding, Vec3R};
@@ -59,7 +59,7 @@ impl BoundEmbedding {
     }
 }
 
-impl<'g> Gamma<'g> {
+impl<'g, C: Coefficient> Gamma<'g, C> {
     /// Keep the current parent basis across several embeddings. Only the child gets a fresh brand.
     /// The child uses the embedding's label convention.
     ///
@@ -75,7 +75,7 @@ impl<'g> Gamma<'g> {
     pub fn with_subgroup<T>(
         self,
         path: &BoundEmbedding,
-        run: impl for<'h> FnOnce(Gamma<'h>, Inclusion<'h, 'g>) -> Result<T, GammaError>,
+        run: impl for<'h> FnOnce(Gamma<'h, C>, Inclusion<'h, 'g>) -> Result<T, GammaError>,
     ) -> Result<T, GammaError> {
         let e = path.embedding();
         let invalid = || GammaError::InvalidInclusion {
@@ -87,7 +87,7 @@ impl<'g> Gamma<'g> {
         SpaceGroupNumber::new(e.subgroup_sg())
             .ok_or_else(invalid)?
             .catalog(path.catalog().convention())
-            .with_gamma(|h| run(h, Inclusion::new(self, h, e)?))
+            .with_gamma(|h| run(C::select(h)?, Inclusion::new(self.numerical(), h, e)?))
     }
 }
 
@@ -148,9 +148,10 @@ impl<'h, 'g> Inclusion<'h, 'g> {
     }
 
     /// Pull back the parent matrices without changing their basis or decomposing them.
-    pub fn restrict(&self, parent: &Rep<'g>) -> Result<Rep<'h>, GammaError> {
-        Rep::build(self.child, parent.dimension, |x, out| {
-            out.copy_from_slice(parent.matrix(self.embed(x)))
+    pub fn restrict<C: Coefficient>(&self, parent: &Rep<'g, C>) -> Result<Rep<'h, C>, GammaError> {
+        Rep::build(C::select(self.child)?, parent.dimension, |x, out| {
+            out.copy_from_slice(parent.matrix(self.embed(x)));
+            Ok(())
         })
     }
 
@@ -209,10 +210,10 @@ impl<'h, 'g> SameLattice<'h, 'g> {
     }
 
     /// For `g r_j = r_k i(h)`, block `(k,j)` is the child matrix of `h`.
-    pub fn induce(&self, child: &Rep<'h>) -> Result<Rep<'g>, GammaError> {
+    pub fn induce<C: Coefficient>(&self, child: &Rep<'h, C>) -> Result<Rep<'g, C>, GammaError> {
         let d = child.dimension;
         let n = self.representatives.len() * d;
-        Rep::build(self.parent, n, |g, out| {
+        Rep::build(C::select(self.parent)?, n, |g, out| {
             for (j, &r) in self.representatives.iter().enumerate() {
                 let (k, h) = self.factors[self.parent.product(g, r).index];
                 let block = child.matrix(h);
@@ -221,6 +222,7 @@ impl<'h, 'g> SameLattice<'h, 'g> {
                     out[start..start + d].copy_from_slice(&block[i * d..(i + 1) * d]);
                 }
             }
+            Ok(())
         })
     }
 }

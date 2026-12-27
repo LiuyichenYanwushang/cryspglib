@@ -20,6 +20,7 @@
 use super::*;
 use crate::Crystal;
 use crate::cell::{Cell, TensorRank};
+use crate::exact::{ExactError, Phase, Surd};
 use crate::mathfunc::{
     Mat3, Mat3I, Vec3, mat_get_determinant_d3, mat_get_metric, mat_inverse_matrix_d3,
 };
@@ -31,6 +32,85 @@ const IDENTITY: Mat3I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 const MAX_CELL_INTEGER: f64 = (1_u64 << 52) as f64;
 const MAX_IMAGES: u64 = 4096;
 const ANGLE_NUMERICAL_SLACK: f64 = 512.0 * f64::EPSILON;
+
+/// Rational-turn O(2) action on `z = x + iy` in the [`CoplanarOrder::plane_basis`] coordinates.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct ExactCoplanarAction {
+    multiplier: Phase,
+    reflection: bool,
+}
+
+impl ExactCoplanarAction {
+    pub const IDENTITY: Self = Self::rotation(Phase::ONE);
+
+    /// Rotate by the full moment angle `θ` via `z ↦ exp(iθ) z`, not a spinor half-angle.
+    pub const fn rotation(phase: Phase) -> Self {
+        Self {
+            multiplier: phase,
+            reflection: false,
+        }
+    }
+
+    /// Fix the axis `exp(iθ)` and reverse its in-plane normal via `z ↦ exp(2iθ) conj(z)`.
+    pub fn reflection_about_axis(axis: Phase) -> Self {
+        Self {
+            multiplier: axis.pow(2),
+            reflection: true,
+        }
+    }
+
+    /// Image of the first basis vector, i.e. the multiplier of `z` or `conj(z)`.
+    pub const fn multiplier(self) -> Phase {
+        self.multiplier
+    }
+
+    /// Whether the planar coordinates are reflected, independent of [`OperationKind`].
+    pub const fn is_reflection(self) -> bool {
+        self.reflection
+    }
+
+    /// Act on a moment direction, subject to the common-period bound of [`Phase::checked_mul`].
+    pub fn checked_apply(self, direction: Phase) -> Result<Phase, ExactError> {
+        self.multiplier.checked_mul(if self.reflection {
+            direction.conjugate()
+        } else {
+            direction
+        })
+    }
+
+    /// Apply `right` first; a reflecting `self` conjugates the multiplier of `right`.
+    pub fn checked_compose(self, right: Self) -> Result<Self, ExactError> {
+        Ok(Self {
+            multiplier: self.checked_apply(right.multiplier)?,
+            reflection: self.reflection ^ right.reflection,
+        })
+    }
+
+    pub const fn inverse(self) -> Self {
+        if self.reflection {
+            self
+        } else {
+            Self::rotation(self.multiplier.conjugate())
+        }
+    }
+
+    /// Images of `1` and `i` as columns, available exactly when the multiplier's order divides 24.
+    pub fn exact_matrix(self) -> Option<[[Surd; 2]; 2]> {
+        let x = self.multiplier.exact_value()?;
+        let y = self.checked_apply(Phase::I).ok()?.exact_value()?;
+        Some([[x.re, y.re], [x.im, y.im]])
+    }
+
+    /// Round to a candidate for [`validate_coplanar_spin_group`], without inferring any angles.
+    pub fn to_numeric(self) -> CoplanarAction {
+        let u = self.multiplier.to_complex();
+        CoplanarAction::from_matrix(if self.reflection {
+            [[u.re, u.im], [u.im, -u.re]]
+        } else {
+            [[u.re, -u.im], [u.im, u.re]]
+        })
+    }
+}
 
 /// Net O(2) action on a coplanar magnetic order parameter.
 ///

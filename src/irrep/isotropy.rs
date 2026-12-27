@@ -74,8 +74,9 @@
 use crate::irrep::LabelConvention;
 use crate::irrep::labels::{IrrepLabels, normalize_bc_label};
 use crate::irrep::query;
+use crate::irrep::types::generated_data::{ISOTROPY_SUBGROUPS, MAGNETIC_ISOTROPY_SUBGROUPS};
 use crate::irrep::types::{
-    IrrepRecord, IsotropyRecord, KVector, MagneticIsotropyRecord, SingleValuedIrrep,
+    IrrepId, IrrepRecord, IsotropyRecord, KVector, MagneticIsotropyRecord, SingleValuedIrrep,
 };
 
 // ── Error type ────────────────────────────────────────────────────────────────
@@ -141,6 +142,8 @@ pub enum IsotropyError {
     },
     /// Global isotropy record index out of range.
     InvalidIsotropyRecord { ordinal: usize, len: usize },
+    /// The record or its claimed parent does not match this generated row.
+    StaleIsotropyRecord { ordinal: usize },
     /// Origin shift encoding with a non-positive denominator.
     InvalidOrigin { origin: [i32; 4] },
     /// Subgroup basis determinant that does not fit a lattice size.
@@ -220,6 +223,12 @@ impl std::fmt::Display for IsotropyError {
                 "isotropy record index {ordinal} is out of range (0-{})",
                 len.saturating_sub(1)
             ),
+            Self::StaleIsotropyRecord { ordinal } => {
+                write!(
+                    f,
+                    "isotropy row {ordinal} or its parent does not match the table"
+                )
+            }
             Self::InvalidOrigin { origin } => {
                 write!(f, "origin shift {origin:?} has a non-positive denominator")
             }
@@ -303,6 +312,123 @@ pub enum IsotropyDirection<'a> {
 
 // ── Result types ──────────────────────────────────────────────────────────────
 
+/// A global row of the ordinary table, bound to its single-valued parent.
+/// Obtain it from [`IsotropySubgroup::id`] or [`SingleValuedIrrep::isotropy_id`].
+/// A direction's local position and a magnetic row are not ordinary row IDs.
+///
+/// ```
+/// use cryspglib::irrep::{isotropy::irrep_by_label, LabelConvention::Cdml};
+/// let parent = irrep_by_label(221, "GM4+", Cdml)?.as_single_valued().unwrap();
+/// assert_eq!(parent.isotropy_id(0).unwrap().record().direction_label, "P3");
+/// let row = parent.isotropy_id(1).unwrap();
+/// assert_eq!((row.ordinal(), row.record().direction_label), (12400, "P1"));
+/// assert!(std::ptr::eq(row.owner(), parent.record()));
+/// assert_eq!(row.subgroup().id()?, row);
+/// # Ok::<(), cryspglib::irrep::isotropy::IsotropyError>(())
+/// ```
+///
+/// ```compile_fail,E0308
+/// use cryspglib::irrep::isotropy::IsotropyId;
+/// let local_index: usize = 0;
+/// let _ = IsotropyId::identity_subduction(local_index);
+/// ```
+///
+/// ```compile_fail,E0308
+/// use cryspglib::irrep::isotropy::{IsotropyId, MagneticIsotropyId};
+/// fn mix(row: MagneticIsotropyId) {
+///     let _ = IsotropyId::other_wave_vector_subduction(row);
+/// }
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct IsotropyId {
+    owner: IrrepId,
+    ordinal: usize,
+}
+
+/// A global row of the magnetic table, distinct from [`IsotropyId`] and from UNI.
+/// Obtain it from [`MagneticIsotropySubgroup::id`] or [`SingleValuedIrrep::magnetic_isotropy_id`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct MagneticIsotropyId {
+    owner: IrrepId,
+    ordinal: usize,
+}
+
+impl SingleValuedIrrep<'_> {
+    /// Convert a zero-based position in [`Self::subgroups`] to an ordinary ID.
+    pub fn isotropy_id(self, local: usize) -> Option<IsotropyId> {
+        let row = self.record().table_record()?;
+        self.subgroups().get(local)?;
+        Some(IsotropyId {
+            owner: row.id(),
+            ordinal: usize::from(row._iso_start) + local,
+        })
+    }
+
+    /// Convert a zero-based position in [`Self::magnetic_subgroups`] to a magnetic ID.
+    pub fn magnetic_isotropy_id(self, local: usize) -> Option<MagneticIsotropyId> {
+        let row = self.record().table_record()?;
+        self.magnetic_subgroups().get(local)?;
+        Some(MagneticIsotropyId {
+            owner: row.id(),
+            ordinal: usize::from(row._mag_iso_start) + local,
+        })
+    }
+}
+
+impl IsotropyId {
+    /// Zero-based global position in the ordinary isotropy table.
+    pub const fn ordinal(self) -> usize {
+        self.ordinal
+    }
+
+    /// The original condensing irrep, not a probe of the same parent group.
+    pub fn owner(self) -> &'static IrrepRecord {
+        self.owner.lookup().unwrap()
+    }
+
+    /// Zero-based position within this owner's ordinary directions.
+    pub fn local_index(self) -> usize {
+        self.ordinal - usize::from(self.owner()._iso_start)
+    }
+
+    /// The original ordinary table row.
+    pub fn record(self) -> &'static IsotropyRecord {
+        &ISOTROPY_SUBGROUPS[self.ordinal]
+    }
+
+    /// Recover the canonical context, including the stored BC spelling.
+    pub fn subgroup(self) -> IsotropySubgroup {
+        wrap(self.owner().as_single_valued().unwrap(), self.local_index())
+    }
+}
+
+impl MagneticIsotropyId {
+    /// Zero-based global position in the magnetic isotropy table.
+    pub const fn ordinal(self) -> usize {
+        self.ordinal
+    }
+
+    /// The original nonmagnetic condensing irrep.
+    pub fn owner(self) -> &'static IrrepRecord {
+        self.owner.lookup().unwrap()
+    }
+
+    /// Zero-based position within this owner's magnetic directions.
+    pub fn local_index(self) -> usize {
+        self.ordinal - usize::from(self.owner()._mag_iso_start)
+    }
+
+    /// The original magnetic table row.
+    pub fn record(self) -> &'static MagneticIsotropyRecord {
+        &MAGNETIC_ISOTROPY_SUBGROUPS[self.ordinal]
+    }
+
+    /// Recover the canonical context, including the stored BC spelling.
+    pub fn subgroup(self) -> MagneticIsotropySubgroup {
+        wrap_magnetic(self.owner(), self.local_index(), *self.record())
+    }
+}
+
 /// An isotropy subgroup with the irrep context it was derived from.
 #[derive(Debug, Clone, Copy)]
 pub struct IsotropySubgroup {
@@ -345,7 +471,70 @@ pub struct MagneticIsotropySubgroup {
     pub record: MagneticIsotropyRecord,
 }
 
+fn check_row<T: Eq>(sg: u8, ordinal: usize, record: &T, table: &[T]) -> Result<(), IsotropyError> {
+    if !(1..=230).contains(&sg) {
+        return Err(IsotropyError::InvalidSpaceGroup(sg));
+    }
+    let stored = table
+        .get(ordinal)
+        .ok_or(IsotropyError::InvalidIsotropyRecord {
+            ordinal,
+            len: table.len(),
+        })?;
+    if stored != record {
+        return Err(IsotropyError::StaleIsotropyRecord { ordinal });
+    }
+    Ok(())
+}
+
+fn checked_owner(
+    sg: u8,
+    symbol: &str,
+    ml: &str,
+    bc: &'static str,
+    k: KVector,
+    dim: u8,
+    ordinal: usize,
+) -> Result<SingleValuedIrrep<'static>, IsotropyError> {
+    let row = query::irreps_of(sg)
+        .iter()
+        .find(|row| row.ml == ml)
+        .ok_or_else(|| IsotropyError::UnknownIrrep {
+            sg,
+            ml: ml.to_owned(),
+        })?;
+    let stale = IsotropyError::StaleIsotropyRecord { ordinal };
+    if row.sg != sg
+        || query::sg_info(sg).map(|info| info.0) != Some(symbol)
+        || row.k_vector() != k
+        || row.dim != dim
+        || (row.bc != bc && row.label(LabelConvention::Bc) != normalized_bc_label(bc))
+    {
+        return Err(stale);
+    }
+    row.as_single_valued().ok_or(stale)
+}
+
 impl IsotropySubgroup {
+    /// Validate the complete public context against its owner and ordinary table slot.
+    pub fn id(&self) -> Result<IsotropyId, IsotropyError> {
+        let ordinal = self.ordinal;
+        check_row(self.parent_sg, ordinal, &self.record, &ISOTROPY_SUBGROUPS)?;
+        let owner = checked_owner(
+            self.parent_sg,
+            self.parent_symbol,
+            self.irrep_ml,
+            self.irrep_bc,
+            self.k,
+            self.irrep_dim,
+            ordinal,
+        )?;
+        ordinal
+            .checked_sub(usize::from(owner.record()._iso_start))
+            .and_then(|local| owner.isotropy_id(local))
+            .ok_or(IsotropyError::StaleIsotropyRecord { ordinal })
+    }
+
     /// CDML and Unicode-normalized Bradley–Cracknell labels of the condensing
     /// irrep; `bc` is `None` only for the generator's `"***"` placeholder.
     pub fn labels(&self) -> IrrepLabels {
@@ -357,6 +546,30 @@ impl IsotropySubgroup {
 }
 
 impl MagneticIsotropySubgroup {
+    /// Validate the complete public context against its owner and magnetic table slot.
+    pub fn id(&self) -> Result<MagneticIsotropyId, IsotropyError> {
+        let ordinal = self.ordinal;
+        check_row(
+            self.parent_sg,
+            ordinal,
+            &self.record,
+            &MAGNETIC_ISOTROPY_SUBGROUPS,
+        )?;
+        let owner = checked_owner(
+            self.parent_sg,
+            self.parent_symbol,
+            self.irrep_ml,
+            self.irrep_bc,
+            self.k,
+            self.irrep_dim,
+            ordinal,
+        )?;
+        ordinal
+            .checked_sub(usize::from(owner.record()._mag_iso_start))
+            .and_then(|local| owner.magnetic_isotropy_id(local))
+            .ok_or(IsotropyError::StaleIsotropyRecord { ordinal })
+    }
+
     /// CDML and Unicode-normalized Bradley–Cracknell labels of the parent
     /// irrep; `bc` is `None` only for the generator's `"***"` placeholder.
     pub fn labels(&self) -> IrrepLabels {
@@ -755,25 +968,37 @@ impl OtherWaveVectorSubduction {
 }
 
 impl IsotropySubgroup {
-    /// Parent irreps that subduce the trivial irrep of this subgroup.
+    /// Parent irreps that subduce the trivial irrep of this validated subgroup.
     pub fn identity_subduction(&self) -> Result<Vec<IdentitySubduction>, IsotropyError> {
-        identity_subduction(self.ordinal)
+        self.id()?.identity_subduction()
     }
 
     /// Parent irreps at *other* wave vectors whose restriction also contains the
-    /// trivial irrep of this subgroup.
+    /// trivial irrep of this validated subgroup.
     pub fn other_wave_vector_subduction(
         &self,
+    ) -> Result<Vec<OtherWaveVectorSubduction>, IsotropyError> {
+        self.id()?.other_wave_vector_subduction()
+    }
+}
+
+impl IsotropyId {
+    /// Parent irreps that subduce the trivial irrep of this ordinary row.
+    pub fn identity_subduction(self) -> Result<Vec<IdentitySubduction>, IsotropyError> {
+        identity_subduction(self.ordinal)
+    }
+
+    /// Other-wave-vector entries for this ordinary row.
+    pub fn other_wave_vector_subduction(
+        self,
     ) -> Result<Vec<OtherWaveVectorSubduction>, IsotropyError> {
         other_wave_vector_subduction(self.ordinal)
     }
 }
 
-/// Parent irreps that subduce the trivial irrep of an isotropy record.
-///
-/// `ordinal` is the global isotropy record index carried by
-/// [`IsotropySubgroup::ordinal`]; [`IsotropySubgroup::identity_subduction`] is
-/// the ergonomic entry point.
+/// Low-level lookup by a raw global **ordinary** ordinal. This checks bounds,
+/// not ownership. Use [`IsotropySubgroup::identity_subduction`] to verify a
+/// context or [`IsotropyId::identity_subduction`] for a checked ID.
 pub fn identity_subduction(ordinal: usize) -> Result<Vec<IdentitySubduction>, IsotropyError> {
     let ranges = &crate::irrep::generated_data::ISOTROPY_SUBDUCE_RANGES;
     let records = ranges.len().saturating_sub(1);
@@ -821,8 +1046,9 @@ pub fn identity_subduction(ordinal: usize) -> Result<Vec<IdentitySubduction>, Is
     Ok(result)
 }
 
-/// Parent irreps at other wave vectors that subduce the trivial irrep of an
-/// isotropy record; see [`OtherWaveVectorSubduction`].
+/// Low-level other-wave-vector lookup by a raw global **ordinary** ordinal.
+/// This checks bounds, not ownership. Use [`IsotropySubgroup::other_wave_vector_subduction`]
+/// to verify a context or [`IsotropyId::other_wave_vector_subduction`] for a checked ID.
 pub fn other_wave_vector_subduction(
     ordinal: usize,
 ) -> Result<Vec<OtherWaveVectorSubduction>, IsotropyError> {
@@ -857,7 +1083,8 @@ pub fn other_wave_vector_subduction(
     Ok(result)
 }
 
-/// One-line-per-entry rendering of the subduction of an isotropy subgroup.
+/// Render a raw global **ordinary** ordinal, without checking an owner context.
+/// For a public subgroup, pass `subgroup.id()?.ordinal()` rather than a local index.
 pub fn format_identity_subduction(ordinal: usize) -> Result<String, IsotropyError> {
     let entries = identity_subduction(ordinal)?;
     let mut lines = Vec::new();
@@ -1974,8 +2201,8 @@ mod tests {
         let labels = subgroup.labels();
         assert_eq!(labels.cdml, "GM3+");
         assert_eq!(labels.bc.as_deref(), Some("Γ3+"));
-        // No pinned isotropy row stores `"***"`, so drive the placeholder
-        // branch directly instead of leaving it untested.
+        let missing = isotropy_subgroups(1, "U1", LabelConvention::Cdml).unwrap()[0];
+        assert_eq!(missing.labels().bc, None);
         assert_eq!(normalized_bc_label("***"), None);
         assert_eq!(normalized_bc_label("\\Gamma_{3}^+").as_deref(), Some("Γ3+"));
     }

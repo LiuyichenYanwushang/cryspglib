@@ -168,14 +168,17 @@ impl<'h, 'g> Inclusion<'h, 'g> {
     /// Sum only fixed cosets. This works for non-normal subgroups too.
     pub fn induce(&self, row: Row<'h>) -> Result<Content<'g>, CharacterError> {
         decompose(&self.parent.solution, self.index() * row.dimension(), |x| {
-            self.representatives
-                .iter()
-                .enumerate()
-                .filter_map(|(r, y)| {
-                    let (k, h) = self.factors[self.parent.products[x.index][y.index]];
-                    (k == r).then(|| row.character(h))
-                })
-                .sum()
+            self.fixed_coset_factors(x).map(|h| row.character(h)).sum()
         })
+    }
+
+    pub(super) fn fixed_coset_factors(&self, x: Element<'g>) -> impl Iterator<Item = Element<'h>> {
+        self.representatives
+            .iter()
+            .enumerate()
+            .filter_map(move |(r, y)| {
+                let (k, h) = self.factors[self.parent.products[x.index][y.index]];
+                (k == r).then_some(h)
+            })
     }
 }

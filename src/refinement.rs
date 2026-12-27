@@ -58,13 +58,14 @@ struct BravaisExpansionOutput<'a> {
 ///
 /// 重写 `spacegroup.bravais_lattice` 和 `spacegroup.origin_shift`。
 /// 返回 `None` 表示失败。
-pub fn get_exact_structure_and_symmetry(
+pub(crate) fn get_exact_structure_and_symmetry(
     spacegroup: &mut Spacegroup,
-    primitive: &Cell,
+    reduction: &crate::primitive::Primitive,
     cell: &Cell,
-    mapping_table: &[Option<usize>],
-    symprec: f64,
 ) -> Option<ExactStructure> {
+    let primitive = reduction.cell();
+    let mapping_table = reduction.input_to_primitive();
+    let symprec = reduction.tolerance();
     if !find_similar_bravais_lattice(spacegroup, symprec) {
         return None;
     }
@@ -95,6 +96,7 @@ pub fn get_exact_structure_and_symmetry(
     )?;
 
     let rotation = measure_rigid_rotation(&spacegroup.bravais_lattice, &bravais.lattice);
+    std_mapping_to_primitive.truncate(bravais.len());
 
     Some(ExactStructure {
         bravais,
@@ -115,7 +117,7 @@ fn get_wyckoff_positions(
     cell: &Cell,
     spacegroup: &Spacegroup,
     symmetry: &Symmetry,
-    mapping_table: &[Option<usize>],
+    mapping_table: &[usize],
     symprec: f64,
 ) -> Option<Cell> {
     debug::debug_print(format_args!("get_Wyckoff_positions\n"));
@@ -135,30 +137,15 @@ fn get_wyckoff_positions(
         symprec,
     )?;
 
-    // Map bravais-level data to cell-level
-    for (i, (wyckoff, &mapped_atom)) in output.wyckoffs.iter_mut().zip(mapping_table).enumerate() {
-        let Some(mapped_atom) = mapped_atom else {
-            debug::warning_print(format_args!(
-                "spglib: missing bravais mapping for atom {}\n",
-                i
-            ));
-            return None;
-        };
-        *wyckoff = wyckoffs_bravais[mapped_atom];
-    }
-    for (symbol, &mapped_atom) in output.site_symmetry_symbols.iter_mut().zip(mapping_table) {
-        let Some(mapped_atom) = mapped_atom else {
-            debug::warning_print(format_args!("spglib: missing bravais mapping for atom\n"));
-            return None;
-        };
-        *symbol = site_sym_symbols_bravais[mapped_atom].clone();
+    for (i, &mapped_atom) in mapping_table.iter().enumerate() {
+        output.wyckoffs[i] = wyckoffs_bravais[mapped_atom];
+        output.site_symmetry_symbols[i].clone_from(&site_sym_symbols_bravais[mapped_atom]);
     }
 
     // Set crystallographic orbits
     if !set_crystallographic_orbits(
         output.crystallographic_orbits,
         primitive,
-        cell,
         &equiv_atoms_bravais,
         mapping_table,
     ) {
@@ -588,27 +575,19 @@ fn get_refined_symmetry_operations(
 fn set_crystallographic_orbits(
     equiv_atoms_cell: &mut [usize],
     primitive: &Cell,
-    cell: &Cell,
     equiv_atoms_prim: &[usize],
-    mapping_table: &[Option<usize>],
+    mapping_table: &[usize],
 ) -> bool {
-    let mut equiv_atoms = vec![0; primitive.len()];
-
-    for (i, &equiv_atom_prim) in equiv_atoms_prim.iter().take(primitive.len()).enumerate() {
-        for (j, &mapped_atom) in mapping_table.iter().take(cell.len()).enumerate() {
-            if mapped_atom == Some(equiv_atom_prim) {
-                equiv_atoms[i] = j;
-                break;
-            }
-        }
+    let mut first = vec![None; primitive.len()];
+    for (input, &mapped) in mapping_table.iter().enumerate() {
+        first[mapped].get_or_insert(input);
     }
-    for (equiv_atom, &mapped_atom) in equiv_atoms_cell.iter_mut().zip(mapping_table) {
-        let Some(mapped_atom) = mapped_atom else {
+    for (target, &mapped) in equiv_atoms_cell.iter_mut().zip(mapping_table) {
+        let Some(&Some(representative)) = first.get(equiv_atoms_prim[mapped]) else {
             return false;
         };
-        *equiv_atom = equiv_atoms[mapped_atom];
+        *target = representative;
     }
-
     true
 }
 
@@ -617,7 +596,7 @@ fn set_equivalent_atoms_broken_symmetry(
     equiv_atoms_cell: &mut [usize],
     cell: &Cell,
     symmetry: &Symmetry,
-    mapping_table: &[Option<usize>],
+    mapping_table: &[usize],
     symprec: f64,
 ) {
     if let Some(aperiodic) = cell.aperiodic_axis {

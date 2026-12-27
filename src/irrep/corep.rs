@@ -3290,7 +3290,7 @@ pub fn magnetic_isotropy_coreps_of_irrep(ir: SingleValuedIrrep<'_>) -> Vec<Magne
 /// For all scalar irreps of a space group at a k-point, compute
 /// co-representations for their magnetic isotropy subgroups.
 ///
-/// Returns entries grouped by irrep.
+/// Returns entries grouped by the original borrowed irrep.
 #[deprecated(
     note = "this compatibility API projects characters to f64; use the strict magnetic summary API"
 )]
@@ -3301,7 +3301,7 @@ pub fn magnetic_isotropy_coreps_of_sg_k(
     ky: i8,
     kz: i8,
     kd: i8,
-) -> Vec<(IrrepRecord, Vec<MagneticIsotropyCorep>)> {
+) -> Vec<(&'static IrrepRecord, Vec<MagneticIsotropyCorep>)> {
     super::query::irreps_of(sg)
         .iter()
         .filter_map(IrrepRecord::as_single_valued)
@@ -3309,7 +3309,7 @@ pub fn magnetic_isotropy_coreps_of_sg_k(
             let ir = single.record();
             ir.kx == kx && ir.ky == ky && ir.kz == kz && ir.kd == kd
         })
-        .map(|single| (*single.record(), magnetic_isotropy_coreps_of_irrep(single)))
+        .map(|single| (single.record(), magnetic_isotropy_coreps_of_irrep(single)))
         .collect()
 }
 
@@ -3865,13 +3865,24 @@ mod tests {
     }
 
     #[test]
+    fn legacy_isotropy_coreps_borrow_the_generated_owner() {
+        let rows = magnetic_isotropy_coreps_of_sg_k(1, 0, 0, 0, 1);
+        let [(owner, _)] = rows.as_slice() else {
+            panic!("expected one single-valued Γ row");
+        };
+        assert!(std::ptr::eq(*owner, &irreps_of(1)[0]));
+    }
+
+    #[test]
     fn missing_compound_metadata_is_reported_before_data_access() {
         let source = irreps_of(9)
             .iter()
             .find(|irrep| irrep.ml == "M1M2")
             .expect("SG 9 M1M2 compound irrep");
-        let mut malformed = *source;
-        malformed._compound_metadata_index = 0;
+        let malformed = IrrepRecord {
+            _compound_metadata_index: 0,
+            ..*source
+        };
         let mag_ops = get_magnetic_operations(44).expect("UNI 44 operations");
         let error = compute_corepresentation(&malformed, 44, &mag_ops)
             .expect_err("missing compound metadata must be rejected");
@@ -8533,7 +8544,6 @@ mod tests {
         let p5 = crate::irrep::query::irreps_of(197)
             .iter()
             .find(|r| r.ml == "P5" && r.spinor)
-            .cloned()
             .expect("P5 spinor not found");
         assert_eq!(
             (p5.kx, p5.ky, p5.kz, p5.kd),

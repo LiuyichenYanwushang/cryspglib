@@ -16,11 +16,25 @@ const REDUCE_RATE: f64 = 0.95;
 const ANGLE_REDUCE_RATE: f64 = 0.95;
 const NUM_ATTEMPT: i32 = 20;
 
-/// 空间群确定过程的中间结果容器。
-pub struct DataContainer {
-    pub spacegroup: Option<Spacegroup>,
-    pub primitive: Option<Primitive>,
-    pub exact_structure: Option<ExactStructure>,
+/// Successful determination; all three stages refer to the same search.
+pub struct Determination {
+    pub(crate) spacegroup: Spacegroup,
+    pub(crate) primitive: Primitive,
+    pub(crate) exact_structure: ExactStructure,
+}
+
+impl Determination {
+    pub fn spacegroup(&self) -> &Spacegroup {
+        &self.spacegroup
+    }
+
+    pub fn primitive(&self) -> &Primitive {
+        &self.primitive
+    }
+
+    pub fn refined(&self) -> &ExactStructure {
+        &self.exact_structure
+    }
 }
 
 /// 确定空间群的主入口。
@@ -33,37 +47,24 @@ pub fn determine_all(
     hall_number: i32,
     symprec: f64,
     angle_symprec: f64,
-) -> Result<DataContainer, SymError> {
-    if hall_number > 530 {
+) -> Result<Determination, SymError> {
+    if !(0..=530).contains(&hall_number) {
         return Err(SymError::SpacegroupSearchFailed);
     }
-
+    cell.validate_search(symprec, angle_symprec)?;
     let mut tolerance = symprec;
     for _ in 0..NUM_ATTEMPT_OUTER {
-        if let Ok(mut container) =
+        if let Ok((mut spacegroup, primitive)) =
             get_spacegroup_and_primitive(cell, hall_number, tolerance, angle_symprec)
         {
-            let exstr = {
-                let sg = container
-                    .spacegroup
-                    .as_mut()
-                    .ok_or(SymError::SpacegroupSearchFailed)?;
-                let prim = container
-                    .primitive
-                    .as_ref()
-                    .ok_or(SymError::SpacegroupSearchFailed)?;
-                let prim_cell = prim.cell.as_ref().ok_or(SymError::SpacegroupSearchFailed)?;
-                get_exact_structure_and_symmetry(
-                    sg,
-                    prim_cell,
-                    cell,
-                    &prim.mapping_table,
-                    prim.tolerance,
-                )
-            };
-            if let Some(exstr) = exstr {
-                container.exact_structure = Some(exstr);
-                return Ok(container);
+            if let Some(exact_structure) =
+                get_exact_structure_and_symmetry(&mut spacegroup, &primitive, cell)
+            {
+                return Ok(Determination {
+                    spacegroup,
+                    primitive,
+                    exact_structure,
+                });
             }
             debug::debug_print(format_args!(
                 "spglib: get_exact_structure_and_symmetry failed.\n"
@@ -81,7 +82,7 @@ fn get_spacegroup_and_primitive(
     hall_number: i32,
     symprec: f64,
     angle_symprec: f64,
-) -> Result<DataContainer, SymError> {
+) -> Result<(Spacegroup, Primitive), SymError> {
     debug::debug_print(format_args!(
         "get_spacegroup_and_primitive (tolerance = {}):\n",
         symprec
@@ -91,22 +92,15 @@ fn get_spacegroup_and_primitive(
     let mut angle_tolerance = angle_symprec;
 
     for attempt in 0..NUM_ATTEMPT {
-        let primitive = get_primitive(cell, tolerance, angle_tolerance).ok();
-        if let Some(primitive) = primitive {
-            debug::debug_print(format_args!("primitive lattice\n"));
-
-            let prim_tol = primitive.tolerance;
-            let prim_angle_tol = primitive.angle_tolerance;
-
-            let spacegroup =
-                search_spacegroup(&primitive, hall_number, prim_tol, prim_angle_tol).ok();
-            if let Some(spacegroup) = spacegroup {
-                return Ok(DataContainer {
-                    spacegroup: Some(spacegroup),
-                    primitive: Some(primitive),
-                    exact_structure: None,
-                });
-            }
+        if let Ok(primitive) = get_primitive(cell, tolerance, angle_tolerance)
+            && let Ok(spacegroup) = search_spacegroup(
+                &primitive,
+                hall_number,
+                primitive.tolerance(),
+                primitive.angle_tolerance(),
+            )
+        {
+            return Ok((spacegroup, primitive));
         }
 
         debug::debug_print(format_args!(

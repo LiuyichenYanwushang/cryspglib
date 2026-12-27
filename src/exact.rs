@@ -36,6 +36,134 @@ pub enum ExactError {
     Overflow,
 }
 
+/// A signed rational multiple of π, **without** reduction modulo a turn.
+/// Keep the angle until after taking any half angle: `2π` and `0` have
+/// identical phases but opposite half-angle phases.
+///
+/// ```
+/// use cryspglib::exact::{ExactError, Phase, PiAngle, Surd};
+/// const THIRD: PiAngle = PiAngle::ratio::<1, 3>();
+/// const SIXTY: Phase = THIRD.phase();
+/// assert_eq!(SIXTY.exact_value().unwrap().im, Surd::new([0, 0, 1, 0], 2)?);
+/// let turn = THIRD.checked_scale(6)?;
+/// assert_ne!(turn, PiAngle::ZERO);
+/// assert_eq!(turn.phase(), Phase::ONE);
+/// assert_eq!(turn.half_phase(), Phase::NEG_ONE);
+/// # Ok::<(), ExactError>(())
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct PiAngle {
+    numerator: i64,
+    denominator: u64,
+}
+
+impl PiAngle {
+    pub const ZERO: Self = Self {
+        numerator: 0,
+        denominator: 1,
+    };
+    pub const PI: Self = Self {
+        numerator: 1,
+        denominator: 1,
+    };
+
+    /// An angle `Nπ/D` known at compile time. Use [`Self::new`] for runtime ratios.
+    ///
+    /// ```compile_fail,E0080
+    /// use cryspglib::exact::PiAngle;
+    /// const INVALID: PiAngle = PiAngle::ratio::<1, 0>();
+    /// ```
+    pub const fn ratio<const N: i64, const D: u64>() -> Self {
+        const {
+            match Self::new(N, D) {
+                Ok(angle) => angle,
+                Err(_) => panic!("an angle needs a nonzero denominator"),
+            }
+        }
+    }
+
+    /// `numerator * π / denominator`, with the sign in the numerator.
+    pub const fn new(numerator: i64, denominator: u64) -> Result<Self, ExactError> {
+        if denominator == 0 {
+            return Err(ExactError::ZeroDenominator);
+        }
+        let common = gcd(numerator.unsigned_abs() as u128, denominator as u128);
+        Ok(Self {
+            numerator: (numerator as i128 / common as i128) as i64,
+            denominator: denominator / common as u64,
+        })
+    }
+
+    /// The normalized coefficient of π, not a number of turns.
+    pub const fn fraction(self) -> (i64, u64) {
+        (self.numerator, self.denominator)
+    }
+
+    pub const fn phase(self) -> Phase {
+        self.exponential(2)
+    }
+
+    /// `exp(i θ/2)`, retaining the sign determined by the winding of θ.
+    pub const fn half_phase(self) -> Phase {
+        self.exponential(4)
+    }
+
+    const fn exponential(self, divisor: u128) -> Phase {
+        let period = divisor * self.denominator as u128;
+        let value = Phase::reduce(self.numerator.unsigned_abs() as u128 % period, period);
+        if self.numerator < 0 {
+            value.conjugate()
+        } else {
+            value
+        }
+    }
+
+    pub fn checked_add(self, other: Self) -> Result<Self, ExactError> {
+        self.combine(other, false)
+    }
+
+    pub fn checked_sub(self, other: Self) -> Result<Self, ExactError> {
+        self.combine(other, true)
+    }
+
+    fn combine(self, other: Self, subtract: bool) -> Result<Self, ExactError> {
+        let (a, b) = (self.denominator, other.denominator);
+        let g = gcd(a.into(), b.into()) as u64;
+        let x = i128::from(self.numerator) * i128::from(b / g);
+        let y = i128::from(other.numerator) * i128::from(a / g);
+        let n = if subtract {
+            x.checked_sub(y)
+        } else {
+            x.checked_add(y)
+        }
+        .ok_or(ExactError::Overflow)?;
+        let reduce = gcd(n.unsigned_abs(), g.into()) as u64;
+        let numerator = i64::try_from(n / i128::from(reduce)).map_err(|_| ExactError::Overflow)?;
+        let denominator = (a / g)
+            .checked_mul(b / reduce)
+            .ok_or(ExactError::Overflow)?;
+        Ok(Self {
+            numerator,
+            denominator,
+        })
+    }
+
+    pub fn checked_scale(self, factor: i64) -> Result<Self, ExactError> {
+        let reduce = gcd(factor.unsigned_abs().into(), self.denominator.into()) as u64;
+        let product = i128::from(self.numerator) * (i128::from(factor) / i128::from(reduce));
+        let numerator = i64::try_from(product).map_err(|_| ExactError::Overflow)?;
+        Ok(Self {
+            numerator,
+            denominator: self.denominator / reduce,
+        })
+    }
+
+    /// Convert the unwrapped angle to numerical degrees.
+    pub fn to_degrees(self) -> f64 {
+        (i128::from(self.numerator) * 180) as f64 / self.denominator as f64
+    }
+}
+
 /// `exp(2πi · numerator / order)`, with a reduced exponent in `[0, 1)`.
 /// No constructor accepts an approximate floating-point input.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -92,7 +220,7 @@ impl Phase {
         })
     }
 
-    fn reduce(numerator: u128, order: u128) -> Self {
+    const fn reduce(numerator: u128, order: u128) -> Self {
         let common = gcd(numerator, order);
         Self {
             numerator: numerator / common,
@@ -152,9 +280,12 @@ impl Phase {
     }
 
     /// Cartesian components in `Q(√2,√3,i)` precisely when the order divides 24.
-    pub fn exact_value(self) -> Option<ExactComplex> {
-        (24u128.is_multiple_of(self.order))
-            .then(|| radical::root24((self.numerator * (24 / self.order)) as u8))
+    pub const fn exact_value(self) -> Option<ExactComplex> {
+        if 24u128.is_multiple_of(self.order) {
+            Some(radical::root24((self.numerator * (24 / self.order)) as u8))
+        } else {
+            None
+        }
     }
 
     /// Explicitly round to a numerical complex value. Axial zeros stay exactly zero.

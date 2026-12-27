@@ -12,7 +12,7 @@ use cryspglib::spin_group::{
     detect_coplanar_spin_group, detect_coplanar_spin_space_group,
     identify_collinear_spin_space_group, validate_coplanar_spin_group,
 };
-use cryspglib::{Crystal, SpaceGroupType};
+use cryspglib::{CellChoice, Crystal, Idealization, SpaceGroupType};
 
 fn bench<T>(name: &str, iterations: usize, mut run: impl FnMut() -> T) -> Duration {
     // warm up
@@ -121,7 +121,10 @@ fn main() {
         bcc.analyze().magnetic_dataset().unwrap().uni_number
     });
     bench("standardize_fcc4", 50, || {
-        fcc.analyze().standardize(true, false).unwrap().natom()
+        fcc.analyze()
+            .standardize(CellChoice::Primitive, Idealization::Refine)
+            .unwrap()
+            .natom()
     });
     bench("delaunay_fcc4", 100, || {
         fcc.delaunay_reduce(1e-5).unwrap()[0][0]

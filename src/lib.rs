@@ -78,6 +78,7 @@ pub mod characters;
 // proven collinear engine, now private; public entry points live in `spin_group`
 mod collinear_spin;
 pub mod coordinates;
+pub mod dataset;
 pub mod debug;
 pub mod delaunay;
 pub mod determination;
@@ -91,6 +92,7 @@ pub mod kgrid;
 pub mod kpoint;
 pub mod magnetic_spacegroup;
 pub mod mathfunc;
+pub mod mesh;
 pub mod msg_database;
 pub mod niggli;
 pub mod operation_group;
@@ -117,11 +119,15 @@ use crate::symmetry::Symmetry;
 
 // Re-export the new Rust-idiomatic API
 pub use api::{
-    BzMesh, Crystal, ExternalFields, IrMesh, OperationKind, StabilizedMesh, SymmetryAnalysis,
-    SymmetryOp, SymmetryOps, dense_bz_grid_points_by_rotations, dense_grid_points_by_rotations,
-    grid_point_from_address, relocate_bz_grid_address, stabilized_reciprocal_mesh,
+    AngleTolerance, BzMesh, CellChoice, Crystal, ExternalFields, Idealization, IrMesh,
+    OperationKind, OperationRows, StabilizedMesh, SymmetryAnalysis, SymmetryOp, SymmetryOps,
+    dense_bz_grid_points_by_rotations, dense_grid_points_by_rotations, grid_point_from_address,
+    relocate_bz_grid_address, stabilized_reciprocal_mesh,
 };
-pub use identifiers::{HallNumber, InvalidIdentifier, SpaceGroupNumber, UniNumber};
+pub use dataset::{DetectedDataset, DetectedMagnetic, DetectionError};
+pub use identifiers::{
+    HallNumber, InvalidIdentifier, LayerHallNumber, SpaceGroupNumber, UniNumber,
+};
 pub use operation_group::{
     MagneticGroupIdentification, MagneticOperationSetError, SpinLiftError,
     ValidatedMagneticOperationSet, axial_spin_half_lift,
@@ -550,151 +556,57 @@ pub struct MagneticSymmetry {
     pub time_reversals: Vec<bool>,
 }
 
-/// Analyze magnetic symmetry from a validated crystal representation.
-///
-/// `magnetic_moments` 为 `None` 时不考虑磁性，仅返回非磁空间群。
-/// 每个原子的磁矩为 3 分量 `[mx, my, mz]`。
-///
-/// 返回包含非磁空间群、磁空间群、对称操作的结构。
-///
-/// # Errors
-///
-/// Returns [`SymError::InvalidInput`] for an empty structure or inconsistent
-/// positions/types/moments lengths. Other symmetry and magnetic-space-group
-/// identification errors, including [`SymError::MagneticUniMatchFailed`], are
-/// propagated unchanged.
-pub(crate) fn magnetic_symmetry_from_crystal(
+fn magnetic_operations_from_cell(
+    cell: &cell::Cell,
+    symprec: f64,
+    angle_tolerance: f64,
+    magnetic_symprec: f64,
+) -> Result<(spacegroup::Spacegroup, symmetry::MagneticSymmetry), SymError> {
+    if cell.aperiodic_axis.is_some() {
+        return Err(SymError::InvalidInput);
+    }
+    let primitive = primitive::get_primitive(cell, symprec, angle_tolerance)?;
+    let spg = spacegroup::search_spacegroup(&primitive, 0, symprec, angle_tolerance)?;
+    let structural = symmetry::get_operation(cell, symprec, angle_tolerance)?;
+    let operations = if cell.tensor_rank == cell::TensorRank::NoSpin {
+        symmetry::MagneticSymmetry {
+            timerev: vec![false; structural.len()],
+            rot: structural.rot,
+            trans: structural.trans,
+        }
+    } else {
+        spin::operations_with_site_tensors(spin::MagneticOperationSearch {
+            symmetry: &structural,
+            cell,
+            time_reversal: TimeReversalPolicy::Include,
+            tensor_parity: TensorParity::Axial,
+            symprec,
+            angle_tolerance,
+            magnetic_symprec,
+        })?
+    };
+    Ok((spg, operations))
+}
+
+fn magnetic_report(
+    spg: spacegroup::Spacegroup,
+    final_mag_sym: symmetry::MagneticSymmetry,
     lattice: &Mat3,
-    positions: &[Vec3],
-    types: &[i32],
-    magnetic_moments: Option<&[[f64; 3]]>,
+    has_moments: bool,
     symprec: f64,
 ) -> Result<MagneticSymmetry, SymError> {
-    let n_atoms = positions.len();
-    if n_atoms == 0 || types.len() != n_atoms {
-        return Err(SymError::InvalidInput);
-    }
-    if magnetic_moments.is_some_and(|moments| moments.len() != n_atoms) {
-        return Err(SymError::InvalidInput);
-    }
-
-    // --- 构建 Cell ---
-    let has_mag = magnetic_moments.is_some();
-    let tensor_rank = if has_mag {
-        crate::cell::TensorRank::NonCollinear
-    } else {
-        crate::cell::TensorRank::NoSpin
-    };
-
-    let mut cell = crate::cell::Cell::new(n_atoms, tensor_rank);
-    cell.set_cell(lattice, positions, types)?;
-
-    if let Some(moments) = magnetic_moments {
-        for (i, moment) in moments.iter().enumerate().take(n_atoms) {
-            cell.tensors[i * 3] = moment[0];
-            cell.tensors[i * 3 + 1] = moment[1];
-            cell.tensors[i * 3 + 2] = moment[2];
-        }
-    }
-    cell.aperiodic_axis = None;
-
-    // --- 1. 非磁空间群 ---
-    let primitive = crate::primitive::get_primitive(&cell, symprec, -1.0)?;
-    let spg = crate::spacegroup::search_spacegroup(&primitive, 0, symprec, -1.0)?;
     let hall_number = spg.hall_number;
-
-    // --- 2. 非磁对称操作 (用常规晶胞获取, 保证基矢正确) ---
-    let nonspin_sym = crate::symmetry::get_operation(&cell, symprec, -1.0)?;
-
-    if !has_mag {
-        // 无磁矩: 只返回非磁结果
-        let rot = (0..nonspin_sym.len()).map(|i| nonspin_sym.rot[i]).collect();
-        let trans = (0..nonspin_sym.len())
-            .map(|i| nonspin_sym.trans[i])
-            .collect();
-        let timerev = vec![false; nonspin_sym.len()];
-        let spg_type = crate::spg_database::get_spacegroup_type(hall_number);
-        return Ok(MagneticSymmetry {
-            spacegroup_number: spg.number,
-            international_short: spg.international_short.trim().to_string(),
-            hall_number,
-            hall_symbol: spg_type.hall_symbol.trim().to_string(),
-            uni_number: 0,
-            magnetic_type: MagneticType::NonMagnetic,
-            bns_number: String::new(),
-            og_number: String::new(),
-            num_operations: nonspin_sym.len(),
-            rotations: rot,
-            translations: trans,
-            time_reversals: timerev,
-        });
-    }
-
-    // --- 3. 磁对称操作 (从磁矩计算 timerev 标记) ---
-    let mag_sym =
-        crate::spin::operations_with_site_tensors(crate::spin::MagneticOperationSearch {
-            symmetry: &nonspin_sym,
-            cell: &cell,
-            time_reversal: crate::spin::TimeReversalPolicy::Include,
-            tensor_parity: crate::spin::TensorParity::Axial,
+    let (uni_number, magnetic_type, bns_number, og_number) = if has_moments {
+        magnetic_identification_metadata(magnetic_spacegroup::identify_with_parent_hall(
+            lattice,
+            &final_mag_sym,
+            Some(hall_number),
             symprec,
-            angle_tolerance: -1.0,
-            magnetic_symprec: -1.0,
-        })?;
-
-    // 如果有磁矩但磁对称操作数为 0，尝试用简单方法
-    // (operations_with_site_tensors 可能因原胞匹配失败)
-    let (final_mag_sym, _used_fallback) = if mag_sym.is_empty() {
-        // fallback: 手动计算 timerev
-        let crystal_ops: Vec<(Mat3I, Vec3)> = (0..nonspin_sym.len())
-            .map(|i| (nonspin_sym.rot[i], nonspin_sym.trans[i]))
-            .collect();
-        let moments = magnetic_moments.ok_or(SymError::InvalidInput)?;
-        let tr = manual_compute_timerev(positions, moments, &crystal_ops, symprec);
-        let valid: Vec<usize> = tr
-            .iter()
-            .cloned()
-            .enumerate()
-            .filter(|(_, t)| *t != -1)
-            .map(|(i, _)| i)
-            .collect();
-        let n = valid.len();
-        if n == 0 {
-            return Err(SymError::MagneticOpGenerationFailed);
-        }
-        let mut fallback = crate::symmetry::MagneticSymmetry::with_capacity(n);
-        for &idx in &valid {
-            fallback.push(nonspin_sym.rot[idx], nonspin_sym.trans[idx], tr[idx] != 0);
-        }
-        (fallback, true)
+        ))?
     } else {
-        (mag_sym, false)
+        (0, MagneticType::NonMagnetic, String::new(), String::new())
     };
-
-    // --- 4. 磁空间群识别 ---
-    // 用已求得的非磁 Hall 编号作为 parent_hall_number fallback。
-    // 当 FSG 空间群搜索失败时（如多原子磁细胞的原胞约化限制），
-    // fallback 直接使用非磁母空间群来搜索 UNI 候选。
-    let identification = crate::magnetic_spacegroup::identify_with_parent_hall(
-        lattice,
-        &final_mag_sym,
-        Some(hall_number),
-        symprec,
-    );
-    let (uni_number, magnetic_type, bns_number, og_number) =
-        magnetic_identification_metadata(identification)?;
-
-    let spg_type = crate::spg_database::get_spacegroup_type(hall_number);
-    let rot_out = (0..final_mag_sym.len())
-        .map(|i| final_mag_sym.rot[i])
-        .collect();
-    let trans_out = (0..final_mag_sym.len())
-        .map(|i| final_mag_sym.trans[i])
-        .collect();
-    let tr_out = (0..final_mag_sym.len())
-        .map(|i| final_mag_sym.timerev[i])
-        .collect();
-
+    let spg_type = get_spacegroup_type(hall_number);
     Ok(MagneticSymmetry {
         spacegroup_number: spg.number,
         international_short: spg.international_short.trim().to_string(),
@@ -705,9 +617,9 @@ pub(crate) fn magnetic_symmetry_from_crystal(
         bns_number,
         og_number,
         num_operations: final_mag_sym.len(),
-        rotations: rot_out,
-        translations: trans_out,
-        time_reversals: tr_out,
+        rotations: final_mag_sym.rot,
+        translations: final_mag_sym.trans,
+        time_reversals: final_mag_sym.timerev,
     })
 }
 
@@ -739,6 +651,20 @@ mod magnetic_dataset_contract_tests {
         let result = magnetic_identification_metadata(Err(SymError::MagneticUniMatchFailed));
 
         assert_eq!(result.unwrap_err(), SymError::MagneticUniMatchFailed);
+    }
+
+    fn magnetic_symmetry_from_crystal(
+        lattice: &Mat3,
+        positions: &[Vec3],
+        types: &[i32],
+        moments: Option<&[Vec3]>,
+        symprec: f64,
+    ) -> Result<MagneticSymmetry, SymError> {
+        let mut crystal = Crystal::new(*lattice, positions.to_vec(), types.to_vec())?;
+        if let Some(moments) = moments {
+            crystal = crystal.with_magnetic(moments.to_vec())?;
+        }
+        crystal.analyze().symprec(symprec).magnetic_dataset()
     }
 
     #[test]
@@ -829,100 +755,6 @@ mod hall_number_from_symmetry_contract_tests {
         assert_eq!(hall, 517);
         assert_eq!(SpaceGroupType::from_hall(hall).unwrap().number, 221);
     }
-}
-
-/// 手动计算磁矩变换的 timerev 标记 (fallback)。
-fn manual_compute_timerev(
-    positions: &[Vec3],
-    moments: &[[f64; 3]],
-    ops: &[(Mat3I, Vec3)],
-    symprec: f64,
-) -> Vec<i32> {
-    use crate::mathfunc::mat_get_determinant_i3;
-    let snap = |x: f64| (x * 2.0).round() / 2.0;
-    let snapped_pos: Vec<_> = positions
-        .iter()
-        .map(|p| [snap(p[0]), snap(p[1]), snap(p[2])])
-        .collect();
-
-    ops.iter()
-        .map(|(rot, trans)| {
-            let det = mat_get_determinant_i3(rot);
-            let mut global_tr: Option<i32> = None;
-
-            for i in 0..positions.len() {
-                let p_new = [
-                    snap(
-                        (rot[0][0] as f64 * positions[i][0]
-                            + rot[0][1] as f64 * positions[i][1]
-                            + rot[0][2] as f64 * positions[i][2]
-                            + trans[0])
-                            .rem_euclid(1.0),
-                    ),
-                    snap(
-                        (rot[1][0] as f64 * positions[i][0]
-                            + rot[1][1] as f64 * positions[i][1]
-                            + rot[1][2] as f64 * positions[i][2]
-                            + trans[1])
-                            .rem_euclid(1.0),
-                    ),
-                    snap(
-                        (rot[2][0] as f64 * positions[i][0]
-                            + rot[2][1] as f64 * positions[i][1]
-                            + rot[2][2] as f64 * positions[i][2]
-                            + trans[2])
-                            .rem_euclid(1.0),
-                    ),
-                ];
-
-                let j = snapped_pos.iter().position(|sp| {
-                    (sp[0] - p_new[0]).abs() < 0.01
-                        && (sp[1] - p_new[1]).abs() < 0.01
-                        && (sp[2] - p_new[2]).abs() < 0.01
-                });
-                let j = match j {
-                    Some(j) => j,
-                    None => return -1,
-                };
-
-                let m_new = [
-                    (det as f64)
-                        * (rot[0][0] as f64 * moments[i][0]
-                            + rot[0][1] as f64 * moments[i][1]
-                            + rot[0][2] as f64 * moments[i][2]),
-                    (det as f64)
-                        * (rot[1][0] as f64 * moments[i][0]
-                            + rot[1][1] as f64 * moments[i][1]
-                            + rot[1][2] as f64 * moments[i][2]),
-                    (det as f64)
-                        * (rot[2][0] as f64 * moments[i][0]
-                            + rot[2][1] as f64 * moments[i][1]
-                            + rot[2][2] as f64 * moments[i][2]),
-                ];
-
-                let preserved = (m_new[0] - moments[j][0]).abs() < symprec
-                    && (m_new[1] - moments[j][1]).abs() < symprec
-                    && (m_new[2] - moments[j][2]).abs() < symprec;
-                let reversed = (m_new[0] + moments[j][0]).abs() < symprec
-                    && (m_new[1] + moments[j][1]).abs() < symprec
-                    && (m_new[2] + moments[j][2]).abs() < symprec;
-
-                let this_tr = if preserved {
-                    0
-                } else if reversed {
-                    1
-                } else {
-                    return -1;
-                };
-
-                match global_tr {
-                    Some(tr) if tr != this_tr => return -1,
-                    _ => global_tr = Some(this_tr),
-                }
-            }
-            global_tr.unwrap_or(-1)
-        })
-        .collect()
 }
 
 // ========================================================================

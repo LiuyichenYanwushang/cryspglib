@@ -210,16 +210,6 @@ fn a_foreign_probe_is_rejected_by_identity_not_by_label() {
         ),
         "{error:?}"
     );
-
-    // A copy of the parent's own record is a different object as well, even
-    // though every field and label matches: identity is the table position.
-    let copy: &'static IrrepRecord = Box::leak(Box::new(*probe(221, "GM3+")));
-    let error = subduce_irrep_with_embedding(&context, &embedding, copy)
-        .expect_err("a copied record is not the table's record");
-    assert!(
-        matches!(error, SubductionError::ForeignProbe { sg: 221, .. }),
-        "{error:?}"
-    );
 }
 
 #[test]
@@ -327,6 +317,94 @@ fn stale_or_fabricated_subgroup_context_is_rejected() {
         ),
         "{error:?}"
     );
+}
+
+#[test]
+fn every_ordinary_field_is_checked_before_lookup_or_subduction() {
+    use cryspglib::irrep::isotropy::IsotropyError;
+
+    let original = subgroup(221, "GM4+", "P1");
+    let embedding = SubgroupEmbedding::from_isotropy_subgroup(&original).unwrap();
+    let gamma = probe(221, "GM3+");
+    let edits: &[fn(&mut IsotropySubgroup)] = &[
+        |h| h.parent_symbol = "P1",
+        |h| h.irrep_dim += 1,
+        |h| h.irrep_bc = "***",
+        |h| h.irrep_ml = "GM3+",
+        |h| h.k.denominator = 0,
+        |h| h.ordinal += 1,
+        |h| h.record.sg = 231,
+        |h| h.record.symbol = "P1",
+        |h| h.record.schoenflies = "C1^1",
+        |h| h.record.direction_dim += 1,
+        |h| h.record.direction_free += 1,
+        |h| h.record.direction = "(a)",
+        |h| h.record.direction_label = "P2",
+        |h| h.record.domains += 1,
+        |h| h.record.arms += 1,
+        |h| h.record.basis[0][0] += 1,
+        |h| h.record.origin[0] += 1,
+        |h| {
+            let other = subgroup(221, "GM3+", "P1");
+            h.ordinal = other.ordinal;
+            h.record = other.record;
+        },
+    ];
+    for edit in edits {
+        let mut row = original;
+        edit(&mut row);
+        let ordinal = row.ordinal;
+        let stale = IsotropyError::StaleIsotropyRecord { ordinal };
+        assert_eq!(row.id().unwrap_err(), stale);
+        assert_eq!(row.identity_subduction().unwrap_err(), stale);
+        assert_eq!(row.other_wave_vector_subduction().unwrap_err(), stale);
+        let stale = SubductionError::StaleIsotropyRecord { ordinal };
+        assert_eq!(
+            SubgroupEmbedding::from_isotropy_subgroup(&row).unwrap_err(),
+            stale
+        );
+        assert_eq!(
+            subduce_irrep_with_embedding(&row, &embedding, gamma).unwrap_err(),
+            stale
+        );
+    }
+}
+
+#[test]
+fn record_validation_keeps_error_priority_before_embedding_and_probe_checks() {
+    let original = subgroup(221, "GM4+", "P1");
+    let other = subgroup(221, "GM4+", "P2");
+    let embedding = SubgroupEmbedding::from_isotropy_subgroup(&other).unwrap();
+    let foreign = probe(83, "GM1+");
+    let reject = |h: &IsotropySubgroup| {
+        let error = SubgroupEmbedding::from_isotropy_subgroup(h).unwrap_err();
+        assert_eq!(
+            subduce_irrep_with_embedding(h, &embedding, foreign).unwrap_err(),
+            error
+        );
+        error
+    };
+    let mut row = original;
+    row.irrep_ml = "NONEXISTENT";
+    assert_eq!(
+        reject(&row),
+        SubductionError::UnknownParentIrrep {
+            sg: 221,
+            ml: "NONEXISTENT"
+        }
+    );
+    row.record.origin[0] += 1;
+    assert_eq!(
+        reject(&row),
+        SubductionError::StaleIsotropyRecord { ordinal: 12400 }
+    );
+    row.ordinal = usize::MAX;
+    assert!(matches!(
+        reject(&row),
+        SubductionError::IsotropyOrdinalOutOfRange { .. }
+    ));
+    row.parent_sg = 0;
+    assert_eq!(reject(&row), SubductionError::InvalidSpaceGroup { sg: 0 });
 }
 
 // ── Fix C: child-lattice representatives and the SG 139 probes ───────────────

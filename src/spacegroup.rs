@@ -250,10 +250,7 @@ pub fn search_spacegroup(
         symprec
     ));
 
-    let cell = primitive
-        .cell
-        .as_ref()
-        .ok_or(SymError::SpacegroupSearchFailed)?;
+    let cell = primitive.cell();
     let symmetry = get_operation(cell, symprec, angle_tolerance)?;
 
     let candidates = if hall_number != 0 {
@@ -298,18 +295,15 @@ pub fn search_spacegroup_with_symmetry(
     // to a smaller group during tolerance retries.
     let candidates: Vec<i32> = (1..=530).collect();
     let lookup = |operations: &Symmetry, lattice: Mat3| {
-        let mut primitive = Primitive::new(1);
         let mut cell = Cell::new(1, TensorRank::NoSpin);
         cell.lattice = lattice;
-        cell.position[0] = [0.0; 3];
-        primitive.cell = Some(cell);
         let mut origin = [0.0; 3];
         let mut conventional = [[0.0; 3]; 3];
         let hall = search_hall_number(
             &mut origin,
             &mut conventional,
             &candidates,
-            &primitive,
+            &cell,
             operations,
             symprec,
         )?;
@@ -503,12 +497,12 @@ fn iterative_search_hall_number(
 ) -> Option<i32> {
     debug::debug_print(format_args!("iterative_search_hall_number:\n"));
 
-    let cell = primitive.cell.as_ref()?;
+    let cell = primitive.cell();
     let mut hall_number = search_hall_number(
         origin_shift,
         conv_lattice,
         candidates,
-        primitive,
+        cell,
         symmetry,
         symprec,
     );
@@ -534,7 +528,7 @@ fn iterative_search_hall_number(
                 origin_shift,
                 conv_lattice,
                 candidates,
-                primitive,
+                cell,
                 &sym_reduced,
                 symprec,
             );
@@ -560,13 +554,11 @@ fn search_hall_number(
     origin_shift: &mut Vec3,
     conv_lattice: &mut Mat3,
     candidates: &[i32],
-    primitive: &Primitive,
+    cell: &Cell,
     symmetry: &Symmetry,
     symprec: f64,
 ) -> Option<i32> {
     debug::debug_print(format_args!("search_hall_number:\n"));
-
-    let cell = primitive.cell.as_ref()?;
     let aperiodic_axis = cell.aperiodic_axis;
     let (mut tmat_int, pointgroup) = get_transformation_matrix(&symmetry.rot, aperiodic_axis)?;
 

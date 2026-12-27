@@ -26,8 +26,8 @@
 //!
 //! * [`collinear`] — signed scalar moments on a common axis; the finite action
 //!   is a sign (`Preserve`/`Swap`);
-//! * [`coplanar`] — moments in a common plane; the finite action is an `O(2)`
-//!   matrix;
+//! * [`coplanar`] — moments in a common plane; use [`ExactCoplanarAction`] for
+//!   rational turns and [`CoplanarAction`] for numerical `O(2)` matrices;
 //! * non-coplanar — generic moments; the finite action is an `O(3)` matrix
 //!   (interface reserved).
 //!
@@ -53,8 +53,8 @@ pub use collinear::{
     detect_collinear_spin_group, validate_collinear_spin_group,
 };
 pub use coplanar::{
-    CoplanarAction, CoplanarOrder, CoplanarSpinGroup, detect_coplanar_spin_group,
-    validate_coplanar_spin_group,
+    CoplanarAction, CoplanarOrder, CoplanarSpinGroup, ExactCoplanarAction,
+    detect_coplanar_spin_group, validate_coplanar_spin_group,
 };
 pub use coplanar_spin_space_group::{
     CoplanarSpatialOperation, CoplanarSpatialSpaceGroup, CoplanarSpinPointGroup,

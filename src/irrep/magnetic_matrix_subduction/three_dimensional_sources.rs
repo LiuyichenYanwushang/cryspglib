@@ -408,8 +408,10 @@ mod tests {
             .find(|r| r.ml == "GM4")
             .unwrap();
         for dimension in [0, 4] {
-            let mut fake = *ir;
-            fake.dim = dimension as u8;
+            let fake = IrrepRecord {
+                dim: dimension as u8,
+                ..*ir
+            };
             assert!(
                 matches!(certify_irrep_matrices(&fake,dimension),Err(MatrixCertificationProblem::DimensionOutOfScope{dimension:d}) if d==dimension)
             );

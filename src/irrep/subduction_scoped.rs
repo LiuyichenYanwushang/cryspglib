@@ -48,8 +48,7 @@ use super::{
     validate_record_and_embedding,
 };
 use crate::irrep::isotropy::IsotropySubgroup;
-use crate::irrep::query;
-use crate::irrep::types::{IrrepRecord, SingleValuedIrrep, generated_data::ISOTROPY_SUBGROUPS};
+use crate::irrep::types::{IrrepRecord, SingleValuedIrrep};
 
 // A lifetime both consumed and returned cannot be shortened to unify two calls.
 type Brand<'id> = PhantomData<fn(&'id ()) -> &'id ()>;
@@ -104,31 +103,6 @@ impl SubgroupEmbedding {
         run: impl for<'e> FnOnce(EmbeddingScope<'e>) -> Result<T, FullStarError>,
     ) -> Result<T, FullStarError> {
         validate_record_and_embedding(subgroup, self)?;
-
-        // The shared geometry check has already validated the ordinal, owner,
-        // k and embedding. Check the remaining public descriptors as well.
-        // Isotropy lookups store raw BC; accept equivalent normalized spelling
-        // without treating the missing-label marker as a CDML fallback.
-        let stored = &ISOTROPY_SUBGROUPS[subgroup.ordinal];
-        let owner_matches = query::irreps_of(subgroup.parent_sg)
-            .iter()
-            .find(|row| row.ml == subgroup.irrep_ml)
-            .is_some_and(|row| {
-                row.dim == subgroup.irrep_dim
-                    && (row.bc == subgroup.irrep_bc || row.labels() == subgroup.labels())
-            });
-        if !owner_matches
-            || query::sg_info(subgroup.parent_sg).map(|info| info.0) != Some(subgroup.parent_symbol)
-            || subgroup.record.symbol != stored.symbol
-            || subgroup.record.schoenflies != stored.schoenflies
-            || subgroup.record.direction_dim != stored.direction_dim
-            || subgroup.record.direction_free != stored.direction_free
-        {
-            return Err(SubductionError::StaleIsotropyRecord {
-                ordinal: subgroup.ordinal,
-            }
-            .into());
-        }
         run(EmbeddingScope {
             subgroup,
             embedding: self,
@@ -152,17 +126,13 @@ impl<'e> EmbeddingScope<'e> {
         record: &IrrepRecord,
         run: impl for<'rep> FnOnce(ParentProbe<'e, 'rep>) -> Result<T, FullStarError>,
     ) -> Result<T, FullStarError> {
-        // Recover a static table borrow in O(1). A copied row keeps its ID,
-        // so the ID alone is not a witness. Check origin before family.
         let parent = self.embedding.parent_sg();
-        let stored = record
-            .id()
-            .lookup()
-            .filter(|row| std::ptr::eq(*row, record) && row.sg == parent)
-            .ok_or(SubductionError::ForeignProbe {
+        let stored = record.table_record().filter(|row| row.sg == parent).ok_or(
+            SubductionError::ForeignProbe {
                 sg: parent,
                 ml: record.ml,
-            })?;
+            },
+        )?;
         let single = stored.as_single_valued().ok_or_else(|| {
             SubductionError::UnsupportedCharacterSpace {
                 sg: parent,
@@ -330,6 +300,7 @@ mod tests {
     use crate::irrep::isotropy::{
         IsotropyDirection, irrep_by_label, isotropy_subgroup_for_direction,
     };
+    use crate::irrep::query;
     use crate::irrep::subduction::{Rat, SubductionComponent};
 
     fn subgroup(sg: u8, ml: &str, direction: &str) -> IsotropySubgroup {
@@ -470,11 +441,15 @@ mod tests {
     fn membership_precedes_the_representation_family_check() -> Result<(), FullStarError> {
         let h = subgroup(221, "GM4+", "P1");
         let e = SubgroupEmbedding::from_isotropy_subgroup(&h)?;
-        let copy = *irrep_by_label(221, "GM1+", Cdml).unwrap();
+        let copy = IrrepRecord {
+            ..*irrep_by_label(221, "GM1+", Cdml).unwrap()
+        };
         let foreign = irrep_by_label(83, "GM1+", Cdml).unwrap();
         let spinor = query::irreps_of(221).iter().find(|row| row.spinor).unwrap();
-        let mut altered = *spinor;
-        altered.spinor = false;
+        let altered = IrrepRecord {
+            spinor: false,
+            ..*spinor
+        };
         e.with_scope(&h, |scope| {
             let reject = |record: &IrrepRecord| {
                 scope

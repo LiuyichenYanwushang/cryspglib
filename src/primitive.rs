@@ -20,33 +20,44 @@ use crate::symmetry::{Symmetry, get_pure_translation, reduce_pure_translation};
 const REDUCE_RATE: f64 = 0.95;
 const NUM_ATTEMPT: i32 = 100;
 
+/// A completed primitive-cell reduction. Its map covers every input atom.
+/// The count of primitive atoms can be smaller than the input map length.
 pub struct Primitive {
-    pub cell: Option<Cell>,
-    pub mapping_table: Vec<Option<usize>>,
-    pub tolerance: f64,
-    pub angle_tolerance: f64,
-    pub orig_lattice: Mat3,
+    pub(crate) cell: Cell,
+    pub(crate) mapping_table: Vec<usize>,
+    tolerance: f64,
+    angle_tolerance: f64,
+    orig_lattice: Mat3,
 }
 
 impl Primitive {
-    pub fn new(size: usize) -> Self {
-        Primitive {
-            cell: None,
-            mapping_table: vec![None; size],
-            tolerance: 0.0,
-            angle_tolerance: -1.0,
-            orig_lattice: [[0.0; 3]; 3],
-        }
+    pub fn cell(&self) -> &Cell {
+        &self.cell
     }
 
-    /// 原胞原子数量。
+    pub fn input_to_primitive(&self) -> &[usize] {
+        &self.mapping_table
+    }
+
+    pub fn input_lattice(&self) -> &Mat3 {
+        &self.orig_lattice
+    }
+
+    pub fn tolerance(&self) -> f64 {
+        self.tolerance
+    }
+
+    /// The angular search tolerance in degrees; nonpositive means automatic.
+    pub fn angle_tolerance(&self) -> f64 {
+        self.angle_tolerance
+    }
+
     pub fn len(&self) -> usize {
-        self.mapping_table.len()
+        self.cell.len()
     }
 
-    /// 是否为空。
     pub fn is_empty(&self) -> bool {
-        self.mapping_table.is_empty()
+        self.cell.is_empty()
     }
 }
 
@@ -56,34 +67,29 @@ pub fn get_primitive_with_pure_trans(
     symprec: f64,
     angle_tolerance: f64,
 ) -> Option<Primitive> {
-    let mut primitive = Primitive::new(cell.len());
-
-    if pure_trans.len() == 1 {
-        primitive.cell = get_cell_with_smallest_lattice(cell, symprec);
-        primitive.cell.as_ref()?;
-        for (i, mapped) in primitive.mapping_table[..cell.len()].iter_mut().enumerate() {
-            *mapped = Some(i);
-        }
+    cell.validate_search(symprec, angle_tolerance).ok()?;
+    if pure_trans.is_empty() || pure_trans.iter().flatten().any(|x| !x.is_finite()) {
+        return None;
+    }
+    let mut mapping_table: Vec<_> = (0..cell.len()).collect();
+    let reduced = if pure_trans.len() == 1 {
+        get_cell_with_smallest_lattice(cell, symprec)?
     } else {
-        let mut mapping_table_usize = vec![0; cell.len()];
-        primitive.cell = get_primitive_cell(
-            &mut mapping_table_usize,
+        get_primitive_cell(
+            &mut mapping_table,
             cell,
             pure_trans,
             symprec,
             angle_tolerance,
-        );
-        primitive.cell.as_ref()?;
-        for (output, &mapped) in primitive.mapping_table.iter_mut().zip(&mapping_table_usize) {
-            *output = Some(mapped);
-        }
-    }
-
-    primitive.tolerance = symprec;
-    primitive.angle_tolerance = angle_tolerance;
-    primitive.orig_lattice = cell.lattice;
-
-    Some(primitive)
+        )?
+    };
+    Some(Primitive {
+        cell: reduced,
+        mapping_table,
+        tolerance: symprec,
+        angle_tolerance,
+        orig_lattice: cell.lattice,
+    })
 }
 
 /// 从含中心化平移的对称操作提取原胞对称性和变换矩阵。
@@ -136,7 +142,7 @@ pub fn get_primitive(
     angle_tolerance: f64,
 ) -> Result<Primitive, SymError> {
     debug::debug_print(format_args!("get_primitive (tolerance = {}):\n", symprec));
-
+    cell.validate_search(symprec, angle_tolerance)?;
     let mut tolerance = symprec;
 
     for attempt in 0..NUM_ATTEMPT {
@@ -169,17 +175,13 @@ fn get_cell_with_smallest_lattice(cell: &Cell, symprec: f64) -> Option<Cell> {
     let inv_lat = mat_inverse_matrix_d3(&min_lat, 0.0).ok()?;
     let trans_mat = mat_multiply_matrix_d3(&inv_lat, &cell.lattice);
 
-    let mut smallest_cell = Cell::new(cell.len(), cell.tensor_rank);
+    let mut smallest_cell = cell.clone();
     smallest_cell.lattice = min_lat;
-
-    for i in 0..cell.len() {
-        smallest_cell.types[i] = cell.types[i];
-        smallest_cell.position[i] = mat_multiply_matrix_vector_d3(&trans_mat, &cell.position[i]);
-        for j in 0..3 {
-            if aperiodic_axis.is_some_and(|ap| j == ap.axis_index()) {
-                smallest_cell.aperiodic_axis = aperiodic_axis;
-            } else {
-                smallest_cell.position[i][j] = mat_dmod1(smallest_cell.position[i][j]);
+    for position in &mut smallest_cell.position {
+        *position = mat_multiply_matrix_vector_d3(&trans_mat, position);
+        for (j, value) in position.iter_mut().enumerate() {
+            if aperiodic_axis.is_none_or(|ap| j != ap.axis_index()) {
+                *value = mat_dmod1(*value);
             }
         }
     }
@@ -396,7 +398,7 @@ fn get_primitive_in_translation_space(
     cell.lattice = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
 
     let primitive = get_primitive(&cell, symprec, -1.0).ok()?;
-    let prim_cell = primitive.cell?;
+    let prim_cell = primitive.cell;
     if prim_cell.len() != 1 {
         return None;
     }

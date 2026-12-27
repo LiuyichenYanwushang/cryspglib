@@ -17,17 +17,16 @@
 
 use crate::cell::{AperiodicAxis, Cell, TensorRank};
 use crate::coordinates::{FrameError, InputCell, StandardCell, Transform};
+use crate::dataset::{DetectedDataset, DetectedMagnetic, DetectionError};
 use crate::debug;
 use crate::delaunay::delaunay_reduce;
-use crate::determination::determine_all;
+use crate::determination::{Determination, determine_all};
 use crate::mathfunc::{
     Mat3, Mat3I, Vec3, mat_get_determinant_d3, mat_inverse_matrix_d3, mat_multiply_matrix_d3,
     mat_transpose_matrix_i3,
 };
 use crate::niggli::reduce;
 use crate::pointgroup::get_pointgroup;
-use crate::primitive::Primitive;
-use crate::spacegroup::Spacegroup;
 use crate::spg_database::{Centering, get_spacegroup_type};
 use crate::{HallNumber, MagneticSymmetry, SpaceGroup, SpaceGroupNumber, SymError, UniNumber};
 
@@ -84,7 +83,7 @@ impl Crystal {
         })
     }
 
-    /// Add collinear magnetic moments (one `[mx, my, mz]` per atom).
+    /// Attach one Cartesian axial magnetic moment `[mx, my, mz]` per atom.
     ///
     /// # Errors
     /// Returns [`SymError::InvalidInput`] when `moments.len()` does not match
@@ -141,7 +140,8 @@ impl Crystal {
         SymmetryAnalysis {
             crystal: self,
             symprec: 1e-5,
-            angle_tolerance: -1.0,
+            angle_tolerance: AngleTolerance::Auto,
+            moment_tolerance: None,
             external_fields: ExternalFields::default(),
             field_tolerance: 1e-10,
         }
@@ -149,48 +149,38 @@ impl Crystal {
 
     /// Delaunay lattice reduction.
     pub fn delaunay_reduce(&self, symprec: f64) -> Result<Mat3, SymError> {
-        delaunay_reduce(&self.lattice, symprec).ok_or(SymError::DelaunayFailed)
+        match self.aperiodic_axis {
+            Some(axis) => {
+                crate::delaunay::layer_delaunay_reduce(&self.lattice, Some(axis), symprec)
+            }
+            None => delaunay_reduce(&self.lattice, symprec),
+        }
+        .ok_or(SymError::DelaunayFailed)
     }
 
     /// Niggli lattice reduction.
     pub fn niggli_reduce(&self, symprec: f64) -> Result<Mat3, SymError> {
         let mut reduced = self.lattice;
-        reduce(&mut reduced, symprec, None)?;
+        reduce(&mut reduced, symprec, self.aperiodic_axis)?;
         Ok(reduced)
     }
 
     // ── Internal: convert to Cell ──────────────────────────────────────────
 
     pub(crate) fn to_cell(&self) -> Result<Cell, SymError> {
-        if self.positions.is_empty()
-            || self.types.len() != self.positions.len()
-            || self
-                .moments
-                .as_ref()
-                .is_some_and(|moments| moments.len() != self.positions.len())
-        {
+        let volume = mat_get_determinant_d3(&self.lattice);
+        if self.positions.is_empty() || !volume.is_finite() || volume == 0.0 {
             return Err(SymError::InvalidInput);
         }
-        let tensor_rank = self.tensor_rank();
-        let mut cell = Cell::new(self.positions.len(), tensor_rank);
-        let tensors = self.moments.as_ref().map(|moments| {
-            moments
-                .iter()
-                .flat_map(|m| [m[0], m[1], m[2]])
-                .collect::<Vec<_>>()
-        });
-        match (self.aperiodic_axis(), tensors) {
-            (None, None) => cell.set_cell(&self.lattice, &self.positions, &self.types)?,
-            (Some(axis), None) => {
-                cell.set_layer_cell(&self.lattice, &self.positions, &self.types, Some(axis))?
-            }
-            (None, Some(tensors)) => {
-                cell.set_cell_with_tensors(&self.lattice, &self.positions, &self.types, &tensors)?
-            }
-            (Some(axis), Some(tensors)) => {
-                cell.set_layer_cell(&self.lattice, &self.positions, &self.types, Some(axis))?;
-                cell.set_tensors(&tensors)?;
-            }
+        let mut cell = Cell::new(self.natom(), self.tensor_rank());
+        cell.set_layer_cell(
+            &self.lattice,
+            &self.positions,
+            &self.types,
+            self.aperiodic_axis,
+        )?;
+        if let Some(moments) = self.moments() {
+            cell.set_tensors(moments.as_flattened())?;
         }
         Ok(cell)
     }
@@ -206,18 +196,8 @@ impl Crystal {
 
     /// Parse a POSCAR-format string into a `Crystal`.
     ///
-    /// Format:
-    /// ```text
-    /// comment line
-    /// scale_factor
-    /// a1x a1y a1z
-    /// a2x a2y a2z
-    /// a3x a3y a3z
-    /// atom_types  (e.g. "Fe O")
-    /// atom_counts (e.g. "2 1")
-    /// Direct|Cartesian
-    /// x y z [mx my mz]  # positions, optional 3 magnetic moment components
-    /// ```
+    /// See [`crate::parser::parse_poscar`] for accepted scale, species,
+    /// coordinate, selective-dynamics, and magnetic-moment fields.
     ///
     /// # Examples
     ///
@@ -241,13 +221,12 @@ impl Crystal {
     /// assert_eq!(cry.types(), &[14, 14]);
     /// ```
     pub fn from_poscar(data: &str) -> Result<Self, crate::SymError> {
-        crate::parser::parse_poscar(data).map(|parsed| Crystal {
-            lattice: parsed.lattice,
-            positions: parsed.positions,
-            types: parsed.types,
-            moments: parsed.magnetic_moments,
-            aperiodic_axis: None,
-        })
+        let parsed = crate::parser::parse_poscar(data)?;
+        let crystal = Self::new(parsed.lattice, parsed.positions, parsed.types)?;
+        match parsed.magnetic_moments {
+            Some(moments) => crystal.with_magnetic(moments),
+            None => Ok(crystal),
+        }
     }
 }
 
@@ -259,40 +238,161 @@ impl SpaceGroup {
         Transform::try_new(self.transformation_matrix, self.origin_shift)
     }
 
-    /// Symmetry operations in spglib order (time_reversal all `false`).
-    pub fn symmetry_ops(&self) -> SymmetryOps {
-        let n_op = self.n_operations;
-        let mut operations = Vec::with_capacity(n_op);
-        for i in 0..n_op {
-            operations.push(crate::SymmetryOp {
-                rotation: self.rotations[i],
-                translation: self.translations[i],
-                time_reversal: false,
-            });
+    /// Borrow the raw output columns, in detection order. This is not an irrep column order.
+    pub fn symmetry_ops(&self) -> OperationRows<'_> {
+        OperationRows {
+            count: self.n_operations,
+            rotations: &self.rotations,
+            translations: &self.translations,
+            time_reversals: None,
         }
-        SymmetryOps { operations }
+    }
+}
+
+impl MagneticSymmetry {
+    /// Borrow all three columns, including time reversal, in detection order.
+    pub fn symmetry_ops(&self) -> OperationRows<'_> {
+        OperationRows {
+            count: self.num_operations,
+            rotations: &self.rotations,
+            translations: &self.translations,
+            time_reversals: Some(&self.time_reversals),
+        }
+    }
+}
+
+/// Borrowed parallel columns of an editable dataset. Check their shape before
+/// iteration or allocation. This alone does not certify a group.
+#[derive(Debug, Clone, Copy)]
+pub struct OperationRows<'a> {
+    count: usize,
+    rotations: &'a [Mat3I],
+    translations: &'a [Vec3],
+    time_reversals: Option<&'a [bool]>,
+}
+
+impl<'a> OperationRows<'a> {
+    /// Reject incomplete or nonfinite columns rather than zipping to the shorter length.
+    pub fn iter(
+        self,
+    ) -> Result<impl ExactSizeIterator<Item = SymmetryOp> + DoubleEndedIterator + 'a, SymError>
+    {
+        if self.count == 0
+            || self.rotations.len() != self.count
+            || self.translations.len() != self.count
+            || self.time_reversals.is_some_and(|t| t.len() != self.count)
+            || self.translations.iter().flatten().any(|x| !x.is_finite())
+        {
+            return Err(SymError::InvalidInput);
+        }
+        Ok(self
+            .rotations
+            .iter()
+            .zip(self.translations)
+            .enumerate()
+            .map(move |(i, (&rotation, &translation))| SymmetryOp {
+                rotation,
+                translation,
+                time_reversal: self.time_reversals.is_some_and(|t| t[i]),
+            }))
+    }
+
+    /// Materialize the checked rows in input-cell coordinates.
+    pub fn collect(self) -> Result<SymmetryOps, SymError> {
+        Ok(SymmetryOps {
+            operations: self.iter()?.collect(),
+        })
+    }
+
+    /// Filter the same detection result, without re-running the search.
+    pub fn preserving_fields(
+        self,
+        lattice: &Mat3,
+        fields: ExternalFields,
+        tolerance: f64,
+    ) -> Result<SymmetryOps, SymError> {
+        self.collect()?
+            .preserving_fields(lattice, fields, tolerance)
     }
 }
 
 // ── SymmetryAnalysis ─────────────────────────────────────────────────────────
 
+/// Angular part of a lattice symmetry search. Explicit widths must be positive
+/// and finite. A width is an unwrapped angle, not a periodic phase.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub enum AngleTolerance {
+    #[default]
+    Auto,
+    Degrees(f64),
+    Radians(f64),
+    Pi(crate::exact::PiAngle),
+}
+
+impl From<f64> for AngleTolerance {
+    fn from(degrees: f64) -> Self {
+        if degrees.is_finite() && degrees <= 0.0 {
+            Self::Auto
+        } else {
+            Self::Degrees(degrees)
+        }
+    }
+}
+
+impl From<crate::exact::PiAngle> for AngleTolerance {
+    fn from(angle: crate::exact::PiAngle) -> Self {
+        Self::Pi(angle)
+    }
+}
+
+impl AngleTolerance {
+    fn search_degrees(self) -> Result<f64, SymError> {
+        let degrees = match self {
+            Self::Auto => return Ok(-1.0),
+            Self::Degrees(x) => x,
+            Self::Radians(x) => x.to_degrees(),
+            Self::Pi(x) => x.to_degrees(),
+        };
+        if degrees.is_finite() && degrees > 0.0 {
+            Ok(degrees)
+        } else {
+            Err(SymError::InvalidInput)
+        }
+    }
+}
+
+/// Translation cell to return after structural standardization.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CellChoice {
+    Conventional,
+    Primitive,
+}
+
+/// Whether to refine the lattice and positions to their ideal symmetry.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Idealization {
+    Refine,
+    Preserve,
+}
+
 /// Builder for symmetry analysis of a [`Crystal`].
 ///
 /// Configure analysis parameters, then call a terminal method:
 ///
-/// ```no_run
-/// # use cryspglib::Crystal;
-/// let cry = Crystal::new([[1.;3];3], vec![[0.;3]], vec![14])?;
-/// let ds = cry.analyze()
-///     .symprec(1e-5)
-///     .angle_tolerance(-0.1)
+/// ```
+/// use cryspglib::{Crystal, exact::PiAngle};
+/// let cry = Crystal::new([[1.,0.,0.],[0.,1.,0.],[0.,0.,1.]], vec![[0.;3]], vec![14])?;
+/// let ds = cry.analyze().symprec(1e-5)
+///     .angle_tolerance(PiAngle::ratio::<1, 720>()) // 0.25 degrees
 ///     .dataset()?;
+/// assert_eq!(ds.spacegroup_number, 221);
 /// # Ok::<(), cryspglib::SymError>(())
 /// ```
 pub struct SymmetryAnalysis<'a> {
     crystal: &'a Crystal,
     symprec: f64,
-    angle_tolerance: f64,
+    angle_tolerance: AngleTolerance,
+    moment_tolerance: Option<f64>,
     external_fields: ExternalFields,
     field_tolerance: f64,
 }
@@ -304,9 +404,18 @@ impl<'a> SymmetryAnalysis<'a> {
         self
     }
 
-    /// Set angle tolerance in radians (default `-1.0` = auto).
-    pub fn angle_tolerance(mut self, val: f64) -> Self {
-        self.angle_tolerance = val;
+    /// Set the angular tolerance for both structural and magnetic searches.
+    /// Bare floating-point values are in **degrees**; nonpositive finite values
+    /// mean automatic tolerance. Use [`AngleTolerance::Radians`] for radians.
+    pub fn angle_tolerance(mut self, val: impl Into<AngleTolerance>) -> Self {
+        self.angle_tolerance = val.into();
+        self
+    }
+
+    /// Tolerance for Cartesian site moments. By default its numerical value
+    /// follows `symprec`, independently of the external field tolerance.
+    pub fn moment_tolerance(mut self, tolerance: f64) -> Self {
+        self.moment_tolerance = Some(tolerance);
         self
     }
 
@@ -330,15 +439,53 @@ impl<'a> SymmetryAnalysis<'a> {
 
     // ── Terminal methods ────────────────────────────────────────────────────
 
-    /// Full space group dataset.
+    fn search_input(&self) -> Result<(Cell, f64), SymError> {
+        if !self.symprec.is_finite() || self.symprec <= 0.0 {
+            return Err(SymError::InvalidInput);
+        }
+        Ok((
+            self.crystal.to_cell()?,
+            self.angle_tolerance.search_degrees()?,
+        ))
+    }
+
+    /// Full editable space group report.
     pub fn dataset(&self) -> Result<SpaceGroup, SymError> {
-        let cell = self.crystal.to_cell()?;
-        get_dataset_inner(&cell, self.symprec, self.angle_tolerance, 0)
+        let (cell, degrees) = self.search_input()?;
+        get_dataset_inner(&cell, self.symprec, degrees, 0)
+    }
+
+    /// Keep an immutable link to this input, the primitive sites and their standard images.
+    pub fn detected_dataset(&self) -> Result<DetectedDataset<'a>, SymError> {
+        self.detect(None)
+    }
+
+    /// Require a particular setting rather than assuming the first one for this group.
+    pub fn detected_in(&self, hall: HallNumber) -> Result<DetectedDataset<'a>, SymError> {
+        self.detect(Some(hall))
+    }
+
+    fn detect(&self, requested: Option<HallNumber>) -> Result<DetectedDataset<'a>, SymError> {
+        if self.crystal.aperiodic_axis().is_some() {
+            return Err(SymError::InvalidInput);
+        }
+        let (cell, degrees) = self.search_input()?;
+        let result = determine_all(
+            &cell,
+            requested.map_or(0, |h| h.get() as i32),
+            self.symprec,
+            degrees,
+        )?;
+        let (raw, primitive) = build_dataset(result)?;
+        if requested.is_some_and(|hall| raw.hall_number != hall.get()) {
+            return Err(SymError::SpacegroupSearchFailed);
+        }
+        DetectedDataset::new(self.crystal, raw, primitive)
     }
 
     /// Symmetry operations only (rotations + translations).
     pub fn symmetry(&self) -> Result<SymmetryOps, SymError> {
-        Ok(self.dataset()?.symmetry_ops())
+        self.dataset()?.symmetry_ops().collect()
     }
 
     /// Structural operations that also preserve the explicitly supplied
@@ -355,40 +502,39 @@ impl<'a> SymmetryAnalysis<'a> {
         )
     }
 
-    /// Primitive cell.
+    /// Refined structural primitive cell (no magnetic moments).
     pub fn primitive_cell(&self) -> Result<Crystal, SymError> {
-        let cell = self.crystal.to_cell()?;
-        let prim_cell = standardize_primitive_inner(&cell, self.symprec, self.angle_tolerance)?;
-        Ok(cell_to_crystal(&prim_cell))
+        self.standardize(CellChoice::Primitive, Idealization::Refine)
     }
 
-    /// Standardize cell: `to_primitive` returns primitive cell; `no_idealize` skips position idealization.
-    pub fn standardize(&self, to_primitive: bool, no_idealize: bool) -> Result<Crystal, SymError> {
-        let cell = self.crystal.to_cell()?;
-        let cc = standardize_cell_inner(
-            &cell,
-            to_primitive,
-            no_idealize,
-            self.symprec,
-            self.angle_tolerance,
-        )?;
-        Ok(cell_to_crystal(&cc))
+    /// Standardize the structural cell. This does not transform a magnetic order.
+    ///
+    /// ```compile_fail,E0308
+    /// use cryspglib::Crystal;
+    /// fn ambiguous(c: &Crystal) { let _ = c.analyze().standardize(true, false); }
+    /// ```
+    pub fn standardize(
+        &self,
+        choice: CellChoice,
+        idealization: Idealization,
+    ) -> Result<Crystal, SymError> {
+        let (cell, degrees) = self.search_input()?;
+        let cc = standardize_cell_inner(&cell, choice, idealization, self.symprec, degrees)?;
+        Ok(cell_to_crystal(cc))
     }
 
-    /// Space group hall number.
-    pub fn hall_number(&self) -> Result<usize, SymError> {
+    /// Detected three-dimensional Hall setting, not necessarily the irrep data setting.
+    pub fn hall_number(&self) -> Result<HallNumber, SymError> {
+        HallNumber::try_from(self.dataset()?.hall_number)
+            .map_err(|_| SymError::SpacegroupSearchFailed)
+    }
+
+    /// Space group number and international symbol.
+    pub fn international(&self) -> Result<(SpaceGroupNumber, String), SymError> {
         let ds = self.dataset()?;
-        Ok(ds.hall_number)
-    }
-
-    /// Space group international symbol.
-    pub fn international(&self) -> Result<(usize, String), SymError> {
-        let ds = self.dataset()?;
-        if ds.spacegroup_number > 0 {
-            Ok((ds.spacegroup_number, ds.international_symbol))
-        } else {
-            Err(SymError::SpacegroupSearchFailed)
-        }
+        let number = SpaceGroupNumber::try_from(ds.spacegroup_number)
+            .map_err(|_| SymError::SpacegroupSearchFailed)?;
+        Ok((number, ds.international_symbol))
     }
 
     /// Irreducible k-point mesh.
@@ -422,13 +568,48 @@ impl<'a> SymmetryAnalysis<'a> {
     /// magnetic-space-group identification errors, including
     /// [`crate::SymError::MagneticUniMatchFailed`], are propagated unchanged.
     pub fn magnetic_dataset(&self) -> Result<MagneticSymmetry, crate::SymError> {
-        crate::magnetic_symmetry_from_crystal(
+        let (structure, operations) = self.magnetic_operations()?;
+        crate::magnetic_report(
+            structure,
+            operations,
             &self.crystal.lattice,
-            &self.crystal.positions,
-            &self.crystal.types,
-            self.crystal.moments.as_deref(),
+            self.crystal.moments.is_some(),
             self.symprec,
         )
+    }
+
+    /// Validate the full input-cell quotient, then derive the magnetic family
+    /// from its own spatial image. The translation tolerance is fractional;
+    /// it is not the Cartesian `symprec` or the site moment tolerance.
+    pub fn detected_magnetic(
+        &self,
+        translation_tolerance: f64,
+    ) -> Result<DetectedMagnetic, DetectionError> {
+        let (structure, operations) = self.magnetic_operations()?;
+        DetectedMagnetic::new(
+            self.crystal,
+            structure,
+            operations,
+            self.symprec,
+            translation_tolerance,
+        )
+    }
+
+    fn magnetic_operations(
+        &self,
+    ) -> Result<
+        (
+            crate::spacegroup::Spacegroup,
+            crate::symmetry::MagneticSymmetry,
+        ),
+        SymError,
+    > {
+        let (cell, degrees) = self.search_input()?;
+        let moments = self.moment_tolerance.unwrap_or(self.symprec);
+        if !moments.is_finite() || moments <= 0.0 {
+            return Err(SymError::InvalidInput);
+        }
+        crate::magnetic_operations_from_cell(&cell, self.symprec, degrees, moments)
     }
 }
 
@@ -1152,7 +1333,10 @@ pub fn stabilized_reciprocal_mesh(
     })
 }
 
-/// Apply rotations to a grid address, returning rotated grid point indices.
+/// Apply fractional reciprocal-space actions to one grid address.
+/// Supply `W⁻ᵀ` for unitary and `−W⁻ᵀ` for antiunitary operations, not direct
+/// rotations. Any off-grid image (including incompatible half shifts) returns
+/// [`SymError::InvalidInput`].
 ///
 /// # Examples
 ///
@@ -1192,7 +1376,11 @@ pub fn dense_grid_points_by_rotations(
     Ok(rot_grid_points)
 }
 
-/// Apply rotations to a grid address, returning BZ-mapped grid point indices.
+/// Apply fractional reciprocal-space actions to the centered representative
+/// of the input address, then look up the BZ images. Off-grid images return
+/// [`SymError::InvalidInput`] as in [`dense_grid_points_by_rotations`]. The
+/// raw map uses `usize::MAX` for missing entries; [`crate::mesh::BzScope`]
+/// uses typed points and `Option` instead.
 ///
 /// # Examples
 ///
@@ -1289,11 +1477,11 @@ pub fn relocate_bz_grid_address(
 
 // ── Internal helpers ─────────────────────────────────────────────────────────
 
-fn cell_to_crystal(cell: &Cell) -> Crystal {
+fn cell_to_crystal(cell: Cell) -> Crystal {
     Crystal {
         lattice: cell.lattice,
-        positions: cell.position.clone(),
-        types: cell.types.clone(),
+        positions: cell.position,
+        types: cell.types,
         moments: None,
         aperiodic_axis: cell.aperiodic_axis,
     }
@@ -1305,94 +1493,46 @@ fn get_dataset_inner(
     angle_tolerance: f64,
     hall_number: i32,
 ) -> Result<SpaceGroup, SymError> {
-    let container = determine_all(cell, hall_number, symprec, angle_tolerance)?;
-
-    let spacegroup = container
-        .spacegroup
-        .as_ref()
-        .ok_or(SymError::SpacegroupSearchFailed)?;
-    let primitive = container
-        .primitive
-        .as_ref()
-        .ok_or(SymError::SpacegroupSearchFailed)?;
-    let exstr = container
-        .exact_structure
-        .as_ref()
-        .ok_or(SymError::SpacegroupSearchFailed)?;
-
-    let dataset = build_dataset(cell, primitive, spacegroup, exstr)
-        .ok_or(SymError::SpacegroupSearchFailed)?;
-    Ok(dataset)
+    let result = determine_all(cell, hall_number, symprec, angle_tolerance)?;
+    Ok(build_dataset(result)?.0)
 }
 
-fn build_dataset(
-    cell: &Cell,
-    primitive: &Primitive,
-    spacegroup: &Spacegroup,
-    exstr: &crate::refinement::ExactStructure,
-) -> Option<SpaceGroup> {
-    let n_atoms = cell.len();
-    let n_operations = exstr.symmetry.len();
-
-    let mut dataset = SpaceGroup {
+fn build_dataset(result: Determination) -> Result<(SpaceGroup, Cell), SymError> {
+    let Determination {
+        spacegroup,
+        primitive,
+        exact_structure: refined,
+    } = result;
+    let inverse = mat_inverse_matrix_d3(&spacegroup.bravais_lattice, 0.0)?;
+    let transformation_matrix = mat_multiply_matrix_d3(&inverse, primitive.input_lattice());
+    let pointgroup = get_pointgroup(spacegroup.pointgroup_number)?;
+    let dataset = SpaceGroup {
         spacegroup_number: spacegroup.number,
         hall_number: spacegroup.hall_number,
-        international_symbol: spacegroup.international_short.clone(),
-        hall_symbol: spacegroup.hall_symbol.clone(),
-        choice: spacegroup.choice.clone(),
-        transformation_matrix: [[0.0; 3]; 3],
+        international_symbol: spacegroup.international_short,
+        hall_symbol: spacegroup.hall_symbol,
+        choice: spacegroup.choice,
+        transformation_matrix,
         origin_shift: spacegroup.origin_shift,
-        n_operations,
-        rotations: vec![[[0; 3]; 3]; n_operations],
-        translations: vec![[0.0; 3]; n_operations],
-        n_atoms,
-        wyckoffs: vec![crate::WyckoffLetter::default(); n_atoms],
-        site_symmetry_symbols: vec![String::new(); n_atoms],
-        equivalent_atoms: vec![0; n_atoms],
-        crystallographic_orbits: vec![0; n_atoms],
-        mapping_to_primitive: vec![None; n_atoms],
-        n_std_atoms: exstr.bravais.len(),
-        std_lattice: exstr.bravais.lattice,
-        std_positions: exstr.bravais.position.clone(),
-        std_types: exstr.bravais.types.clone(),
-        std_rotation_matrix: [[0.0; 3]; 3],
-        std_mapping_to_primitive: vec![0; exstr.bravais.len()],
-        primitive_lattice: [[0.0; 3]; 3],
-        pointgroup_symbol: String::new(),
+        n_operations: refined.symmetry.len(),
+        rotations: refined.symmetry.rot,
+        translations: refined.symmetry.trans,
+        n_atoms: primitive.mapping_table.len(),
+        wyckoffs: refined.wyckoffs,
+        site_symmetry_symbols: refined.site_symmetry_symbols,
+        equivalent_atoms: refined.equivalent_atoms,
+        crystallographic_orbits: refined.crystallographic_orbits,
+        mapping_to_primitive: primitive.mapping_table.into_iter().map(Some).collect(),
+        n_std_atoms: refined.bravais.len(),
+        std_lattice: refined.bravais.lattice,
+        std_positions: refined.bravais.position,
+        std_types: refined.bravais.types,
+        std_rotation_matrix: refined.rotation,
+        std_mapping_to_primitive: refined.std_mapping_to_primitive,
+        primitive_lattice: primitive.cell.lattice,
+        pointgroup_symbol: pointgroup.symbol.to_string(),
     };
-
-    let inv_lat = crate::mathfunc::mat_inverse_matrix_d3(&spacegroup.bravais_lattice, 0.0).ok()?;
-    dataset.transformation_matrix =
-        crate::mathfunc::mat_multiply_matrix_d3(&inv_lat, &cell.lattice);
-
-    for i in 0..n_operations {
-        dataset.rotations[i] = exstr.symmetry.rot[i];
-        dataset.translations[i] = exstr.symmetry.trans[i];
-    }
-
-    for i in 0..n_atoms {
-        dataset.wyckoffs[i] = exstr.wyckoffs[i];
-        dataset.site_symmetry_symbols[i] = exstr.site_symmetry_symbols[i].clone();
-        dataset.equivalent_atoms[i] = exstr.equivalent_atoms[i];
-        dataset.crystallographic_orbits[i] = exstr.crystallographic_orbits[i];
-    }
-
-    if let Some(prim_cell) = &primitive.cell {
-        dataset.primitive_lattice = prim_cell.lattice;
-    }
-    for i in 0..n_atoms {
-        dataset.mapping_to_primitive[i] = primitive.mapping_table[i];
-    }
-
-    for i in 0..dataset.n_std_atoms {
-        dataset.std_mapping_to_primitive[i] = exstr.std_mapping_to_primitive[i];
-    }
-    dataset.std_rotation_matrix = exstr.rotation;
-
-    let pointgroup = get_pointgroup(spacegroup.pointgroup_number).ok()?;
-    dataset.pointgroup_symbol = pointgroup.symbol.to_string();
-
-    Some(dataset)
+    Ok((dataset, primitive.cell))
 }
 
 fn standardize_primitive_inner(
@@ -1457,76 +1597,42 @@ fn validate_primitive_mapping(
 
 fn standardize_cell_inner(
     cell: &Cell,
-    to_primitive: bool,
-    no_idealize: bool,
+    choice: CellChoice,
+    idealization: Idealization,
     symprec: f64,
     angle_tolerance: f64,
 ) -> Result<Cell, SymError> {
-    if to_primitive && !no_idealize {
+    if (choice, idealization) == (CellChoice::Primitive, Idealization::Refine) {
         return standardize_primitive_inner(cell, symprec, angle_tolerance);
     }
-
     let dataset = get_dataset_inner(cell, symprec, angle_tolerance, 0)?;
-
-    if to_primitive && no_idealize {
-        // Use existing standardize logic with dataset
-        let centering = get_spacegroup_type(dataset.hall_number).centering;
-        let num_atom = cell.len();
-        let mut work_cell = Cell::new(num_atom, TensorRank::NoSpin);
-        work_cell.lattice = cell.lattice;
-        for i in 0..num_atom {
-            work_cell.types[i] = cell.types[i];
-            work_cell.position[i] = cell.position[i];
-        }
-        let mut mapping_table = vec![0usize; num_atom];
-        let primitive = crate::spacegroup::transform_to_primitive(
-            &mut mapping_table,
-            &work_cell,
-            &dataset.transformation_matrix,
-            centering,
-            symprec,
-        )
-        .ok_or(SymError::CellStandardizationFailed)?;
-
-        validate_primitive_mapping(&mapping_table, &dataset.mapping_to_primitive)?;
-        Ok(primitive)
-    } else if no_idealize {
-        // no_idealize, not to_primitive
-        let centering = get_spacegroup_type(dataset.hall_number).centering;
-        let num_atom = cell.len();
-        let mut work_cell = Cell::new(num_atom, TensorRank::NoSpin);
-        work_cell.lattice = cell.lattice;
-        for i in 0..num_atom {
-            work_cell.types[i] = cell.types[i];
-            work_cell.position[i] = cell.position[i];
-        }
-        let mut mapping_table = vec![0usize; num_atom];
-        let primitive = crate::spacegroup::transform_to_primitive(
-            &mut mapping_table,
-            &work_cell,
-            &dataset.transformation_matrix,
-            centering,
-            symprec,
-        )
-        .ok_or(SymError::CellStandardizationFailed)?;
-
-        validate_primitive_mapping(&mapping_table, &dataset.mapping_to_primitive)?;
-        if matches!(centering, Centering::Primitive) {
-            return Ok(primitive);
-        }
-        crate::spacegroup::transform_from_primitive(&primitive, centering, symprec)
-            .ok_or(SymError::CellStandardizationFailed)
-    } else {
-        // Standard refinement
-        let n_std = dataset.n_std_atoms;
-        let mut cc = Cell::new(n_std, TensorRank::NoSpin);
-        cc.lattice = dataset.std_lattice;
-        for i in 0..n_std {
-            cc.types[i] = dataset.std_types[i];
-            cc.position[i] = dataset.std_positions[i];
-        }
-        Ok(cc)
+    if idealization == Idealization::Refine {
+        let mut standard = Cell::new(dataset.n_std_atoms, TensorRank::NoSpin);
+        standard.lattice = dataset.std_lattice;
+        standard.types = dataset.std_types;
+        standard.position = dataset.std_positions;
+        return Ok(standard);
     }
+    let centering = get_spacegroup_type(dataset.hall_number).centering;
+    let mut work_cell = Cell::new(cell.len(), TensorRank::NoSpin);
+    work_cell.lattice = cell.lattice;
+    work_cell.types.copy_from_slice(&cell.types);
+    work_cell.position.copy_from_slice(&cell.position);
+    let mut mapping_table = vec![0; cell.len()];
+    let primitive = crate::spacegroup::transform_to_primitive(
+        &mut mapping_table,
+        &work_cell,
+        &dataset.transformation_matrix,
+        centering,
+        symprec,
+    )
+    .ok_or(SymError::CellStandardizationFailed)?;
+    validate_primitive_mapping(&mapping_table, &dataset.mapping_to_primitive)?;
+    if choice == CellChoice::Primitive || matches!(centering, Centering::Primitive) {
+        return Ok(primitive);
+    }
+    crate::spacegroup::transform_from_primitive(&primitive, centering, symprec)
+        .ok_or(SymError::CellStandardizationFailed)
 }
 
 #[cfg(test)]
@@ -1598,7 +1704,7 @@ mod ordinary_input_contract_tests {
             Err(SymError::InvalidInput)
         ));
         assert!(matches!(
-            analysis.standardize(true, false),
+            analysis.standardize(CellChoice::Primitive, Idealization::Refine),
             Err(SymError::InvalidInput)
         ));
         assert!(matches!(
@@ -1667,7 +1773,7 @@ mod ordinary_input_contract_tests {
 
         assert_eq!(dataset.spacegroup_number, 221);
         assert_eq!(dataset.n_operations, 48);
-        let structural = dataset.symmetry_ops();
+        let structural = dataset.symmetry_ops().collect().unwrap();
         assert_eq!(structural.len(), dataset.n_operations);
         for (i, op) in structural.iter().enumerate() {
             assert_eq!(op.rotation, dataset.rotations[i]);

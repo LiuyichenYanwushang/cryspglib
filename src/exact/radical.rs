@@ -2,7 +2,7 @@ use super::ExactError;
 use num_complex::Complex64;
 use std::fmt;
 
-pub(super) fn gcd(mut a: u128, mut b: u128) -> u128 {
+pub(super) const fn gcd(mut a: u128, mut b: u128) -> u128 {
     while b != 0 {
         (a, b) = (b, a % b);
     }
@@ -14,6 +14,58 @@ pub(super) fn gcd(mut a: u128, mut b: u128) -> u128 {
 pub struct Surd {
     coefficients: [i64; 4],
     denominator: u64,
+}
+
+// Reduce each product before finding a common denominator, but narrow only after cancellation.
+struct WideSurd {
+    coefficients: [i128; 4],
+    denominator: u128,
+}
+
+impl WideSurd {
+    fn new(mut coefficients: [i128; 4], denominator: u128) -> Result<Self, ExactError> {
+        let denominator = cancel(&mut coefficients, denominator)?;
+        Ok(Self {
+            coefficients,
+            denominator,
+        })
+    }
+
+    fn narrow(self) -> Result<Surd, ExactError> {
+        let mut coefficients = [0; 4];
+        for (out, value) in coefficients.iter_mut().zip(self.coefficients) {
+            *out = i64::try_from(value).map_err(|_| ExactError::Overflow)?;
+        }
+        let denominator = u64::try_from(self.denominator).map_err(|_| ExactError::Overflow)?;
+        Ok(Surd::reduced(coefficients, denominator))
+    }
+
+    fn combine(mut self, mut other: Self, subtract: bool) -> Result<Surd, ExactError> {
+        if other.coefficients == [0; 4] {
+            return self.narrow();
+        }
+        let (a, b) = (self.denominator, other.denominator);
+        if a != b {
+            let common = gcd(a, b);
+            let (left, right) = (b / common, a / common);
+            self.denominator = a.checked_mul(left).ok_or(ExactError::Overflow)?;
+            for (part, scale) in [(&mut self, left), (&mut other, right)] {
+                let scale = i128::try_from(scale).map_err(|_| ExactError::Overflow)?;
+                for x in &mut part.coefficients {
+                    *x = x.checked_mul(scale).ok_or(ExactError::Overflow)?;
+                }
+            }
+        }
+        for (x, y) in self.coefficients.iter_mut().zip(other.coefficients) {
+            *x = if subtract {
+                x.checked_sub(y)
+            } else {
+                x.checked_add(y)
+            }
+            .ok_or(ExactError::Overflow)?;
+        }
+        Self::new(self.coefficients, self.denominator)?.narrow()
+    }
 }
 
 impl Surd {
@@ -39,17 +91,14 @@ impl Surd {
         if denominator == 0 {
             return Err(ExactError::ZeroDenominator);
         }
-        Self::normalize(coefficients.map(i128::from), denominator.into())
+        WideSurd::new(coefficients.map(i128::from), denominator.into())?.narrow()
     }
 
-    fn normalize(mut values: [i128; 4], denominator: u128) -> Result<Self, ExactError> {
-        let denominator = cancel(&mut values, denominator)?;
-        let mut coefficients = [0; 4];
-        for (out, value) in coefficients.iter_mut().zip(values) {
-            *out = i64::try_from(value).map_err(|_| ExactError::Overflow)?;
+    fn wide(self) -> WideSurd {
+        WideSurd {
+            coefficients: self.coefficients.map(i128::from),
+            denominator: self.denominator.into(),
         }
-        let denominator = u64::try_from(denominator).map_err(|_| ExactError::Overflow)?;
-        Ok(Self::reduced(coefficients, denominator))
     }
 
     pub const fn coefficients(self) -> [i64; 4] {
@@ -61,6 +110,9 @@ impl Surd {
     }
 
     pub fn checked_add(self, other: Self) -> Result<Self, ExactError> {
+        if self == Self::ZERO {
+            return Ok(other);
+        }
         self.combine(other, false)
     }
 
@@ -72,24 +124,22 @@ impl Surd {
         if other == Self::ZERO {
             return Ok(self);
         }
-        let (a, b) = (self.denominator, other.denominator);
-        let common = gcd(a.into(), b.into()) as u64;
-        let left = b / common;
-        let right = i128::from(a / common);
-        let right = if subtract { -right } else { right };
-        let mut values = [0; 4];
-        for (i, out) in values.iter_mut().enumerate() {
-            // Each i64 × u64 product fits i128, even when subtracting i64::MIN.
-            let x = i128::from(self.coefficients[i]) * i128::from(left);
-            let y = i128::from(other.coefficients[i]) * right;
-            *out = x.checked_add(y).ok_or(ExactError::Overflow)?;
-        }
-        Self::normalize(values, u128::from(a) * u128::from(left))
+        self.wide().combine(other.wide(), subtract)
     }
 
     pub fn checked_mul(self, other: Self) -> Result<Self, ExactError> {
+        self.product(other)?.narrow()
+    }
+
+    fn product(self, other: Self) -> Result<WideSurd, ExactError> {
         if self == Self::ZERO || other == Self::ZERO {
-            return Ok(Self::ZERO);
+            return Ok(Self::ZERO.wide());
+        }
+        if self == Self::ONE {
+            return Ok(other.wide());
+        }
+        if other == Self::ONE {
+            return Ok(self.wide());
         }
         let mut a = self.coefficients.map(i128::from);
         let mut b = other.coefficients.map(i128::from);
@@ -101,6 +151,9 @@ impl Surd {
                 continue;
             }
             for (j, y) in b.into_iter().enumerate() {
+                if y == 0 {
+                    continue;
+                }
                 // Bits encode √2 and √3: shared factors square out, the rest survive.
                 let factor = [1, 2, 3, 6][i & j];
                 let term = (x * y).checked_mul(factor).ok_or(ExactError::Overflow)?;
@@ -109,7 +162,7 @@ impl Surd {
                     .ok_or(ExactError::Overflow)?;
             }
         }
-        Self::normalize(values, left * right)
+        WideSurd::new(values, left * right)
     }
 
     pub fn checked_neg(self) -> Result<Self, ExactError> {
@@ -118,7 +171,7 @@ impl Surd {
 
     pub fn checked_scale(self, n: i64) -> Result<Self, ExactError> {
         let values = self.coefficients.map(|x| i128::from(x) * i128::from(n));
-        Self::normalize(values, self.denominator.into())
+        WideSurd::new(values, self.denominator.into())?.narrow()
     }
 
     /// Approximate only at the numerical boundary. Cancellation is resolved before
@@ -201,15 +254,15 @@ fn mixed_sign_numerator(coefficients: [i64; 4]) -> f64 {
 
 // Cancel common factors before multiplying and before narrowing a result.
 fn cancel(values: &mut [i128; 4], denominator: u128) -> Result<u128, ExactError> {
-    if *values == [0; 4] {
+    if denominator == 1 || *values == [0; 4] {
         return Ok(1);
     }
     let mut common = denominator;
     for &x in values.iter() {
+        common = gcd(common, x.unsigned_abs());
         if common == 1 {
             return Ok(denominator);
         }
-        common = gcd(common, x.unsigned_abs());
     }
     let divisor = i128::try_from(common).map_err(|_| ExactError::Overflow)?;
     for x in values {
@@ -252,15 +305,22 @@ impl ExactComplex {
         ))
     }
 
+    /// Combine products before narrowing; the `i128` numerators and `u128` denominators must fit.
     pub fn checked_mul(self, other: Self) -> Result<Self, ExactError> {
+        if self == Self::ZERO || other == Self::ZERO {
+            return Ok(Self::ZERO);
+        }
+        if self.im == Surd::ZERO && other.im == Surd::ZERO {
+            return Ok(Self::new(self.re.checked_mul(other.re)?, Surd::ZERO));
+        }
         let re = self
             .re
-            .checked_mul(other.re)?
-            .checked_sub(self.im.checked_mul(other.im)?)?;
+            .product(other.re)?
+            .combine(self.im.product(other.im)?, true)?;
         let im = self
             .re
-            .checked_mul(other.im)?
-            .checked_add(self.im.checked_mul(other.re)?)?;
+            .product(other.im)?
+            .combine(self.im.product(other.re)?, false)?;
         Ok(Self::new(re, im))
     }
 
@@ -284,7 +344,7 @@ impl ExactComplex {
     }
 }
 
-pub(super) fn root24(index: u8) -> ExactComplex {
+pub(super) const fn root24(index: u8) -> ExactComplex {
     // cos(kπ/12), k = 0..6. Quarter turns generate the other quadrants at compile time.
     const COS: [Surd; 7] = [
         Surd::ONE,
@@ -310,7 +370,7 @@ pub(super) fn root24(index: u8) -> ExactComplex {
         }
         roots
     };
-    ROOTS[usize::from(index) % 24]
+    ROOTS[index as usize % 24]
 }
 
 impl Surd {
