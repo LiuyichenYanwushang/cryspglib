@@ -404,7 +404,11 @@ fn build(
             let composed = compose_spatial(
                 &spatial_operations[left_index],
                 &spatial_operations[right_index],
-            );
+            )
+            .ok_or(CoplanarSpinSpaceGroupError::SpatialNotClosed {
+                left: left_index,
+                right: right_index,
+            })?;
             if !spatial_equivalent(
                 &composed,
                 &spatial_operations[result_index],
@@ -537,9 +541,11 @@ fn build(
     })
 }
 
-fn normalize_component(mut value: f64) -> f64 {
-    value = value.rem_euclid(1.0);
-    if value.abs() < 1e-12 || (1.0 - value).abs() < 1e-12 {
+fn normalize_component(value: f64) -> f64 {
+    // A fixed fractional snap can exceed the caller’s Cartesian tolerance.
+    // rem_euclid may round a tiny negative input up to the excluded endpoint.
+    let value = value.rem_euclid(1.0);
+    if value == 1.0 || value == 0.0 {
         0.0
     } else {
         value
@@ -586,13 +592,15 @@ fn spin_point_equivalent(
 fn compose_spatial(
     left: &CoplanarSpatialOperation,
     right: &CoplanarSpatialOperation,
-) -> CoplanarSpatialOperation {
+) -> Option<CoplanarSpatialOperation> {
     let mut rotation = [[0i32; 3]; 3];
-    for row in 0..3 {
-        for column in 0..3 {
-            rotation[row][column] = (0..3)
-                .map(|inner| left.rotation[row][inner] * right.rotation[inner][column])
-                .sum();
+    for (row, out) in rotation.iter_mut().enumerate() {
+        for (column, entry) in out.iter_mut().enumerate() {
+            // In a skew basis individual products can exceed i32 even for W² = I.
+            let sum = (0..3)
+                .map(|k| i128::from(left.rotation[row][k]) * i128::from(right.rotation[k][column]))
+                .sum::<i128>();
+            *entry = i32::try_from(sum).ok()?;
         }
     }
     let translation = std::array::from_fn(|row| {
@@ -602,8 +610,8 @@ fn compose_spatial(
             + left.translation[row];
         normalize_component(value)
     });
-    CoplanarSpatialOperation {
+    Some(CoplanarSpatialOperation {
         rotation,
         translation,
-    }
+    })
 }

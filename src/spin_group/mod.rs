@@ -46,6 +46,7 @@ pub mod coplanar_spin_space_group;
 pub mod database;
 mod frame_matching;
 pub mod identification;
+pub mod scoped;
 mod standardization;
 pub use collinear::{
     CollinearAction, CollinearMoments, CollinearOrder, CollinearSpinGroup,

@@ -16,6 +16,7 @@
 //! ```
 
 use crate::cell::{AperiodicAxis, Cell, TensorRank};
+use crate::coordinates::{FrameError, InputCell, StandardCell, Transform};
 use crate::debug;
 use crate::delaunay::delaunay_reduce;
 use crate::determination::determine_all;
@@ -250,6 +251,13 @@ impl Crystal {
 }
 
 impl SpaceGroup {
+    /// Typed affine map `x_standard = P x_input + p`. The reciprocal map
+    /// goes the other way: `k_input = P^T k_standard` (no origin shift).
+    /// The dataset fields are public, so validate the current values each time.
+    pub fn input_to_standard(&self) -> Result<Transform<InputCell, StandardCell>, FrameError> {
+        Transform::try_new(self.transformation_matrix, self.origin_shift)
+    }
+
     /// Symmetry operations in spglib order (time_reversal all `false`).
     pub fn symmetry_ops(&self) -> SymmetryOps {
         let n_op = self.n_operations;

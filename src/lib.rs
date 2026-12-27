@@ -76,6 +76,7 @@ pub mod cell;
 #[allow(dead_code)]
 // proven collinear engine, now private; public entry points live in `spin_group`
 mod collinear_spin;
+pub mod coordinates;
 pub mod debug;
 pub mod delaunay;
 pub mod determination;
@@ -257,7 +258,7 @@ pub struct SpaceGroup {
     pub hall_symbol: String,
     /// 选择 (最多 6 字符)
     pub choice: String,
-    /// 变换矩阵 (Bravais → 原始晶胞)
+    /// 输入胞分数坐标到标准胞的线性部分 `x_std = P x_input + p`。
     pub transformation_matrix: Mat3,
     /// 原点平移
     pub origin_shift: Vec3,

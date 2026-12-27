@@ -5,8 +5,10 @@
 //! structural operations by the Hamiltonian covariance equation, then creates
 //! a [`ValidatedMagneticOperationSet`].  Validation is deliberately strict:
 //! database identification is attempted only after the surviving operations
-//! have been proved to form a finite magnetic group modulo lattice
-//! translations.
+//! induce a finite group on their indices under magnetic Seitz multiplication
+//! and translation matching modulo the lattice.
+
+use std::collections::HashMap;
 
 use crate::api::{OperationKind, SymmetryOp, SymmetryOps};
 use crate::mathfunc::{Mat3, Mat3I, Vec3, mat_get_determinant_d3};
@@ -26,7 +28,7 @@ const IDENTITY_ROTATION: Mat3I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 #[derive(Debug, Clone, thiserror::Error)]
 pub enum MagneticOperationSetError {
     /// The comparison tolerance must be finite and lie below half a lattice
-    /// period, so modular equality remains separating.
+    /// period. This alone does not guarantee unique representatives.
     #[error("operation-set tolerance must be finite and lie in (0, 0.5), got {tolerance}")]
     InvalidTolerance { tolerance: f64 },
     /// A magnetic group cannot be represented by an empty operation set.
@@ -71,7 +73,8 @@ pub enum MagneticOperationSetError {
     /// The unprimed identity $\{I|0\}$ is absent.
     #[error("operation set does not contain the unprimed identity")]
     MissingIdentity,
-    /// The indexed operation has no two-sided inverse in the set.
+    /// The indexed operation lacks a two-sided inverse against the ideal
+    /// identity or against its matched entry in the multiplication table.
     #[error("operation {operation_index} has no two-sided inverse in the set")]
     MissingInverse { operation_index: usize },
     /// A product is missing from the supplied set.
@@ -82,6 +85,45 @@ pub enum MagneticOperationSetError {
         left_index: usize,
         right_index: usize,
         product: SymmetryOp,
+    },
+    /// Two distinct entries both match the unprimed identity.
+    #[error("operations {first_index} and {second_index} both match the unprimed identity")]
+    AmbiguousIdentity {
+        first_index: usize,
+        second_index: usize,
+    },
+    /// An ordered product matches at least two different entries.
+    #[error(
+        "product of operations {left_index} and {right_index} matches both {first_index} and {second_index}"
+    )]
+    AmbiguousProduct {
+        left_index: usize,
+        right_index: usize,
+        first_index: usize,
+        second_index: usize,
+    },
+    /// The identity candidate fails on the left or right of an operation.
+    #[error(
+        "identity candidate {identity_index} acting on operation {operation_index} \
+         gives {left_product_index} on the left and {right_product_index} on the right"
+    )]
+    IdentityMismatch {
+        identity_index: usize,
+        operation_index: usize,
+        left_product_index: usize,
+        right_product_index: usize,
+    },
+    /// The two parenthesizations of a triple give different table entries.
+    #[error(
+        "multiplication is not associative at operations {left_index}, {middle_index}, {right_index}: \
+         left grouping gives {left_product_index}, right grouping gives {right_product_index}"
+    )]
+    NotAssociative {
+        left_index: usize,
+        middle_index: usize,
+        right_index: usize,
+        left_product_index: usize,
+        right_product_index: usize,
     },
     /// The symmetry precision supplied to database identification is invalid.
     #[error("symmetry precision must be finite and positive, got {symprec}")]
@@ -151,8 +193,8 @@ pub struct MagneticGroupIdentification {
 /// \qquad W_g\in GL(3,\mathbb{Z}),
 /// $$
 ///
-/// and carry a time-reversal bit $\epsilon_g\in\{0,1\}$.  Equality is
-/// crystallographic equality,
+/// and carry a time-reversal bit $\epsilon_g\in\{0,1\}$. The exact
+/// crystallographic equivalence relation is
 ///
 /// $$
 /// (W,\mathbf{w},\epsilon)\sim(W',\mathbf{w}',\epsilon')
@@ -160,8 +202,9 @@ pub struct MagneticGroupIdentification {
 /// \mathbf{w}-\mathbf{w}'\in\mathbb{Z}^3,
 /// $$
 ///
-/// evaluated componentwise with the construction tolerance.  Composition is
-/// delegated to the same Seitz implementation used by the irrep code:
+/// For numerical matching, each translation difference must be within the
+/// construction tolerance of an integer. The Seitz implementation shared
+/// with the irrep code composes operations as follows:
 ///
 /// $$
 /// \{W_1|\mathbf{w}_1\}\{W_2|\mathbf{w}_2\}
@@ -169,14 +212,20 @@ pub struct MagneticGroupIdentification {
 /// \epsilon_{12}=\epsilon_1\mathbin{\mathrm{xor}}\epsilon_2.
 /// $$
 ///
-/// The constructor verifies non-emptiness, finite translations,
-/// $\det W=\pm1$, uniqueness, the unprimed identity, two-sided inverses, and
-/// multiplication closure.  Translations are normalized into $[0,1)$ only
-/// after all scalar inputs have passed the finiteness check.
+/// Every ordered product must match exactly one supplied representative.
+/// The resulting index table has a two-sided unprimed identity, two-sided
+/// inverses and exact associativity. These statements concern the table,
+/// not exact arithmetic on floating-point translations: tolerance matching
+/// is not transitive. Finite translations are normalized into $[0,1)$,
+/// not snapped to ideal group elements. No independent spin rotations or
+/// spinor phases are certified.
 #[derive(Debug, Clone)]
 pub struct ValidatedMagneticOperationSet {
     operations: SymmetryOps,
     tolerance: f64,
+    identity_index: usize,
+    inverse_indices: Vec<usize>,
+    multiplication_table: Vec<Vec<usize>>,
 }
 
 impl ValidatedMagneticOperationSet {
@@ -221,20 +270,22 @@ impl ValidatedMagneticOperationSet {
             });
         }
 
-        for duplicate_index in 0..normalized.len() {
-            for first_index in 0..duplicate_index {
-                if operations_equivalent(
-                    &normalized[first_index],
-                    &normalized[duplicate_index],
-                    tolerance,
-                    false,
-                ) {
+        // Bucket only on exact data. Within each bucket preserve input order
+        // for deterministic duplicate and product witnesses.
+        let mut buckets: HashMap<(Mat3I, OperationKind), Vec<usize>> = HashMap::new();
+        for (duplicate_index, operation) in normalized.iter().enumerate() {
+            let bucket = buckets
+                .entry((operation.rotation, operation.kind()))
+                .or_default();
+            for &first_index in bucket.iter() {
+                if operations_equivalent(&normalized[first_index], operation, tolerance, false) {
                     return Err(MagneticOperationSetError::Duplicate {
                         first_index,
                         duplicate_index,
                     });
                 }
             }
+            bucket.push(duplicate_index);
         }
 
         let identity = SymmetryOp {
@@ -242,12 +293,12 @@ impl ValidatedMagneticOperationSet {
             translation: [0.0; 3],
             time_reversal: false,
         };
-        if !normalized
-            .iter()
-            .any(|operation| operations_equivalent(operation, &identity, tolerance, false))
-        {
-            return Err(MagneticOperationSetError::MissingIdentity);
-        }
+        let mut identities = (0..normalized.len()).filter(|&index| {
+            operations_equivalent(&normalized[index], &identity, tolerance, false)
+        });
+        let identity_index = identities
+            .next()
+            .ok_or(MagneticOperationSetError::MissingIdentity)?;
 
         // `compose_seitz` intentionally uses the library-wide `i32` rotation
         // representation.  Prove its integer arithmetic representable before
@@ -264,6 +315,9 @@ impl ValidatedMagneticOperationSet {
             }
         }
 
+        // Keep the original inverse test against {I|0} and its diagnostic
+        // priority. An approximate identity representative can differ from
+        // {I|0}, so this cannot replace checking inverses in the final table.
         for (operation_index, operation) in normalized.iter().enumerate() {
             let has_inverse = normalized.iter().any(|candidate| {
                 let left = compose(operation, candidate);
@@ -276,27 +330,60 @@ impl ValidatedMagneticOperationSet {
             }
         }
 
+        // A missing product still takes precedence over newly diagnosed
+        // ambiguities. Never use a provisional match to certify group laws.
+        let mut ambiguity =
+            identities.next().map(
+                |second_index| MagneticOperationSetError::AmbiguousIdentity {
+                    first_index: identity_index,
+                    second_index,
+                },
+            );
+        let mut multiplication_table = Vec::with_capacity(normalized.len());
         for (left_index, left) in normalized.iter().enumerate() {
+            let mut row = Vec::with_capacity(normalized.len());
             for (right_index, right) in normalized.iter().enumerate() {
                 let product = compose(left, right);
-                if !normalized
-                    .iter()
-                    .any(|candidate| operations_equivalent(candidate, &product, tolerance, false))
+                let mut matches = buckets
+                    .get(&(product.rotation, product.kind()))
+                    .into_iter()
+                    .flatten()
+                    .copied()
+                    .filter(|&index| {
+                        operations_equivalent(&normalized[index], &product, tolerance, false)
+                    });
+                let first_index = matches.next().ok_or(MagneticOperationSetError::NotClosed {
+                    left_index,
+                    right_index,
+                    product,
+                })?;
+                if ambiguity.is_none()
+                    && let Some(second_index) = matches.next()
                 {
-                    return Err(MagneticOperationSetError::NotClosed {
+                    ambiguity = Some(MagneticOperationSetError::AmbiguousProduct {
                         left_index,
                         right_index,
-                        product,
+                        first_index,
+                        second_index,
                     });
                 }
+                row.push(first_index);
             }
+            multiplication_table.push(row);
         }
+        if let Some(error) = ambiguity {
+            return Err(error);
+        }
+        let inverse_indices = validate_group_laws(&multiplication_table, identity_index)?;
 
         Ok(Self {
             operations: SymmetryOps {
                 operations: normalized,
             },
             tolerance,
+            identity_index,
+            inverse_indices,
+            multiplication_table,
         })
     }
 
@@ -319,6 +406,23 @@ impl ValidatedMagneticOperationSet {
     /// Translation-equivalence tolerance used during validation.
     pub fn tolerance(&self) -> f64 {
         self.tolerance
+    }
+
+    /// Index of the two-sided unprimed identity in [`Self::operations()`].
+    pub fn identity_index(&self) -> usize {
+        self.identity_index
+    }
+
+    /// Two-sided inverse in the matched index table, not an inverse computed
+    /// from idealized translations. An out-of-range index gives `None`.
+    pub fn inverse_index(&self, index: usize) -> Option<usize> {
+        self.inverse_indices.get(index).copied()
+    }
+
+    /// Index of the unique matched product (apply `right` first, then `left`).
+    /// Indices follow the input order; either index out of range gives `None`.
+    pub fn product_index(&self, left: usize, right: usize) -> Option<usize> {
+        self.multiplication_table.get(left)?.get(right).copied()
     }
 
     /// Identify the effective magnetic space group in a setting-safe way.
@@ -440,6 +544,89 @@ impl ValidatedMagneticOperationSet {
         }
         symmetry
     }
+}
+
+fn validate_group_laws(
+    table: &[Vec<usize>],
+    identity_index: usize,
+) -> Result<Vec<usize>, MagneticOperationSetError> {
+    for (operation_index, row) in table.iter().enumerate() {
+        let left_product_index = table[identity_index][operation_index];
+        let right_product_index = row[identity_index];
+        if left_product_index != operation_index || right_product_index != operation_index {
+            return Err(MagneticOperationSetError::IdentityMismatch {
+                identity_index,
+                operation_index,
+                left_product_index,
+                right_product_index,
+            });
+        }
+    }
+
+    let mut inverses = Vec::with_capacity(table.len());
+    for (operation_index, row) in table.iter().enumerate() {
+        let inverse = (0..table.len())
+            .find(|&j| row[j] == identity_index && table[j][operation_index] == identity_index)
+            .ok_or(MagneticOperationSetError::MissingInverse { operation_index })?;
+        inverses.push(inverse);
+    }
+
+    check_associativity(table, identity_index)?;
+    Ok(inverses)
+}
+
+fn check_associativity(
+    table: &[Vec<usize>],
+    identity_index: usize,
+) -> Result<(), MagneticOperationSetError> {
+    // P(a) says L_a L_b = L_(a*b) for every b, with L_a(x) = a*x.
+    // The verified identity satisfies P. If P(a) and P(b) hold, for any c:
+    // L_(a*b) L_c = L_a L_b L_c = L_a L_(b*c) = L_(a*(b*c)) = L_((a*b)*c).
+    // Only function composition is assumed associative here: the last
+    // equality uses P(a) at b, c. This proves P(a*b).
+    // Thus we only need to check new generators explicitly. In a group
+    // each one at least doubles the subgroup proved so far.
+    let mut proved = vec![false; table.len()];
+    proved[identity_index] = true;
+    let mut pending = Vec::new();
+    for (left_index, left_row) in table.iter().enumerate() {
+        if proved[left_index] {
+            continue;
+        }
+        for (middle_index, &left_middle) in left_row.iter().enumerate() {
+            for (right_index, &middle_right) in table[middle_index].iter().enumerate() {
+                let left_product_index = table[left_middle][right_index];
+                let right_product_index = left_row[middle_right];
+                if left_product_index != right_product_index {
+                    return Err(MagneticOperationSetError::NotAssociative {
+                        left_index,
+                        middle_index,
+                        right_index,
+                        left_product_index,
+                        right_product_index,
+                    });
+                }
+            }
+        }
+
+        // Close the proved set under products in both orders. Each index
+        // enters the work list at most once, for O(n²) total propagation.
+        proved[left_index] = true;
+        pending.push(left_index);
+        while let Some(a) = pending.pop() {
+            for (b, &ab) in table[a].iter().enumerate() {
+                if proved[b] {
+                    for product in [ab, table[b][a]] {
+                        if !proved[product] {
+                            proved[product] = true;
+                            pending.push(product);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Ok(())
 }
 
 fn normalize_fractional(value: f64) -> f64 {
@@ -748,6 +935,18 @@ mod tests {
         }
     }
 
+    fn x_translations(values: &[f64]) -> SymmetryOps {
+        SymmetryOps {
+            operations: values
+                .iter()
+                .map(|&x| SymmetryOp {
+                    translation: [x, 0.0, 0.0],
+                    ..identity(false)
+                })
+                .collect(),
+        }
+    }
+
     fn assert_quaternion_close(actual: [f64; 4], expected: [f64; 4]) {
         for (actual, expected) in actual.into_iter().zip(expected) {
             assert!((actual - expected).abs() < 1e-12, "{actual} != {expected}");
@@ -764,6 +963,160 @@ mod tests {
         let grey = ordinary.grey_extension().unwrap();
         let validated = ValidatedMagneticOperationSet::try_from_symmetry_ops(&grey, 1e-8).unwrap();
         assert_eq!(validated.len(), 4);
+    }
+
+    #[test]
+    fn matches_noncommuting_magnetic_products_in_input_order() {
+        // A reflection and a primed quarter translation generate eight entries.
+        let mirror = [[-1, 0, 0], [0, 1, 0], [0, 0, 1]];
+        let mut operations = SymmetryOps::default();
+        for rotation in [mirror, IDENTITY_ROTATION] {
+            for quarter in 0..4 {
+                operations.operations.push(SymmetryOp {
+                    rotation,
+                    translation: [f64::from(quarter) / 4.0, 0.0, 0.0],
+                    time_reversal: quarter & 1 != 0,
+                });
+            }
+        }
+        let offset = 1.0 / 4096.0;
+        operations.operations[4].translation[0] = 2.0 + offset;
+        let group =
+            ValidatedMagneticOperationSet::try_from_symmetry_ops(&operations, 1e-3).unwrap();
+        assert_eq!(group.identity_index(), 4);
+        assert_eq!(group.operations().operations[4].translation[0], offset);
+        assert_eq!(group.inverse_index(5), Some(7));
+        for left in 0..8 {
+            let inverse = group.inverse_index(left).unwrap();
+            assert_eq!(group.product_index(left, inverse), Some(4));
+            assert_eq!(group.product_index(inverse, left), Some(4));
+            for right in 0..8 {
+                let block = if (left < 4) == (right < 4) { 4 } else { 0 };
+                let shift = if left < 4 {
+                    (left + 4 - right % 4) % 4
+                } else {
+                    (left + right) % 4
+                };
+                assert_eq!(group.product_index(left, right), Some(block + shift));
+            }
+        }
+        assert_eq!(group.product_index(0, 8), None);
+        assert_eq!(group.product_index(usize::MAX, 0), None);
+        assert_eq!(group.inverse_index(usize::MAX), None);
+    }
+
+    #[test]
+    fn rejects_ambiguous_products_modulo_the_lattice() {
+        // Adding 9/16 to itself gives 1/8 modulo one, within the
+        // tolerance of both 0 and 1/4 even though they are not duplicates.
+        let operations = x_translations(&[0.0, 0.25, 9.0 / 16.0, 0.75]);
+        assert!(matches!(
+            ValidatedMagneticOperationSet::try_from_symmetry_ops(&operations, 0.13),
+            Err(MagneticOperationSetError::AmbiguousProduct {
+                left_index: 2,
+                right_index: 2,
+                first_index: 0,
+                second_index: 1,
+            })
+        ));
+    }
+
+    #[test]
+    fn rejects_two_distinct_identity_candidates() {
+        let operations = x_translations(&[0.125, -0.125]);
+        assert!(matches!(
+            ValidatedMagneticOperationSet::try_from_symmetry_ops(&operations, 0.13),
+            Err(MagneticOperationSetError::AmbiguousIdentity {
+                first_index: 0,
+                second_index: 1,
+            })
+        ));
+    }
+
+    #[test]
+    fn checks_the_identity_on_the_right_as_well_as_the_left() {
+        // W is an involution. W acting on the small y offset in e shifts
+        // W*e by half a cell along x, while e*W still matches W.
+        let mut operations = x_translations(&[0.0, 0.5, 0.0, 0.5]);
+        operations.operations[0].translation[1] = 1.0 / 32.0;
+        for op in &mut operations.operations[2..] {
+            op.rotation = [[1, 16, 0], [0, -1, 0], [0, 0, 1]];
+        }
+        assert!(matches!(
+            ValidatedMagneticOperationSet::try_from_symmetry_ops(&operations, 0.07),
+            Err(MagneticOperationSetError::IdentityMismatch {
+                identity_index: 0,
+                operation_index: 2,
+                left_product_index: 2,
+                right_product_index: 3,
+            })
+        ));
+    }
+
+    #[test]
+    fn requires_the_inverse_to_land_on_the_matched_identity() {
+        // 13/32 + 23/32 is close to zero but matches 6/32, not 31/32.
+        let operations = x_translations(&[31.0 / 32.0, 6.0 / 32.0, 13.0 / 32.0, 23.0 / 32.0]);
+        assert!(matches!(
+            ValidatedMagneticOperationSet::try_from_symmetry_ops(&operations, 0.13),
+            Err(MagneticOperationSetError::MissingInverse { operation_index: 2 })
+        ));
+
+        // Separate one-sided inverses are insufficient: 1*2 = 3*1 = 0.
+        let table = [
+            vec![0, 1, 2, 3],
+            vec![1, 1, 0, 2],
+            vec![2, 3, 2, 0],
+            vec![3, 0, 1, 3],
+        ];
+        assert!(matches!(
+            validate_group_laws(&table, 0),
+            Err(MagneticOperationSetError::MissingInverse { operation_index: 1 })
+        ));
+    }
+
+    #[test]
+    fn rejects_nonassociativity_even_when_the_first_generator_passes() {
+        // The primed identity at index 1 associates with everything. For
+        // a = 10/32 and b = 15/32, (a*a)*b = a but a*(a*b) = e.
+        let translations = x_translations(&[0.0, 10.0 / 32.0, 15.0 / 32.0, 0.75]);
+        let operations = SymmetryOps {
+            operations: translations
+                .iter()
+                .flat_map(|&op| [op, op.with_kind(OperationKind::Antiunitary)])
+                .collect(),
+        };
+        assert!(matches!(
+            ValidatedMagneticOperationSet::try_from_symmetry_ops(&operations, 0.13),
+            Err(MagneticOperationSetError::NotAssociative {
+                left_index: 2,
+                middle_index: 2,
+                right_index: 4,
+                left_product_index: 2,
+                right_product_index: 0,
+            })
+        ));
+    }
+
+    #[test]
+    fn preserves_inverse_and_closure_diagnostic_priority() {
+        let operations = x_translations(&[0.0, 0.25]);
+        assert!(matches!(
+            ValidatedMagneticOperationSet::try_from_symmetry_ops(&operations, 1e-8),
+            Err(MagneticOperationSetError::MissingInverse { operation_index: 1 })
+        ));
+
+        // Product (1, 1) is ambiguous, but (1, 4) is missing entirely.
+        let mut operations = x_translations(&[0.0, 9.0 / 16.0, 0.25, 0.75]);
+        operations.operations.push(ordinary_c2().operations[1]);
+        assert!(matches!(
+            ValidatedMagneticOperationSet::try_from_symmetry_ops(&operations, 0.13),
+            Err(MagneticOperationSetError::NotClosed {
+                left_index: 1,
+                right_index: 4,
+                ..
+            })
+        ));
     }
 
     #[test]
