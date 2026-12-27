@@ -546,7 +546,10 @@ fn resolve_line_sources(
 ) -> Vec<(&'static IrrepRecord, IsotropySubgroup)> {
     let mut out = Vec::new();
     for record in query::irreps_of(parent_sg) {
-        if record.spinor || record.subgroups().is_empty() {
+        if record
+            .as_single_valued()
+            .is_none_or(|single| single.subgroups().is_empty())
+        {
             continue;
         }
         let candidates = match direction {
@@ -589,8 +592,9 @@ fn ordinal_is_a_context_at(
     ordinal: usize,
 ) -> bool {
     query::irreps_of(parent_sg).iter().any(|record| {
-        !record.spinor
-            && !record.subgroups().is_empty()
+        record
+            .as_single_valued()
+            .is_some_and(|single| !single.subgroups().is_empty())
             && isotropy::isotropy_subgroup_for_direction(
                 parent_sg,
                 record.ml,

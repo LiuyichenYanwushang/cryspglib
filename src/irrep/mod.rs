@@ -56,11 +56,15 @@
 //! let irreps = irreps_of(221);
 //! let gm4m = irreps.iter().find(|r| r.ml == "GM4-").unwrap();
 //!
-//! // Character table
-//! for (i, &chi) in gm4m.characters().iter().enumerate() {
-//!     println!("op {}: χ = {}", i, chi);
+//! // Complete Seitz columns are specific to the selected k point.
+//! let table = character_table(cryspglib::SpaceGroupNumber::new(221).unwrap(), gm4m.k_vector())?;
+//! for row in table.rows() {
+//!     for (op, value) in row.entries() {
+//!         println!("{op:?}: {value:?}");
+//!     }
 //! }
 //!
+//! let gm4m = gm4m.as_single_valued().unwrap();
 //! // Non-magnetic isotropy subgroups
 //! for sub in gm4m.subgroups() {
 //!     println!("#{} {} — dir={}", sub.sg, sub.symbol, sub.direction);
@@ -70,6 +74,7 @@
 //! for sub in gm4m.magnetic_subgroups() {
 //!     println!("{} {} — dir={}", sub.bns_label, sub.iso_label, sub.direction);
 //! }
+//! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 //!
 //! ## Key types
@@ -105,6 +110,7 @@ pub use labels::{IrrepLabels, LabelConvention};
 pub mod magnetic_summary;
 pub mod preamble;
 pub mod query;
+pub mod setting;
 pub mod wigner;
 
 // Exact rational affine/lattice layer, the concrete star decomposition and the

@@ -191,8 +191,8 @@ fn inventory_of(sg: u8) -> SgInventory {
         ..SgInventory::default()
     };
     for irrep in query::irreps_of(sg) {
-        if !irrep.spinor {
-            for (direction_index, record) in irrep.magnetic_subgroups().iter().enumerate() {
+        if let Some(single) = irrep.as_single_valued() {
+            for (direction_index, record) in single.magnetic_subgroups().iter().enumerate() {
                 out.records.push(RecordRow {
                     condensing: irrep.ml,
                     direction_index,

@@ -239,8 +239,7 @@ fn an_invalid_condensing_context_is_rejected_when_building_the_embedding() {
     let mut wrong_irrep = context;
     wrong_irrep.irrep_ml = spinor.ml;
     wrong_irrep.k = spinor.k_vector();
-    // Reject before calling the scalar-only subgroups() accessor, which panics
-    // when handed a spinor record.
+    // Spinor records have no single-valued view and cannot own this row.
     assert!(matches!(
         SubgroupEmbedding::from_isotropy_subgroup(&wrong_irrep),
         Err(SubductionError::StaleIsotropyRecord { ordinal: 12400 })

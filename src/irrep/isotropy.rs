@@ -74,7 +74,9 @@
 use crate::irrep::LabelConvention;
 use crate::irrep::labels::{IrrepLabels, normalize_bc_label};
 use crate::irrep::query;
-use crate::irrep::types::{IrrepRecord, IsotropyRecord, KVector, MagneticIsotropyRecord};
+use crate::irrep::types::{
+    IrrepRecord, IsotropyRecord, KVector, MagneticIsotropyRecord, SingleValuedIrrep,
+};
 
 // ── Error type ────────────────────────────────────────────────────────────────
 
@@ -391,7 +393,7 @@ pub fn irrep_by_label(
     label: &str,
     convention: LabelConvention,
 ) -> Result<&'static IrrepRecord, IsotropyError> {
-    resolve_irrep_label(sg, label, convention, None)
+    Ok(resolve_irrep_label(sg, label, convention, None)?.record())
 }
 
 fn resolve_irrep_label(
@@ -399,7 +401,7 @@ fn resolve_irrep_label(
     label: &str,
     convention: LabelConvention,
     k: Option<KVector>,
-) -> Result<&'static IrrepRecord, IsotropyError> {
+) -> Result<SingleValuedIrrep<'static>, IsotropyError> {
     if sg == 0 || sg > 230 {
         return Err(IsotropyError::InvalidSpaceGroup(sg));
     }
@@ -429,13 +431,12 @@ fn resolve_irrep_label(
         });
     }
     let irrep = matches[0];
-    if irrep.spinor {
-        return Err(IsotropyError::SpinorUnsupported {
+    irrep
+        .as_single_valued()
+        .ok_or_else(|| IsotropyError::SpinorUnsupported {
             sg,
             ml: irrep.ml.to_string(),
-        });
-    }
-    Ok(irrep)
+        })
 }
 
 /// Whether two rational wave vectors denote the same point (up to reduction).
@@ -482,7 +483,8 @@ fn gcd_i32(mut a: i32, mut b: i32) -> i32 {
     a.abs()
 }
 
-fn wrap(irrep: &'static IrrepRecord, local: usize) -> IsotropySubgroup {
+fn wrap(single: SingleValuedIrrep<'static>, local: usize) -> IsotropySubgroup {
+    let irrep = single.record();
     IsotropySubgroup {
         parent_sg: irrep.sg,
         parent_symbol: query::sg_info(irrep.sg).map(|info| info.0).unwrap_or("?"),
@@ -491,7 +493,7 @@ fn wrap(irrep: &'static IrrepRecord, local: usize) -> IsotropySubgroup {
         irrep_bc: irrep.bc,
         irrep_dim: irrep.dim,
         ordinal: irrep._iso_start as usize + local,
-        record: irrep.subgroups()[local],
+        record: single.subgroups()[local],
     }
 }
 
@@ -521,7 +523,7 @@ pub fn isotropy_subgroups(
     label: &str,
     convention: LabelConvention,
 ) -> Result<Vec<IsotropySubgroup>, IsotropyError> {
-    let irrep = irrep_by_label(sg, label, convention)?;
+    let irrep = resolve_irrep_label(sg, label, convention, None)?;
     Ok((0..irrep.subgroups().len())
         .map(|local| wrap(irrep, local))
         .collect())
@@ -598,10 +600,9 @@ pub fn isotropy_subgroup_for_direction(
     convention: LabelConvention,
     direction: IsotropyDirection<'_>,
 ) -> Result<IsotropySubgroup, IsotropyError> {
-    let irrep = irrep_by_label(sg, label, convention)?;
+    let irrep = resolve_irrep_label(sg, label, convention, None)?;
     let local = select_local_index(
         irrep,
-        irrep.ml,
         direction,
         |record| record.direction,
         |record| record.direction_label,
@@ -617,12 +618,12 @@ pub fn magnetic_isotropy_subgroups(
     label: &str,
     convention: LabelConvention,
 ) -> Result<Vec<MagneticIsotropySubgroup>, IsotropyError> {
-    let irrep = irrep_by_label(sg, label, convention)?;
+    let irrep = resolve_irrep_label(sg, label, convention, None)?;
     Ok(irrep
         .magnetic_subgroups()
         .iter()
         .enumerate()
-        .map(|(local, record)| wrap_magnetic(irrep, local, *record))
+        .map(|(local, record)| wrap_magnetic(irrep.record(), local, *record))
         .collect())
 }
 
@@ -633,8 +634,8 @@ pub fn magnetic_isotropy_subgroup_for_direction(
     convention: LabelConvention,
     direction: IsotropyDirection<'_>,
 ) -> Result<MagneticIsotropySubgroup, IsotropyError> {
-    let irrep = irrep_by_label(sg, label, convention)?;
-    let ml = irrep.ml;
+    let irrep = resolve_irrep_label(sg, label, convention, None)?;
+    let ml = irrep.record().ml;
     let records = irrep.magnetic_subgroups();
     let local = match direction {
         IsotropyDirection::Index(index) => {
@@ -670,7 +671,7 @@ pub fn magnetic_isotropy_subgroup_for_direction(
             });
         }
     };
-    Ok(wrap_magnetic(irrep, local, records[local]))
+    Ok(wrap_magnetic(irrep.record(), local, records[local]))
 }
 
 // ── Subduction of parent irreps into the subgroup ─────────────────────────────
@@ -917,13 +918,14 @@ fn normalize_descriptor(text: &str) -> String {
 }
 
 fn select_local_index(
-    irrep: &'static IrrepRecord,
-    ml: &str,
+    single: SingleValuedIrrep<'static>,
     direction: IsotropyDirection<'_>,
     descriptor_of: impl Fn(&IsotropyRecord) -> &'static str,
     label_of: impl Fn(&IsotropyRecord) -> &'static str,
 ) -> Result<usize, IsotropyError> {
-    let records = irrep.subgroups();
+    let records = single.subgroups();
+    let irrep = single.record();
+    let ml = irrep.ml;
     match direction {
         IsotropyDirection::Index(index) => {
             if index >= records.len() {

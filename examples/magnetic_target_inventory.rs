@@ -183,8 +183,11 @@ fn main() {
     );
     let mut refs = BTreeMap::<usize, Vec<String>>::new();
     for sg in 1..=230 {
-        for ir in query::irreps_of(sg).iter().filter(|r| !r.spinor) {
-            for (i, r) in ir.magnetic_subgroups().iter().enumerate() {
+        for ir in query::irreps_of(sg) {
+            let Some(single) = ir.as_single_valued() else {
+                continue;
+            };
+            for (i, r) in single.magnetic_subgroups().iter().enumerate() {
                 refs.entry(r.mag_sg)
                     .or_default()
                     .push(format!("SG{sg}:{}:row{i}:{}", ir.ml, r.direction));

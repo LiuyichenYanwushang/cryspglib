@@ -1167,7 +1167,7 @@ pub enum GeometryAgreement {
     BothDiffer,
     /// The ordinary table has no row with this direction label.
     NoOrdinaryRow,
-    /// The parent irrep or its isotropy table is unknown.
+    /// The parent irrep is unknown or has no ordinary isotropy table (e.g. a spinor).
     NoOrdinaryIrrep,
 }
 
@@ -1188,6 +1188,7 @@ pub fn compare_with_ordinary_geometry(
     let Some(irrep) = crate::irrep::query::irreps_of(parent_sg)
         .iter()
         .find(|irrep| irrep.ml == ml)
+        .and_then(|irrep| irrep.as_single_valued())
     else {
         return GeometryAgreement::NoOrdinaryIrrep;
     };

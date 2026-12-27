@@ -1301,17 +1301,21 @@ impl Auditor {
         // stars or touch the embedding engine.
         let mut wrapped: Vec<(usize, Vec<IsotropySubgroup>)> = Vec::new();
         for (record_index, record) in records.iter().enumerate() {
-            if record.spinor || record.subgroups().is_empty() {
+            let Some(single) = record.as_single_valued() else {
+                continue;
+            };
+            let stored = single.subgroups();
+            if stored.is_empty() {
                 continue;
             }
             let subgroups = isotropy::isotropy_subgroups(sg, record.ml, LabelConvention::Cdml)
                 .map_err(|error| format!("space group {sg} irrep {}: {error}", record.ml))?;
-            if subgroups.len() != record.subgroups().len() {
+            if subgroups.len() != stored.len() {
                 self.anomaly(format!(
                     "space group {sg} irrep {}: {} wrapped isotropy records for {} stored",
                     record.ml,
                     subgroups.len(),
-                    record.subgroups().len()
+                    stored.len()
                 ));
                 continue;
             }

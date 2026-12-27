@@ -1,7 +1,9 @@
 //! Stored-record/typed-view inventory; successful construction is not subduction certification.
 use cryspglib::irrep::subduction::star::scalar_star::ScalarStar;
 use cryspglib::irrep::{
-    query, types::CompoundSelectedArmCharacter, w_little_characters_data::W_LITTLE_CHARACTERS,
+    query,
+    types::{CompoundSelectedArmCharacter, IrrepKind},
+    w_little_characters_data::W_LITTLE_CHARACTERS,
 };
 use std::{
     collections::BTreeMap,
@@ -45,10 +47,11 @@ fn main() {
             } else {
                 (0, 0, 0)
             };
-            let (iso, mag) = if r.spinor {
-                (0, 0)
-            } else {
-                (r.subgroups().len(), r.magnetic_subgroups().len())
+            let (iso, mag) = match r.kind() {
+                IrrepKind::SingleValued(single) => {
+                    (single.subgroups().len(), single.magnetic_subgroups().len())
+                }
+                IrrepKind::Spinor(_) => (0, 0),
             };
             let region = if [r.kx, r.ky, r.kz] == [0; 3] {
                 "gamma"

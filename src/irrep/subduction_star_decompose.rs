@@ -4410,7 +4410,10 @@ mod tests {
         let mut table = std::collections::BTreeMap::new();
         for sg in 1..=230u8 {
             for record in query::irreps_of(sg) {
-                if record.spinor || record.subgroups().is_empty() {
+                if record
+                    .as_single_valued()
+                    .is_none_or(|single| single.subgroups().is_empty())
+                {
                     continue;
                 }
                 let Ok(records) = crate::irrep::isotropy::isotropy_subgroups(

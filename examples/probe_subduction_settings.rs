@@ -220,7 +220,10 @@ fn load_subgroups() -> Result<HashMap<usize, IsotropySubgroup>, String> {
     for sg in 1u8..=230 {
         let records = query::irreps_of(sg);
         for record in records.iter() {
-            if record.spinor || record.subgroups().is_empty() {
+            let Some(single) = record.as_single_valued() else {
+                continue;
+            };
+            if single.subgroups().is_empty() {
                 continue;
             }
             let subgroups = isotropy::isotropy_subgroups(sg, record.ml, LabelConvention::Cdml)

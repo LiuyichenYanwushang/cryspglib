@@ -25,7 +25,10 @@ use cryspglib::irrep::w_little_characters_data::{LittleCharacterTable, W_LITTLE_
 fn subgroups_of(sg: u8) -> Vec<IsotropySubgroup> {
     let mut out = Vec::new();
     for record in query::irreps_of(sg) {
-        if record.spinor || record.subgroups().is_empty() {
+        let Some(single) = record.as_single_valued() else {
+            continue;
+        };
+        if single.subgroups().is_empty() {
             continue;
         }
         let subgroups = isotropy::isotropy_subgroups(sg, record.ml, LabelConvention::Cdml)

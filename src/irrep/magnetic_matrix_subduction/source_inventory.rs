@@ -225,6 +225,8 @@ fn compound_source_exposes_a_real_scalar_h_type_b_witness_without_widening_the_a
         .iter()
         .find(|r| r.ml == "GM2")
         .unwrap()
+        .as_single_valued()
+        .expect("GM2 is single-valued")
         .magnetic_subgroups()[0];
     assert_eq!(record.mag_sg, 663);
     let set = magnetic_operations(663).unwrap();

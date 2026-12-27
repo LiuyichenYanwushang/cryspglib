@@ -31,6 +31,12 @@ impl IrrepId {
     pub const fn index(self) -> u16 {
         self.0
     }
+
+    /// Look up this global ID in the generated table, returning `None` for
+    /// an out-of-range index. This is not a space-group-local index.
+    pub fn lookup(self) -> Option<&'static IrrepRecord> {
+        generated_data::IRREPS.get(usize::from(self.index()))
+    }
 }
 
 /// Frozen generation-time identity of an irrep's authoritative source row.
@@ -511,8 +517,23 @@ impl KVector {
 ///
 /// # Navigation
 ///
-/// Use [`IrrepRecord::subgroups`] to get isotropy subgroups directly,
-/// without needing to know global indices.
+/// Use [`Self::as_single_valued`] to query isotropy subgroups, or match on
+/// [`Self::kind`] to handle both families. A record of unknown kind exposes
+/// neither isotropy query directly:
+///
+/// ```compile_fail,E0599
+/// use cryspglib::irrep::types::IrrepRecord;
+/// fn invalid(record: &IrrepRecord) {
+///     record.subgroups();
+/// }
+/// ```
+///
+/// ```compile_fail,E0599
+/// use cryspglib::irrep::types::IrrepRecord;
+/// fn invalid(record: &IrrepRecord) {
+///     record.magnetic_subgroups();
+/// }
+/// ```
 #[derive(Debug, Clone, Copy)]
 pub struct IrrepRecord {
     /// Stable generated-table identity.
@@ -533,7 +554,8 @@ pub struct IrrepRecord {
     pub image: &'static str,
     /// Lifshitz condition satisfied (scalar irreps only)
     pub lifshitz: bool,
-    /// Whether this is a double-valued (spinor) irrep
+    /// Whether the generated record is double-valued (spinor). Use
+    /// [`Self::kind`] to classify a copy even if this flag has been edited.
     pub spinor: bool,
 
     /// k-vector numerator x (fractional reciprocal coordinate)
@@ -589,6 +611,82 @@ pub struct IrrepRecord {
     pub(crate) _compound_metadata_index: u16,
 }
 
+/// Borrowed representation family determined by [`IrrepRecord::source_identity`].
+#[derive(Debug, Clone, Copy)]
+pub enum IrrepKind<'a> {
+    /// An ordinary scalar or a physical compound irrep.
+    SingleValued(SingleValuedIrrep<'a>),
+    /// A double-valued irrep.
+    Spinor(SpinorIrrep<'a>),
+}
+
+/// A borrowed single-valued irrep, obtained through [`IrrepRecord::kind`]
+/// or [`IrrepRecord::as_single_valued`].
+/// A caller cannot construct this view directly from a spinor:
+///
+/// ```compile_fail,E0451
+/// use cryspglib::irrep::types::{SingleValuedIrrep, SpinorIrrep};
+/// fn invalid(spinor: SpinorIrrep<'_>) {
+///     let _ = SingleValuedIrrep { record: spinor.record() };
+/// }
+/// ```
+#[derive(Debug, Clone, Copy)]
+pub struct SingleValuedIrrep<'a> {
+    record: &'a IrrepRecord,
+}
+
+impl<'a> SingleValuedIrrep<'a> {
+    /// Return the original borrowed record.
+    pub const fn record(self) -> &'a IrrepRecord {
+        self.record
+    }
+
+    /// Ordinary isotropy subgroups for this single-valued order parameter.
+    pub fn subgroups(self) -> &'static [IsotropyRecord] {
+        let start = usize::from(self.record._iso_start);
+        let count = usize::from(self.record._iso_count);
+        &generated_data::ISOTROPY_SUBGROUPS[start..start + count]
+    }
+
+    /// Magnetic isotropy subgroups for this single-valued order parameter.
+    pub fn magnetic_subgroups(self) -> &'static [MagneticIsotropyRecord] {
+        let count = usize::from(self.record._mag_iso_count);
+        if count == 0 {
+            return &[];
+        }
+        let start = usize::from(self.record._mag_iso_start);
+        &generated_data::MAGNETIC_ISOTROPY_SUBGROUPS[start..start + count]
+    }
+}
+
+/// A borrowed double-valued irrep. The conventional ordinary and magnetic
+/// isotropy tables describe single-valued order parameters, not spinors.
+///
+/// ```compile_fail,E0599
+/// use cryspglib::irrep::types::SpinorIrrep;
+/// fn invalid(spinor: SpinorIrrep<'_>) {
+///     spinor.subgroups();
+/// }
+/// ```
+///
+/// ```compile_fail,E0599
+/// use cryspglib::irrep::types::SpinorIrrep;
+/// fn invalid(spinor: SpinorIrrep<'_>) {
+///     spinor.magnetic_subgroups();
+/// }
+/// ```
+#[derive(Debug, Clone, Copy)]
+pub struct SpinorIrrep<'a> {
+    record: &'a IrrepRecord,
+}
+
+impl<'a> SpinorIrrep<'a> {
+    /// Return the original borrowed record.
+    pub const fn record(self) -> &'a IrrepRecord {
+        self.record
+    }
+}
+
 impl IrrepRecord {
     /// Stable index in the generated [`generated_data::IRREPS`] table.
     pub const fn id(&self) -> IrrepId {
@@ -598,6 +696,40 @@ impl IrrepRecord {
     /// Frozen identity of the authoritative generation-time source row.
     pub const fn source_identity(&self) -> IrrepSourceIdentity {
         self._source_identity
+    }
+
+    /// Classify the frozen source row, not the editable [`Self::spinor`] flag.
+    /// Each view borrows this record, including when it is a copy.
+    pub const fn kind(&self) -> IrrepKind<'_> {
+        match self.source_identity() {
+            IrrepSourceIdentity::OrdinaryScalar { .. } | IrrepSourceIdentity::Compound { .. } => {
+                IrrepKind::SingleValued(SingleValuedIrrep { record: self })
+            }
+            IrrepSourceIdentity::Spin { .. } => IrrepKind::Spinor(SpinorIrrep { record: self }),
+        }
+    }
+
+    /// Borrow a single-valued view for isotropy queries. `None` indicates a
+    /// spinor, not a single-valued irrep with an empty list of subgroups.
+    ///
+    /// ```
+    /// use cryspglib::irrep::types::{IrrepId, IrrepKind};
+    ///
+    /// let scalar = IrrepId::new(0).lookup().expect("SG 1 GM1");
+    /// let view = scalar.as_single_valued().expect("single-valued irrep");
+    /// assert_eq!(view.record().ml, "GM1");
+    /// assert_eq!(view.subgroups().len(), 1);
+    /// assert_eq!(view.magnetic_subgroups().len(), 1);
+    ///
+    /// let spinor = IrrepId::new(8).lookup().expect("SG 1 GM2");
+    /// assert!(matches!(spinor.kind(), IrrepKind::Spinor(_)));
+    /// assert!(spinor.as_single_valued().is_none());
+    /// ```
+    pub const fn as_single_valued(&self) -> Option<SingleValuedIrrep<'_>> {
+        match self.kind() {
+            IrrepKind::SingleValued(view) => Some(view),
+            IrrepKind::Spinor(_) => None,
+        }
     }
 
     /// Rational wave vector associated with this irrep.
@@ -1191,66 +1323,6 @@ impl IrrepRecord {
             [self._mat_start as usize..(self._mat_start + self._mat_count) as usize]
     }
 
-    /// Isotropy subgroups for this irrep — no index arithmetic needed.
-    ///
-    /// # Panics
-    ///
-    /// Panics when called on a double-valued (spinor) irrep. Conventional
-    /// crystallographic isotropy subgroups describe single-valued order
-    /// parameters and are not defined by this database for spinor states.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use cryspglib::irrep::query::irreps_of;
-    ///
-    /// for ir in irreps_of(221) {
-    ///     if ir.ml == "GM4-" {
-    ///         for sub in ir.subgroups() {
-    ///             println!("#{} {}", sub.sg, sub.symbol);
-    ///         }
-    ///     }
-    /// }
-    /// ```
-    pub fn subgroups(&self) -> &'static [IsotropyRecord] {
-        assert!(!self.spinor, "spinor isotropy subgroups are unsupported");
-        &self::generated_data::ISOTROPY_SUBGROUPS
-            [self._iso_start as usize..(self._iso_start + self._iso_count) as usize]
-    }
-
-    /// Magnetic isotropy subgroups for this irrep.
-    ///
-    /// When the order parameter of this irrep condenses, the system
-    /// can lower its symmetry to one of these magnetic space groups.
-    ///
-    /// # Panics
-    ///
-    /// Panics when called on a double-valued (spinor) irrep. Conventional
-    /// magnetic isotropy subgroups describe single-valued order parameters
-    /// and are not defined by this database for spinor states.
-    ///
-    /// # Examples
-    ///
-    /// ```
-    /// use cryspglib::irrep::query::irreps_of;
-    ///
-    /// for ir in irreps_of(221) {
-    ///     if ir.ml == "GM4-" {
-    ///         for sub in ir.magnetic_subgroups() {
-    ///             println!("{} {}", sub.bns_label, sub.direction);
-    ///         }
-    ///     }
-    /// }
-    /// ```
-    pub fn magnetic_subgroups(&self) -> &'static [MagneticIsotropyRecord] {
-        assert!(!self.spinor, "spinor isotropy subgroups are unsupported");
-        if self._mag_iso_count == 0 {
-            return &[];
-        }
-        &self::generated_data::MAGNETIC_ISOTROPY_SUBGROUPS
-            [self._mag_iso_start as usize..(self._mag_iso_start + self._mag_iso_count) as usize]
-    }
-
     /// k-point label prefix extracted from the ML label.
     ///
     /// - `"GM4+"` → `"GM"` (Γ point)
@@ -1398,24 +1470,64 @@ impl std::fmt::Display for MagneticIsotropyRecord {
 }
 
 #[cfg(test)]
-mod spinor_isotropy_tests {
-    fn spinor_irrep() -> &'static super::IrrepRecord {
-        crate::irrep::query::irreps_of(1)
-            .iter()
-            .find(|irrep| irrep.spinor)
-            .expect("SG 1 should contain a spinor irrep")
+mod irrep_kind_tests {
+    use super::generated_data::{IRREPS, ISOTROPY_SUBGROUPS, MAGNETIC_ISOTROPY_SUBGROUPS};
+    use super::{IrrepId, IrrepKind};
+    use std::ptr;
+
+    #[test]
+    fn irrep_ids_resolve_global_rows_and_reject_out_of_range_indices() {
+        for record in &IRREPS {
+            assert!(ptr::eq(record.id().lookup().unwrap(), record));
+        }
+        let past_end = u16::try_from(IRREPS.len()).unwrap();
+        assert!(IrrepId::new(past_end).lookup().is_none());
+        assert!(IrrepId::new(u16::MAX).lookup().is_none());
     }
 
     #[test]
-    #[should_panic(expected = "spinor isotropy subgroups are unsupported")]
-    fn ordinary_isotropy_query_rejects_spinor_irreps() {
-        let _ = spinor_irrep().subgroups();
+    fn editing_a_copy_cannot_change_its_family_or_grant_spinor_isotropy() {
+        for original in &IRREPS {
+            let mut edited = *original;
+            edited.spinor = !edited.spinor;
+            for record in [original, &edited] {
+                match record.kind() {
+                    IrrepKind::SingleValued(view) => {
+                        assert!(!original.spinor);
+                        assert!(ptr::eq(view.record(), record));
+                        assert!(ptr::eq(record.as_single_valued().unwrap().record(), record));
+                    }
+                    IrrepKind::Spinor(view) => {
+                        assert!(original.spinor);
+                        assert!(ptr::eq(view.record(), record));
+                        assert!(record.as_single_valued().is_none());
+                    }
+                }
+            }
+        }
     }
 
     #[test]
-    #[should_panic(expected = "spinor isotropy subgroups are unsupported")]
-    fn magnetic_isotropy_query_rejects_spinor_irreps() {
-        let _ = spinor_irrep().magnetic_subgroups();
+    fn single_valued_views_preserve_both_static_isotropy_slices() {
+        for &record in IRREPS.iter().filter(|record| !record.spinor) {
+            let view = record.as_single_valued().unwrap();
+            let ordinary: &'static [_] = view.subgroups();
+            let start = usize::from(record._iso_start);
+            let count = usize::from(record._iso_count);
+            assert!(ptr::eq(ordinary, &ISOTROPY_SUBGROUPS[start..start + count]));
+
+            let magnetic: &'static [_] = view.magnetic_subgroups();
+            let start = usize::from(record._mag_iso_start);
+            let count = usize::from(record._mag_iso_count);
+            if count == 0 {
+                assert!(magnetic.is_empty());
+            } else {
+                assert!(ptr::eq(
+                    magnetic,
+                    &MAGNETIC_ISOTROPY_SUBGROUPS[start..start + count]
+                ));
+            }
+        }
     }
 }
 

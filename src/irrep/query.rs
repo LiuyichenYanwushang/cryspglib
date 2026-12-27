@@ -30,12 +30,13 @@
 //! Each [`IrrepRecord`] provides:
 //! - [`IrrepRecord::characters()`] — legacy raw PIR traces (not an operation-aware Seitz row)
 //! - [`IrrepRecord::matrices()`] — full D(g) matrix elements, flattened
-//! - [`IrrepRecord::subgroups()`] — non-magnetic isotropy subgroups (lower-symmetry space groups)
-//! - [`IrrepRecord::magnetic_subgroups()`] — magnetic isotropy subgroups (magnetic space groups)
+//! - [`IrrepRecord::kind()`] — branch on the trusted source family
+//! - [`SingleValuedIrrep::subgroups()`] and [`SingleValuedIrrep::magnetic_subgroups()`]
 //! - [`IrrepRecord::k_label()`] — k-point prefix (`"GM"`, `"X"`, ...)
 //! - [`IrrepRecord::is_point()`] — whether this is a special k-point
 
 use std::collections::{BTreeMap, HashMap};
+use std::fmt;
 use std::sync::{Mutex, OnceLock};
 
 use num_complex::Complex64;
@@ -74,21 +75,29 @@ pub fn irreps_of(sg: u8) -> &'static [IrrepRecord] {
     &IRREPS[start as usize..(start as usize + count as usize)]
 }
 
-/// Look up isotropy subgroups for a specific irrep, by its index into [`IRREPS`].
+/// A global record ID is absent, or names a representation outside this catalogue.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+pub enum SubgroupLookupError {
+    #[error("unknown irrep ID {0:?}")]
+    UnknownIrrep(IrrepId),
+    #[error("no ordinary isotropy data for spinor irrep {0:?}")]
+    SpinorUnsupported(IrrepId),
+}
+
+/// Resolve a **global** irrep ID; an empty list is a successful lookup.
+/// Prefer [`IrrepRecord::as_single_valued`] when iterating records.
 ///
-/// Prefer [`IrrepRecord::subgroups`] for more ergonomic access.
-///
-/// Returns an empty slice if the index is out of range.
-///
-/// # Panics
-///
-/// Panics if `irrep_index` selects a double-valued (spinor) irrep, for which
-/// conventional crystallographic isotropy subgroups are unsupported.
-pub fn subgroups_of(irrep_index: usize) -> &'static [IsotropyRecord] {
-    if irrep_index >= IRREPS.len() {
-        return &[];
-    }
-    IRREPS[irrep_index].subgroups()
+/// ```compile_fail
+/// use cryspglib::irrep::query::subgroups_of;
+/// let local_index: usize = 0;
+/// let _ = subgroups_of(local_index); // not a global IrrepId
+/// ```
+pub fn subgroups_of(id: IrrepId) -> Result<&'static [IsotropyRecord], SubgroupLookupError> {
+    let record = id.lookup().ok_or(SubgroupLookupError::UnknownIrrep(id))?;
+    let single = record
+        .as_single_valued()
+        .ok_or(SubgroupLookupError::SpinorUnsupported(id))?;
+    Ok(single.subgroups())
 }
 
 /// Total number of irreps in the database.
@@ -132,35 +141,49 @@ pub struct KPointSummary {
     /// Fractional reciprocal coordinates as `(kx, ky, kz, denom)`.
     /// The actual coordinate is `(kx/denom, ky/denom, kz/denom)`.
     pub coords: (i8, i8, i8, i8),
-    /// SG-local indices into [`irreps_of`]'s slice for this space group (not
-    /// indices into the global `IRREPS` table).
-    pub irreps: Vec<usize>,
+    // Only catalogue construction can issue the sequence, in source order.
+    ids: Vec<IrrepId>,
+}
+
+impl KPointSummary {
+    /// Global IDs of rows visible in the requested convention, never SG-local offsets.
+    pub fn ids(&self) -> &[IrrepId] {
+        &self.ids
+    }
+
+    /// Borrow the matching generated rows in their database order without allocating.
+    /// The list is independent of edits to the display metadata on a cloned summary.
+    pub fn records(
+        &self,
+    ) -> impl ExactSizeIterator<Item = &'static IrrepRecord> + DoubleEndedIterator + '_ {
+        self.ids.iter().map(|id| &IRREPS[usize::from(id.index())])
+    }
 }
 
 /// Group by physical source coordinates, retaining scalar and spinor rows at
 /// the same point. BC availability of an irrep must not split a physical
 /// k-point (these groups also feed magnetic corepresentation calculations).
 fn kpoint_summaries(sg: u8, convention: LabelConvention) -> Vec<KPointSummary> {
-    let irreps = irreps_of(sg);
-    let mut groups: BTreeMap<(i8, i8, i8, i8), Vec<usize>> = BTreeMap::new();
-
-    for (idx, ir) in irreps.iter().enumerate() {
+    let mut groups: BTreeMap<(i8, i8, i8, i8), Vec<IrrepId>> = BTreeMap::new();
+    for ir in irreps_of(sg) {
         if convention == LabelConvention::Bc && ir.label(convention).is_none() {
             continue;
         }
         groups
             .entry((ir.kx, ir.ky, ir.kz, ir.kd))
             .or_default()
-            .push(idx);
+            .push(ir.id());
     }
 
     groups
         .into_iter()
-        .map(|(coords, indices)| {
-            let cdml = irreps[indices[0]].k_label();
-            let mut known = indices
+        .map(|(coords, ids)| {
+            let record = |id: &IrrepId| &IRREPS[usize::from(id.index())];
+            let cdml = record(&ids[0]).k_label();
+            let mut known = ids
                 .iter()
-                .filter_map(|&index| irreps[index].k_label_with_convention(LabelConvention::Bc));
+                .map(record)
+                .filter_map(|r| r.k_label_with_convention(LabelConvention::Bc));
             // The frozen table has one BC prefix per physical point. If a
             // future source disagrees, report it unavailable instead of
             // choosing one of the conflicting prefixes.
@@ -170,7 +193,7 @@ fn kpoint_summaries(sg: u8, convention: LabelConvention) -> Vec<KPointSummary> {
             KPointSummary {
                 labels: IrrepLabels { cdml, bc },
                 coords,
-                irreps: indices,
+                ids,
             }
         })
         .collect()
@@ -290,19 +313,94 @@ struct SeitzColumnKey {
     translation: [i64; 3],
 }
 
+/// Why a selected-arm source could not be aligned to table columns.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+pub enum CharacterTableRowError {
+    /// The family-specific selected-arm view rejected its source data.
+    #[error("{0}")]
+    View(#[from] CharacterViewError),
+    /// A translation cannot be represented on the column grid.
+    #[error("non-finite or unrepresentable Seitz translation")]
+    InvalidTranslation,
+    /// Two entries in one row would occupy the same complete Seitz column.
+    #[error("duplicate complete Seitz operation in typed character row")]
+    DuplicateOperation,
+    /// The selected representation has no operations.
+    #[error("typed character row has no operation entries")]
+    EmptyRow,
+}
+
+/// Failure to query the stored character table at an exact k-point.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+pub enum CharacterTableError {
+    /// Database coordinates require a strictly positive denominator.
+    #[error("invalid k-point {k:?} for SG {sg}: expected a positive denominator")]
+    InvalidKVector {
+        sg: crate::SpaceGroupNumber,
+        k: KVector,
+    },
+    /// No source record has this exact numerator/denominator tuple.
+    #[error("no irreps at k-point {k:?} for SG {sg}")]
+    NoMatchingIrreps {
+        sg: crate::SpaceGroupNumber,
+        k: KVector,
+    },
+    /// A matched record failed validation or column alignment.
+    #[error("Failed to construct typed character row for SG {sg} {label}: {source}")]
+    Row {
+        /// Requested space group.
+        sg: crate::SpaceGroupNumber,
+        /// Stable identity of the failing source record.
+        id: IrrepId,
+        /// CDML label of that record.
+        label: &'static str,
+        /// The original construction error.
+        source: CharacterTableRowError,
+    },
+}
+
+/// The original selected-arm view, in its own operation order.
+///
+/// Use [`CharacterTableRow::source_index`] to map a table column back to
+/// this order. A table column stores only the spatial part of a spin lift.
+#[derive(Debug, Clone)]
+pub enum CharacterTableRowSource {
+    /// Ordinary scalar selected-arm block trace.
+    Ordinary(CharacterRow),
+    /// Physical block trace and the CIR seed or distinct constituents.
+    Compound(Box<CompoundSelectedArmCharacter>),
+    /// Indexed spinor row including the SU(2) lifts of its operations.
+    Spinor(SpinCharacterRow),
+}
+
+impl CharacterTableRowSource {
+    fn values(&self) -> &[Complex64] {
+        match self {
+            Self::Ordinary(row) => row.values(),
+            Self::Compound(compound) => compound.block_trace().values(),
+            Self::Spinor(row) => row.values(),
+        }
+    }
+}
+
+// This map lives only while aligning one row. Its second tuple member
+// indexes the validated source, without copying or rounding its values.
 #[derive(Debug)]
 struct TypedCharacterTableRow {
     irrep: &'static IrrepRecord,
     dimension: usize,
-    entries: BTreeMap<SeitzColumnKey, (SeitzOperation, Complex64)>,
+    source: CharacterTableRowSource,
+    entries: BTreeMap<SeitzColumnKey, (SeitzOperation, usize)>,
 }
 
-fn seitz_column_key(operation: &SeitzOperation) -> Result<SeitzColumnKey, String> {
+fn seitz_column_key(operation: &SeitzOperation) -> Result<SeitzColumnKey, CharacterTableRowError> {
+    // i64::MAX as f64 rounds up to 2^63, which is out of range.
+    const LIMIT: f64 = -(i64::MIN as f64);
     let mut translation = [0_i64; 3];
     for (index, &value) in operation.translation.iter().enumerate() {
         let quantized = value * SEITZ_COLUMN_QUANTIZATION;
-        if !quantized.is_finite() || quantized.abs() > i64::MAX as f64 {
-            return Err("non-finite or unrepresentable Seitz translation".to_string());
+        if !(-LIMIT..LIMIT).contains(&quantized) {
+            return Err(CharacterTableRowError::InvalidTranslation);
         }
         translation[index] = quantized.round() as i64;
     }
@@ -312,83 +410,52 @@ fn seitz_column_key(operation: &SeitzOperation) -> Result<SeitzColumnKey, String
     })
 }
 
-fn insert_typed_character(
-    entries: &mut BTreeMap<SeitzColumnKey, (SeitzOperation, Complex64)>,
-    value: Complex64,
-    operation: SeitzOperation,
-) -> Result<(), String> {
-    let key = seitz_column_key(&operation)?;
-    if entries.insert(key, (operation, value)).is_some() {
-        return Err("duplicate complete Seitz operation in typed character row".to_string());
-    }
-    Ok(())
-}
-
 fn typed_character_table_row(
     irrep: &'static IrrepRecord,
-) -> Result<TypedCharacterTableRow, String> {
+) -> Result<TypedCharacterTableRow, CharacterTableRowError> {
     let mut entries = BTreeMap::new();
-    if irrep.spinor {
-        let row = irrep
-            .spinor_selected_arm_view()
-            .map_err(|error| error.to_string())?;
-        for (value, operation) in row
-            .values()
-            .iter()
-            .copied()
-            .zip(row.operations().iter().copied())
-        {
-            insert_typed_character(&mut entries, value, operation.seitz)?;
+    let mut insert = |operation: SeitzOperation| {
+        let key = seitz_column_key(&operation)?;
+        let index = entries.len();
+        if entries.insert(key, (operation, index)).is_some() {
+            return Err(CharacterTableRowError::DuplicateOperation);
         }
-    } else if irrep.raw_cir_component_count() > 0 {
-        let compound = irrep
-            .compound_selected_arm_view()
-            .map_err(|error| error.to_string())?;
-        let row = compound.block_trace();
-        for (value, operation) in row
-            .values()
-            .iter()
-            .copied()
-            .zip(row.operations().iter().copied())
-        {
-            insert_typed_character(&mut entries, value, operation)?;
-        }
-    } else {
-        let row = irrep
-            .ordinary_scalar_selected_arm_block_trace()
-            .map_err(|error| error.to_string())?;
-        for (value, operation) in row
-            .values()
-            .iter()
-            .copied()
-            .zip(row.operations().iter().copied())
-        {
-            insert_typed_character(&mut entries, value, operation)?;
-        }
-    }
-    if entries.is_empty() {
-        return Err("typed character row has no operation entries".to_string());
-    }
-    let dimension = if irrep.spinor {
-        irrep
-            .spinor_selected_arm_view()
-            .map_err(|error| error.to_string())?
-            .dimension()
-    } else if irrep.raw_cir_component_count() > 0 {
-        irrep
-            .compound_selected_arm_view()
-            .map_err(|error| error.to_string())?
-            .block_trace()
-            .dimension()
-    } else {
-        irrep
-            .ordinary_scalar_selected_arm_block_trace()
-            .map_err(|error| error.to_string())?
-            .dimension()
+        Ok(())
     };
+    let (dimension, source) = match irrep.source_identity() {
+        IrrepSourceIdentity::Spin { .. } => {
+            let row = irrep.spinor_selected_arm_view()?;
+            for operation in row.operations() {
+                insert(operation.seitz)?;
+            }
+            (row.dimension(), CharacterTableRowSource::Spinor(row))
+        }
+        IrrepSourceIdentity::Compound { .. } => {
+            let compound = irrep.compound_selected_arm_view()?;
+            let row = compound.block_trace();
+            for &operation in row.operations() {
+                insert(operation)?;
+            }
+            (
+                row.dimension(),
+                CharacterTableRowSource::Compound(Box::new(compound)),
+            )
+        }
+        IrrepSourceIdentity::OrdinaryScalar { .. } => {
+            let row = irrep.ordinary_scalar_selected_arm_block_trace()?;
+            for &operation in row.operations() {
+                insert(operation)?;
+            }
+            (row.dimension(), CharacterTableRowSource::Ordinary(row))
+        }
+    };
+    if entries.is_empty() {
+        return Err(CharacterTableRowError::EmptyRow);
+    }
     Ok(TypedCharacterTableRow {
         irrep,
         dimension,
+        source,
         entries,
     })
 }
@@ -448,17 +515,200 @@ fn format_complex_value(value: Complex64, dimension: usize) -> String {
     }
 }
 
-/// Format an operation-aware typed character table for a specific k-point.
+/// An operation-aligned table of selected-arm characters at a stored k-point.
 ///
-/// Each row is constructed from its family-specific typed view: ordinary
-/// scalar block trace, semantic compound block trace, or indexed spinor row.
-/// Columns are the ordered union of complete Seitz operations across those
-/// rows, matched by exact rotation and fractional translation quantized at
-/// the formatter's `SEITZ_COLUMN_TRANSLATION_TOLERANCE`; missing
-/// family-specific operations
-/// are left blank. Integer translation representatives are not reduced
-/// modulo the lattice. Any typed-data error is returned in the resulting
-/// diagnostic string rather than being silently misaligned.
+/// The columns are a union, not necessarily the little group of every row.
+/// Use [`CharacterTableRow::entries`] for aligned values and
+/// [`CharacterTableRow::source`] for the original family-specific data.
+/// [`std::fmt::Display`] renders the legacy Markdown table.
+#[derive(Debug, Clone)]
+pub struct CharacterTable {
+    sg: crate::SpaceGroupNumber,
+    k: KVector,
+    columns: Vec<SeitzOperation>,
+    rows: Vec<AlignedCharacterRow>,
+}
+
+#[derive(Debug, Clone)]
+struct AlignedCharacterRow {
+    irrep: &'static IrrepRecord,
+    dimension: usize,
+    source: CharacterTableRowSource,
+    // Columns first seen in later rows are implicitly absent.
+    source_indices: Vec<Option<usize>>,
+}
+
+impl CharacterTable {
+    /// The space group of the source records.
+    pub fn space_group(&self) -> crate::SpaceGroupNumber {
+        self.sg
+    }
+
+    /// The exact stored k-point, without reciprocal-lattice reduction.
+    pub fn k_vector(&self) -> KVector {
+        self.k
+    }
+
+    /// Complete Seitz columns in display order, using the first source
+    /// representative for each quantized key (not a rounded translation).
+    pub fn columns(&self) -> &[SeitzOperation] {
+        &self.columns
+    }
+
+    /// Rows in database order, each bound to this table's columns.
+    pub fn rows(&self) -> impl ExactSizeIterator<Item = CharacterTableRow<'_>> {
+        self.rows.iter().map(|row| CharacterTableRow {
+            columns: &self.columns,
+            row,
+        })
+    }
+}
+
+/// A read-only row bound to the columns of its own [`CharacterTable`].
+#[derive(Debug, Clone, Copy)]
+pub struct CharacterTableRow<'a> {
+    columns: &'a [SeitzOperation],
+    row: &'a AlignedCharacterRow,
+}
+
+impl<'a> CharacterTableRow<'a> {
+    /// Original database record, including its stable identity and labels.
+    pub fn irrep(self) -> &'static IrrepRecord {
+        self.row.irrep
+    }
+
+    /// Selected-arm dimension, not necessarily the full [`IrrepRecord::dim`].
+    pub fn dimension(self) -> usize {
+        self.row.dimension
+    }
+
+    /// Validated source view, including spin lifts or compound constituents.
+    pub fn source(self) -> &'a CharacterTableRowSource {
+        &self.row.source
+    }
+
+    /// Position in [`Self::source`] of a zero-based table column, or `None`
+    /// if the column is absent from the row or outside the table.
+    pub fn source_index(self, column: usize) -> Option<usize> {
+        self.row.source_indices.get(column).copied().flatten()
+    }
+
+    /// Pair every table column with its unrounded character, in column order.
+    /// `None` means the operation is absent, never a numerical zero.
+    pub fn entries(self) -> impl ExactSizeIterator<Item = (&'a SeitzOperation, Option<Complex64>)> {
+        let values = self.source().values();
+        self.columns
+            .iter()
+            .enumerate()
+            .map(move |(column, operation)| {
+                (
+                    operation,
+                    self.source_index(column).map(|index| values[index]),
+                )
+            })
+    }
+}
+
+/// Query all stored selected-arm rows at the exact coordinates `k`.
+///
+/// The denominator must be positive. Matching uses the stored numerator and
+/// denominator tuple directly, without rescaling or lattice reduction. Columns
+/// are appended in first-seen order across rows, sorted within each source by
+/// exact rotation and translation quantized on a `1e-5` fractional grid.
+/// Integer translation representatives remain distinct.
+///
+/// # Errors
+///
+/// Returns [`CharacterTableError`] for invalid coordinates, no matching
+/// records, or any source row that cannot be validated and aligned.
+pub fn character_table(
+    sg: crate::SpaceGroupNumber,
+    k: KVector,
+) -> Result<CharacterTable, CharacterTableError> {
+    if k.denominator <= 0 {
+        return Err(CharacterTableError::InvalidKVector { sg, k });
+    }
+    let mut columns = Vec::new();
+    let mut column_indices = BTreeMap::new();
+    let mut rows = Vec::new();
+    for irrep in irreps_of(sg.get() as u8)
+        .iter()
+        .filter(|ir| ir.k_vector() == k)
+    {
+        let row = typed_character_table_row(irrep).map_err(|source| CharacterTableError::Row {
+            sg,
+            id: irrep.id(),
+            label: irrep.ml,
+            source,
+        })?;
+        let mut source_indices = vec![None; columns.len()];
+        for (key, (operation, index)) in row.entries {
+            let column = *column_indices.entry(key).or_insert_with(|| {
+                let next = columns.len();
+                columns.push(operation);
+                source_indices.push(None);
+                next
+            });
+            source_indices[column] = Some(index);
+        }
+        rows.push(AlignedCharacterRow {
+            irrep: row.irrep,
+            dimension: row.dimension,
+            source: row.source,
+            source_indices,
+        });
+    }
+    if rows.is_empty() {
+        return Err(CharacterTableError::NoMatchingIrreps { sg, k });
+    }
+    Ok(CharacterTable {
+        sg,
+        k,
+        columns,
+        rows,
+    })
+}
+
+impl fmt::Display for CharacterTable {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let [kx, ky, kz] = self.k.numerators;
+        let kd = self.k.denominator;
+        writeln!(
+            f,
+            "// SG {} k-point ({kx}/{kd}, {ky}/{kd}, {kz}/{kd}), {} irrep(s)",
+            self.sg,
+            self.rows.len()
+        )?;
+        f.write_str("| CDML | BC |")?;
+        for &operation in self.columns() {
+            write!(f, " {} |", format_seitz_operation(operation))?;
+        }
+        f.write_str("\n| --- | --- |")?;
+        for _ in self.columns() {
+            f.write_str(" --- |")?;
+        }
+        for row in self.rows() {
+            let irrep = row.irrep();
+            let bc = irrep
+                .label(LabelConvention::Bc)
+                .unwrap_or_else(|| "unavailable".to_string());
+            write!(f, "\n| {} | {bc} |", irrep.ml)?;
+            for (_, value) in row.entries() {
+                let cell = value
+                    .map(|v| format_complex_value(v, row.dimension()))
+                    .unwrap_or_default();
+                write!(f, " {cell} |")?;
+            }
+        }
+        Ok(())
+    }
+}
+
+/// Render [`character_table`] as Markdown, leaving absent operations blank.
+///
+/// This compatibility wrapper caches successful strings and preserves the
+/// original diagnostic strings for invalid queries and row errors. For typed
+/// data and structured errors, call [`character_table`] directly.
 pub fn format_character_table(sg: u8, kx: i8, ky: i8, kz: i8, kd: i8) -> String {
     static CACHE: OnceLock<Mutex<CharacterTableCache>> = OnceLock::new();
     let key = (sg, kx, ky, kz, kd);
@@ -469,104 +719,22 @@ pub fn format_character_table(sg: u8, kx: i8, ky: i8, kz: i8, kd: i8) -> String 
             return result.clone();
         }
     }
-    let result = build_character_table(sg, kx, ky, kz, kd);
-    if result.starts_with("// SG ") && result.contains("k-point (") {
-        let mut guard = cache.lock().unwrap_or_else(|error| error.into_inner());
-        guard.insert(key, result.clone());
-    }
+    let no_match =
+        || format!("// No irreps at k-point ({kx}/{kd}, {ky}/{kd}, {kz}/{kd}) for SG {sg}");
+    let Some(number) = crate::SpaceGroupNumber::new(sg) else {
+        return no_match();
+    };
+    let result = match character_table(number, KVector::new([kx, ky, kz], kd)) {
+        Ok(table) => table.to_string(),
+        Err(
+            CharacterTableError::InvalidKVector { .. }
+            | CharacterTableError::NoMatchingIrreps { .. },
+        ) => return no_match(),
+        Err(error) => return format!("// {error}"),
+    };
+    let mut guard = cache.lock().unwrap_or_else(|error| error.into_inner());
+    guard.insert(key, result.clone());
     result
-}
-
-fn build_character_table(sg: u8, kx: i8, ky: i8, kz: i8, kd: i8) -> String {
-    let irreps = irreps_of(sg);
-    let matching: Vec<&IrrepRecord> = irreps
-        .iter()
-        .filter(|ir| ir.kx == kx && ir.ky == ky && ir.kz == kz && ir.kd == kd)
-        .collect();
-
-    if matching.is_empty() {
-        return format!(
-            "// No irreps at k-point ({}/{}, {}/{}, {}/{}) for SG {}",
-            kx, kd, ky, kd, kz, kd, sg
-        );
-    }
-
-    let matching_count = matching.len();
-    let mut typed_rows = Vec::with_capacity(matching.len());
-    let mut columns = Vec::<(SeitzColumnKey, SeitzOperation)>::new();
-    let mut column_indices = BTreeMap::<SeitzColumnKey, usize>::new();
-    for irrep in matching {
-        let row = match typed_character_table_row(irrep) {
-            Ok(row) => row,
-            Err(error) => {
-                return format!(
-                    "// Failed to construct typed character row for SG {sg} {}: {error}",
-                    irrep.ml
-                );
-            }
-        };
-        for (&key, (operation, _)) in &row.entries {
-            if column_indices.contains_key(&key) {
-                continue;
-            }
-            column_indices.insert(key, columns.len());
-            columns.push((key, *operation));
-        }
-        typed_rows.push(row);
-    }
-    if columns.is_empty() {
-        return format!(
-            "// SG {} k=({}/{},{}/{},{}/{}): no typed operation data available",
-            sg, kx, kd, ky, kd, kz, kd
-        );
-    }
-
-    // Header row
-    let mut lines = Vec::new();
-    let header: Vec<String> = std::iter::once("CDML".to_string())
-        .chain(std::iter::once("BC".to_string()))
-        .chain(
-            columns
-                .iter()
-                .map(|(_, operation)| format_seitz_operation(*operation)),
-        )
-        .collect();
-    lines.push(format!("| {} |", header.join(" | ")));
-
-    // Separator
-    let sep: Vec<String> = (0..(2 + columns.len()))
-        .map(|_| "---".to_string())
-        .collect();
-    lines.push(format!("| {} |", sep.join(" | ")));
-
-    // Data rows
-    for typed_row in &typed_rows {
-        let row: Vec<String> = std::iter::once(typed_row.irrep.ml.to_string())
-            .chain(std::iter::once(
-                typed_row
-                    .irrep
-                    .label(LabelConvention::Bc)
-                    .unwrap_or_else(|| "unavailable".to_string()),
-            ))
-            .chain(columns.iter().map(|(key, _)| {
-                typed_row
-                    .entries
-                    .get(key)
-                    .map(|(_, value)| format_complex_value(*value, typed_row.dimension))
-                    .unwrap_or_default()
-            }))
-            .collect();
-        lines.push(format!("| {} |", row.join(" | ")));
-    }
-
-    let header_line = format!(
-        "// SG {} k-point ({}/{}, {}/{}, {}/{}), {} irrep(s)",
-        sg, kx, kd, ky, kd, kz, kd, matching_count
-    );
-    std::iter::once(header_line)
-        .chain(lines)
-        .collect::<Vec<_>>()
-        .join("\n")
 }
 
 /// Format a single character value for display.
@@ -674,11 +842,11 @@ impl MagneticIsotropyEntry {
 pub fn isotropy_subgroups_of(sg: u8) -> Vec<IsotropyEntry> {
     let mut entries = Vec::new();
     for ir in irreps_of(sg) {
-        if ir.spinor {
-            continue; // isotropy subgroups are defined for scalar irreps
-        }
+        let Some(single) = ir.as_single_valued() else {
+            continue;
+        };
         let k_label = ir.k_label().to_string();
-        for sub in ir.subgroups() {
+        for sub in single.subgroups() {
             entries.push(IsotropyEntry {
                 k_label: k_label.clone(),
                 ml_label: ir.ml,
@@ -702,11 +870,11 @@ pub fn isotropy_subgroups_of(sg: u8) -> Vec<IsotropyEntry> {
 pub fn magnetic_isotropy_subgroups_of(sg: u8) -> Vec<MagneticIsotropyEntry> {
     let mut entries = Vec::new();
     for ir in irreps_of(sg) {
-        if ir.spinor {
+        let Some(single) = ir.as_single_valued() else {
             continue;
-        }
+        };
         let k_label = ir.k_label().to_string();
-        for sub in ir.magnetic_subgroups() {
+        for sub in single.magnetic_subgroups() {
             entries.push(MagneticIsotropyEntry {
                 k_label: k_label.clone(),
                 ml_label: ir.ml,
@@ -751,13 +919,13 @@ pub fn irreps_with_subgroup(
         let mut results = Vec::new();
         for sg in 1u8..=230 {
             for ir in irreps_of(sg) {
-                if ir.spinor {
+                let Some(single) = ir.as_single_valued() else {
                     continue;
-                }
+                };
                 if convention == LabelConvention::Bc && ir.label(LabelConvention::Bc).is_none() {
                     continue;
                 }
-                if ir.subgroups().iter().any(|sub| sub.sg == target_sg) {
+                if single.subgroups().iter().any(|sub| sub.sg == target_sg) {
                     results.push(ir);
                 }
             }
@@ -793,13 +961,13 @@ pub fn irreps_with_magnetic_subgroup(
         let mut results = Vec::new();
         for sg in 1u8..=230 {
             for ir in irreps_of(sg) {
-                if ir.spinor {
+                let Some(single) = ir.as_single_valued() else {
                     continue;
-                }
+                };
                 if convention == LabelConvention::Bc && ir.label(LabelConvention::Bc).is_none() {
                     continue;
                 }
-                if ir
+                if single
                     .magnetic_subgroups()
                     .iter()
                     .any(|sub| sub.mag_sg == target_uni)
@@ -829,9 +997,10 @@ pub fn irreps_with_magnetic_subgroup(
 /// Columns: CDML, Unicode BC, dim, subgroup SG#, HM symbol, direction, domains, arms.
 pub fn format_isotropy_table(sg: u8, kx: i8, ky: i8, kz: i8, kd: i8) -> String {
     let irreps = irreps_of(sg);
-    let matching: Vec<&IrrepRecord> = irreps
+    let matching: Vec<_> = irreps
         .iter()
-        .filter(|ir| !ir.spinor && ir.kx == kx && ir.ky == ky && ir.kz == kz && ir.kd == kd)
+        .filter(|ir| ir.kx == kx && ir.ky == ky && ir.kz == kz && ir.kd == kd)
+        .filter_map(IrrepRecord::as_single_valued)
         .collect();
 
     if matching.is_empty() {
@@ -847,8 +1016,9 @@ pub fn format_isotropy_table(sg: u8, kx: i8, ky: i8, kz: i8, kd: i8) -> String {
     lines.push(header.to_string());
     lines.push(sep.to_string());
 
-    for ir in &matching {
-        let subs = ir.subgroups();
+    for single in &matching {
+        let ir = single.record();
+        let subs = single.subgroups();
         let bc = ir
             .label(LabelConvention::Bc)
             .unwrap_or_else(|| "unavailable".to_string());
@@ -893,9 +1063,10 @@ pub fn format_isotropy_table(sg: u8, kx: i8, ky: i8, kz: i8, kd: i8) -> String {
 /// Columns: CDML, Unicode BC, dim, UNI#, BNS label, direction.
 pub fn format_magnetic_isotropy_table(sg: u8, kx: i8, ky: i8, kz: i8, kd: i8) -> String {
     let irreps = irreps_of(sg);
-    let matching: Vec<&IrrepRecord> = irreps
+    let matching: Vec<_> = irreps
         .iter()
-        .filter(|ir| !ir.spinor && ir.kx == kx && ir.ky == ky && ir.kz == kz && ir.kd == kd)
+        .filter(|ir| ir.kx == kx && ir.ky == ky && ir.kz == kz && ir.kd == kd)
+        .filter_map(IrrepRecord::as_single_valued)
         .collect();
 
     if matching.is_empty() {
@@ -911,8 +1082,9 @@ pub fn format_magnetic_isotropy_table(sg: u8, kx: i8, ky: i8, kz: i8, kd: i8) ->
     lines.push(header.to_string());
     lines.push(sep.to_string());
 
-    for ir in &matching {
-        let subs = ir.magnetic_subgroups();
+    for single in &matching {
+        let ir = single.record();
+        let subs = single.magnetic_subgroups();
         let bc = ir
             .label(LabelConvention::Bc)
             .unwrap_or_else(|| "unavailable".to_string());
@@ -1009,13 +1181,38 @@ mod tests {
 
     #[test]
     fn test_subgroups_of() {
-        // The first irrep (index 0) should have at least one subgroup
-        let subs = subgroups_of(0);
-        assert!(!subs.is_empty());
+        let first = IrrepId::new(0);
+        assert!(!subgroups_of(first).unwrap().is_empty());
+        let invalid = IrrepId::new(u16::MAX);
+        assert!(
+            matches!(subgroups_of(invalid), Err(SubgroupLookupError::UnknownIrrep(id)) if id == invalid)
+        );
+        let mut counts = (0, 0);
+        for row in &IRREPS {
+            let id = row.id();
+            if row.spinor {
+                assert!(
+                    matches!(subgroups_of(id), Err(SubgroupLookupError::SpinorUnsupported(bad)) if bad == id)
+                );
+                counts.1 += 1;
+            } else {
+                let start = usize::from(row._iso_start);
+                let full = &ISOTROPY_SUBGROUPS[start..start + usize::from(row._iso_count)];
+                assert!(std::ptr::eq(subgroups_of(id).unwrap(), full));
+                counts.0 += 1;
+            }
+        }
+        assert_eq!(counts, (4777, 3611));
+    }
 
-        // Out of range should give empty
-        let out = subgroups_of(IRREPS.len() + 1);
-        assert!(out.is_empty());
+    #[test]
+    fn empty_catalogue_does_not_change_a_records_family() {
+        // This release has no empty ordinary rows. Exercise the boundary on
+        // a local copy, not by looking up its ID (which resolves the original).
+        let mut row = IRREPS[0];
+        row._iso_count = 0;
+        assert!(row.as_single_valued().unwrap().subgroups().is_empty());
+        assert_eq!(subgroups_of(row.id()).unwrap().len(), 1);
     }
 
     #[test]
@@ -1027,13 +1224,13 @@ mod tests {
         // Should have at least Γ point
         let gm_kps: Vec<_> = kps.iter().filter(|k| k.labels.cdml == "GM").collect();
         assert_eq!(gm_kps.len(), 1, "one physical Γ point for SG 221");
-        assert_eq!(gm_kps[0].irreps.len(), 16);
+        assert_eq!(gm_kps[0].ids().len(), 16);
         assert_eq!(gm_kps[0].labels.bc.as_deref(), Some("Γ"));
 
         // Each k-point should have at least one irrep
         for kp in kps {
             assert!(
-                !kp.irreps.is_empty(),
+                !kp.ids().is_empty(),
                 "k-point {} has no irreps",
                 kp.labels.cdml
             );
@@ -1120,11 +1317,9 @@ mod tests {
             .iter()
             .find(|kpoint| kpoint.labels.cdml == "GM")
             .expect("SG 144 Gamma k-point");
-        let irreps = irreps_of(144);
         let rows: Vec<_> = gamma
-            .irreps
-            .iter()
-            .map(|&index| typed_character_table_row(&irreps[index]).unwrap())
+            .records()
+            .map(|record| typed_character_table_row(record).unwrap())
             .collect();
         let mut columns = BTreeMap::new();
         for row in &rows {
@@ -1200,13 +1395,11 @@ mod tests {
         let mut compound_count = 0usize;
         let mut spinor_count = 0usize;
         for sg in 1..=230u8 {
-            let irreps = irreps_of(sg);
             for kpoint in kpoints_of(sg, LabelConvention::Cdml) {
                 kpoint_count += 1;
                 let mut union = BTreeMap::new();
                 let mut maximum = 0usize;
-                for &index in &kpoint.irreps {
-                    let irrep = &irreps[index];
+                for irrep in kpoint.records() {
                     if irrep.spinor {
                         spinor_count += 1;
                     } else if irrep.raw_cir_component_count() > 0 {
@@ -1459,16 +1652,17 @@ mod tests {
             let mut covered = vec![false; irreps.len()];
             for kp in kps {
                 assert!(
-                    !kp.irreps.is_empty(),
+                    !kp.ids().is_empty(),
                     "SG{} k-point {} empty",
                     sg,
                     kp.labels.cdml
                 );
-                for &idx in &kp.irreps {
+                for ir in kp.records() {
+                    let idx = usize::from(ir.id().index()) - usize::from(irreps[0].id().index());
                     assert!(idx < irreps.len());
                     assert!(!covered[idx], "SG{} irrep {} duplicate in kpoints", sg, idx);
                     covered[idx] = true;
-                    let ir = &irreps[idx];
+                    assert!(std::ptr::eq(ir, &irreps[idx]));
                     assert_eq!(
                         (ir.kx, ir.ky, ir.kz, ir.kd),
                         kp.coords,
@@ -1482,6 +1676,180 @@ mod tests {
             for (i, ok) in covered.iter().enumerate() {
                 assert!(*ok, "SG{} irrep {} not covered", sg, irreps[i].ml);
             }
+        }
+    }
+}
+
+#[cfg(test)]
+mod character_table_tests {
+    use super::*;
+    use crate::SpaceGroupNumber;
+
+    const IDENTITY: [i32; 9] = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+
+    #[test]
+    fn sg5_y1_keeps_both_identity_translations_and_their_phases() {
+        let sg = SpaceGroupNumber::new(5).unwrap();
+        let k = KVector::new([0, 1, 0], 1);
+        let table = character_table(sg, k).unwrap();
+        assert_eq!((table.space_group(), table.k_vector()), (sg, k));
+        assert_eq!(table.columns().len(), 4);
+        let y1 = table.rows().find(|row| row.irrep().ml == "Y1").unwrap();
+        let CharacterTableRowSource::Ordinary(source) = y1.source() else {
+            panic!("Y1 must retain the ordinary scalar block trace");
+        };
+        let mut translations = Vec::new();
+        for (column, (op, value)) in y1.entries().enumerate() {
+            assert!(std::ptr::eq(op, &table.columns()[column]));
+            let index = y1.source_index(column).unwrap();
+            assert_eq!(source.entry(index), Some((value.unwrap(), *op)));
+            if op.rotation == IDENTITY {
+                translations.push((op.translation, value.unwrap().re));
+            }
+        }
+        assert_eq!(translations, [([0.0; 3], 1.0), ([0.5, 0.5, 0.0], -1.0)]);
+        assert_eq!(table.to_string(), format_character_table(5, 0, 1, 0, 1));
+    }
+
+    #[test]
+    fn sg5_v_distinguishes_scalar_zero_from_missing_spinor_operation() {
+        let sg = SpaceGroupNumber::new(5).unwrap();
+        let table = character_table(sg, KVector::new([1, 1, 0], 2)).unwrap();
+        let mut rows = table.rows();
+        assert_eq!(rows.len(), 2);
+        let v1 = rows.next().unwrap();
+        let v2 = rows.next().unwrap();
+        assert_eq!((v1.irrep().ml, v2.irrep().ml), ("V1", "V2"));
+        assert_eq!((v1.dimension(), v1.irrep().dim), (1, 2));
+        let CharacterTableRowSource::Spinor(spinor) = v2.source() else {
+            panic!("V2 must retain the indexed spinor view");
+        };
+        assert_eq!(
+            (v1.entries().len(), v2.entries().len(), spinor.len()),
+            (4, 4, 2)
+        );
+        let mut missing = 0;
+        for (column, ((op, scalar), (other, spin))) in v1.entries().zip(v2.entries()).enumerate() {
+            assert!(std::ptr::eq(op, other));
+            if op.rotation == IDENTITY {
+                let (value, lift) = spinor.entry(v2.source_index(column).unwrap()).unwrap();
+                assert_eq!((lift.seitz, Some(value)), (*op, spin));
+            } else {
+                assert_eq!(scalar, Some(Complex64::new(0.0, 0.0)));
+                assert_eq!(spin, None);
+                assert_eq!(v2.source_index(column), None);
+                missing += 1;
+            }
+        }
+        assert_eq!(missing, 2);
+        assert_eq!(v2.source_index(table.columns().len()), None);
+    }
+
+    #[test]
+    fn sg46_compound_retains_complex_sum_and_constituent_identities() {
+        let sg = SpaceGroupNumber::new(46).unwrap();
+        let table = character_table(sg, KVector::new([1, 1, 1], 2)).unwrap();
+        let row = table.rows().find(|row| row.irrep().ml == "W1W2").unwrap();
+        let CharacterTableRowSource::Compound(compound) = row.source() else {
+            panic!("W1W2 must retain the physical compound view");
+        };
+        let CompoundSelectedArmCharacter::DistinctComponentSum { first, second, .. } =
+            compound.as_ref()
+        else {
+            panic!("W1W2 is not a conjugate realification");
+        };
+        assert_eq!((first.irnumber, second.irnumber), (1839, 1840));
+        assert_eq!(row.dimension(), 2);
+        let mut complex = false;
+        for (column, (op, value)) in row.entries().enumerate() {
+            let index = row.source_index(column).unwrap();
+            let (a, first_op) = first.row.entry(index).unwrap();
+            let (b, second_op) = second.row.entry(index).unwrap();
+            assert_eq!((first_op, second_op), (*op, *op));
+            assert_eq!(value, Some(a + b));
+            if op.rotation == IDENTITY && op.translation == [0.5; 3] {
+                assert_eq!(index, 4);
+                assert!((value.unwrap() - Complex64::new(0.0, -2.0)).norm() < 1e-12);
+            }
+            complex |= value.unwrap().im.abs() > 1e-8;
+        }
+        assert!(
+            row.entries()
+                .any(|(op, _)| op.rotation == IDENTITY && op.translation == [0.5; 3])
+        );
+        assert!(complex);
+    }
+
+    #[test]
+    fn sg4_screw_keeps_the_signed_spinor_characters() {
+        let sg = SpaceGroupNumber::new(4).unwrap();
+        let table = character_table(sg, KVector::new([0; 3], 1)).unwrap();
+        for (label, sign) in [("GM3", -1.), ("GM4", 1.)] {
+            let row = table.rows().find(|row| row.irrep().ml == label).unwrap();
+            let (_, chi) = row
+                .entries()
+                .find(|(op, _)| {
+                    op.rotation == [-1, 0, 0, 0, 1, 0, 0, 0, -1] && op.translation == [0., 0.5, 0.]
+                })
+                .unwrap();
+            assert!((chi.unwrap() - Complex64::new(0., sign)).norm() < 1e-12);
+        }
+    }
+
+    #[test]
+    fn translation_grid_coalesces_precision_but_not_lattice_shifts() {
+        let key = |z| {
+            seitz_column_key(&SeitzOperation {
+                rotation: IDENTITY,
+                translation: [0.0, 0.0, z],
+            })
+        };
+        assert_eq!(key(1.0 / 3.0).unwrap(), key(0.33333).unwrap());
+        assert_ne!(key(0.0).unwrap(), key(1.0).unwrap());
+        assert_ne!(key(-0.5).unwrap(), key(0.5).unwrap());
+        for invalid in [f64::NAN, f64::INFINITY, f64::MAX] {
+            assert_eq!(
+                key(invalid),
+                Err(CharacterTableRowError::InvalidTranslation)
+            );
+        }
+    }
+
+    #[test]
+    fn invalid_and_unmatched_coordinates_are_distinct_and_legacy_text_is_stable() {
+        let sg = SpaceGroupNumber::new(1).unwrap();
+        for denominator in [0, -1, i8::MIN] {
+            let k = KVector::new([0; 3], denominator);
+            assert_eq!(
+                character_table(sg, k).unwrap_err(),
+                CharacterTableError::InvalidKVector { sg, k }
+            );
+        }
+        for k in [KVector::new([99; 3], 1), KVector::new([0; 3], 2)] {
+            assert_eq!(
+                character_table(sg, k).unwrap_err(),
+                CharacterTableError::NoMatchingIrreps { sg, k }
+            );
+        }
+        assert_eq!(
+            format_character_table(1, 0, 0, 0, 0),
+            "// No irreps at k-point (0/0, 0/0, 0/0) for SG 1"
+        );
+        assert_eq!(
+            format_character_table(0, 0, 0, 0, 1),
+            "// No irreps at k-point (0/1, 0/1, 0/1) for SG 0"
+        );
+        let expected = concat!(
+            "// SG 1 k-point (0/1, 0/1, 0/1), 2 irrep(s)\n",
+            "| CDML | BC | 1 |\n",
+            "| --- | --- | --- |\n",
+            "| GM1 | Γ1 | 1 |\n",
+            "| GM2 | unavailable | 1 |"
+        );
+        let table = character_table(sg, KVector::new([0; 3], 1)).unwrap();
+        assert_eq!(table.to_string(), expected);
+        for _ in 0..2 {
+            assert_eq!(format_character_table(1, 0, 0, 0, 1), expected);
         }
     }
 }

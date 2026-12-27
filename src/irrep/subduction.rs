@@ -39,6 +39,8 @@ use crate::irrep::types::{
 pub use crate::mathfunc::Mat3I;
 use num_complex::Complex64;
 
+#[path = "subduction_scoped.rs"]
+pub mod scoped;
 #[path = "subduction_star.rs"]
 pub mod star;
 
@@ -1655,13 +1657,13 @@ impl SubgroupEmbedding {
                 sg: parent_sg,
                 ml: subgroup.irrep_ml,
             })?;
-        if irrep.spinor
-            || irrep.k_vector() != subgroup.k
-            || !irrep
-                .subgroups()
-                .iter()
-                .any(|record| std::ptr::eq(record, stored))
-        {
+        if irrep.as_single_valued().is_none_or(|single| {
+            irrep.k_vector() != subgroup.k
+                || !single
+                    .subgroups()
+                    .iter()
+                    .any(|record| std::ptr::eq(record, stored))
+        }) {
             return Err(SubductionError::StaleIsotropyRecord {
                 ordinal: subgroup.ordinal,
             });
@@ -2391,8 +2393,7 @@ pub(crate) fn validate_record_and_embedding(
             sg: subgroup.record.sg,
         })?;
 
-    // The record must belong to the irrep the context names.  `subgroups()`
-    // panics on spinor irreps, so that case is rejected before the lookup.
+    // Only the named single-valued irrep can own the stored isotropy row.
     let irrep = query::irreps_of(parent_sg)
         .iter()
         .find(|record| record.ml == subgroup.irrep_ml)
@@ -2400,13 +2401,13 @@ pub(crate) fn validate_record_and_embedding(
             sg: parent_sg,
             ml: subgroup.irrep_ml,
         })?;
-    if irrep.spinor
-        || irrep.k_vector() != subgroup.k
-        || !irrep
-            .subgroups()
-            .iter()
-            .any(|record| std::ptr::eq(record, stored))
-    {
+    if irrep.as_single_valued().is_none_or(|single| {
+        irrep.k_vector() != subgroup.k
+            || !single
+                .subgroups()
+                .iter()
+                .any(|record| std::ptr::eq(record, stored))
+    }) {
         return Err(SubductionError::StaleIsotropyRecord { ordinal });
     }
 
@@ -4899,11 +4900,12 @@ mod tests {
             assert_eq!(stored.sg, usize::from(child), "ordinal {ordinal}");
             assert!(
                 query::irreps_of(parent).iter().any(|irrep| {
-                    !irrep.spinor
-                        && irrep
+                    irrep.as_single_valued().is_some_and(|single| {
+                        single
                             .subgroups()
                             .iter()
                             .any(|record| std::ptr::eq(record, stored))
+                    })
                 }),
                 "ordinal {ordinal}: no irrep of SG {parent} owns the record"
             );

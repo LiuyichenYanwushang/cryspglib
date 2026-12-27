@@ -4,13 +4,11 @@
 //! representations, k-points, and character tables without manually
 //! extracting the space group number.
 
-use crate::SpaceGroup;
-use crate::SymmetryOps;
 use crate::irrep::labels::LabelConvention;
 use crate::irrep::query;
 use crate::irrep::query::{IsotropyEntry, MagneticIsotropyEntry};
 use crate::irrep::types::IrrepRecord;
-use crate::irrep::types::generated_data::SG_DATA_HALL;
+use crate::{SpaceGroup, SpaceGroupNumber, SymmetryOps};
 
 /// Get H_ops in the final Hall setting used by PIR operation metadata.
 ///
@@ -19,15 +17,10 @@ use crate::irrep::types::generated_data::SG_DATA_HALL;
 /// values may still refer to source Seitz representatives and must not be
 /// paired with these operations as a phase-covariant character table.
 pub fn canonical_hall_ops(sg: u8) -> Result<SymmetryOps, crate::SymError> {
-    if sg == 0 || sg > 230 {
-        return Err(crate::SymError::SpacegroupSearchFailed);
-    }
-    let hall = SG_DATA_HALL[sg as usize] as usize;
-    if hall == 0 {
-        // No canonical Hall recorded — fall back to SG-based lookup
-        return SymmetryOps::from_sg(sg);
-    }
-    SymmetryOps::from_database(hall).or_else(|_| SymmetryOps::from_sg(sg))
+    let hall = SpaceGroupNumber::new(sg)
+        .and_then(query::data_hall_number)
+        .ok_or(crate::SymError::SpacegroupSearchFailed)?;
+    SymmetryOps::from_hall_number(hall)
 }
 
 impl SpaceGroup {
@@ -117,7 +110,7 @@ impl SpaceGroup {
     ) -> Vec<(&'static IrrepRecord, String)> {
         self.irreps_at_k(label, convention)
             .into_iter()
-            .filter(|ir| !ir.spinor)
+            .filter_map(IrrepRecord::as_single_valued)
             .map(|ir| {
                 let subs = ir.subgroups();
                 let desc = if subs.is_empty() {
@@ -128,7 +121,7 @@ impl SpaceGroup {
                         .collect::<Vec<_>>()
                         .join("; ")
                 };
-                (ir, desc)
+                (ir.record(), desc)
             })
             .collect()
     }

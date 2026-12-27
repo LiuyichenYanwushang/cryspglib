@@ -97,8 +97,8 @@
 //! - Bilbao Crystallographic Server: <https://cryst.ehu.es/cgi-bin/cryst/programs/corepresentations.pl>
 
 use super::types::{
-    CompoundSelectedArmCharacter, IrrepRecord, KVector, SeitzOperation, SpinSeitzOperation,
-    character_component_is_roundoff_zero,
+    CompoundSelectedArmCharacter, IrrepRecord, KVector, SeitzOperation, SingleValuedIrrep,
+    SpinSeitzOperation, character_component_is_roundoff_zero,
 };
 use super::wigner::{self, SeitzOp, filter_little_group_with_transform, ops_to_seitz};
 #[cfg(test)]
@@ -3247,18 +3247,20 @@ impl std::fmt::Display for MagneticIsotropyCorep {
     }
 }
 
-/// For a given irrep, compute co-representations for all its magnetic
+/// For a single-valued irrep, compute co-representations for all its magnetic
 /// isotropy subgroups.
 ///
 /// This bridges the ISOTROPY subgroup data with on-the-fly Wigner
-/// classification and character table computation.
+/// classification and character table computation. Use [`IrrepRecord::as_single_valued`]
+/// to exclude spinors, for which the database defines no isotropy subgroups.
 ///
 /// ```
 /// use cryspglib::irrep::query::irreps_of;
 /// use cryspglib::irrep::corep::magnetic_isotropy_coreps_of_irrep;
 ///
 /// let gm4m = irreps_of(221).iter()
-///     .find(|r| r.ml == "GM4-").unwrap();
+///     .find(|r| r.ml == "GM4-").unwrap()
+///     .as_single_valued().unwrap();
 /// let results = magnetic_isotropy_coreps_of_irrep(gm4m);
 /// assert!(!results.is_empty());
 /// for r in &results {
@@ -3269,12 +3271,12 @@ impl std::fmt::Display for MagneticIsotropyCorep {
     note = "this compatibility API projects characters to f64; use the strict magnetic summary API"
 )]
 #[allow(deprecated)]
-pub fn magnetic_isotropy_coreps_of_irrep(ir: &IrrepRecord) -> Vec<MagneticIsotropyCorep> {
+pub fn magnetic_isotropy_coreps_of_irrep(ir: SingleValuedIrrep<'_>) -> Vec<MagneticIsotropyCorep> {
     ir.magnetic_subgroups()
         .iter()
         .map(|sub| {
             let corep = match get_magnetic_operations(sub.mag_sg) {
-                Some(mag_ops) => compute_corepresentation(ir, sub.mag_sg, &mag_ops),
+                Some(mag_ops) => compute_corepresentation(ir.record(), sub.mag_sg, &mag_ops),
                 None => Err(CorepComputationError::MissingMagneticOperations { uni: sub.mag_sg }),
             };
             MagneticIsotropyCorep {
@@ -3302,8 +3304,12 @@ pub fn magnetic_isotropy_coreps_of_sg_k(
 ) -> Vec<(IrrepRecord, Vec<MagneticIsotropyCorep>)> {
     super::query::irreps_of(sg)
         .iter()
-        .filter(|ir| !ir.spinor && ir.kx == kx && ir.ky == ky && ir.kz == kz && ir.kd == kd)
-        .map(|ir| (*ir, magnetic_isotropy_coreps_of_irrep(ir)))
+        .filter_map(IrrepRecord::as_single_valued)
+        .filter(|single| {
+            let ir = single.record();
+            ir.kx == kx && ir.ky == ky && ir.kz == kz && ir.kd == kd
+        })
+        .map(|single| (*single.record(), magnetic_isotropy_coreps_of_irrep(single)))
         .collect()
 }
 
@@ -5345,10 +5351,10 @@ mod tests {
     fn test_all_isotropy_subgroups_are_well_formed() {
         for sg in 1u8..=230 {
             for ir in crate::irrep::query::irreps_of(sg) {
-                if ir.spinor {
+                let Some(single) = ir.as_single_valued() else {
                     continue;
-                }
-                for sub in ir.subgroups() {
+                };
+                for sub in single.subgroups() {
                     assert!(
                         sub.sg >= 1 && sub.sg <= 230,
                         "invalid isotropy SG={} for parent SG{} {}",
@@ -5357,7 +5363,7 @@ mod tests {
                         ir.ml
                     );
                 }
-                for msub in ir.magnetic_subgroups() {
+                for msub in single.magnetic_subgroups() {
                     assert!(
                         msub.mag_sg >= 1 && msub.mag_sg <= 1651,
                         "invalid mag isotropy SG={} for parent SG{} {}",
@@ -8411,6 +8417,8 @@ mod tests {
         );
 
         // Both irreps should have isotropy subgroups (from ISOTROPY data)
+        let x1 = x1.as_single_valued().expect("X1 is single-valued");
+        let x2 = x2.as_single_valued().expect("X2 is single-valued");
         let subs1 = x1.subgroups();
         let subs2 = x2.subgroups();
         assert!(

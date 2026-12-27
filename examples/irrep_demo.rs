@@ -70,9 +70,12 @@ fn main() {
     // ━━━ 方式三: 格式化特征标表 (人类可读) ━━━
     println!("\n{}", format_character_table(221, 0, 0, 0, 1));
 
-    // ━━━ 查询 isotropy subgroup ━━━
+    // ━━━ 通过单值表示视图查询 isotropy subgroup ━━━
+    let single = gm4m_direct
+        .as_single_valued()
+        .expect("SG 221 GM4- is single-valued");
     println!("Isotropy subgroups of GM4-:");
-    for sub in gm4m_direct.subgroups() {
+    for sub in single.subgroups() {
         println!(
             "  SG #{} {}  direction={} domains={}",
             sub.sg, sub.symbol, sub.direction, sub.domains
@@ -104,7 +107,7 @@ fn main() {
             "  CDML={} / BC={} ({} irreps)",
             kp.labels.cdml,
             kp.labels.bc.as_deref().unwrap_or("unavailable"),
-            kp.irreps.len()
+            kp.records().len()
         );
     }
 

@@ -15,7 +15,7 @@
 //! # Population and provenance
 //!
 //! * A **row** is one row of the generated magnetic isotropy tables.  Every
-//!   scalar irrep record of a parent contributes its own `magnetic_subgroups()`
+//!   single-valued irrep view contributes its own `magnetic_subgroups()`
 //!   rows; two rows that share a UNI are still two records and are never
 //!   merged.  The source label and the condensing label are independent
 //!   identities: a row is never dropped because it "is" the source row.
@@ -257,21 +257,17 @@ fn fixed_sources() -> Result<Vec<FixedSource>, String> {
 
 /// Enumerate every magnetic isotropy row of a parent.
 ///
-/// Spinor records are inspected too: they have no magnetic isotropy data in the
-/// current tables, but the count is checked against the public row query so a
-/// future non-empty spinor table cannot make the inventory silently smaller.
+/// Only single-valued views expose magnetic isotropy rows. Count skipped spinor
+/// records separately and check the row count against the public query.
 fn rows_of_parent(sg: u8) -> (Vec<Row>, usize, usize) {
     let mut rows = Vec::new();
     let mut spinor_records_skipped = 0usize;
     for irrep in query::irreps_of(sg) {
-        if irrep.spinor {
-            // The generated accessor itself refuses spinor isotropy data, and
-            // the public row query skips these records too.  They are counted
-            // as a named boundary instead of being read through a panic.
+        let Some(single) = irrep.as_single_valued() else {
             spinor_records_skipped += 1;
             continue;
-        }
-        for (direction_index, record) in irrep.magnetic_subgroups().iter().enumerate() {
+        };
+        for (direction_index, record) in single.magnetic_subgroups().iter().enumerate() {
             rows.push(Row {
                 parent_sg: sg,
                 condensing: irrep.ml,

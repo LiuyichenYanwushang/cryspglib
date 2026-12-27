@@ -1356,7 +1356,10 @@ mod tests {
         use crate::irrep::{LabelConvention, isotropy, query};
         let mut out = Vec::new();
         for record in query::irreps_of(sg) {
-            if record.spinor || record.subgroups().is_empty() {
+            if record
+                .as_single_valued()
+                .is_none_or(|single| single.subgroups().is_empty())
+            {
                 continue;
             }
             let Ok(subgroups) = isotropy::isotropy_subgroups(sg, record.ml, LabelConvention::Cdml)
@@ -1813,7 +1816,10 @@ mod tests {
             .expect("SG 196 DT1");
         let mut found = 0usize;
         for record in query::irreps_of(196) {
-            if record.spinor || record.subgroups().is_empty() {
+            if record
+                .as_single_valued()
+                .is_none_or(|single| single.subgroups().is_empty())
+            {
                 continue;
             }
             let subgroups =

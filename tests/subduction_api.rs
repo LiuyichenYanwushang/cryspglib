@@ -495,7 +495,10 @@ fn a_source_pinned_sweep_never_answers_with_another_record() {
             // The first context (record + row) whose rows carry this source.
             let mut found = None;
             'scan: for record in query::irreps_of(parent) {
-                if record.spinor || record.subgroups().is_empty() {
+                let Some(single) = record.as_single_valued() else {
+                    continue;
+                };
+                if single.subgroups().is_empty() {
                     continue;
                 }
                 let Ok(list) =

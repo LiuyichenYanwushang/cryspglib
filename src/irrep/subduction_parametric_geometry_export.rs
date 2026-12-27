@@ -13,7 +13,10 @@ fn export_ordinary_parametric_geometry() {
     let mut ordinals = Vec::with_capacity(ISOTROPY_SUBGROUPS.len());
     for sg in 1..=230 {
         let parent_symbol = query::sg_info(sg).map_or("?", |info| info.0);
-        for record in query::irreps_of(sg).iter().filter(|r| !r.spinor) {
+        for record in query::irreps_of(sg) {
+            let Some(single) = record.as_single_valued() else {
+                continue;
+            };
             match child_components(record) {
                 Ok(components) => {
                     for component in components {
@@ -24,7 +27,7 @@ fn export_ordinary_parametric_geometry() {
                 Err(error) => println!("C_ERR\t{sg}\t{}: {error:?}", record.ml),
             }
 
-            for (local, &subgroup_record) in record.subgroups().iter().enumerate() {
+            for (local, &subgroup_record) in single.subgroups().iter().enumerate() {
                 let ordinal = usize::from(record._iso_start) + local;
                 ordinals.push(ordinal);
                 let subgroup = IsotropySubgroup {

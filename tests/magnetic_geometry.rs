@@ -65,6 +65,8 @@ fn every_magnetic_record_has_exact_readable_geometry() {
                 .find(|irrep| irrep.ml == row.ml_label)
             {
                 let labelled_rows: Vec<_> = irrep
+                    .as_single_valued()
+                    .expect("magnetic isotropy requires a single-valued irrep")
                     .subgroups()
                     .iter()
                     .filter(|ordinary| ordinary.direction_label == record.direction)
@@ -147,6 +149,10 @@ fn the_lattice_comparison_explains_the_entry_level_differences() {
         compare_with_ordinary_geometry(1, "GM1", "P1", &geometry),
         GeometryAgreement::BasisDiffers
     );
+    assert_eq!(
+        compare_with_ordinary_geometry(1, "GM2", "P1", &geometry),
+        GeometryAgreement::NoOrdinaryIrrep
+    );
     // A counterexample from the review: SG 1 X1 P1 keeps 2Z x Z x Z in two
     // different representatives, so the setting-free test must accept it.
     let repeated = query::magnetic_isotropy_subgroups_of(1)
@@ -213,6 +219,8 @@ fn the_setting_free_test_agrees_with_lattice_membership() {
                 continue;
             };
             for ordinary in irrep
+                .as_single_valued()
+                .expect("magnetic isotropy requires a single-valued irrep")
                 .subgroups()
                 .iter()
                 .filter(|ordinary| ordinary.direction_label == record.direction)

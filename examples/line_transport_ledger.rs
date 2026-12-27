@@ -294,7 +294,10 @@ impl Report {
 fn analyse(ordinal: usize, label: &str, parameter: Rat, verbose: bool) -> Option<Report> {
     for sg in 1..=230u8 {
         for record in query::irreps_of(sg) {
-            if record.spinor || record.subgroups().is_empty() {
+            let Some(single) = record.as_single_valued() else {
+                continue;
+            };
+            if single.subgroups().is_empty() {
                 continue;
             }
             let Ok(subgroups) = isotropy::isotropy_subgroups(sg, record.ml, LabelConvention::Cdml)
@@ -647,7 +650,10 @@ fn pinned_rows() -> Vec<(usize, &'static str)> {
     let mut out = Vec::new();
     for sg in 1..=230u8 {
         for record in query::irreps_of(sg) {
-            if record.spinor || record.subgroups().is_empty() {
+            let Some(single) = record.as_single_valued() else {
+                continue;
+            };
+            if single.subgroups().is_empty() {
                 continue;
             }
             let Ok(subgroups) = isotropy::isotropy_subgroups(sg, record.ml, LabelConvention::Cdml)

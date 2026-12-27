@@ -20,8 +20,8 @@ use std::collections::BTreeSet;
 use cryspglib::irrep::LabelConvention;
 use cryspglib::irrep::generated_data::IRREPS;
 use cryspglib::irrep::query::{
-    find_irreps, irreps_at_k_label, irreps_of, irreps_with_magnetic_subgroup, irreps_with_subgroup,
-    kpoints_of,
+    KPointSummary, find_irreps, irreps_at_k_label, irreps_of, irreps_with_magnetic_subgroup,
+    irreps_with_subgroup, kpoints_of,
 };
 use cryspglib::irrep::types::IrrepRecord;
 
@@ -379,6 +379,34 @@ fn gamma_compound_bc_labels_normalize_every_component() {
     assert_ne!(plus.id(), minus.id());
 }
 
+// Derive membership and order from the SG slice, not from the summary or ID lookup.
+fn check_kpoint_identities(sg: u8, convention: LabelConvention, kpoint: &KPointSummary) {
+    let expected = irreps_of(sg).iter().filter(|ir| {
+        (ir.kx, ir.ky, ir.kz, ir.kd) == kpoint.coords
+            && (convention == LabelConvention::Cdml || (!ir.spinor && ir.bc != "***"))
+    });
+    assert!(!kpoint.ids().is_empty());
+    let mut ids = kpoint.ids().iter();
+    let mut records = kpoint.records();
+    assert_eq!(records.len(), ids.len());
+    for row in expected {
+        let &id = ids.next().expect("missing k-point ID");
+        let ir = records.next().expect("missing k-point record");
+        assert_eq!(id, row.id(), "SG {sg} {}", row.ml);
+        assert!(std::ptr::eq(&IRREPS[usize::from(id.index())], row));
+        assert!(std::ptr::eq(id.lookup().expect("valid global ID"), row));
+        assert!(std::ptr::eq(ir, row));
+    }
+    assert!(ids.next().is_none() && records.next().is_none());
+    assert!(
+        kpoint
+            .records()
+            .rev()
+            .map(IrrepRecord::id)
+            .eq(kpoint.ids().iter().rev().copied())
+    );
+}
+
 #[test]
 fn kpoints_preserve_physical_coordinates_and_partition_every_record() {
     let mut cdml_total = 0usize;
@@ -390,7 +418,7 @@ fn kpoints_preserve_physical_coordinates_and_partition_every_record() {
 
         // One physical k-point must include scalar AND spinor rows. Missing
         // spinor BC labels cannot split the magnetic-summary input in two.
-        let mut covered = vec![false; irreps.len()];
+        let mut covered = BTreeSet::new();
         let mut summaries = 0usize;
         let mut coordinates = BTreeSet::new();
         for kpoint in kpoints_of(sg, LabelConvention::Cdml) {
@@ -400,33 +428,38 @@ fn kpoints_preserve_physical_coordinates_and_partition_every_record() {
                 coordinates.insert(kpoint.coords),
                 "SG {sg}: duplicate physical k-point"
             );
-            assert!(!kpoint.irreps.is_empty());
-            for &index in &kpoint.irreps {
-                assert!(!covered[index], "SG {sg} row {index} repeated in CDML");
-                covered[index] = true;
-                let ir = &irreps[index];
+            check_kpoint_identities(sg, LabelConvention::Cdml, kpoint);
+            for ir in kpoint.records() {
+                assert!(
+                    covered.insert(ir.id()),
+                    "SG {sg} {} repeated in CDML",
+                    ir.ml
+                );
                 assert_eq!(kpoint.coords, (ir.kx, ir.ky, ir.kz, ir.kd));
                 assert_eq!(kpoint.labels.cdml, ir.k_label());
                 if let Some(bc) = ir.k_labels().bc {
                     assert_eq!(kpoint.labels.bc.as_deref(), Some(bc.as_str()));
                 }
             }
-            cdml_total += kpoint.irreps.len();
+            cdml_total += kpoint.ids().len();
         }
         assert!(summaries > 0, "SG {sg} has no CDML k-point");
         assert!(
-            covered.iter().all(|&seen| seen),
+            irreps.iter().all(|ir| covered.contains(&ir.id())),
             "SG {sg} CDML k-points lost a record"
         );
 
         // BC: exactly the rows with a genuine BC label, each once.
-        let mut bc_covered = vec![false; irreps.len()];
+        let mut bc_covered = BTreeSet::new();
         for kpoint in kpoints_of(sg, LabelConvention::Bc) {
             assert!(kpoint.labels.bc.is_some());
-            for &index in &kpoint.irreps {
-                assert!(!bc_covered[index], "SG {sg} row {index} repeated in BC");
-                bc_covered[index] = true;
-                let ir = &irreps[index];
+            check_kpoint_identities(sg, LabelConvention::Bc, kpoint);
+            for ir in kpoint.records() {
+                assert!(
+                    bc_covered.insert(ir.id()),
+                    "SG {sg} {} repeated in BC",
+                    ir.ml
+                );
                 assert!(!ir.spinor && ir.bc != "***");
                 assert_eq!(
                     kpoint.labels.bc.as_deref(),
@@ -435,12 +468,13 @@ fn kpoints_preserve_physical_coordinates_and_partition_every_record() {
                 assert_eq!(kpoint.labels.cdml, ir.k_label());
                 assert_eq!(kpoint.coords, (ir.kx, ir.ky, ir.kz, ir.kd));
             }
-            bc_total += kpoint.irreps.len();
+            bc_total += kpoint.ids().len();
         }
-        for (index, ir) in irreps.iter().enumerate() {
+        for ir in irreps {
             let available = !ir.spinor && ir.bc != "***";
             assert_eq!(
-                bc_covered[index], available,
+                bc_covered.contains(&ir.id()),
+                available,
                 "SG {sg} {} BC k-point coverage",
                 ir.ml
             );
@@ -450,6 +484,24 @@ fn kpoints_preserve_physical_coordinates_and_partition_every_record() {
     assert_eq!(cdml_total, IRREPS.len());
     assert_eq!(bc_total, 4765);
     assert_eq!(point_total, 1350); // Independent census of frozen (SG,k) tuples.
+}
+
+#[test]
+fn sg48_gamma_ids_are_global_not_sg_local_offsets() {
+    // The first row of SG 48 is GM1+; global row zero belongs to SG 1.
+    let gm1 = &IRREPS[1492];
+    assert_eq!((gm1.sg, gm1.ml), (48, "GM1+"));
+    assert!(std::ptr::eq(gm1, &irreps_of(48)[0]));
+    for convention in [LabelConvention::Cdml, LabelConvention::Bc] {
+        let gamma = kpoints_of(48, convention)
+            .iter()
+            .find(|point| point.coords == (0, 0, 0, 1))
+            .expect("SG 48 Γ summary");
+        let id = gamma.ids()[0];
+        assert_eq!(id.index(), 1492);
+        assert!(std::ptr::eq(id.lookup().unwrap(), gm1));
+        assert!(std::ptr::eq(gamma.records().next().unwrap(), gm1));
+    }
 }
 
 #[test]
@@ -480,7 +532,7 @@ fn bc_kpoints_use_stored_prefixes_and_skip_unavailable_rows() {
     assert!(cdml_labels.contains("GM"));
     assert!(cdml_labels.contains("U"));
     assert_eq!(
-        cdml.iter().map(|kpoint| kpoint.irreps.len()).sum::<usize>(),
+        cdml.iter().map(|kpoint| kpoint.ids().len()).sum::<usize>(),
         16
     );
 
@@ -505,13 +557,9 @@ fn bc_kpoints_use_stored_prefixes_and_skip_unavailable_rows() {
             .collect::<Vec<_>>(),
         vec!["GM", "Z"]
     );
-    assert_eq!(
-        bc.iter().map(|kpoint| kpoint.irreps.len()).sum::<usize>(),
-        4
-    );
+    assert_eq!(bc.iter().map(|kpoint| kpoint.ids().len()).sum::<usize>(), 4);
     for kpoint in bc {
-        for &index in &kpoint.irreps {
-            let ir = &irreps_of(1)[index];
+        for ir in kpoint.records() {
             assert!(!ir.spinor && ir.bc != "***");
         }
     }
@@ -523,14 +571,14 @@ fn bc_kpoints_use_stored_prefixes_and_skip_unavailable_rows() {
         .find(|kpoint| kpoint.labels.cdml == "GM" && kpoint.labels.bc.is_some())
         .expect("SG 1 Γ summary");
     assert_eq!(gamma_cdml.labels.bc.as_deref(), Some("Γ"));
-    assert_eq!(gamma_cdml.irreps.len(), 2);
-    assert_eq!(irreps_of(1)[gamma_cdml.irreps[0]].ml, "GM1");
+    assert_eq!(gamma_cdml.records().len(), 2);
+    assert_eq!(gamma_cdml.records().next().unwrap().ml, "GM1");
     let unavailable = cdml
         .iter()
         .find(|kpoint| kpoint.labels.cdml == "T")
         .expect("SG 1 T summary");
     assert!(unavailable.labels.bc.is_none());
-    assert_eq!(unavailable.irreps.len(), 2, "T1 placeholder + T spinors");
+    assert_eq!(unavailable.records().len(), 2, "T1 placeholder + T spinors");
 
     // SG 213: the BC list keeps only the 12 scalar rows; spinors stay out.
     let bc_213 = kpoints_of(213, LabelConvention::Bc);
@@ -544,14 +592,14 @@ fn bc_kpoints_use_stored_prefixes_and_skip_unavailable_rows() {
     assert_eq!(
         bc_213
             .iter()
-            .map(|kpoint| kpoint.irreps.len())
+            .map(|kpoint| kpoint.ids().len())
             .sum::<usize>(),
         12
     );
     assert_eq!(
         kpoints_of(213, LabelConvention::Cdml)
             .iter()
-            .map(|kpoint| kpoint.irreps.len())
+            .map(|kpoint| kpoint.ids().len())
             .sum::<usize>(),
         27
     );
@@ -565,7 +613,8 @@ fn reverse_searches_return_all_source_identities() {
     for ir in &cdml {
         assert!(seen.insert(ir.id()), "duplicate source identity returned");
         assert!(!ir.spinor);
-        assert!(ir.subgroups().iter().any(|sub| sub.sg == 1));
+        let single = ir.as_single_valued().expect("single-valued reverse hit");
+        assert!(single.subgroups().iter().any(|sub| sub.sg == 1));
         assert_eq!(ir.labels().cdml, ir.ml);
     }
     // SG 1 GM1 and Z1 share the BC label Γ1; both must survive as separate
@@ -585,7 +634,8 @@ fn reverse_searches_return_all_source_identities() {
         assert!(!ir.spinor);
         let label = ir.labels().bc.expect("BC rows carry a BC label");
         assert!(!label.contains("GM"));
-        assert!(ir.subgroups().iter().any(|sub| sub.sg == 1));
+        let single = ir.as_single_valued().expect("single-valued reverse hit");
+        assert!(single.subgroups().iter().any(|sub| sub.sg == 1));
         let hits = find_irreps(ir.sg, &label, LabelConvention::Bc);
         assert!(hits.iter().any(|hit| hit.id() == ir.id()));
         // Both conventions remain readable on the returned record.
@@ -606,7 +656,13 @@ fn reverse_searches_return_all_source_identities() {
     assert_eq!(magnetic_bc.len(), 589);
     assert_eq!(magnetic_cdml.len() - magnetic_bc.len(), 4);
     for ir in &magnetic_bc {
-        assert!(ir.magnetic_subgroups().iter().any(|sub| sub.mag_sg == 3));
+        let single = ir.as_single_valued().expect("single-valued magnetic hit");
+        assert!(
+            single
+                .magnetic_subgroups()
+                .iter()
+                .any(|sub| sub.mag_sg == 3)
+        );
         assert!(ir.labels().bc.is_some());
     }
 }
@@ -623,10 +679,13 @@ fn concurrent_kpoint_reads_share_storage_but_copies_are_independent() {
         }
     });
     let points = kpoints_of(213, LabelConvention::Bc);
+    let original_coords = points[0].coords;
     let mut owned = points.to_vec();
-    owned[0].irreps.clear();
+    owned[0].coords = points[1].coords;
     owned[0].labels.bc = None;
-    assert!(!points[0].irreps.is_empty());
+    assert_ne!(owned[0].coords, points[0].coords);
+    assert_eq!(points[0].coords, original_coords);
+    assert!(!points[0].ids().is_empty());
     assert!(points[0].labels.bc.is_some());
 }
 
@@ -644,7 +703,7 @@ fn bridge_methods_require_an_explicit_convention() {
     let cdml: Vec<_> = dataset
         .kpoints(LabelConvention::Cdml)
         .iter()
-        .map(|kpoint| (kpoint.labels.cdml, kpoint.coords, &kpoint.irreps))
+        .map(|kpoint| (kpoint.labels.cdml, kpoint.coords, kpoint.ids()))
         .collect();
     assert_eq!(cdml.len(), 8); // Eight physical k-points, shared by scalar/spinor rows.
     assert_eq!(
@@ -656,7 +715,7 @@ fn bridge_methods_require_an_explicit_convention() {
     let bc: Vec<_> = dataset
         .kpoints(LabelConvention::Bc)
         .iter()
-        .map(|kpoint| (kpoint.labels.cdml, kpoint.coords, &kpoint.irreps))
+        .map(|kpoint| (kpoint.labels.cdml, kpoint.coords, kpoint.ids()))
         .collect();
     assert_eq!(bc.len(), 4);
 

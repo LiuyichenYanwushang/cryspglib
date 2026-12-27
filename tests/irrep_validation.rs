@@ -229,10 +229,12 @@ fn sg230_last() {
 fn subgroup_indices_valid() {
     for ir in IRREPS.iter() {
         if ir.spinor {
+            assert!(ir.as_single_valued().is_none());
             continue;
         }
-        let subs = ir.subgroups();
-        for sub in subs {
+        let single = ir.as_single_valued().expect("scalar irrep");
+        assert!(std::ptr::eq(single.record(), ir));
+        for sub in single.subgroups() {
             assert!(
                 sub.sg >= 1 && sub.sg <= 230,
                 "irrep {}: invalid subgroup sg={}",
@@ -251,7 +253,10 @@ fn sg221_gm4m_subgroups_are_polar() {
         .find(|r| r.ml == "GM4-")
         .expect("GM4- not found in #221");
 
-    let subs = gm4m.subgroups();
+    let subs = gm4m
+        .as_single_valued()
+        .expect("SG 221 GM4- is single-valued")
+        .subgroups();
     assert!(!subs.is_empty(), "GM4- should have subgroups");
 
     let sg_nums: Vec<usize> = subs.iter().map(|s| s.sg).collect();
@@ -637,7 +642,10 @@ fn sg137_r1_subgroups() {
         .find(|r| r.ml == "R1")
         .expect("R1 not found");
 
-    let subs = r1.subgroups();
+    let subs = r1
+        .as_single_valued()
+        .expect("SG 137 R1 is single-valued")
+        .subgroups();
     assert_eq!(subs.len(), 13, "R1 should have 13 subgroups");
 
     let sg_nums: Vec<usize> = subs.iter().map(|s| s.sg).collect();
@@ -669,7 +677,11 @@ fn sg140_n1_subgroup_count() {
         .iter()
         .find(|r| r.ml == "N1")
         .expect("N1 not found");
-    let count = n1.subgroups().len();
+    let count = n1
+        .as_single_valued()
+        .expect("SG 140 N1 is single-valued")
+        .subgroups()
+        .len();
     assert_eq!(count, 69, "ISO DB (2022) N1 subgroup count");
 }
 

@@ -34,7 +34,10 @@ fn main() -> Result<(), String> {
     let mut errors = 0usize;
     for sg in 1u8..=230 {
         for record in query::irreps_of(sg) {
-            if record.spinor || record.subgroups().is_empty() {
+            let Some(single) = record.as_single_valued() else {
+                continue;
+            };
+            if single.subgroups().is_empty() {
                 continue;
             }
             let subgroups = isotropy::isotropy_subgroups(sg, record.ml, LabelConvention::Cdml)
