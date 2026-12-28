@@ -6,7 +6,7 @@ use crate::coordinates::{DataHall, FrameError, InputCell, KPoint};
 use crate::{SpaceGroup, SpaceGroupNumber};
 
 use super::isotropy::{
-    IsotropyDirection, IsotropyError, IsotropySubgroup, isotropy_subgroup_for_direction,
+    IsotropyDirection, IsotropyError, IsotropyId, IsotropySubgroup, isotropy_subgroup_for_direction,
 };
 use super::labels::{IrrepLabels, LabelConvention, normalize_bc_label};
 use super::query::{self, CharacterTable, CharacterTableError, KPointSummary};
@@ -201,9 +201,21 @@ impl Catalog {
     ) -> Result<BoundEmbedding, CatalogError> {
         let subgroup =
             isotropy_subgroup_for_direction(row.sg, row.ml, LabelConvention::Cdml, direction)?;
+        subgroup.id()?.embedding(self.convention)
+    }
+}
+
+impl IsotropyId {
+    /// Use this specific row's geometry, even if the label would be ambiguous.
+    /// The convention is used only for subsequent probe lookups.
+    pub fn embedding(self, convention: LabelConvention) -> Result<BoundEmbedding, CatalogError> {
+        let subgroup = self.subgroup();
+        let group =
+            SpaceGroupNumber::new(subgroup.parent_sg).expect("isotropy owner is a space group");
         let embedding = SubgroupEmbedding::from_isotropy_subgroup(&subgroup).map_err(Box::new)?;
         Ok(BoundEmbedding {
-            catalog: self,
+            catalog: group.catalog(convention),
+            id: self,
             subgroup,
             embedding,
         })
@@ -289,11 +301,17 @@ impl CatalogPoint {
 #[derive(Debug)]
 pub struct BoundEmbedding {
     catalog: Catalog,
+    id: IsotropyId,
     subgroup: IsotropySubgroup,
     embedding: SubgroupEmbedding,
 }
 
 impl BoundEmbedding {
+    /// Recover the exact row without a label or ordinal search.
+    pub const fn id(&self) -> IsotropyId {
+        self.id
+    }
+
     /// The parent catalogue from which this binding was issued.
     pub fn catalog(&self) -> Catalog {
         self.catalog

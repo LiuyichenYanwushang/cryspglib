@@ -299,6 +299,104 @@ fn native_affine_sources_restrict_in_all_low_group_contexts() {
 }
 
 #[test]
+fn typed_families_bind_native_slots_and_keep_signed_phase_terms()
+-> Result<(), Box<dyn std::error::Error>> {
+    use cryspglib::irrep::subduction::star::decompose::parametric::{
+        ParameterSlot::{Alpha, Gamma},
+        ParametricSubductionError,
+    };
+    use cryspglib::irrep::{archive::PirNumber, isotropy::IsotropyDirection::Label};
+    use cryspglib::{
+        SpaceGroupNumber,
+        exact::{ExactComplex, Phase, Surd},
+    };
+    let db = |sg| {
+        SpaceGroupNumber::new(sg)
+            .unwrap()
+            .catalog(LabelConvention::Cdml)
+    };
+    let pir = PirNumber::new(51).unwrap();
+    let plane = db(3).parametric::<2>(pir)?;
+    assert_eq!(plane.slots(), [Alpha, Gamma]);
+    assert_eq!(
+        db(3)
+            .parametric_sources()
+            .iter()
+            .map(|s| s.pir_number().get())
+            .collect::<Vec<_>>(),
+        [51, 52, 53]
+    );
+    assert!(matches!(
+        db(4).parametric::<2>(pir),
+        Err(ParametricSubductionError::UnknownSource { .. })
+    ));
+    assert!(matches!(
+        db(3).parametric::<1>(pir),
+        Err(ParametricSubductionError::ParameterCount {
+            actual: 2,
+            requested: 1,
+            ..
+        })
+    ));
+    let embedding = db(3).embedding("GM1", Label("P1"))?;
+    let other = db(1).embedding("GM1", Label("P1"))?;
+    assert!(other.subduce_parametric(plane, [Rat::ZERO; 2]).is_err());
+    let translation = |v| ExactSeitz::new([[1, 0, 0], [0, 1, 0], [0, 0, 1]], v);
+    let x = translation(Vec3R::from_ints([1, 0, 0]));
+    let z = translation(Vec3R::from_ints([0, 0, 1]));
+    let result = embedding.subduce_parametric(plane, [Rat::new(1, 8)?, Rat::new(1, 7)?])?;
+    assert_eq!(
+        *result.parameters().as_array(),
+        [Rat::new(1, 8)?, Rat::ZERO, Rat::new(1, 7)?]
+    );
+    assert_eq!(
+        result.parent_character(&x)?.exact_value()?,
+        Some(ExactComplex::new(Surd::SQRT_2, Surd::ZERO))
+    );
+    let far = translation(Vec3R::new([
+        Rat::from_integer(i128::MIN),
+        Rat::ZERO,
+        Rat::ZERO,
+    ]));
+    assert_eq!(
+        result.parent_character(&far)?.exact_value()?,
+        Some(ExactComplex::from_integer(2))
+    );
+    let seventh = result.parent_character(&z)?;
+    assert_eq!(seventh.exact_value()?, None);
+    let phase = Phase::from_turns(1, 7)?;
+    assert_eq!(seventh.terms().len(), 2);
+    for (i, t) in seventh.terms().iter().enumerate() {
+        assert_eq!(
+            (t.arm, t.coefficient, t.phase),
+            (i, ExactComplex::ONE, [phase, phase.conjugate()][i])
+        );
+    }
+    assert!(
+        result
+            .parent_character(&translation(k([1, 0, 0], 2)))
+            .is_err()
+    );
+    let origin = embedding.subduce_parametric(plane, [Rat::ZERO; 2])?;
+    assert_eq!(origin.parent_character(&x)?.terms().len(), 2);
+    for (op, &value) in origin
+        .verification_operations()
+        .iter()
+        .zip(origin.reconstruction().0)
+    {
+        assert_eq!(
+            origin
+                .parent_character(op)?
+                .exact_value()?
+                .unwrap()
+                .to_complex(),
+            value
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn centered_volume_retains_two_full_arms_of_named_target() {
     use cryspglib::irrep::subduction::star::decompose::parametric::{
         parametric_source, subduce_parametric_with_embedding,

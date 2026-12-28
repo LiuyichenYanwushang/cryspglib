@@ -20,9 +20,7 @@ use std::marker::PhantomData;
 
 use crate::coordinates::{InputCell, KPoint};
 use crate::exact::Phase;
-use crate::mathfunc::{
-    Mat3, mat_get_determinant_d3, mat_multiply_matrix_vector_id3, mat_transpose_matrix_i3,
-};
+use crate::mathfunc::{Mat3, mat_get_determinant_d3};
 use crate::{BzMesh, IrMesh, SymError, SymmetryOps, kgrid, kpoint};
 
 /// Half a grid step on each selected axis, not half a reciprocal lattice vector.
@@ -116,21 +114,7 @@ impl Mesh {
                 Ok(op.rotation)
             }
         }))?;
-        let q: Vec<_> = qpoints
-            .iter()
-            .map(|k| k.components().map(|x| x - x.round()))
-            .collect();
-        // mat_rem1 rounds differences to i32; do not let that conversion saturate.
-        for rotation in &signed {
-            let action = mat_transpose_matrix_i3(rotation);
-            if q.iter().any(|point| {
-                mat_multiply_matrix_vector_id3(&action, point)
-                    .iter()
-                    .any(|x| x.abs() >= f64::from(i32::MAX))
-            }) {
-                return Err(SymError::MathFailed);
-            }
-        }
+        let q: Vec<_> = qpoints.iter().map(|k| k.components()).collect();
         let raw = crate::stabilized_reciprocal_mesh(
             self.dimensions,
             self.shift.bits(),

@@ -14,8 +14,10 @@ pub mod scoped;
 use std::collections::HashMap;
 
 use crate::api::{OperationKind, SymmetryOp, SymmetryOps};
-use crate::mathfunc::{Mat3, Mat3I, Vec3, mat_get_determinant_d3};
-use crate::seitz::{SeitzOp, compose_seitz};
+use crate::mathfunc::{
+    Mat3, Mat3I, Vec3, mat_get_determinant_d3, mat_get_determinant_i3_wide,
+    mat_multiply_matrix_i3_checked,
+};
 use crate::symmetry::MagneticSymmetry;
 use crate::{HallNumber, MagneticType, SymError};
 
@@ -176,7 +178,7 @@ pub struct MagneticGroupIdentification {
     pub uni_number: usize,
     /// Litvin magnetic-space-group number.
     pub litvin_number: usize,
-    /// Crystallographic family-space-group number in `1..=230`.
+    /// Family-space-group number in `1..=230`; for Type IV it can differ from the BNS prefix.
     pub spacegroup_number: usize,
     /// Magnetic group type (I, II, III, or IV).
     pub magnetic_type: MagneticType,
@@ -285,7 +287,7 @@ impl ValidatedMagneticOperationSet {
                     });
                 }
             }
-            let determinant = determinant_i128(&operation.rotation);
+            let determinant = mat_get_determinant_i3_wide(&operation.rotation);
             if determinant != 1 && determinant != -1 {
                 return Err(MagneticOperationSetError::InvalidRotationDeterminant {
                     operation_index,
@@ -349,17 +351,15 @@ impl ValidatedMagneticOperationSet {
             .next()
             .ok_or(MagneticOperationSetError::MissingIdentity)?;
 
-        // `compose_seitz` intentionally uses the library-wide `i32` rotation
-        // representation.  Prove its integer arithmetic representable before
-        // calling it so adversarial, but unimodular, matrices cannot trigger a
-        // debug-overflow panic.
         for (left_index, left) in normalized.iter().enumerate() {
             for (right_index, right) in normalized.iter().enumerate() {
-                ensure_rotation_product_representable(
-                    &left.rotation,
-                    &right.rotation,
-                    left_index,
-                    right_index,
+                mat_multiply_matrix_i3_checked(&left.rotation, &right.rotation).map_err(
+                    |(row, column)| MagneticOperationSetError::RotationProductOverflow {
+                        left_index,
+                        right_index,
+                        row,
+                        column,
+                    },
                 )?;
             }
         }
@@ -369,8 +369,8 @@ impl ValidatedMagneticOperationSet {
         // {I|0}, so this cannot replace checking inverses in the final table.
         let is_identity_product = |a: &SymmetryOp, b: &SymmetryOp| {
             a.kind() == b.kind()
-                && compose(a, b).rotation == IDENTITY_ROTATION
-                && product_translation_matches(a, b, identity.translation, tolerance)
+                && mat_multiply_matrix_i3_checked(&a.rotation, &b.rotation) == Ok(IDENTITY_ROTATION)
+                && product_cell_shift(a, b, identity.translation, tolerance).is_some()
         };
         for (operation_index, operation) in normalized.iter().enumerate() {
             let has_inverse = normalized.iter().any(|candidate| {
@@ -402,12 +402,8 @@ impl ValidatedMagneticOperationSet {
                     .flatten()
                     .copied()
                     .filter(|&index| {
-                        product_translation_matches(
-                            left,
-                            right,
-                            normalized[index].translation,
-                            tolerance,
-                        )
+                        product_cell_shift(left, right, normalized[index].translation, tolerance)
+                            .is_some()
                     });
                 let first_index = matches.next().ok_or(MagneticOperationSetError::NotClosed {
                     left_index,
@@ -563,7 +559,7 @@ impl ValidatedMagneticOperationSet {
         Ok(MagneticGroupIdentification {
             uni_number: dataset.uni_number,
             litvin_number: metadata.litvin_number,
-            spacegroup_number: metadata.number,
+            spacegroup_number: crate::spg_database::SPACEGROUP_TYPES[family_hall_number].number,
             magnetic_type: dataset.msg_type,
             bns_number: metadata.bns_number.trim().to_string(),
             og_number: metadata.og_number.trim().to_string(),
@@ -704,12 +700,26 @@ fn normalize_fractional(value: f64) -> (f64, f64) {
 
 // Nonoverlapping expansion: two translations, three split products, integer and tolerance.
 #[derive(Clone, Copy)]
-struct TranslationSum {
+pub(crate) struct TranslationSum {
     parts: [f64; 10],
     len: usize,
 }
 
 impl TranslationSum {
+    pub(crate) fn periodic_dot(row: &[i32; 3], vector: Vec3) -> Self {
+        let mut sum = Self::difference(0., 0.);
+        sum.add_dot(row, vector.map(f64::fract));
+        sum
+    }
+
+    pub(crate) fn matches_mod_one(mut self, target: f64, tolerance: f64) -> bool {
+        self.add(-target.fract());
+        self.add(-self.high().round());
+        let sign = self.high().signum();
+        self.add(-sign * tolerance);
+        sign * self.high() < 0.
+    }
+
     fn difference(a: f64, b: f64) -> Self {
         let mut parts = [0.0; 10];
         parts[0] = a;
@@ -738,118 +748,53 @@ impl TranslationSum {
         self.len = len;
     }
 
+    fn add_dot(&mut self, row: &[i32; 3], vector: Vec3) {
+        for (&k, t) in row.iter().zip(vector) {
+            if k != 0 && t != 0.0 {
+                let coefficient = f64::from(k);
+                let product = coefficient * t;
+                self.add(product);
+                if coefficient.abs() != 1.0 {
+                    // Integer multiplication cannot create bits below the smallest subnormal.
+                    self.add(coefficient.mul_add(t, -product));
+                }
+            }
+        }
+    }
+
     fn high(&self) -> f64 {
         self.parts[self.len - 1]
     }
 
-    fn near_integer(self, tolerance: f64) -> bool {
+    fn integer_within(self, tolerance: f64) -> Option<i64> {
         let high = self.high();
         if self.len == 1 {
-            return (high - high.round()).abs() <= tolerance;
+            return ((high - high.round()).abs() <= tolerance).then_some(high.round() as i64);
         }
         // Below 2^33 the tail is much smaller than half a cell, but can break a half-cell tie.
-        [high.floor(), high.ceil()].into_iter().any(|integer| {
+        [high.floor(), high.ceil()].into_iter().find_map(|integer| {
             let mut residual = self;
             residual.add(-integer);
             let sign = residual.high().signum();
             residual.add(-sign * tolerance);
-            sign * residual.high() <= 0.0
+            (sign * residual.high() <= 0.0).then_some(integer as i64)
         })
     }
 }
 
-fn product_translation_matches(
+fn product_cell_shift(
     left: &SymmetryOp,
     right: &SymmetryOp,
     target: Vec3,
     tolerance: f64,
-) -> bool {
-    left.rotation.iter().enumerate().all(|(axis, row)| {
+) -> Option<[i64; 3]> {
+    let mut shift = [0; 3];
+    for (axis, row) in left.rotation.iter().enumerate() {
         let mut sum = TranslationSum::difference(left.translation[axis], target[axis]);
-        for (&k, t) in row.iter().zip(right.translation) {
-            if k != 0 && t != 0.0 {
-                let coefficient = f64::from(k);
-                let product = coefficient * t;
-                sum.add(product);
-                if coefficient.abs() != 1.0 {
-                    // Integer multiplication cannot create bits below the smallest subnormal.
-                    sum.add(coefficient.mul_add(t, -product));
-                }
-            }
-        }
-        sum.near_integer(tolerance)
-    })
-}
-
-fn determinant_i128(matrix: &Mat3I) -> i128 {
-    let value = |row: usize, column: usize| i128::from(matrix[row][column]);
-    value(0, 0) * (value(1, 1) * value(2, 2) - value(1, 2) * value(2, 1))
-        + value(0, 1) * (value(1, 2) * value(2, 0) - value(1, 0) * value(2, 2))
-        + value(0, 2) * (value(1, 0) * value(2, 1) - value(1, 1) * value(2, 0))
-}
-
-fn ensure_rotation_product_representable(
-    left: &Mat3I,
-    right: &Mat3I,
-    left_index: usize,
-    right_index: usize,
-) -> Result<(), MagneticOperationSetError> {
-    for (row, left_row) in left.iter().enumerate() {
-        for (column, _) in right[0].iter().enumerate() {
-            let products = (0..3).map(|inner| {
-                i64::from(left_row[inner]).checked_mul(i64::from(right[inner][column]))
-            });
-            let mut sum = 0_i64;
-            for product in products {
-                let Some(product) = product else {
-                    return Err(MagneticOperationSetError::RotationProductOverflow {
-                        left_index,
-                        right_index,
-                        row,
-                        column,
-                    });
-                };
-                let Some(next_sum) = sum.checked_add(product) else {
-                    return Err(MagneticOperationSetError::RotationProductOverflow {
-                        left_index,
-                        right_index,
-                        row,
-                        column,
-                    });
-                };
-                sum = next_sum;
-            }
-            if i32::try_from(sum).is_err()
-                || (0..3).any(|inner| left_row[inner].checked_mul(right[inner][column]).is_none())
-            {
-                return Err(MagneticOperationSetError::RotationProductOverflow {
-                    left_index,
-                    right_index,
-                    row,
-                    column,
-                });
-            }
-
-            // Match the exact left-associative evaluation in
-            // `mat_multiply_matrix_i3`, including intermediate additions.
-            let first = left_row[0] * right[0][column];
-            let second = left_row[1] * right[1][column];
-            let third = left_row[2] * right[2][column];
-            if first
-                .checked_add(second)
-                .and_then(|partial| partial.checked_add(third))
-                .is_none()
-            {
-                return Err(MagneticOperationSetError::RotationProductOverflow {
-                    left_index,
-                    right_index,
-                    row,
-                    column,
-                });
-            }
-        }
+        sum.add_dot(row, right.translation);
+        shift[axis] = sum.integer_within(tolerance)?;
     }
-    Ok(())
+    Some(shift)
 }
 
 fn operations_equivalent(
@@ -864,22 +809,25 @@ fn operations_equivalent(
             .translation
             .into_iter()
             .zip(right.translation)
-            .all(|(a, b)| TranslationSum::difference(a, b).near_integer(tolerance))
+            .all(|(a, b)| {
+                TranslationSum::difference(a, b)
+                    .integer_within(tolerance)
+                    .is_some()
+            })
 }
 
 fn compose(left: &SymmetryOp, right: &SymmetryOp) -> SymmetryOp {
-    let left = SeitzOp::new(left.rotation, left.translation, left.kind().time_reversal());
-    let right = SeitzOp::new(
-        right.rotation,
-        right.translation,
-        right.kind().time_reversal(),
-    );
-    let (product, _) = compose_seitz(&left, &right);
-    SymmetryOp::new(
-        product.rot,
-        product.trans,
-        OperationKind::from_time_reversal(product.timerev),
-    )
+    let rotation = mat_multiply_matrix_i3_checked(&left.rotation, &right.rotation)
+        .expect("rotation products have been checked");
+    // This rounded representative is only a diagnostic; matching uses TranslationSum.
+    let translation = std::array::from_fn(|i| {
+        let t = left.rotation[i]
+            .iter()
+            .zip(right.translation)
+            .fold(left.translation[i], |sum, (&k, x)| sum + f64::from(k) * x);
+        normalize_fractional(t).0
+    });
+    SymmetryOp::new(rotation, translation, left.kind().compose(right.kind()))
 }
 
 /// Failure to lift an orthogonal spatial transformation to spin $1/2$.
@@ -1446,6 +1394,20 @@ mod tests {
                 ..
             }
         ));
+    }
+
+    #[test]
+    fn accepts_large_integral_involutions_after_exact_cancellation() {
+        let n = 1_000_000_000;
+        let r = [[n, 1 - n, 0], [1 + n, -n, 0], [0, 0, 1]];
+        let ops = SymmetryOps {
+            operations: vec![
+                identity(false),
+                SymmetryOp::new(r, [0.; 3], OperationKind::Unitary),
+            ],
+        };
+        let set = ValidatedMagneticOperationSet::try_from_symmetry_ops(&ops, 1e-8).unwrap();
+        assert_eq!(set.product_index(1, 1), Some(0));
     }
 
     #[test]

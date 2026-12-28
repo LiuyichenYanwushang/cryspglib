@@ -78,6 +78,7 @@ pub mod characters;
 // proven collinear engine, now private; public entry points live in `spin_group`
 mod collinear_spin;
 pub mod coordinates;
+pub mod database;
 pub mod dataset;
 pub mod debug;
 pub mod delaunay;
@@ -101,6 +102,7 @@ pub mod parser;
 pub mod pointgroup;
 pub mod primitive;
 pub mod refinement;
+#[cfg(feature = "irrep")]
 mod seitz;
 pub mod site_symmetry;
 pub mod sitesym_database;
@@ -338,7 +340,7 @@ pub struct SpaceGroupType {
 impl SpaceGroupType {
     /// Look up a space-group type with a range-checked Hall identifier.
     pub fn from_hall_number(hall_number: HallNumber) -> Result<Self, SymError> {
-        build_spacegroup_type(hall_number.get())
+        build_spacegroup_type(hall_number)
     }
 
     /// Look up space group type by Hall number (1–530).
@@ -795,12 +797,12 @@ pub(crate) fn identify_hall_number(
 }
 
 /// 获取 SpaceGroupType。
-fn build_spacegroup_type(hall_number: usize) -> Result<SpaceGroupType, SymError> {
-    if hall_number == 0 || hall_number >= 531 {
-        return Err(SymError::SpacegroupSearchFailed);
-    }
-
+fn build_spacegroup_type(hall: HallNumber) -> Result<SpaceGroupType, SymError> {
+    let hall_number = hall.get();
     let spgtype = get_spacegroup_type(hall_number);
+    let class = SpaceGroupNumber::try_from(spgtype.number)
+        .expect("a Hall setting names a space group")
+        .arithmetic_class();
     let pointgroup = get_pointgroup(spgtype.pointgroup_number)?;
 
     Ok(SpaceGroupType {
@@ -814,7 +816,7 @@ fn build_spacegroup_type(hall_number: usize) -> Result<SpaceGroupType, SymError>
         international_short: spgtype.international_short,
         pointgroup_international: pointgroup.symbol.to_string(),
         pointgroup_schoenflies: pointgroup.schoenflies.to_string(),
-        arithmetic_crystal_class_number: 0, // TODO: arth_get_symbol
-        arithmetic_crystal_class_symbol: String::new(),
+        arithmetic_crystal_class_number: i32::from(class.number()),
+        arithmetic_crystal_class_symbol: class.symbol().to_owned(),
     })
 }

@@ -25,6 +25,7 @@ use super::{
     MagneticIrrepError, MagneticIrrepSummary, MagneticKPointSummary, MagneticLittleGroupOperation,
 };
 use crate::UniNumber;
+use crate::irrep::corep::CorepType;
 use crate::irrep::types::KVector;
 
 /// Only a fresh, strict UNI computation can supply these tables.
@@ -256,6 +257,23 @@ impl<'t, Family> Row<'t, Family> {
 
     pub fn corep(self) -> &'t MagneticCorepSummary {
         self.raw.corep()
+    }
+
+    /// Wigner classification exists only when this particular little group
+    /// contains an antiunitary coset. It is independent of character completeness.
+    ///
+    /// ```
+    /// use cryspglib::UniNumber;
+    /// let points = UniNumber::new(1510).unwrap().corep_tables()?;
+    /// let p = points.points().find(|p| p.summary().label == "P").unwrap();
+    /// p.with_scope(|t| {
+    ///     assert_eq!(t.antiunitary_columns().count(), 0);
+    ///     assert!(t.rows().all(|row| row.wigner_type().is_none()));
+    /// });
+    /// # Ok::<_, cryspglib::irrep::magnetic_summary::MagneticIrrepError>(())
+    /// ```
+    pub fn wigner_type(self) -> Option<CorepType> {
+        self.raw.wigner_type()
     }
 
     /// A linear character in the stored data-Hall gauge, with no input shift applied.

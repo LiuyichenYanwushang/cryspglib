@@ -96,6 +96,7 @@
 //! - Stokes, Campbell & Hatch, ISOTROPY Suite documentation
 //! - Bilbao Crystallographic Server: <https://cryst.ehu.es/cgi-bin/cryst/programs/corepresentations.pl>
 
+use super::magnetic_summary::{MagneticIrrepError, validate_operations_for_uni};
 use super::types::{
     CompoundSelectedArmCharacter, IrrepRecord, KVector, SeitzOperation, SingleValuedIrrep,
     SpinSeitzOperation, character_component_is_roundoff_zero,
@@ -105,9 +106,9 @@ use super::wigner::{self, SeitzOp, filter_little_group_with_transform, ops_to_se
 use super::wigner::{
     add3, bloch_phase, compose_seitz, filter_little_group, find_seitz, mat_vec_i32, square_seitz,
 };
-use crate::SymmetryOps;
 use crate::mathfunc::{Mat3I, mat_inverse_matrix_d3};
 use crate::spg_database::{get_spacegroup_operations, get_spacegroup_type};
+use crate::{SymmetryOps, UniNumber};
 use num_complex::Complex64;
 use std::collections::{BTreeSet, HashMap};
 use std::sync::OnceLock;
@@ -241,7 +242,7 @@ pub enum CorepType {
 /// Which computational path produced the Wigner classification.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WignerSource {
-    /// No antiunitary ops in the magnetic little group — always Type A.
+    /// Wigner's test is inapplicable. The legacy raw field is A, not evidence for +1.
     TrivialNoAntiunitary,
     /// Scalar irrep, PIR character table.
     ScalarPIR,
@@ -298,7 +299,7 @@ pub struct Corepresentation {
     pub magnetic_operation_indices: Vec<usize>,
     /// The corresponding operations in the ISOTROPY data-Hall frame.
     pub operations: Vec<crate::SymmetryOp>,
-    /// Co-representation type.
+    /// Raw compatibility field. Use [`Self::wigner_type`] to distinguish an inapplicable test from A.
     pub corep_type: CorepType,
     /// Which Wigner path produced this classification.
     pub source: WignerSource,
@@ -330,7 +331,7 @@ pub struct ComplexCorepresentation {
     pub magnetic_operation_indices: Vec<usize>,
     /// Operations in the ISOTROPY data-Hall frame.
     pub operations: Vec<crate::SymmetryOp>,
-    /// Co-representation type.
+    /// Raw compatibility field. Use [`Self::wigner_type`] to distinguish an inapplicable test from A.
     pub corep_type: CorepType,
     /// Which Wigner path produced this classification.
     pub source: WignerSource,
@@ -342,6 +343,20 @@ pub struct ComplexCorepresentation {
     pub antiunitary_order: usize,
     /// Whether every requested column was constructed.
     pub completeness: CharacterCompleteness,
+}
+
+impl Corepresentation {
+    /// No Wigner indicator exists for a purely unitary little group.
+    pub fn wigner_type(&self) -> Option<CorepType> {
+        (self.antiunitary_order != 0).then_some(self.corep_type)
+    }
+}
+
+impl ComplexCorepresentation {
+    /// No Wigner indicator exists for a purely unitary little group.
+    pub fn wigner_type(&self) -> Option<CorepType> {
+        (self.antiunitary_order != 0).then_some(self.corep_type)
+    }
 }
 
 /// Provenance kind of one constituent in a compound magnetic branch.
@@ -397,6 +412,14 @@ pub enum CorepComputationError {
     MissingUnitarySubgroup { uni: usize },
     /// H has no usable symmetry operations after identification.
     EmptyUnitaryOperations { uni: usize },
+    /// The source is not a row of this UNI's unitary subgroup.
+    ForeignIrrep {
+        uni: usize,
+        expected: usize,
+        found: u8,
+    },
+    /// The supplied operations do not match this UNI's full first-Hall multiset.
+    InvalidOperations(MagneticIrrepError),
     /// No H-irrep is available at the requested k-point label.
     MissingKPoint { uni: usize, sg: u8, k_label: String },
     /// The magnetic little group at this irrep's k-vector is empty.
@@ -443,6 +466,17 @@ impl std::fmt::Display for CorepComputationError {
             CorepComputationError::EmptyUnitaryOperations { uni } => {
                 write!(f, "unitary subgroup for UNI {} has no operations", uni)
             }
+            CorepComputationError::ForeignIrrep {
+                uni,
+                expected,
+                found,
+            } => {
+                write!(
+                    f,
+                    "UNI {uni} requires a database irrep of H = SG {expected}, received a record marked SG {found}"
+                )
+            }
+            CorepComputationError::InvalidOperations(error) => error.fmt(f),
             CorepComputationError::MissingKPoint { uni, sg, k_label } => {
                 write!(
                     f,
@@ -498,7 +532,66 @@ impl std::fmt::Display for CorepComputationError {
     }
 }
 
-impl std::error::Error for CorepComputationError {}
+impl std::error::Error for CorepComputationError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::InvalidOperations(error) => Some(error),
+            _ => None,
+        }
+    }
+}
+
+/// Keep the verified first-Hall multiset and its H in the same immutable context.
+pub(super) struct CorepContext {
+    uni: UniNumber,
+    operations: SymmetryOps,
+    subgroup: &'static UnitarySubgroupInfo,
+}
+
+impl CorepContext {
+    pub(super) fn bind(uni: usize, operations: &SymmetryOps) -> Result<Self, MagneticIrrepError> {
+        let number = UniNumber::try_from(uni).map_err(|_| MagneticIrrepError::InvalidUni(uni))?;
+        let operations = validate_operations_for_uni(uni, operations)?;
+        let subgroup = cached_unitary_subgroup_with_hall(uni)
+            .ok_or(MagneticIrrepError::MissingUnitarySubgroup(uni))?;
+        Ok(Self {
+            uni: number,
+            operations,
+            subgroup,
+        })
+    }
+
+    fn for_request(uni: usize, operations: &SymmetryOps) -> Result<Self, CorepComputationError> {
+        Self::bind(uni, operations).map_err(|e| match e {
+            MagneticIrrepError::InvalidUni(uni) => CorepComputationError::InvalidUni { uni },
+            MagneticIrrepError::MissingUnitarySubgroup(uni) => {
+                CorepComputationError::MissingUnitarySubgroup { uni }
+            }
+            error => CorepComputationError::InvalidOperations(error),
+        })
+    }
+
+    pub(super) fn subgroup(&self) -> &'static UnitarySubgroupInfo {
+        self.subgroup
+    }
+    pub(super) fn uni(&self) -> UniNumber {
+        self.uni
+    }
+    pub(super) fn operations(&self) -> &SymmetryOps {
+        &self.operations
+    }
+
+    fn verify_source(&self, row: &IrrepRecord) -> Result<(), CorepComputationError> {
+        if self.subgroup.sg != usize::from(row.sg) || row.table_record().is_none() {
+            return Err(CorepComputationError::ForeignIrrep {
+                uni: self.uni.get(),
+                expected: self.subgroup.sg,
+                found: row.sg,
+            });
+        }
+        Ok(())
+    }
+}
 
 // ── Core computation ─────────────────────────────────────────────────────────
 
@@ -513,10 +606,16 @@ pub fn compute_corepresentation(
     uni_number: usize,
     mag_ops: &SymmetryOps,
 ) -> Result<Corepresentation, CorepComputationError> {
-    if uni_number == 0 || uni_number > 1651 {
-        return Err(CorepComputationError::InvalidUni { uni: uni_number });
-    }
+    let context = &CorepContext::for_request(uni_number, mag_ops)?;
+    compute_real(h_irrep, context)
+}
 
+fn compute_real(
+    h_irrep: &IrrepRecord,
+    context: &CorepContext,
+) -> Result<Corepresentation, CorepComputationError> {
+    let uni_number = context.uni.get();
+    let mag_ops = context.operations();
     // A compound record is usable without antiunitary operations through its
     // typed physical selected-arm block trace.  Missing semantic metadata is
     // still a hard data error; antiunitary compound classification is guarded
@@ -529,9 +628,8 @@ pub fn compute_corepresentation(
         });
     }
 
-    // 1. Identify H first — needed for setting transform.
-    let h_info = cached_unitary_subgroup_with_hall(uni_number)
-        .ok_or(CorepComputationError::MissingUnitarySubgroup { uni: uni_number })?;
+    context.verify_source(h_irrep)?;
+    let h_info = context.subgroup;
     // Use the pre-computed MSG→data-Hall transform from H identification.
     // This ensures the magnetic little group, Seitz composition, and spin
     // table are all in the ISOTROPY data-Hall frame.
@@ -1327,8 +1425,17 @@ pub fn compute_corepresentation_complex(
     uni_number: usize,
     mag_ops: &SymmetryOps,
 ) -> Result<ComplexCorepresentation, CorepComputationError> {
-    #[allow(deprecated)]
-    match compute_corepresentation(h_irrep, uni_number, mag_ops) {
+    let context = &CorepContext::for_request(uni_number, mag_ops)?;
+    compute_bound_complex(h_irrep, context)
+}
+
+pub(super) fn compute_bound_complex(
+    h_irrep: &IrrepRecord,
+    context: &CorepContext,
+) -> Result<ComplexCorepresentation, CorepComputationError> {
+    let uni_number = context.uni.get();
+    let mag_ops = context.operations();
+    match compute_real(h_irrep, context) {
         Ok(corep) => Ok(ComplexCorepresentation {
             characters: corep
                 .characters
@@ -1389,6 +1496,17 @@ pub fn compute_compound_corepresentations_complex(
     uni_number: usize,
     mag_ops: &SymmetryOps,
 ) -> Result<Vec<CompoundComplexCorepresentation>, CorepComputationError> {
+    let bound = &CorepContext::for_request(uni_number, mag_ops)?;
+    compute_bound_compound(h_irrep, bound)
+}
+
+pub(super) fn compute_bound_compound(
+    h_irrep: &IrrepRecord,
+    bound: &CorepContext,
+) -> Result<Vec<CompoundComplexCorepresentation>, CorepComputationError> {
+    bound.verify_source(h_irrep)?;
+    let uni_number = bound.uni.get();
+    let mag_ops = bound.operations();
     if h_irrep.spinor || h_irrep.raw_cir_component_count() == 0 {
         return Err(CorepComputationError::UnsupportedClassification {
             uni: uni_number,
@@ -1414,12 +1532,9 @@ pub fn compute_compound_corepresentations_complex(
     let seeds = compound_seed_rows(&view);
     let context = prepare_compound_corep_context(h_irrep, uni_number, mag_ops)?;
 
-    // With no antiunitary operation fixing this arm, the physical compound
-    // block trace is itself the complete local Type-A row.  Keep the legacy
-    // singleton result rather than spuriously splitting a reducible physical
-    // band cluster into constituent labels.
+    // A purely unitary arm retains the physical block; it has no Wigner classification.
     if context.antiunitary.is_empty() {
-        let corep = compute_corepresentation_complex(h_irrep, uni_number, mag_ops)?;
+        let corep = compute_bound_complex(h_irrep, bound)?;
         return Ok(vec![CompoundComplexCorepresentation {
             sources: seeds.into_iter().map(|seed| seed.source).collect(),
             corep,
@@ -2483,7 +2598,7 @@ fn spin_a0_conjugated_partner_characters(
     let [kx, ky, kz] = k_vector.numerators;
     let kd = k_vector.denominator;
 
-    canonical_h_operations
+    let partner = canonical_h_operations
         .iter()
         .enumerate()
         .map(|(h_index, h)| {
@@ -2539,7 +2654,19 @@ fn spin_a0_conjugated_partner_characters(
                 ))
             }
         })
-        .collect()
+        .collect::<Result<Vec<_>, _>>()?;
+    let overlap = source_characters
+        .iter()
+        .zip(&partner)
+        .map(|(source, other)| source.conj() * other)
+        .sum::<Complex64>()
+        / partner.len() as f64;
+    if !spin_transport_values_equivalent(overlap, Complex64::ZERO) {
+        return Err(format!(
+            "Type-C spinor partner is not orthogonal to its source: {overlap}"
+        ));
+    }
+    Ok(partner)
 }
 
 /// Transform magnetic operations into the ISOTROPY data-Hall frame while
@@ -2566,30 +2693,7 @@ pub(crate) fn operations_in_data_hall_frame(
 
 /// Get the magnetic space group symmetry operations.
 pub fn get_magnetic_operations(uni_number: usize) -> Option<SymmetryOps> {
-    let hall = get_first_hall_for_uni(uni_number)?;
-    let sym = crate::msg_database::get_spacegroup_operations(uni_number, hall)?;
-    let n = sym.len();
-    let mut rot = Vec::with_capacity(n);
-    let mut trans = Vec::with_capacity(n);
-    let mut timerev = Vec::with_capacity(n);
-    for i in 0..n {
-        rot.push(sym.rot[i]);
-        trans.push(sym.trans[i]);
-        timerev.push(sym.timerev[i]);
-    }
-    SymmetryOps::from_parallel(&rot, &trans, &timerev).ok()
-}
-
-fn get_first_hall_for_uni(uni: usize) -> Option<usize> {
-    if uni == 0 || uni > 1651 {
-        return None;
-    }
-    let first_hall = crate::msg_database::MAGNETIC_SPACEGROUP_UNI_MAPPING[uni][1];
-    if first_hall > 0 {
-        Some(first_hall as usize)
-    } else {
-        None
-    }
+    SymmetryOps::from_uni_number(UniNumber::try_from(uni_number).ok()?).ok()
 }
 
 /// Get the symmetry operations (rotation + translation) for a space group.
@@ -3853,6 +3957,7 @@ mod tests {
                 .unwrap_or_else(|error| panic!("SG {sg} {label} UNI {uni}: {error}"));
             assert_eq!(corep.corep_type, CorepType::A);
             assert_eq!(corep.source, WignerSource::TrivialNoAntiunitary);
+            assert_eq!(corep.wigner_type(), None);
             assert_eq!(corep.dim, expected_dim);
             assert_eq!(corep.antiunitary_order, 0);
             assert_eq!(corep.completeness, CharacterCompleteness::Complete);
@@ -6069,19 +6174,11 @@ mod tests {
     /// which is known to need further work on antiunitary gauge handling.
     #[test]
     fn diagnose_wigner_sources() {
-        use crate::irrep::wigner::{
-            H2S_AMBIGUOUS, H2S_MISSING, H2S_OK, MSG_GAUGE_MAP_FAIL, MSG_GAUGE_OK, MSG_GAUGE_W_FAIL,
-            OLD_PATH_FAIL, OLD_PATH_OK,
-        };
+        use crate::irrep::wigner::{H2S_AMBIGUOUS, H2S_MISSING, H2S_OK};
         use std::sync::atomic::{AtomicUsize, Ordering};
 
         let reset_counter = |counter: &AtomicUsize| counter.store(0, Ordering::Relaxed);
         let reset_triage_counters = || {
-            reset_counter(&MSG_GAUGE_OK);
-            reset_counter(&MSG_GAUGE_MAP_FAIL);
-            reset_counter(&MSG_GAUGE_W_FAIL);
-            reset_counter(&OLD_PATH_OK);
-            reset_counter(&OLD_PATH_FAIL);
             reset_counter(&H2S_OK);
             reset_counter(&H2S_AMBIGUOUS);
             reset_counter(&H2S_MISSING);
@@ -6464,28 +6561,6 @@ mod tests {
             println!("  {:>30}  xf_found={:<5}  {:>6}", reason, found, count);
         }
 
-        // Print MSG-gauge vs old-path triage counters for the full triage pass.
-        println!("\n=== Path triage ===");
-        println!(
-            "  MSG_GAUGE_OK:       {}",
-            MSG_GAUGE_OK.load(Ordering::Relaxed)
-        );
-        println!(
-            "  MSG_GAUGE_MAP_FAIL:  {}",
-            MSG_GAUGE_MAP_FAIL.load(Ordering::Relaxed)
-        );
-        println!(
-            "  MSG_GAUGE_W_FAIL:    {}",
-            MSG_GAUGE_W_FAIL.load(Ordering::Relaxed)
-        );
-        println!(
-            "  OLD_PATH_OK:         {}",
-            OLD_PATH_OK.load(Ordering::Relaxed)
-        );
-        println!(
-            "  OLD_PATH_FAIL:       {}",
-            OLD_PATH_FAIL.load(Ordering::Relaxed)
-        );
         println!("\n=== build_h_to_spin_map triage ===");
         println!("  H2S_OK:         {}", H2S_OK.load(Ordering::Relaxed));
         println!(
@@ -6862,8 +6937,10 @@ mod tests {
             );
 
             // Hall selection
-            let hall = get_first_hall_for_uni(uni);
-            println!("  get_first_hall_for_uni: {:?}", hall);
+            let hall = crate::UniNumber::try_from(uni)
+                .ok()
+                .map(|u| u.first_setting().hall().get());
+            println!("  first magnetic Hall: {:?}", hall);
 
             // Magnetic operations
             let mag_ops = match get_magnetic_operations(uni) {

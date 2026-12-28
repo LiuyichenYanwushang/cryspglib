@@ -162,6 +162,20 @@ pub fn mat_multiply_matrix_i3(a: &Mat3I, b: &Mat3I) -> Mat3I {
     c
 }
 
+/// Checked integer product, narrowing only after the cancellation in each dot product.
+pub fn mat_multiply_matrix_i3_checked(a: &Mat3I, b: &Mat3I) -> Result<Mat3I, (usize, usize)> {
+    let mut result = [[0; 3]; 3];
+    for (i, row) in result.iter_mut().enumerate() {
+        for (j, item) in row.iter_mut().enumerate() {
+            let sum = (0..3)
+                .map(|k| i128::from(a[i][k]) * i128::from(b[k][j]))
+                .sum::<i128>();
+            *item = i32::try_from(sum).map_err(|_| (i, j))?;
+        }
+    }
+    Ok(result)
+}
+
 /// 矩阵乘法 m = a x b (double x int -> double)
 #[inline]
 pub fn mat_multiply_matrix_di3(a: &Mat3, b: &Mat3I) -> Mat3 {

@@ -6,10 +6,10 @@
 
 include!("msg_database_gen.rs");
 
-use crate::MagneticType;
+use crate::database::UniHall;
 use crate::debug;
-use crate::mathfunc::Mat3I;
 use crate::symmetry::{MagneticSymmetry, Symmetry};
+use crate::{HallNumber, MagneticType, UniNumber};
 
 /// 获取磁性空间群类型。
 pub fn get_magnetic_spacegroup_type(uni_number: usize) -> &'static MagneticSpacegroupType {
@@ -30,33 +30,40 @@ pub fn get_uni_candidates(hall_number: usize) -> Option<[usize; 2]> {
     Some([raw[0] as usize, raw[1] as usize])
 }
 
-/// 获取磁性对称操作。
+fn setting(uni_number: usize, hall_number: usize) -> Option<UniHall> {
+    let uni = UniNumber::try_from(uni_number).ok()?;
+    if hall_number == 0 {
+        Some(uni.first_setting())
+    } else {
+        UniHall::new(uni, HallNumber::try_from(hall_number).ok()?)
+    }
+}
+
+/// 获取磁性对称操作。低层 Hall=0 表示此 UNI 的第一个设置。
 pub fn get_spacegroup_operations(
     uni_number: usize,
     hall_number: usize,
 ) -> Option<MagneticSymmetry> {
-    let hall_number_offset = get_hall_number_offset(uni_number, hall_number)?;
-    let order = MAGNETIC_SPACEGROUP_OPERATION_INDEX[uni_number][hall_number_offset][0];
-    let start = MAGNETIC_SPACEGROUP_OPERATION_INDEX[uni_number][hall_number_offset][1];
-
-    debug::debug_print(format_args!(
-        "Load operations with UNI={}, hall={}: hall_number_offset={} order={} starts={}\n",
-        uni_number, hall_number, hall_number_offset, order, start
-    ));
-
-    let mut sym = MagneticSymmetry::with_capacity(order as usize);
-    for i in 0..order {
-        let idx = (start + i) as usize;
-        let (rot, trans, timerev) = decode_magnetic_operation(idx);
-        sym.push(rot, trans, timerev);
+    let setting = setting(uni_number, hall_number)?;
+    let operations = setting.operations();
+    if debug::debug_enabled() {
+        let offset = setting.offset();
+        let [order, start] = MAGNETIC_SPACEGROUP_OPERATION_INDEX[uni_number][offset];
+        debug::debug_print(format_args!(
+            "Load operations with UNI={uni_number}, hall={hall_number}: hall_number_offset={offset} order={order} starts={start}\n"
+        ));
     }
-
+    let mut sym = MagneticSymmetry::with_capacity(operations.len());
+    for operation in operations {
+        let op = operation.to_symmetry_op();
+        sym.push(op.rotation, op.translation, op.time_reversal);
+    }
     Some(sym)
 }
 
-/// 获取标准变换。
+/// 获取标准变换。低层 Hall=0 表示此 UNI 的第一个设置。
 pub fn get_std_transformations(uni_number: usize, hall_number: usize) -> Option<Symmetry> {
-    let hall_number_offset = get_hall_number_offset(uni_number, hall_number)?;
+    let hall_number_offset = setting(uni_number, hall_number)?.offset();
     let mut sym = Symmetry::with_capacity(7);
     // Identity transformation as first element
     sym.push([[1, 0, 0], [0, 1, 0], [0, 0, 1]], [0.0; 3]);
@@ -70,41 +77,4 @@ pub fn get_std_transformations(uni_number: usize, hall_number: usize) -> Option<
     }
 
     Some(sym)
-}
-
-/// 解码磁性对称操作。
-fn decode_magnetic_operation(op_number: usize) -> (Mat3I, [f64; 3], bool) {
-    let enc = MAGNETIC_SYMMETRY_OPERATIONS[op_number];
-    // timerev=true for anti operation, false for ordinary operation
-    // 34012224 = 3^9 * 12^3
-    let timerev = (enc / 34012224) != 0;
-    let (rot, trans) = crate::spg_database::decode_symmetry(enc % 34012224);
-    (rot, trans, timerev)
-}
-
-/// 获取 Hall 编号偏移量。
-fn get_hall_number_offset(uni_number: usize, hall_number: usize) -> Option<usize> {
-    if uni_number == 0 || uni_number > 1651 {
-        return None;
-    }
-
-    let num_halls = MAGNETIC_SPACEGROUP_UNI_MAPPING[uni_number][0] as usize;
-    let first_hall = MAGNETIC_SPACEGROUP_UNI_MAPPING[uni_number][1] as usize;
-
-    let hall_number_offset = if hall_number > 0 && hall_number <= 530 {
-        if hall_number < first_hall {
-            return None;
-        }
-        hall_number - first_hall
-    } else if hall_number == 0 {
-        0
-    } else {
-        return None;
-    };
-
-    if hall_number_offset >= num_halls {
-        return None;
-    }
-
-    Some(hall_number_offset)
 }

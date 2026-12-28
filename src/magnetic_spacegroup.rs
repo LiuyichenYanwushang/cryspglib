@@ -100,12 +100,19 @@ pub fn identify_magnetic_space_group_type(
 /// 与 [`identify_magnetic_space_group_type`] 相同，但可指定非磁母空间群的
 /// Hall 编号。规范数据库 setting 的严格匹配优先于自动标准化；对一般基变换和
 /// 原点移动后的输入，则用母群空间群号筛选完整的 Type-IV 规范等价类。
+/// 操作为空或旋转、平移、时间反演三列长度不等时返回 [`SymError::InvalidInput`]。
 pub fn identify_with_parent_hall(
     lattice: &Mat3,
     magnetic_symmetry: &MagneticSymmetry,
     parent_hall_number: Option<usize>,
     symprec: f64,
 ) -> Result<MagneticDataset, SymError> {
+    if magnetic_symmetry.is_empty()
+        || magnetic_symmetry.trans.len() != magnetic_symmetry.len()
+        || magnetic_symmetry.timerev.len() != magnetic_symmetry.len()
+    {
+        return Err(SymError::InvalidInput);
+    }
     if let Some(hall_number) = parent_hall_number
         && let Some(dataset) = match_exact_parent_setting(magnetic_symmetry, hall_number, symprec)
     {

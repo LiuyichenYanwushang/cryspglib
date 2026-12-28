@@ -18,7 +18,8 @@
 //! use cryspglib::irrep::isotropy::{
 //!     IsotropyDirection, irrep_by_label, isotropy_subgroup_for_direction,
 //! };
-//! use cryspglib::irrep::subduction::SubgroupEmbedding;
+//! use cryspglib::irrep::subduction::{ExactSeitz, SubgroupEmbedding};
+//! use cryspglib::irrep::subduction::star::decompose::TargetSource;
 //!
 //! let subgroup = isotropy_subgroup_for_direction(
 //!     221, "GM4+", Cdml, IsotropyDirection::Label("P1"),
@@ -32,7 +33,15 @@
 //!         let result = scope.subduce_full_star(probe)?;
 //!         assert_eq!(result.report().blocks().len(), 2);
 //!         let block = result.block_at(&q)?.expect("folded seed");
-//!         Ok(block.block_dimension())
+//!         block.with_scope(|star| {
+//!             let term = star.targets().next().unwrap();
+//!             let TargetSource::Ordinary { owner, cir, .. } = term.source() else { panic!() };
+//!             assert_eq!((owner.sg, owner.ml, cir.get()), (83, "X1+", 4099));
+//!             let h = ExactSeitz::identity();
+//!             assert_eq!(term.little_character(star.representative(), &h)?.re, 1.0);
+//!             assert_eq!(term.character(&h)?.re, 2.0);
+//!             Ok(block.block_dimension())
+//!         })
 //!     })
 //! }).unwrap();
 //! assert_eq!(dimension, 2);
@@ -51,7 +60,7 @@ use crate::irrep::isotropy::IsotropySubgroup;
 use crate::irrep::types::{IrrepRecord, SingleValuedIrrep};
 
 // A lifetime both consumed and returned cannot be shortened to unify two calls.
-type Brand<'id> = PhantomData<fn(&'id ()) -> &'id ()>;
+pub(super) type Brand<'id> = PhantomData<fn(&'id ()) -> &'id ()>;
 type Origin<'embedding, 'rep> = (Brand<'embedding>, Brand<'rep>);
 
 /// One checked borrow of an isotropy record and its exact embedding.

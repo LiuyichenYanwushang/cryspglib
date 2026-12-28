@@ -1,6 +1,6 @@
 //! Fractional Seitz operations shared by the core validator and representation theory.
 
-use crate::mathfunc::{Mat3I, mat_multiply_matrix_i3};
+use crate::mathfunc::{Mat3I, mat_multiply_matrix_i3_checked};
 
 /// A space-group operation $$\{R|\mathbf{t}\}$$ with optional time reversal.
 ///
@@ -48,34 +48,41 @@ impl SeitzOp {
 ///
 /// Returns `(result, lattice_shift)` where `lattice_shift` is the integer
 /// part of the translation (discarded during normalisation).
+///
+/// # Panics
+/// Panics for unrepresentable rotations or lattice shifts. Use
+/// [`checked_compose_seitz`] for independently supplied operations.
 pub fn compose_seitz(g1: &SeitzOp, g2: &SeitzOp) -> (SeitzOp, [i32; 3]) {
-    let rot = mat_multiply_matrix_i3(&g1.rot, &g2.rot);
-    let timerev = g1.timerev ^ g2.timerev;
+    checked_compose_seitz(g1, g2).expect("representable Seitz product")
+}
 
-    // t = t1 + R1·t2  (in fractional coordinates)
-    let r1 = &g1.rot;
-    let mut t = [0.0f64; 3];
-    let mut lattice = [0i32; 3];
-    for i in 0..3 {
+/// Return `None` instead of overflowing an integer or saturating a lattice shift.
+pub fn checked_compose_seitz(g1: &SeitzOp, g2: &SeitzOp) -> Option<(SeitzOp, [i32; 3])> {
+    let rot = mat_multiply_matrix_i3_checked(&g1.rot, &g2.rot).ok()?;
+    let mut trans = [0.0; 3];
+    let mut lattice = [0; 3];
+    for (i, row) in g1.rot.iter().enumerate() {
         let raw = g1.trans[i]
-            + r1[i][0] as f64 * g2.trans[0]
-            + r1[i][1] as f64 * g2.trans[1]
-            + r1[i][2] as f64 * g2.trans[2];
+            + f64::from(row[0]) * g2.trans[0]
+            + f64::from(row[1]) * g2.trans[1]
+            + f64::from(row[2]) * g2.trans[2];
         let floor = raw.floor();
+        if !(f64::from(i32::MIN)..=f64::from(i32::MAX)).contains(&floor) {
+            return None;
+        }
         lattice[i] = floor as i32;
-        t[i] = raw - floor;
-        if t[i] < 0.0 {
-            t[i] += 1.0;
-            lattice[i] -= 1;
+        trans[i] = raw - floor;
+        if trans[i] == 1.0 {
+            trans[i] = 0.0;
+            lattice[i] = lattice[i].checked_add(1)?;
         }
     }
-
-    (
+    Some((
         SeitzOp {
             rot,
-            trans: t,
-            timerev,
+            trans,
+            timerev: g1.timerev ^ g2.timerev,
         },
         lattice,
-    )
+    ))
 }

@@ -5,10 +5,9 @@
 //! parent action, [`crate::irrep::magnetic_subduction`] identifies a
 //! one-dimensional magnetic co-representation, and
 //! [`crate::irrep::magnetic_matrix_subduction`] does the same for a genuine
-//! two-dimensional real source.  Each layer resolves its own two labels, but a
-//! caller still has to find the magnetic isotropy row's **local index**, choose
-//! the scalar or matrix engine, and collect the label/provenance surface by
-//! hand.  There is no public magnetic counterpart to `irrep::subduction_api`.
+//! two-dimensional real source. Use [`MagneticIsotropyId::gamma_request`] to
+//! bind a generated Γ source to a magnetic row. For label-based inputs,
+//! [`MagneticRecordSelector::resolve`] returns the same kind of checked row ID.
 //!
 //! This module is only the public request/answer spelling of that pipeline.  It
 //! adds no mathematics:
@@ -129,7 +128,7 @@
 
 use num_complex::Complex64;
 
-use crate::irrep::isotropy::{self, IsotropyDirection, IsotropyError, MagneticIsotropySubgroup};
+use crate::irrep::isotropy::{self, IsotropyDirection, IsotropyError, MagneticIsotropyId};
 use crate::irrep::labels::{IrrepLabels, LabelConvention};
 use crate::irrep::magnetic_embedding::MagneticOperation;
 use crate::irrep::magnetic_input::{
@@ -143,7 +142,7 @@ use crate::irrep::magnetic_matrix_subduction::{
 use crate::irrep::magnetic_subduction::{self as scalar, MagneticSubductionError, TargetOperator};
 use crate::irrep::query;
 use crate::irrep::subduction::{Mat3R, Rat};
-use crate::irrep::types::IrrepRecord;
+use crate::irrep::types::{IrrepId, IrrepRecord, SingleValuedIrrep};
 
 /// Why a [`MagneticSubductionRequest`] could not be answered.
 ///
@@ -364,8 +363,7 @@ impl From<MatrixSubductionError> for MagneticSubductionApiError {
 /// source label's convention.  [`Self::direction`] and [`Self::uni`] are
 /// selectors for the same table:
 ///
-/// * a direction resolves through
-///   [`isotropy::magnetic_isotropy_subgroup_for_direction`] and accepts
+/// * a direction resolves through [`SingleValuedIrrep::magnetic_direction`] and accepts
 ///   [`IsotropyDirection::Label`] / [`IsotropyDirection::Index`]; the existing
 ///   official-descriptor boundary of the magnetic table is preserved;
 /// * a UNI number alone is accepted only when the condensing irrep lists that
@@ -373,6 +371,7 @@ impl From<MatrixSubductionError> for MagneticSubductionApiError {
 /// * when both are given they must select the same row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct MagneticRecordSelector<'a> {
+    pinned: Option<MagneticIsotropyId>,
     parent_sg: u8,
     condensing_label: &'a str,
     convention: LabelConvention,
@@ -385,6 +384,7 @@ impl<'a> MagneticRecordSelector<'a> {
     /// before calling [`subduce`].
     pub fn new(parent_sg: u8, condensing_label: &'a str, convention: LabelConvention) -> Self {
         Self {
+            pinned: None,
             parent_sg,
             condensing_label,
             convention,
@@ -439,9 +439,72 @@ impl<'a> MagneticRecordSelector<'a> {
 #[derive(Debug, Clone, Copy)]
 pub struct MagneticSubductionRequest<'a> {
     source: SourceIdentity<'a>,
+    source_id: Option<IrrepId>,
     record: MagneticRecordSelector<'a>,
     embedding: EmbeddingEvidence,
     time_reversal: Option<RealSign>,
+}
+
+impl MagneticIsotropyId {
+    /// Pin the exact magnetic row, even if other directions have the same UNI.
+    pub fn record_selector(self) -> MagneticRecordSelector<'static> {
+        let record = self.record_identity();
+        MagneticRecordSelector {
+            pinned: Some(self),
+            parent_sg: record.parent_sg,
+            condensing_label: record.condensing_label,
+            convention: record.convention,
+            direction: Some(IsotropyDirection::Index(record.direction_index)),
+            uni: Some(self.uni().get()),
+        }
+    }
+
+    /// Bind a single-valued Γ source to this magnetic row in canonical CDML spelling.
+    /// The chosen engine still verifies its source family, embedding and η.
+    ///
+    /// ```
+    /// use cryspglib::{SpaceGroupNumber, irrep::LabelConvention::Cdml};
+    /// use cryspglib::irrep::{isotropy::IsotropyDirection::Label, magnetic_input::RealSign};
+    /// use cryspglib::irrep::magnetic_subduction_api::subduce;
+    ///
+    /// let db = SpaceGroupNumber::new(5).unwrap().catalog(Cdml);
+    /// let source = db.irrep("GM1")?.as_single_valued().unwrap();
+    /// let row = db.irrep("GM2")?.as_single_valued().unwrap().magnetic_direction(Label("P1"))?;
+    /// assert_eq!(row.uni().get(), 22);
+    /// assert!(row.requires_time_reversal_sign());
+    /// let report = subduce(&row.gamma_request(source, Some(RealSign::Minus))?)?;
+    /// assert_eq!(report.record().id, row);
+    /// assert_eq!(report.source().id, source.record().id());
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    ///
+    /// ```compile_fail,E0308
+    /// use cryspglib::irrep::{isotropy::{IsotropyId, MagneticIsotropyId}, types::SingleValuedIrrep};
+    /// fn mix(row: IsotropyId, source: SingleValuedIrrep<'_>) {
+    ///     let _ = MagneticIsotropyId::gamma_request(row, source, None);
+    /// }
+    /// ```
+    ///
+    /// ```compile_fail,E0308
+    /// use cryspglib::irrep::{isotropy::MagneticIsotropyId, types::SpinorIrrep};
+    /// fn mix(row: MagneticIsotropyId, source: SpinorIrrep<'_>) {
+    ///     let _ = row.gamma_request(source, None);
+    /// }
+    /// ```
+    pub fn gamma_request(
+        self,
+        source: SingleValuedIrrep<'_>,
+        time_reversal: Option<RealSign>,
+    ) -> Result<MagneticSubductionRequest<'static>, MagneticInputError> {
+        Ok(MagneticSubductionRequest {
+            source_id: Some(source.record().id()),
+            ..MagneticSubductionRequest::new(
+                self.gamma_source(source)?,
+                self.record_selector(),
+                time_reversal,
+            )
+        })
+    }
 }
 
 impl<'a> MagneticSubductionRequest<'a> {
@@ -453,9 +516,18 @@ impl<'a> MagneticSubductionRequest<'a> {
     ) -> Self {
         Self {
             source,
+            source_id: None,
             record,
             embedding: EmbeddingEvidence::identity(),
             time_reversal,
+        }
+    }
+
+    /// The original generated row, resolving the label only for unbound requests.
+    pub fn source_record(&self) -> Result<&'static IrrepRecord, MagneticSubductionApiError> {
+        match self.source_id {
+            Some(id) => Ok(id.lookup().expect("bound source record")),
+            None => resolve_source(self.source),
         }
     }
 
@@ -491,6 +563,8 @@ impl<'a> MagneticSubductionRequest<'a> {
 /// a compound carrier is not a single complex irreducible representation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MagneticSourceIdentity {
+    /// Global table identity of the source, not the condensing irrep.
+    pub id: IrrepId,
     /// Parent space group number.
     pub parent_sg: u8,
     /// Both genuine label spellings of the source irrep.
@@ -506,6 +580,8 @@ pub struct MagneticSourceIdentity {
 /// The verified ordinary-irrep identity of the condensing parent irrep.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MagneticCondensingIdentity {
+    /// Global table identity of the magnetic row's condensing owner.
+    pub id: IrrepId,
     /// Parent space group number.
     pub parent_sg: u8,
     /// Both genuine label spellings of the condensing irrep.
@@ -525,6 +601,8 @@ pub struct MagneticCondensingIdentity {
 /// while `ordinal` is the global generated-table index.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct MagneticRecordIdentity {
+    /// Generated magnetic row and its exact condensing owner.
+    pub id: MagneticIsotropyId,
     /// Parent space group number.
     pub parent_sg: u8,
     /// Magnetic space group UNI number.
@@ -935,76 +1013,65 @@ fn resolve_source(
     }
 }
 
-/// Resolve the condensing record under its own convention and the requested
-/// direction/UNI selector.
-fn resolve_record(
-    selector: &MagneticRecordSelector<'_>,
-) -> Result<(MagneticIsotropySubgroup, usize), MagneticSubductionApiError> {
-    if !(1..=230).contains(&selector.parent_sg) {
-        return Err(MagneticSubductionApiError::UnsupportedSpaceGroup {
-            sg: selector.parent_sg,
-        });
-    }
-    let rows = isotropy::magnetic_isotropy_subgroups(
-        selector.parent_sg,
-        selector.condensing_label,
-        selector.convention,
-    )?;
-    let local_index = |subgroup: &MagneticIsotropySubgroup| {
-        rows.iter()
-            .position(|row| row.ordinal == subgroup.ordinal)
-            .ok_or(MagneticSubductionApiError::Isotropy(
-                IsotropyError::InvalidIsotropyRecord {
-                    ordinal: subgroup.ordinal,
-                    len: rows.len(),
-                },
-            ))
-    };
-    match (selector.direction, selector.uni) {
-        (None, None) => Err(MagneticSubductionApiError::RecordSelectorMissing {
-            sg: selector.parent_sg,
-        }),
-        (Some(direction), uni) => {
-            let subgroup = isotropy::magnetic_isotropy_subgroup_for_direction(
-                selector.parent_sg,
-                selector.condensing_label,
-                selector.convention,
-                direction,
-            )?;
-            let direction_index = local_index(&subgroup)?;
-            if let Some(uni) = uni
-                && subgroup.record.mag_sg != uni
+impl MagneticRecordSelector<'_> {
+    /// Resolve the exact row without attempting an embedding or choosing a source.
+    /// Additional selectors must agree with a pinned [`MagneticIsotropyId`].
+    pub fn resolve(self) -> Result<MagneticIsotropyId, MagneticSubductionApiError> {
+        let sg = self.parent_sg;
+        if !(1..=230).contains(&sg) {
+            return Err(MagneticSubductionApiError::UnsupportedSpaceGroup { sg });
+        }
+        let owner = match self.pinned {
+            Some(id) => id.owner(),
+            None => isotropy::irrep_by_label(sg, self.condensing_label, self.convention)?,
+        }
+        .as_single_valued()
+        .expect("magnetic isotropy requires a single-valued owner");
+        if let Some(direction) = self.direction {
+            let id = owner.magnetic_direction(direction)?;
+            if let Some(uni) = self.uni
+                && id.uni().get() != uni
             {
                 return Err(MagneticSubductionApiError::RecordUniMismatch {
-                    sg: selector.parent_sg,
-                    direction_index,
+                    sg,
+                    direction_index: id.local_index(),
                     requested: uni,
-                    found: subgroup.record.mag_sg,
+                    found: id.uni().get(),
                 });
             }
-            Ok((subgroup, direction_index))
-        }
-        (None, Some(uni)) => {
-            let candidates: Vec<(usize, &'static str)> = rows
-                .iter()
-                .enumerate()
-                .filter(|(_, row)| row.record.mag_sg == uni)
-                .map(|(index, row)| (index, row.record.direction))
-                .collect();
-            match candidates.as_slice() {
-                [] => Err(MagneticSubductionApiError::RecordUniNotFound {
-                    sg: selector.parent_sg,
-                    label: selector.condensing_label.to_string(),
-                    convention: selector.convention,
-                    uni,
-                }),
-                [(index, _)] => Ok((rows[*index], *index)),
-                _ => Err(MagneticSubductionApiError::AmbiguousRecordUni {
-                    sg: selector.parent_sg,
-                    uni,
-                    candidates,
-                }),
+            if let Some(pinned) = self.pinned
+                && id != pinned
+            {
+                return Err(IsotropyError::StaleIsotropyRecord {
+                    ordinal: pinned.ordinal(),
+                }
+                .into());
             }
+            return Ok(id);
+        }
+        let uni = self
+            .uni
+            .ok_or(MagneticSubductionApiError::RecordSelectorMissing { sg })?;
+        let candidates: Vec<_> = owner
+            .magnetic_subgroups()
+            .iter()
+            .enumerate()
+            .filter(|(_, row)| row.mag_sg == uni)
+            .map(|(index, row)| (index, row.direction))
+            .collect();
+        match candidates.as_slice() {
+            [] => Err(MagneticSubductionApiError::RecordUniNotFound {
+                sg,
+                label: self.condensing_label.to_string(),
+                convention: self.convention,
+                uni,
+            }),
+            [(index, _)] => Ok(owner.magnetic_direction(IsotropyDirection::Index(*index))?),
+            _ => Err(MagneticSubductionApiError::AmbiguousRecordUni {
+                sg,
+                uni,
+                candidates,
+            }),
         }
     }
 }
@@ -1055,7 +1122,7 @@ fn resolve_magnetic_request<'a>(
             record_sg: record.parent_sg,
         });
     }
-    let source_record = resolve_source(source)?;
+    let source_record = request.source_record()?;
     // The source dimension decides which verified engine can answer at all, so
     // an out-of-family source is refused before record resolution: the answer
     // does not depend on a condensing row that neither entry point could use.
@@ -1066,9 +1133,12 @@ fn resolve_magnetic_request<'a>(
             dimension: source_record.dim,
         });
     }
-    let (subgroup, direction_index) = resolve_record(&record)?;
+    let id = record.resolve()?;
+    let owner = id.owner();
+    let row = id.record();
 
     let source_identity = MagneticSourceIdentity {
+        id: source_record.id(),
         parent_sg: source.parent_sg,
         labels: source_record.labels(),
         dimension: source_record.dim,
@@ -1076,35 +1146,32 @@ fn resolve_magnetic_request<'a>(
         input_convention: source.convention,
     };
     let condensing_identity = MagneticCondensingIdentity {
-        parent_sg: record.parent_sg,
-        labels: subgroup.labels(),
-        dimension: subgroup.irrep_dim,
+        id: owner.id(),
+        parent_sg: owner.sg,
+        labels: owner.labels(),
+        dimension: owner.dim,
         input_convention: record.convention,
     };
     let record_identity = MagneticRecordIdentity {
-        parent_sg: record.parent_sg,
-        uni: subgroup.record.mag_sg,
-        bns_label: subgroup.record.bns_label,
-        iso_label: subgroup.record.iso_label,
-        direction_label: subgroup.record.direction,
-        direction_dim: subgroup.record.direction_dim,
-        direction_free: subgroup.record.direction_free,
-        direction_index,
-        ordinal: subgroup.ordinal,
-        basis: subgroup.record.basis,
-        origin: subgroup.record.origin,
+        id,
+        parent_sg: owner.sg,
+        uni: id.uni().get(),
+        bns_label: row.bns_label,
+        iso_label: row.iso_label,
+        direction_label: row.direction,
+        direction_dim: row.direction_dim,
+        direction_free: row.direction_free,
+        direction_index: id.local_index(),
+        ordinal: id.ordinal(),
+        basis: row.basis,
+        origin: row.origin,
     };
 
     // The record identity is passed to the engine in canonical CDML form with
     // the local row index already resolved; the caller's spelling is preserved
     // in `condensing_identity.input_convention`, so a BC request reaches the
     // same row without the engine having to re-do the selector.
-    let engine_record = RecordIdentity {
-        parent_sg: record.parent_sg,
-        condensing_label: subgroup.irrep_ml,
-        convention: LabelConvention::Cdml,
-        direction_index,
-    };
+    let engine_record = id.record_identity();
     Ok(ResolvedMagneticRequest {
         source,
         source_identity,

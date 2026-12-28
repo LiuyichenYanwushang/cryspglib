@@ -24,7 +24,7 @@
 use num_complex::Complex64;
 
 mod radical;
-use radical::gcd;
+pub(crate) use radical::gcd;
 pub use radical::{ExactComplex, Surd};
 
 /// A rational phase, coefficient or intermediate product is not representable.
@@ -188,16 +188,16 @@ impl Phase {
 
     /// `exp(2πi · n/d)`; whole turns are discarded before any numerical evaluation.
     pub fn from_turns(n: i128, d: i128) -> Result<Self, ExactError> {
-        let order = d.unsigned_abs();
+        let phase = Self::from_turns_with_order(n, d.unsigned_abs())?;
+        Ok(if d < 0 { phase.conjugate() } else { phase })
+    }
+
+    pub(crate) fn from_turns_with_order(n: i128, order: u128) -> Result<Self, ExactError> {
         if order == 0 {
             return Err(ExactError::ZeroDenominator);
         }
         let phase = Self::reduce(n.unsigned_abs() % order, order);
-        Ok(if (n < 0) != (d < 0) {
-            phase.conjugate()
-        } else {
-            phase
-        })
+        Ok(if n < 0 { phase.conjugate() } else { phase })
     }
 
     /// `exp(iπ · n/d)`. The rational is halved **before** reducing modulo a turn.

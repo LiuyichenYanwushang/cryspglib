@@ -7,7 +7,7 @@
 use core::marker::PhantomData;
 
 use super::{SymmetryOp, ValidatedMagneticOperationSet};
-use crate::characters::{self, CharacterError, Table};
+use crate::characters::{self, CharacterError, Table, bloch};
 
 // Invariance prevents shortening distinct scope lifetimes to a common one.
 type Brand<'id> = PhantomData<fn(&'id ()) -> &'id ()>;
@@ -143,6 +143,37 @@ impl<'id> Scope<'id> {
             self.identity().index(),
             |x| self.operation(x).kind(),
             |x, y| self.product(x, y).index(),
+            run,
+        )
+    }
+
+    /// Exact projective characters of the little group, using **normalized**
+    /// representatives. Integer shifts use the quotient's translation tolerance;
+    /// the cocycle is checked before solving the character table.
+    pub fn with_bloch_characters<T>(
+        &self,
+        k: bloch::WaveVector,
+        run: impl for<'k> FnOnce(bloch::Table<'k, QuotientElem<'id>>) -> Result<T, CharacterError>,
+    ) -> Result<T, CharacterError> {
+        bloch::open(
+            k,
+            self.elements(),
+            self.identity().index(),
+            |x| {
+                let op = self.operation(x);
+                (op.rotation, op.kind())
+            },
+            |x, y| {
+                let rep = self.product(x, y);
+                let shift = super::product_cell_shift(
+                    self.operation(x),
+                    self.operation(y),
+                    self.operation(rep).translation,
+                    self.group.tolerance(),
+                )
+                .expect("the product was checked on these representatives");
+                (rep.index(), shift)
+            },
             run,
         )
     }

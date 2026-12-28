@@ -195,6 +195,12 @@ primitive translation lattices. See the [typed API guide](docs/typed-migration.m
 | `UniNumber::corep_tables()` | Strict magnetic tables with distinct linear and antiunitary columns at each k |
 | `UniNumber::irrep_summary()` | Magnetic summary for export; `point.rows()` keeps the original row through filters |
 | `scope.with_characters` | Finite linear character table, subgroups, induction and Wigner classification |
+| `scope.with_bloch_characters` | Single-valued projective little-group characters at a rational input-cell momentum |
+| `CatalogPoint::spinor_table` | Exact double-valued characters and spin lifts in the stored Hall frame |
+| `Catalog::parametric::<N>` | Select a continuous PIR by `PirNumber`; `BoundEmbedding::subduce_parametric` takes exactly `N` active coordinates |
+| `MagneticIsotropyId::gamma_request` | Pin a magnetic direction and a single-valued Γ source without resolving labels twice |
+| `UniNumber::settings` | Compatible `UniHall` settings and exact translation numerators in twelfths |
+| `SpaceGroupNumber::arithmetic_class` | Arithmetic class number and symbol, independent of Hall setting |
 | `exact::{PiAngle, Phase, Surd, ExactComplex}` | Unwrapped multiples of π, rational phases and checked arithmetic in Q(√2, √3, i) |
 | `spin_group::ExactCoplanarAction` | Rational planar rotations and reflections, independent of magnetic grading |
 | `SpaceGroupNumber::catalog(convention)` | Read-only points, exact wave-vector keys and source records with explicit label disambiguation |

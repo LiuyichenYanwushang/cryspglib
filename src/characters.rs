@@ -7,8 +7,9 @@
 //! never has a character in this table.
 //!
 //! For magnetic and spin groups the quotient is modulo input-cell translations.
-//! It retains centring translations present in that cell. This is not a Bloch
-//! representation at general k, an SU(2) lift, or a continuous spin group.
+//! It retains centring translations present in that cell. Use [`bloch`] for
+//! rational k and projective factors. Neither route supplies an SU(2) lift or
+//! a continuous spin group.
 //! The ordinary space-group Γ quotient instead uses the primitive lattice.
 //!
 //! ```
@@ -35,6 +36,7 @@ use crate::OperationKind;
 use crate::exact::ExactError;
 use solver::Solution;
 
+pub mod bloch;
 mod corep;
 mod exact;
 mod solver;
@@ -44,7 +46,7 @@ pub use corep::{Corepresentation, WignerType};
 pub use exact::{ExactInclusion, ExactTable};
 pub use subgroup::Inclusion;
 
-const MAX_ORDER: usize = 512;
+const MAX_ORDER: usize = 768;
 const TOLERANCE: f64 = 1e-8;
 
 type Brand<'t> = PhantomData<fn(&'t ()) -> &'t ()>;
@@ -60,6 +62,24 @@ pub enum CharacterError {
     Arithmetic(#[from] ExactError),
     #[error("element {index} has order {order}, not a divisor of 24")]
     UnsupportedOrder { index: usize, order: usize },
+    /// Indices in the source group, before filtering by momentum.
+    #[error(
+        "little-group multiplier at source operations ({left}, {right}) has order {order}, not a divisor of 24"
+    )]
+    UnsupportedMultiplier {
+        left: usize,
+        right: usize,
+        order: u128,
+    },
+    /// Indices in the source group, before filtering by momentum.
+    #[error(
+        "cell shifts fail the integer cocycle at source operations ({left}, {middle}, {right})"
+    )]
+    InvalidCellShift {
+        left: usize,
+        middle: usize,
+        right: usize,
+    },
     #[error("the unitary grading is inconsistent at product ({left}, {right})")]
     InvalidGrading { left: usize, right: usize },
     #[error("the proposed subgroup does not contain the identity")]
@@ -125,7 +145,7 @@ struct Data {
 }
 
 /// A certified complete table. `E` is the source operation type, not a local element.
-/// The finite solver accepts at most 512 original operations and 128 linear classes.
+/// The finite solver accepts at most 768 operations and 128 linear classes.
 /// It checks a floating-point character basis, not symbolic cyclotomic identities.
 #[derive(Clone, Copy)]
 pub struct Table<'t, E> {

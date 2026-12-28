@@ -4,6 +4,7 @@ use super::{
     CHARACTER_TOLERANCE, Complex64, ExactSeitz, GAMMA, GammaError, Irrep, IrrepId, SpaceGroupNumber,
 };
 use crate::exact::ExactComplex;
+use crate::irrep::archive::CirNumber;
 use crate::irrep::magnetic_matrix_subduction::{
     MatrixRows, MatrixSubductionError, check_matrix_product, gamma_rows,
 };
@@ -213,7 +214,8 @@ impl Table {
                 self.numeric.simples.push(Simple {
                     irrep: Irrep {
                         owner: id,
-                        irnumber: cir_irnumber,
+                        cir: CirNumber::new(cir_irnumber)
+                            .ok_or(GammaError::MisalignedSource { id })?,
                         cdml: row.ml,
                         dimension,
                     },
@@ -233,7 +235,7 @@ impl Table {
                     self.numeric.simples.push(Simple {
                         irrep: Irrep {
                             owner: id,
-                            irnumber: p.irnumber,
+                            cir: p.cir_number().ok_or(GammaError::MisalignedSource { id })?,
                             cdml: p.label,
                             dimension: p.dimension,
                         },

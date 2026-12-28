@@ -27,6 +27,7 @@ use std::marker::PhantomData;
 use num_complex::Complex64;
 use thiserror::Error;
 
+use super::archive::CirNumber;
 use super::magnetic_matrix_subduction::MatrixSubductionError;
 use super::subduction::{ExactSeitz, SubductionError};
 use super::types::{IrrepId, KVector};
@@ -152,7 +153,7 @@ pub struct Rep<'g, C: Copy = Complex64> {
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
 pub struct Irrep {
     owner: IrrepId,
-    irnumber: u32,
+    cir: CirNumber,
     cdml: &'static str,
     dimension: usize,
 }
@@ -162,9 +163,13 @@ impl Irrep {
     pub fn owner(self) -> IrrepId {
         self.owner
     }
-    /// CIR source number, not a generated table index.
+    /// Typed CIR source number, distinct from PIR and generated table indices.
+    pub fn cir(self) -> CirNumber {
+        self.cir
+    }
+    /// Export the raw number for comparison with the source file.
     pub fn irnumber(self) -> u32 {
-        self.irnumber
+        self.cir.get()
     }
     /// Miller–Love label of this CIR, not its compound owner's label.
     pub fn cdml(self) -> &'static str {

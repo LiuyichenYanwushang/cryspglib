@@ -316,22 +316,20 @@ fn is_identity_seitz(operation: &SeitzOperation) -> bool {
             .all(|value| (value - value.round()).abs() <= SEITZ_IDENTITY_TOLERANCE)
 }
 
-fn validate_spinor_operation_indices(
+pub(super) fn validate_spinor_operation_indices(
     indices: &[u16],
     operation_count: usize,
-) -> Result<(), CharacterViewError> {
-    let mut seen = vec![false; operation_count];
-    for &index in indices {
-        let index = index as usize;
-        if index >= operation_count {
-            return Err(CharacterViewError::InvalidOperationIndex);
-        }
-        if seen[index] {
+) -> Result<Vec<Option<usize>>, CharacterViewError> {
+    let mut global_to_local = vec![None; operation_count];
+    for (local, &global) in indices.iter().enumerate() {
+        let slot = global_to_local
+            .get_mut(usize::from(global))
+            .ok_or(CharacterViewError::InvalidOperationIndex)?;
+        if slot.replace(local).is_some() {
             return Err(CharacterViewError::DuplicateOperationIndex);
         }
-        seen[index] = true;
     }
-    Ok(())
+    Ok(global_to_local)
 }
 
 /// One compound CIR constituent with its frozen C1 provenance.
@@ -818,10 +816,9 @@ impl IrrepRecord {
     /// ```
     ///
     /// For crystallographic point groups, each uᵢ ∈ {0, ±½, ±1/√2, ±√3/2, ±1}
-    /// and is stored as an exact f64 value (no floating-point noise).
+    /// and irrational coefficients are stored as rounded decimal approximations.
     ///
-    /// Composition follows quaternion multiplication:
-    /// `su2_compose()` in `wigner.rs`.
+    /// For `U(a) U(b)` in this +iσ convention, use [`super::wigner::su2_compose`] in the order `(b, a)`.
     ///
     /// Verified by `scripts/test_su2_closure.py`: 229/229 SGs at 100% closure.
     pub fn spin_ops(&self) -> (&'static [i32], &'static [f64], &'static [f64]) {

@@ -11,9 +11,8 @@
 //! * `wigner::ExactSeitzOp` fixes translations to a **twelfth** grid, while the
 //!   isotropy origins reach denominator 16 and affine images reach 48, so a
 //!   rounded grid cannot represent the embeddings this engine must verify.
-//! * `SymmetryOps` stores `f64` translations.  Every conversion here goes
-//!   through a checked grid snap ([`Rat::from_grid`]) instead of a cast, and
-//!   any value that is not exactly on the grid is an error.
+//! * Hall translations are decoded as integers. Floating-point source rows
+//!   instead go through a checked grid snap ([`Rat::from_grid`]).
 //! * lattice membership is defined **per lattice**: an operation that is equal
 //!   modulo the parent lattice need not be equal modulo the subgroup lattice,
 //!   and merging those is a real bug (see [`Lattice::deduplicate`]).
@@ -22,8 +21,7 @@
 //! inversion reports singular input, and rotations are only converted to
 //! integers after the integrality check.
 
-use crate::SymError;
-use crate::api::SymmetryOps;
+use crate::database::TRANSLATION_DENOMINATOR;
 use crate::exact::Phase;
 use crate::irrep::isotropy::{IsotropyError, IsotropySubgroup, parent_primitive_basis};
 use crate::irrep::query;
@@ -37,6 +35,7 @@ use crate::irrep::types::{
 // crate; an external example could not spell the alias while this was a private
 // import (card-3 audit round, F7).
 pub use crate::mathfunc::Mat3I;
+use crate::{HallNumber, SymError};
 use num_complex::Complex64;
 
 #[path = "subduction_scoped.rs"]
@@ -84,7 +83,7 @@ pub enum SubductionError {
     /// Division by a rational zero.
     #[error("division by zero rational")]
     DivisionByZero,
-    /// A rational numerator or denominator overflowed `i128`.
+    /// An `i128` rational component or `u128` phase period overflowed.
     #[error("rational overflow during {operation}")]
     RationalOverflow { operation: &'static str },
     /// A non-finite value was offered to a conversion.
@@ -1458,7 +1457,7 @@ pub struct SgHallOperations {
     pub sg: u8,
     /// Hall number taken from `SG_DATA_HALL`.
     pub hall: usize,
-    /// Operations, translations snapped exactly to the source grid.
+    /// Operations in database order, with exact translations.
     pub operations: Vec<ExactSeitz>,
 }
 
@@ -1481,16 +1480,18 @@ pub fn strict_sg_hall_ops(sg: u8) -> Result<SgHallOperations, SubductionError> {
 }
 
 fn load_hall_operations(sg: u8, hall: usize) -> Result<SgHallOperations, SubductionError> {
-    let ops = SymmetryOps::from_database(hall)
-        .map_err(|source| SubductionError::HallLoadFailed { sg, hall, source })?;
+    let setting = HallNumber::try_from(hall).map_err(|_| SubductionError::HallLoadFailed {
+        sg,
+        hall,
+        source: SymError::SpacegroupSearchFailed,
+    })?;
+    let ops = setting.operations();
     let mut operations = Vec::with_capacity(ops.len());
-    for op in ops.iter() {
-        let translation = Vec3R::new([
-            Rat::from_grid(op.translation[0], SOURCE_TRANSLATION_GRID)?,
-            Rat::from_grid(op.translation[1], SOURCE_TRANSLATION_GRID)?,
-            Rat::from_grid(op.translation[2], SOURCE_TRANSLATION_GRID)?,
-        ]);
-        operations.push(ExactSeitz::new(op.rotation, translation));
+    for op in ops {
+        let [x, y, z] = op
+            .translation_numerator()
+            .map(|n| Rat::new(i128::from(n), i128::from(TRANSLATION_DENOMINATOR)));
+        operations.push(ExactSeitz::new(op.rotation(), Vec3R::new([x?, y?, z?])));
     }
     Ok(SgHallOperations {
         sg,
@@ -1534,13 +1535,10 @@ fn frozen_setting_for(
     parent_sg: u8,
     subgroup_sg: u8,
 ) -> Result<Option<&'static settings_data::FrozenEmbeddingSetting>, SubductionError> {
-    let Some(entry) = FROZEN_EMBEDDING_SETTINGS
-        .iter()
-        .find(|entry| entry.0 == ordinal)
-    else {
+    let Some(entry) = FROZEN_EMBEDDING_SETTINGS.get(ordinal) else {
         return Ok(None);
     };
-    if entry.1 != parent_sg || entry.2 != subgroup_sg {
+    if entry.0 != ordinal || entry.1 != parent_sg || entry.2 != subgroup_sg {
         return Err(SubductionError::StaleIsotropyRecord { ordinal });
     }
     Ok(Some(entry))
@@ -2220,12 +2218,14 @@ impl IrrepSubduction {
         &self.targets
     }
 
-    /// Multiplicity of one target label, or `0` when it does not appear.
+    /// Total multiplicity of this Miller-Love label, or `0` if absent.
+    /// See [`Self::targets`] for individual components sharing the same label.
     pub fn multiplicity(&self, ml: &str) -> u32 {
         self.targets
             .iter()
-            .find(|target| target.ml == Some(ml))
-            .map_or(0, |target| target.multiplicity)
+            .filter(|target| target.ml == Some(ml))
+            .map(|target| target.multiplicity)
+            .sum()
     }
 
     /// Subduced characters on the coset representatives, and their
@@ -3012,6 +3012,7 @@ impl KVector {
 
 /// Exact `exp(+2πi k·δ)`. Whole turns are removed **before** numerical evaluation.
 /// A change of representative by L multiplies χ by this phase, not its conjugate.
+/// Each reduced product denominator and successive common period must fit `u128`.
 ///
 /// ```
 /// use cryspglib::{exact::Phase, irrep::{subduction::Vec3R, types::KVector}};
@@ -3022,11 +3023,47 @@ impl KVector {
 /// # Ok::<_, Box<dyn std::error::Error>>(())
 /// ```
 pub fn exact_bloch_phase(wave_vector: &Vec3R, delta: &Vec3R) -> Result<Phase, SubductionError> {
-    let mut angle = Rat::ZERO;
+    let mut phase = Phase::ONE;
     for axis in 0..3 {
-        angle = angle.checked_add(wave_vector.get(axis).checked_mul(delta.get(axis))?)?;
+        let (k, t) = (wave_vector.get(axis), delta.get(axis));
+        if k.is_zero() || t.is_zero() || (k.is_integer() && t.is_integer()) {
+            continue;
+        }
+        let term = bloch_product(k, t)?;
+        phase = if phase == Phase::ONE {
+            term
+        } else {
+            phase
+                .checked_mul(term)
+                .map_err(|_| SubductionError::RationalOverflow { operation: "add" })?
+        };
     }
-    Ok(angle.phase())
+    Ok(phase)
+}
+
+fn bloch_product(k: Rat, t: Rat) -> Result<Phase, SubductionError> {
+    let (mut x, mut y) = (k.num, t.num);
+    let (b, d) = (k.den as u128, t.den as u128);
+    let order = if let Some(order) = b.checked_mul(d) {
+        order
+    } else {
+        // Only cross-cancellation can shrink the denominator of two normalized factors.
+        let g = gcd_positive(x.unsigned_abs(), d);
+        let h = gcd_positive(y.unsigned_abs(), b);
+        x /= g as i128;
+        y /= h as i128;
+        (b / h)
+            .checked_mul(d / g)
+            .ok_or(SubductionError::RationalOverflow {
+                operation: "multiply",
+            })?
+    };
+    // Neither factor may wrap separately: only their joint denominator defines a turn.
+    let phase = |n| Phase::from_turns_with_order(n, order).expect("positive product denominator");
+    Ok(match x.checked_mul(y) {
+        Some(n) => phase(n),
+        None => phase(x).pow(y),
+    })
 }
 
 /// Numerical evaluation of [`exact_bloch_phase`] for complex matrix calculations.
@@ -4553,14 +4590,9 @@ mod tests {
         // translations 0, L, 2L, 3L with L = (1/2,1/2,1/2).  The row is a
         // realification, so the expansion must yield the CIR seed *and* its
         // conjugate as separate complex constituents.
-        //
-        // Boundary, stated honestly: this exercises component expansion (and
-        // the unequal multiplicities it makes representable), NOT a full
-        // supported subgroup decomposition.  There is no full-star grouping of
-        // k and -k here, and the nine frozen child space groups contain zero
-        // realification rows (and zero Gamma realification rows), so the
-        // end-to-end path cannot reach this case yet.
-        use crate::irrep::query;
+        // This is not a full-star decomposition, which places k and -k in separate blocks.
+        use crate::irrep::isotropy::{IsotropyDirection, isotropy_subgroup_for_direction};
+        use crate::irrep::{LabelConvention, query};
 
         let record = query::irreps_of(23)
             .iter()
@@ -4587,14 +4619,9 @@ mod tests {
             .collect();
         let block = [record];
         let wave_vector = Vec3R::new([half; 3]);
-        let targets = complex_targets(
-            23,
-            &block,
-            &pulled_back,
-            &Lattice::new(exact_primitive_basis(23).unwrap()).unwrap(),
-            &wave_vector,
-        )
-        .expect("expansion of the realification row");
+        let child_cell = Lattice::new(exact_primitive_basis(23).unwrap()).unwrap();
+        let targets = complex_targets(23, &block, &pulled_back, &child_cell, &wave_vector)
+            .expect("expansion of the realification row");
         assert_eq!(targets.len(), 2, "seed and conjugate are separate targets");
 
         let mut seed_values = None;
@@ -4672,6 +4699,34 @@ mod tests {
             conjugate_against_seed.norm() < SUBDUCTION_TOLERANCE,
             "{conjugate_against_seed}"
         );
+
+        // On this translation quotient both distinct constituents carry the label W1.
+        let subgroup = isotropy_subgroup_for_direction(
+            23,
+            "GM1",
+            LabelConvention::Cdml,
+            IsotropyDirection::Label("P1"),
+        )
+        .unwrap();
+        let embedding = SubgroupEmbedding::from_isotropy_subgroup(&subgroup).unwrap();
+        let parent = expected_seed.map(|z| z + z.conj());
+        let result = decompose_active_block(
+            &subgroup,
+            &embedding,
+            record,
+            &block,
+            &wave_vector,
+            &parent,
+            &pulled_back,
+            &child_cell,
+        )
+        .unwrap();
+        assert_eq!(result.targets().len(), 2);
+        for target in result.targets() {
+            assert_eq!(target.multiplicity, 1);
+        }
+        assert_eq!(result.multiplicity("W1"), 2);
+        assert_eq!(result.multiplicity("W1W1"), 0);
     }
 
     #[test]
@@ -4817,14 +4872,13 @@ mod tests {
         use super::settings_data::{FROZEN_EMBEDDING_SETTINGS, FrozenEmbeddingSetting};
         let entries: &[FrozenEmbeddingSetting] = FROZEN_EMBEDDING_SETTINGS;
         assert!(!entries.is_empty());
-        let mut ordinals = Vec::new();
         let mut pairs = Vec::new();
         let mut shifted = Vec::new();
-        for entry in entries {
+        for (index, entry) in entries.iter().enumerate() {
             let (ordinal, parent, child, setting, setting_denominator, child_shift) = *entry;
+            assert_eq!(ordinal, index);
+            assert_eq!(frozen_setting_for(index, parent, child), Ok(Some(entry)));
             assert!(setting_denominator > 0, "ordinal {ordinal}: denominator");
-            assert!(!ordinals.contains(&ordinal), "ordinal {ordinal} repeats");
-            ordinals.push(ordinal);
             if !pairs.contains(&(parent, child)) {
                 pairs.push((parent, child));
             }
@@ -4899,11 +4953,9 @@ mod tests {
         // The committed table covers every pinned record, so the candidate
         // search is a safety net rather than the normal path.  An ordinal no
         // pinned record owns is not an error either.
-        let out_of_range = ISOTROPY_SUBGROUPS.len();
-        assert_eq!(
-            frozen_setting_for(out_of_range, 221, 83).expect("lookup"),
-            None
-        );
+        for out_of_range in [ISOTROPY_SUBGROUPS.len(), usize::MAX] {
+            assert_eq!(frozen_setting_for(out_of_range, 221, 83), Ok(None));
+        }
         assert_eq!(
             FROZEN_EMBEDDING_SETTINGS.len(),
             ISOTROPY_SUBGROUPS.len(),
@@ -5005,8 +5057,16 @@ mod tests {
             assert_eq!(loaded.sg, sg);
             assert_eq!(loaded.hall, usize::from(SG_DATA_HALL[usize::from(sg)]));
             assert!(!loaded.operations.is_empty(), "SG {sg} has no operations");
-            for operation in &loaded.operations {
-                for value in operation.translation().as_array() {
+            let rows = HallNumber::try_from(loaded.hall).unwrap().operations();
+            assert_eq!(loaded.operations.len(), rows.len());
+            for (operation, row) in loaded.operations.iter().zip(rows) {
+                assert_eq!(operation.rotation(), row.rotation());
+                let numerators = row.translation_numerator();
+                for (value, n) in operation.translation().as_array().iter().zip(numerators) {
+                    assert_eq!(
+                        value.numerator() * SOURCE_TRANSLATION_GRID,
+                        i128::from(n) * value.denominator()
+                    );
                     assert!(value.denominator() > 0);
                     assert!(
                         SOURCE_TRANSLATION_GRID % value.denominator() == 0,

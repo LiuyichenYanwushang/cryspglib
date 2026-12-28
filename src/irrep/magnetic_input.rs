@@ -113,13 +113,13 @@
 //!   and the mapped classes.
 //! * **No subduction.**  The ordinary entry points are untouched.
 
-use crate::irrep::isotropy;
+use crate::irrep::isotropy::{self, MagneticIsotropyId};
 use crate::irrep::labels::LabelConvention;
 use crate::irrep::magnetic_embedding::{
     self, GeometryError, MagneticOperation, MagneticOperationSet, verify_embedding,
 };
 use crate::irrep::subduction::{Mat3I, Mat3R, Rat, Vec3R};
-use crate::irrep::types::{CharacterRow, IrrepRecord};
+use crate::irrep::types::{CharacterRow, IrrepRecord, KVector, SingleValuedIrrep};
 
 /// Denominators a parent value is snapped to.
 ///
@@ -215,6 +215,62 @@ pub struct RecordIdentity<'a> {
     pub convention: LabelConvention,
     /// Position of the row in that irrep's magnetic isotropy table.
     pub direction_index: usize,
+}
+
+impl MagneticIsotropyId {
+    /// The engine's canonical condensing identity, with the owner's local row index.
+    pub fn record_identity(self) -> RecordIdentity<'static> {
+        let owner = self.owner();
+        RecordIdentity {
+            parent_sg: owner.sg,
+            condensing_label: owner.ml,
+            convention: CDML,
+            direction_index: self.local_index(),
+        }
+    }
+
+    /// Bind a generated Γ source to this parent for the scalar or matrix engines.
+    /// Dimensions and compound membership are checked by the chosen engine.
+    pub fn gamma_source(
+        self,
+        source: SingleValuedIrrep<'_>,
+    ) -> Result<SourceIdentity<'static>, MagneticInputError> {
+        let row = source.record();
+        if row.sg != self.owner().sg {
+            return Err(MagneticInputError::ParentMismatch {
+                source_sg: row.sg,
+                record_sg: self.owner().sg,
+            });
+        }
+        if row.table_record().is_none() {
+            return Err(MagneticInputError::DatabaseMismatch(
+                "source is not a generated irrep record".into(),
+            ));
+        }
+        let k = row.k_vector();
+        if k != KVector::new([0; 3], 1) {
+            return Err(MagneticInputError::SourceNotGamma {
+                sg: row.sg,
+                label: row.ml,
+                numerators: k.numerators,
+                denominator: k.denominator,
+            });
+        }
+        Ok(SourceIdentity {
+            parent_sg: row.sg,
+            label: row.ml,
+            convention: CDML,
+        })
+    }
+
+    /// Whether the restriction uses the parent's sign η. This tests for any
+    /// antiunitary operation, not just pure time reversal, and does not choose η.
+    pub fn requires_time_reversal_sign(self) -> bool {
+        self.uni()
+            .first_setting()
+            .operations()
+            .any(|op| op.kind().is_antiunitary())
+    }
 }
 
 /// What the caller requires of the record's lattice under the selected map.

@@ -1045,16 +1045,12 @@ impl SymmetryOps {
 
     /// Look up ordinary operations with a validated Hall identifier.
     pub fn from_hall_number(hall_number: HallNumber) -> Result<Self, crate::SymError> {
-        let sym = crate::spg_database::get_spacegroup_operations(hall_number.get())
-            .ok_or(crate::SymError::SpacegroupSearchFailed)?;
-        let ops: Vec<SymmetryOp> = (0..sym.len())
-            .map(|i| SymmetryOp {
-                rotation: sym.rot[i],
-                translation: sym.trans[i],
-                time_reversal: false,
-            })
-            .collect();
-        Ok(SymmetryOps { operations: ops })
+        Ok(Self {
+            operations: hall_number
+                .operations()
+                .map(|op| op.to_symmetry_op())
+                .collect(),
+        })
     }
 
     /// Look up magnetic symmetry operations from the MSG database by UNI number.
@@ -1097,18 +1093,11 @@ impl SymmetryOps {
         uni_number: UniNumber,
         hall_number: HallNumber,
     ) -> Result<Self, crate::SymError> {
-        let sym =
-            crate::msg_database::get_spacegroup_operations(uni_number.get(), hall_number.get())
-                .ok_or(crate::SymError::SpacegroupSearchFailed)?;
-        let n = sym.len();
-        let ops: Vec<SymmetryOp> = (0..n)
-            .map(|i| SymmetryOp {
-                rotation: sym.rot[i],
-                translation: sym.trans[i],
-                time_reversal: sym.timerev[i],
-            })
-            .collect();
-        Ok(SymmetryOps { operations: ops })
+        let setting = crate::database::UniHall::new(uni_number, hall_number)
+            .ok_or(SymError::SpacegroupSearchFailed)?;
+        Ok(Self {
+            operations: setting.operations().map(|op| op.to_symmetry_op()).collect(),
+        })
     }
 }
 
@@ -1163,13 +1152,9 @@ pub fn find_hall_number(sg: u8) -> Result<usize, crate::SymError> {
 pub fn find_hall_number_typed(
     space_group: SpaceGroupNumber,
 ) -> Result<HallNumber, crate::SymError> {
-    for hall in 1..=530 {
-        let st = crate::spg_database::get_spacegroup_type(hall);
-        if st.number == space_group.get() {
-            return HallNumber::try_from(hall).map_err(|_| crate::SymError::SpacegroupSearchFailed);
-        }
-    }
-    Err(crate::SymError::SpacegroupSearchFailed)
+    let index = crate::spg_database::SPACEGROUP_TYPES
+        .partition_point(|entry| entry.number < space_group.get());
+    HallNumber::try_from(index).map_err(|_| SymError::SpacegroupSearchFailed)
 }
 
 /// Find the first Hall number for a magnetic UNI number.
@@ -1180,15 +1165,7 @@ pub fn find_first_hall_for_uni(uni: usize) -> Result<usize, crate::SymError> {
 
 /// Find the first Hall setting for a validated UNI number.
 pub fn find_first_hall_for_uni_number(uni: UniNumber) -> Result<HallNumber, crate::SymError> {
-    for hall in 1..=530 {
-        if let Some([lo, hi]) = crate::msg_database::get_uni_candidates(hall)
-            && uni.get() >= lo
-            && uni.get() <= hi
-        {
-            return HallNumber::try_from(hall).map_err(|_| crate::SymError::SpacegroupSearchFailed);
-        }
-    }
-    Err(crate::SymError::SpacegroupSearchFailed)
+    Ok(uni.first_setting().hall())
 }
 
 /// Irreducible k-point mesh.

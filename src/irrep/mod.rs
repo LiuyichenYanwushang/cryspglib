@@ -107,6 +107,7 @@
 
 pub mod types;
 pub use types::generated_data;
+pub mod archive;
 pub mod bridge;
 pub mod catalog;
 pub use catalog::{BoundEmbedding, Catalog, CatalogError, CatalogPoint};
@@ -119,6 +120,7 @@ pub mod magnetic_summary;
 pub mod preamble;
 pub mod query;
 pub mod setting;
+pub mod spinor;
 pub mod wigner;
 
 // Exact rational affine/lattice layer, the concrete star decomposition and the

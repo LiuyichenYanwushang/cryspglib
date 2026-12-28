@@ -50,7 +50,8 @@
 //! assert!(!report.blocks().is_empty());
 //! ```
 
-use crate::irrep::isotropy::{IsotropyDirection, IsotropyError, IsotropySubgroup};
+use crate::irrep::archive::CirNumber;
+use crate::irrep::isotropy::{IsotropyDirection, IsotropyError, IsotropyId, IsotropySubgroup};
 use crate::irrep::labels::LabelConvention;
 use crate::irrep::line_monodromy::line_table;
 use crate::irrep::query;
@@ -59,7 +60,7 @@ use crate::irrep::subduction::star::decompose::{
     ParameterKind, subduce_full_star_with_embedding, subduce_line_at_parameter,
 };
 use crate::irrep::subduction::{Rat, SubductionComponent, SubductionError, SubgroupEmbedding};
-use crate::irrep::types::IrrepRecord;
+use crate::irrep::types::{IrrepId, IrrepRecord, KVector};
 use crate::irrep::{Catalog, isotropy, w_little_characters_data::LittleCharacterTable};
 
 /// The parameter classification carried by a parameterized report.
@@ -399,6 +400,8 @@ impl<'a> SubductionRequest<'a> {
 /// The condensing irrep's own identity, both label spellings included.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CondensingIdentity {
+    /// The original owner in the generated query table.
+    pub id: IrrepId,
     /// Parent space group number.
     pub parent_sg: u8,
     /// CDML / Miller–Love label.
@@ -411,15 +414,16 @@ pub struct CondensingIdentity {
     pub dimension: u8,
     /// Whether the condensing irrep is double valued (spinor).
     pub spinor: bool,
-    /// Stored k vector numerator triple and common denominator of the
-    /// condensing irrep, exactly as the generated table holds them.
-    pub k: [[i8; 3]; 2],
+    /// Exact stored k key of the condensing record, not a free line parameter.
+    pub k: KVector,
 }
 
 /// The isotropy subgroup's table provenance: everything needed to re-find the
 /// same record without going through the same lookup again.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DirectionIdentity {
+    /// Validated ordinary row, not a magnetic row or local position.
+    pub id: IsotropyId,
     /// ISOTROPY direction label (`"P1"`, `"4D1"`, …).
     pub label: &'static str,
     /// Component description as stored in the table.
@@ -464,7 +468,7 @@ pub struct TargetView {
     /// Multiplicity in the child little-group representation at the folded point.
     pub multiplicity: u32,
     /// Frozen CIR source number, when the target is a pinned row.
-    pub irnumber: Option<u32>,
+    pub cir: Option<CirNumber>,
     /// Which complex constituent of the source row this term is.
     pub component: SubductionComponent,
 }
@@ -568,24 +572,6 @@ fn resolve_condensing(
             })
         }
     }
-}
-
-/// The position of this subgroup in its irrep's own isotropy list, which is
-/// what [`IsotropyDirection::Index`] takes (the generated table's `ordinal` is
-/// global and much larger).
-fn index_in_irrep(subgroup: &IsotropySubgroup) -> Result<usize, SubductionApiError> {
-    let list =
-        isotropy::isotropy_subgroups(subgroup.parent_sg, subgroup.irrep_ml, LabelConvention::Cdml)?;
-    list.iter()
-        .position(|candidate| candidate.ordinal == subgroup.ordinal)
-        .ok_or(SubductionApiError::Isotropy(
-            IsotropyError::SubgroupIndexOutOfRange {
-                sg: subgroup.parent_sg,
-                ml: subgroup.irrep_ml.to_string(),
-                index: subgroup.ordinal,
-                len: list.len(),
-            },
-        ))
 }
 
 /// Every context of a frozen parametric-k line source.
@@ -725,13 +711,15 @@ fn select_line_context(
 fn direction_identity(
     subgroup: &IsotropySubgroup,
 ) -> Result<DirectionIdentity, SubductionApiError> {
-    let record = &subgroup.record;
+    let id = subgroup.id()?;
+    let record = id.record();
     Ok(DirectionIdentity {
+        id,
         label: record.direction_label,
         descriptor: record.direction,
         dimension: record.direction_dim,
         free: record.direction_free,
-        index_in_irrep: index_in_irrep(subgroup)?,
+        index_in_irrep: id.local_index(),
         subgroup_sg: record.sg as u8,
         subgroup_symbol: record.symbol,
         subgroup_schoenflies: record.schoenflies,
@@ -751,7 +739,9 @@ fn target_view(target: &FullStarTarget) -> TargetView {
         row_ml: target.row_ml,
         dimension: target.dimension,
         multiplicity: target.multiplicity,
-        irnumber: target.irnumber,
+        cir: target
+            .irnumber
+            .map(|n| CirNumber::new(n).expect("validated CIR target")),
         component: target.component,
     }
 }
@@ -817,16 +807,14 @@ pub fn subduce(request: &SubductionRequest<'_>) -> Result<SubductionReport, Subd
         };
     let embedding = SubgroupEmbedding::from_isotropy_subgroup(&subgroup)?;
     let condensing = CondensingIdentity {
+        id: record.id(),
         parent_sg: record.sg,
         cdml: record.ml,
         bc: record.label(LabelConvention::Bc),
         kov: record.kov,
         dimension: record.dim,
         spinor: record.spinor,
-        k: [
-            [record.kx, record.ky, record.kz],
-            [record.kd, record.kd, record.kd],
-        ],
+        k: record.k_vector(),
     };
     let direction = direction_identity(&subgroup)?;
     let (probe, parameter_kind, covered_dimension, blocks) = match request.probe {

@@ -153,6 +153,31 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+`row.wigner_type()` 返回 `Option<CorepType>`。如果没有反幺正操作保持这个 k 点，结果是 `None`，表格显示 `N/A`；旧报告的 `corep_type` 此时仍保存 A，不可当作 Wigner 指标 +1。反幺正列的 `Pending` 则表示有这一列，但值尚未求出。
+
+### 给定有理 k 点，还是查询已有双值表？
+
+`with_bloch_characters` 从已验证的磁群或有限自旋群中筛选保持 k 的元素。下面同一个反平移在 Γ 平方为 +1，在 Z 平方为 −1。输入是**整数胞移**的字符，不是用来计算任意分数平移的原始坐标。
+
+```rust
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    use cryspglib::{SymmetryOps, UniNumber, ValidatedMagneticOperationSet};
+    use cryspglib::characters::{WignerType, bloch::WaveVector};
+    let ops = SymmetryOps::from_uni_number(UniNumber::new(3).unwrap())?;
+    let group = ValidatedMagneticOperationSet::try_from_symmetry_ops(&ops, 1e-8)?;
+    for (k, kind) in [(WaveVector::GAMMA, WignerType::A), (WaveVector::new([0,0,1], 2)?, WignerType::B)] {
+        group.with_scope(|g| g.with_bloch_characters(k, |t| {
+            let rep = t.corepresentations().unwrap().next().unwrap();
+            assert_eq!(rep.kind(), kind);
+            Ok(())
+        }))?;
+    }
+    Ok(())
+}
+```
+
+若需要数据库固定规范的双值行，请用 `db.point("W")?.spinor_table()?`（如 SG23）。`t.product(a, b)` 的 `cell_shift()` 和 `central()` 分别保留胞移和自旋提升符号，`factor()` 合成二者。此表不是上面的单值投影表，也不是磁性共表示表。
+
 ## 检测、标准化与站点身份
 
 `detected_dataset()` 只从真实三维分析生成。`with_sites` 中的输入、搜索原胞与精修标准胞各有自己的站点类型。`input_image` 和 `standard_image` 指向同一个原胞；`equivalent` 是实际输入胞对称性下的代表，`crystallographic_orbit` 是完整晶体学轨道代表。检索 Wyckoff 位置要同时看 Hall 设置，不能只用字母。
@@ -502,6 +527,33 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```
 
 单独传冻结线标签不再默认为承载它的定点记录。固定记录用 `SubductionProbe::Fixed("W1")`。磁性几何的 `EmbeddingMap::new(&geometry, map)?` 从规范 UNI 表取得源，先查晶格包含和旋转，`verify_shift(shift)` 再查所有类的平移；`realises_record_lattice()` 另查等格，不能由包含推出。
+
+### 连续 PIR：只传活跃参数
+
+`PirNumber` 是物理来源编号，`CirNumber` 是复不可约分量编号，两个编号都不是查询表的 `IrrepId`。`db.parametric_sources()` 枚举本群注册的连续来源；SG1 仍用独立的体参数接口。`family.slots()` 的顺序取自原生档案，和空间直角坐标无关。例如 SG3 的 F1 使用 α 和 γ，固定 β 为零。
+
+```rust
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    use cryspglib::{SpaceGroupNumber, exact::{ExactComplex, Surd}};
+    use cryspglib::irrep::{LabelConvention::Cdml, archive::PirNumber, isotropy::IsotropyDirection::Label};
+    use cryspglib::irrep::subduction::{ExactSeitz, Rat, Vec3R};
+    let db = SpaceGroupNumber::new(3).unwrap().catalog(Cdml);
+    let family = db.parametric::<2>(PirNumber::new(51).unwrap())?;
+    let bound = db.embedding("GM1", Label("P1"))?;
+    let r = bound.subduce_parametric(family, [Rat::new(1,8)?, Rat::new(1,7)?])?;
+    let translate = |v| ExactSeitz::new([[1,0,0],[0,1,0],[0,0,1]], Vec3R::from_ints(v));
+    let x = r.parent_character(&translate([1,0,0]))?;
+    assert_eq!(x.exact_value()?, Some(ExactComplex::new(Surd::SQRT_2, Surd::ZERO)));
+    let z = r.parent_character(&translate([0,0,1]))?;
+    assert_eq!(z.exact_value()?, None);
+    assert!(z.terms().iter().all(|t| t.phase.order() == 7));
+    Ok(())
+}
+```
+
+`None` 只说明不能逐项化到当前根式域；带符号的臂、根式系数和有理相位仍可读取。`reconstruction()` 是数值分导的独立对照，不应当作子群全部分解的符号证明。对固定点和参数线，`report.direction().id` 是普通子群记录，`report.condensing().k` 是承载记录的波矢，结果项的 `cir` 对构造目标为 `None`。访问具体子星的 `target.little_character(point, op)` 时，目标与点必须来自同一次 `block.with_scope`。
+
+磁性分导用单值记录的 `magnetic_direction(...)` 得到 `MagneticIsotropyId`，再用 `id.gamma_request(source, sign)` 绑定 Γ 源，不能拿普通方向编号代替。`uni.settings()` 枚举可配对的磁性 Hall；`UniHall::new` 拒绝不相容的 UNI/Hall 组合。查族空间群请用 `detected.magnetic().unwrap().family()`（确认有磁识别结果后），不要取 BNS 前缀。比如 UNI 13 的 BNS 是 3.6，去掉反幺正标记后包含心平移，族空间群是 5。
 
 ## Rustb 直接调用方
 

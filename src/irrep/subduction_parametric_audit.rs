@@ -103,6 +103,27 @@ fn packed_and_static_archive_inputs_agree() {
             }
             let ops = operations(&decoded);
             assert_eq!((decoded.label, decoded.rank), (source.label, source.rank));
+            let db = SpaceGroupNumber::new(source.sg)
+                .unwrap()
+                .catalog(LabelConvention::Cdml);
+            let check_slots = |slots: &[ParameterSlot]| {
+                for arm in &decoded.affine {
+                    for (j, slope) in arm[1..].iter().enumerate() {
+                        assert_eq!(
+                            slots.iter().any(|&s| s as usize == j),
+                            slope.iter().any(|[n, _]| *n != 0),
+                            "{id:?}"
+                        );
+                    }
+                }
+            };
+            let pir = source.pir_number();
+            match decoded.rank {
+                1 => check_slots(&db.parametric::<1>(pir).unwrap().slots()),
+                2 => check_slots(&db.parametric::<2>(pir).unwrap().slots()),
+                3 => check_slots(&db.parametric::<3>(pir).unwrap().slots()),
+                _ => panic!("unexpected affine rank: {id:?}"),
+            }
             for p in [Vec3R::zero(), generic_point()] {
                 let direct = subduce_parametric_with_embedding(record, embedding, source, p)
                     .unwrap_or_else(|e| panic!("static {id:?} at {p:?}: {e:?}"));

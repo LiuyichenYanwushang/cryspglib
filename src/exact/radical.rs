@@ -2,7 +2,7 @@ use super::ExactError;
 use num_complex::Complex64;
 use std::fmt;
 
-pub(super) const fn gcd(mut a: u128, mut b: u128) -> u128 {
+pub(crate) const fn gcd(mut a: u128, mut b: u128) -> u128 {
     while b != 0 {
         (a, b) = (b, a % b);
     }

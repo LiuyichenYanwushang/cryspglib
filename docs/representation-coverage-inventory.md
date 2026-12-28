@@ -152,7 +152,8 @@ raw矩阵形状、有限值、正交性、迹与typed行、单位元、完整有
 
 [清点器](<../examples/magnetic_target_inventory.rs>)及[独立计数审计](<../scripts/audit_magnetic_target_inventory.py>)：
 1,651=230 Type-I+230 grey+674 Type-III+517 Type-IV；每个恰有一个Γ摘要。
-返回52,793个目标摘要=Γ12,627+其它固定k40,166，fatal/未决Γ/未决其它k均0。
+返回52,785个目标摘要=Γ12,627+其它固定k40,158，fatal/未决Γ/未决其它k均0。
+旧统计 52,793 的差额来自 UNI 767、775、799、807 的 Z 和 T。每点两条错误自配对的自旋子行改为一条 C 型共表示，Γ 目标不变。
 “没有未决摘要”不等于其全部源×记录分导已经支持。
 
 | 目标家族 | 非spinor | spinor |

@@ -71,8 +71,10 @@
 //! Landau "allowed" filtering (invariant polynomials) and the subduction of
 //! parent irreps into the subgroup are separate steps.
 
+use crate::UniNumber;
 use crate::irrep::LabelConvention;
 use crate::irrep::labels::{IrrepLabels, normalize_bc_label};
+use crate::irrep::magnetic_embedding::{GeometryError, MagneticGeometry, geometry_of};
 use crate::irrep::query;
 use crate::irrep::types::generated_data::{ISOTROPY_SUBGROUPS, MAGNETIC_ISOTROPY_SUBGROUPS};
 use crate::irrep::types::{
@@ -421,6 +423,16 @@ impl MagneticIsotropyId {
     /// The original magnetic table row.
     pub fn record(self) -> &'static MagneticIsotropyRecord {
         &MAGNETIC_ISOTROPY_SUBGROUPS[self.ordinal]
+    }
+
+    /// The magnetic space group, not the row's global or local index.
+    pub fn uni(self) -> UniNumber {
+        UniNumber::try_from(self.record().mag_sg).expect("generated magnetic isotropy UNI")
+    }
+
+    /// Exact geometry in the owner's primitive frame, not a verified embedding.
+    pub fn geometry(self) -> Result<MagneticGeometry, GeometryError> {
+        geometry_of(self.owner().sg, self.record())
     }
 
     /// Recover the canonical context, including the stored BC spelling.
@@ -847,44 +859,52 @@ pub fn magnetic_isotropy_subgroup_for_direction(
     convention: LabelConvention,
     direction: IsotropyDirection<'_>,
 ) -> Result<MagneticIsotropySubgroup, IsotropyError> {
-    let irrep = resolve_irrep_label(sg, label, convention, None)?;
-    let ml = irrep.record().ml;
-    let records = irrep.magnetic_subgroups();
-    let local = match direction {
-        IsotropyDirection::Index(index) => {
-            if index >= records.len() {
-                return Err(IsotropyError::SubgroupIndexOutOfRange {
+    Ok(resolve_irrep_label(sg, label, convention, None)?
+        .magnetic_direction(direction)?
+        .subgroup())
+}
+
+impl SingleValuedIrrep<'_> {
+    /// Select a magnetic direction on this exact row, even for a non-unique BC label.
+    pub fn magnetic_direction(
+        self,
+        direction: IsotropyDirection<'_>,
+    ) -> Result<MagneticIsotropyId, IsotropyError> {
+        let sg = self.record().sg;
+        let ml = self.record().ml;
+        let records = self.magnetic_subgroups();
+        let local = match direction {
+            IsotropyDirection::Index(index) => index,
+            IsotropyDirection::Descriptor(descriptor) => select_unique(
+                records,
+                &normalize_descriptor(descriptor),
+                |record| normalize_descriptor(record.direction),
+                sg,
+                ml,
+            )?,
+            IsotropyDirection::Label(label) => select_unique(
+                records,
+                label,
+                |record| record.direction.to_string(),
+                sg,
+                ml,
+            )?,
+            IsotropyDirection::OfficialDescriptor(text) => {
+                return Err(IsotropyError::NoOfficialDescriptor {
                     sg,
                     ml: ml.to_string(),
-                    index,
-                    len: records.len(),
+                    direction: text.to_string(),
                 });
             }
-            index
-        }
-        IsotropyDirection::Descriptor(descriptor) => select_unique(
-            records,
-            &normalize_descriptor(descriptor),
-            |record| normalize_descriptor(record.direction),
-            sg,
-            ml,
-        )?,
-        IsotropyDirection::Label(label) => select_unique(
-            records,
-            label,
-            |record| record.direction.to_string(),
-            sg,
-            ml,
-        )?,
-        IsotropyDirection::OfficialDescriptor(text) => {
-            return Err(IsotropyError::NoOfficialDescriptor {
+        };
+        self.magnetic_isotropy_id(local)
+            .ok_or_else(|| IsotropyError::SubgroupIndexOutOfRange {
                 sg,
                 ml: ml.to_string(),
-                direction: text.to_string(),
-            });
-        }
-    };
-    Ok(wrap_magnetic(irrep.record(), local, records[local]))
+                index: local,
+                len: records.len(),
+            })
+    }
 }
 
 // ── Subduction of parent irreps into the subgroup ─────────────────────────────

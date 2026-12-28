@@ -155,7 +155,25 @@ fn reject_incomplete_signed_groups_and_tolerance_split_stabilizers() {
 }
 
 #[test]
-fn wide_actions_use_scaled_integer_images_and_reject_unresolved_q_matching() {
+fn large_shear_keeps_the_small_reciprocal_residual() {
+    let w = [[1, 1 << 30, 0], [0, -1, 0], [0, 0, 1]];
+    let ops = pair(w, false);
+    let dims = [1, 1 << 18, 1];
+    let mesh = Mesh::try_new(dims, HalfShift::NONE).unwrap();
+    // Wᵀq − q has second component ±2²⁹ − 2y, compared to 0.01 / (2¹⁸ + 2).
+    for (e, expected) in [(-25, 262144), (-26, 131073)] {
+        let q = [0.5, 2f64.powi(e), 0.];
+        let typed = mesh
+            .stabilized(&ops, &[KPoint::try_new(q).unwrap()])
+            .unwrap();
+        assert_eq!(typed.num_ir(), expected);
+        let raw = stabilized_reciprocal_mesh(dims, [0; 3], false, &[ID, w], &[q]).unwrap();
+        assert_eq!(raw.num_ir, expected);
+    }
+}
+
+#[test]
+fn wide_actions_use_scaled_integer_images_and_stabilize_beyond_i32() {
     let mesh = Mesh::try_new([5, 5, 1], HalfShift::NONE).unwrap();
     let a = i32::MAX - 1;
     let ops = pair([[a, a + 1, 0], [1 - a, -a, 0], [0, 0, 1]], false);
@@ -169,9 +187,12 @@ fn wide_actions_use_scaled_integer_images_and_reject_unresolved_q_matching() {
     });
     let skew = pair([[1, 0, 0], [i32::MIN, -1, 0], [i32::MIN, 0, -1]], false);
     let q = KPoint::try_new([-0.5, 0.5, 0.5]).unwrap();
+    // The x image is −2³¹ − 1/2, still congruent to the original x.
+    let fixed = mesh.stabilized(&skew, &[q]).unwrap();
+    assert_eq!(fixed.num_ir(), 15);
     assert_eq!(
-        mesh.stabilized(&skew, &[q]).unwrap_err(),
-        SymError::MathFailed
+        fixed.into_raw().mapping_table,
+        mesh.reduce(&skew).unwrap().into_raw().mapping_table
     );
 }
 

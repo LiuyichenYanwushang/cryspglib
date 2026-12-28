@@ -8580,27 +8580,18 @@ pub static LAYER_SYMMETRY_OPERATION_INDEX: [[i32; 2]; 117] = [
 
 /// 解码编码的对称操作整数为旋转矩阵和平移向量
 pub fn decode_symmetry(encoded: i32) -> (Mat3I, Vec3) {
-    let mut rot = [[0; 3]; 3];
-    let mut trans = [0.0; 3];
-    let r = encoded % 19683; // 19683 = 3^9
-    let mut degit = 6561; // 3^8
-    for row in &mut rot {
-        for value in row {
-            *value = (r % (degit * 3)) / degit - 1;
-            degit /= 3;
-        }
-    }
-    let t = encoded / 19683;
-    let mut degit = 144;
-    for value in &mut trans {
-        *value = ((t % (degit * 12)) / degit) as f64 / 12.0;
-        degit /= 12;
-    }
-    (rot, trans)
+    use crate::database::{decode_rotation, decode_translation, translation_f64};
+    (
+        decode_rotation(encoded),
+        translation_f64(decode_translation(encoded)),
+    )
 }
 
-/// 根据操作索引直接获取单个对称操作
+/// 根据从 1 起算的全局操作索引获取单个对称操作。
 pub fn get_operation_by_index(index: usize) -> Option<(Mat3I, Vec3)> {
+    if index == 0 {
+        return None;
+    }
     decoded_operations().get(index).copied()
 }
 

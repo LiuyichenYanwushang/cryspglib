@@ -33,12 +33,13 @@
 //! - Bilbao Crystallographic Server, *Co-representations of Magnetic Space Groups*
 
 use super::corep::CorepType;
-use super::types::KVector;
+use super::types::{CharacterViewError, KVector, validate_spinor_operation_indices};
 use crate::SymmetryOps;
 use crate::exact::Phase;
 use crate::mathfunc::{
-    Mat3, Mat3I, mat_get_determinant_i3, mat_get_determinant_i3_wide, mat_inverse_matrix_d3,
-    mat_multiply_matrix_d3, mat_multiply_matrix_i3, mat_transpose_matrix_i3,
+    Mat3, Mat3I, mat_get_determinant_d3, mat_get_determinant_i3, mat_get_determinant_i3_wide,
+    mat_inverse_matrix_d3, mat_multiply_matrix_d3, mat_multiply_matrix_i3_checked,
+    mat_transpose_matrix_d3, mat_transpose_matrix_i3,
 };
 use num_complex::Complex64;
 
@@ -113,142 +114,24 @@ static SU2_REL_SAME: AtomicUsize = AtomicUsize::new(0);
 static SU2_REL_EBAR: AtomicUsize = AtomicUsize::new(0);
 /// u_sq not related to ±u_k (should never happen)
 static SU2_REL_NONE: AtomicUsize = AtomicUsize::new(0);
-static NONE_MATCH_OTHER_LG: AtomicUsize = AtomicUsize::new(0);
-static NONE_MATCH_OTHER_GLOBAL: AtomicUsize = AtomicUsize::new(0);
-static NONE_NO_MATCH_HAS_CAND: AtomicUsize = AtomicUsize::new(0);
-static NONE_NO_CANDIDATE: AtomicUsize = AtomicUsize::new(0);
-// Alternative antiunitary square formulas tested on NONE
-static NONE_ALT_RAW: AtomicUsize = AtomicUsize::new(0);
-static NONE_ALT_NEG_RAW: AtomicUsize = AtomicUsize::new(0);
-static NONE_ALT_UUSTAR: AtomicUsize = AtomicUsize::new(0);
-static NONE_ALT_NEG_UUSTAR: AtomicUsize = AtomicUsize::new(0);
-static NONE_ALT_STARU: AtomicUsize = AtomicUsize::new(0);
-static NONE_ALT_NEG_STARU: AtomicUsize = AtomicUsize::new(0);
-static NONE_ALT_NONE: AtomicUsize = AtomicUsize::new(0);
-// J-insertion antiunitary square: J = i*sigma_y = [0,0,1,0]
-static NONE_JU_JU_STAR: AtomicUsize = AtomicUsize::new(0);
-static NONE_NEG_JU_JU_STAR: AtomicUsize = AtomicUsize::new(0);
-static NONE_UJ_UJ_STAR: AtomicUsize = AtomicUsize::new(0);
-static NONE_NEG_UJ_UJ_STAR: AtomicUsize = AtomicUsize::new(0);
-static NONE_J_NONE: AtomicUsize = AtomicUsize::new(0);
 
-// MSG-gauge path triage (added 2026-06-18)
-pub static MSG_GAUGE_OK: AtomicUsize = AtomicUsize::new(0);
-pub static MSG_GAUGE_MAP_FAIL: AtomicUsize = AtomicUsize::new(0);
-pub static MSG_GAUGE_W_FAIL: AtomicUsize = AtomicUsize::new(0);
-pub static OLD_PATH_OK: AtomicUsize = AtomicUsize::new(0);
-pub static OLD_PATH_FAIL: AtomicUsize = AtomicUsize::new(0);
-
-// build_h_to_spin_map failure classification (added 2026-06-18)
 pub static H2S_OK: AtomicUsize = AtomicUsize::new(0);
 pub static H2S_AMBIGUOUS: AtomicUsize = AtomicUsize::new(0);
 pub static H2S_MISSING: AtomicUsize = AtomicUsize::new(0);
-
-// det distribution for NONE
-static NONE_DET_A0_P1: AtomicUsize = AtomicUsize::new(0);
-static NONE_DET_A0_M1: AtomicUsize = AtomicUsize::new(0);
-static NONE_DET_G0H_P1: AtomicUsize = AtomicUsize::new(0);
-static NONE_DET_G0H_M1: AtomicUsize = AtomicUsize::new(0);
-// G-gauge oracle: compute central relation entirely in G spin database
-static GGAUGE_SAME: AtomicUsize = AtomicUsize::new(0);
-static GGAUGE_EBAR: AtomicUsize = AtomicUsize::new(0);
-static GGAUGE_NONE: AtomicUsize = AtomicUsize::new(0);
-static GGAUGE_H_LOOKUP_FAIL: AtomicUsize = AtomicUsize::new(0);
-static GGAUGE_SQ_LOOKUP_FAIL: AtomicUsize = AtomicUsize::new(0);
 
 /// Reset the SU(2) relation counters.
 pub fn reset_su2_rel_counters() {
     SU2_REL_SAME.store(0, Ordering::Relaxed);
     SU2_REL_EBAR.store(0, Ordering::Relaxed);
     SU2_REL_NONE.store(0, Ordering::Relaxed);
-    NONE_MATCH_OTHER_LG.store(0, Ordering::Relaxed);
-    NONE_MATCH_OTHER_GLOBAL.store(0, Ordering::Relaxed);
-    NONE_NO_MATCH_HAS_CAND.store(0, Ordering::Relaxed);
-    NONE_NO_CANDIDATE.store(0, Ordering::Relaxed);
-    NONE_ALT_RAW.store(0, Ordering::Relaxed);
-    NONE_ALT_NEG_RAW.store(0, Ordering::Relaxed);
-    NONE_ALT_UUSTAR.store(0, Ordering::Relaxed);
-    NONE_ALT_NEG_UUSTAR.store(0, Ordering::Relaxed);
-    NONE_ALT_STARU.store(0, Ordering::Relaxed);
-    NONE_ALT_NEG_STARU.store(0, Ordering::Relaxed);
-    NONE_ALT_NONE.store(0, Ordering::Relaxed);
-    NONE_DET_A0_P1.store(0, Ordering::Relaxed);
-    NONE_DET_A0_M1.store(0, Ordering::Relaxed);
-    NONE_DET_G0H_P1.store(0, Ordering::Relaxed);
-    NONE_DET_G0H_M1.store(0, Ordering::Relaxed);
-    GGAUGE_SAME.store(0, Ordering::Relaxed);
-    GGAUGE_EBAR.store(0, Ordering::Relaxed);
-    GGAUGE_NONE.store(0, Ordering::Relaxed);
-    GGAUGE_H_LOOKUP_FAIL.store(0, Ordering::Relaxed);
-    GGAUGE_SQ_LOOKUP_FAIL.store(0, Ordering::Relaxed);
-    NONE_JU_JU_STAR.store(0, Ordering::Relaxed);
-    NONE_NEG_JU_JU_STAR.store(0, Ordering::Relaxed);
-    NONE_UJ_UJ_STAR.store(0, Ordering::Relaxed);
-    NONE_NEG_UJ_UJ_STAR.store(0, Ordering::Relaxed);
-    NONE_J_NONE.store(0, Ordering::Relaxed);
 }
 
-/// Read the SU(2) relation counters: (same, ebar, none).
+/// Count direct antiunitary squares −U² relative to the parent lift: (same, ebar, unrelated).
 pub fn read_su2_rel_counters() -> (usize, usize, usize) {
     (
         SU2_REL_SAME.load(Ordering::Relaxed),
         SU2_REL_EBAR.load(Ordering::Relaxed),
         SU2_REL_NONE.load(Ordering::Relaxed),
-    )
-}
-
-/// Read the NONE sub-category counters.
-pub fn read_none_counters() -> (usize, usize, usize, usize) {
-    (
-        NONE_MATCH_OTHER_LG.load(Ordering::Relaxed),
-        NONE_MATCH_OTHER_GLOBAL.load(Ordering::Relaxed),
-        NONE_NO_MATCH_HAS_CAND.load(Ordering::Relaxed),
-        NONE_NO_CANDIDATE.load(Ordering::Relaxed),
-    )
-}
-
-/// Read NONE alternative formula counters.
-pub fn read_none_alt_counters() -> (usize, usize, usize, usize, usize, usize, usize) {
-    (
-        NONE_ALT_RAW.load(Ordering::Relaxed),
-        NONE_ALT_NEG_RAW.load(Ordering::Relaxed),
-        NONE_ALT_UUSTAR.load(Ordering::Relaxed),
-        NONE_ALT_NEG_UUSTAR.load(Ordering::Relaxed),
-        NONE_ALT_STARU.load(Ordering::Relaxed),
-        NONE_ALT_NEG_STARU.load(Ordering::Relaxed),
-        NONE_ALT_NONE.load(Ordering::Relaxed),
-    )
-}
-
-/// Read NONE det distribution.
-pub fn read_none_det_counters() -> (usize, usize, usize, usize) {
-    (
-        NONE_DET_A0_P1.load(Ordering::Relaxed),
-        NONE_DET_A0_M1.load(Ordering::Relaxed),
-        NONE_DET_G0H_P1.load(Ordering::Relaxed),
-        NONE_DET_G0H_M1.load(Ordering::Relaxed),
-    )
-}
-
-/// Read G-gauge oracle counters.
-pub fn read_ggauge_counters() -> (usize, usize, usize, usize, usize) {
-    (
-        GGAUGE_SAME.load(Ordering::Relaxed),
-        GGAUGE_EBAR.load(Ordering::Relaxed),
-        GGAUGE_NONE.load(Ordering::Relaxed),
-        GGAUGE_H_LOOKUP_FAIL.load(Ordering::Relaxed),
-        GGAUGE_SQ_LOOKUP_FAIL.load(Ordering::Relaxed),
-    )
-}
-
-/// Read J-insertion oracle counters.
-pub fn read_j_oracle_counters() -> (usize, usize, usize, usize, usize) {
-    (
-        NONE_JU_JU_STAR.load(Ordering::Relaxed),
-        NONE_NEG_JU_JU_STAR.load(Ordering::Relaxed),
-        NONE_UJ_UJ_STAR.load(Ordering::Relaxed),
-        NONE_NEG_UJ_UJ_STAR.load(Ordering::Relaxed),
-        NONE_J_NONE.load(Ordering::Relaxed),
     )
 }
 
@@ -348,22 +231,8 @@ fn compute_signed_perm_spin_parity(
         g_spin_su2[g_idx * 4 + 2],
         g_spin_su2[g_idx * 4 + 3],
     ];
-    // P = det(P)·Q → since det(P) = -1, P = -Q
-    // P·R·P⁻¹ = (-Q)·R·(-Q)⁻¹ = Q·R·Q⁻¹ (the -1 factors cancel)
-    // For signed-permutation Q with det=1: Q⁻¹ = Q^T
-    let q_mat: [[i32; 3]; 3] = [
-        [q[0][0], q[0][1], q[0][2]],
-        [q[1][0], q[1][1], q[1][2]],
-        [q[2][0], q[2][1], q[2][2]],
-    ];
-    let r_mat: [[i32; 3]; 3] = *sq_rot;
-    let q_inv: [[i32; 3]; 3] = [
-        [q_mat[0][0], q_mat[1][0], q_mat[2][0]],
-        [q_mat[0][1], q_mat[1][1], q_mat[2][1]],
-        [q_mat[0][2], q_mat[1][2], q_mat[2][2]],
-    ];
-    let qr = crate::mathfunc::mat_multiply_matrix_i3(&q_mat, &r_mat);
-    let r_h = crate::mathfunc::mat_multiply_matrix_i3(&qr, &q_inv);
+    let qr = mat_multiply_matrix_i3_checked(q, sq_rot).ok()?;
+    let r_h = mat_multiply_matrix_i3_checked(&qr, &mat_transpose_matrix_i3(q)).ok()?;
 
     // 2. Find U_H(R') in H spin table
     let h_idx = (0..n_h).find(|&i| {
@@ -464,6 +333,9 @@ fn spin_lift_for_spatial_rotation(
     };
     let mut candidates = candidates_for(rotation);
     if candidates.is_empty() {
+        if rotation.as_flattened().contains(&i32::MIN) {
+            return None;
+        }
         let axial = rotation.map(|row| row.map(|value| -value));
         candidates = candidates_for(&axial);
     }
@@ -514,7 +386,7 @@ fn rotation_in_parent_frame(
             parent[row][column] = rounded as i32;
         }
     }
-    matches!(mat_get_determinant_i3(&parent), -1 | 1).then_some(parent)
+    matches!(mat_get_determinant_i3_wide(&parent), -1 | 1).then_some(parent)
 }
 
 fn normalized_vec3(vector: [f64; 3]) -> Option<[f64; 3]> {
@@ -567,10 +439,7 @@ fn rotation_from_frames(source: &Mat3, target: &Mat3) -> Mat3 {
 }
 
 fn quaternion_from_proper_rotation(rotation: &Mat3) -> Option<[f64; 4]> {
-    let determinant = rotation[0][0]
-        * (rotation[1][1] * rotation[2][2] - rotation[1][2] * rotation[2][1])
-        - rotation[0][1] * (rotation[1][0] * rotation[2][2] - rotation[1][2] * rotation[2][0])
-        + rotation[0][2] * (rotation[1][0] * rotation[2][1] - rotation[1][1] * rotation[2][0]);
+    let determinant = mat_get_determinant_d3(rotation);
     if !determinant.is_finite() || (determinant - 1.0).abs() > 1.0e-7 {
         return None;
     }
@@ -734,10 +603,20 @@ pub(crate) fn parent_spin_lift_in_h_frame(
         paired_lifts.push((parent_lift, h_lift));
     }
 
-    let signed_candidate = signed_permutation_axial_frame(setting_xf)
-        .map(|(_, lift)| lift)
-        .filter(|lift| spin_frame_candidate_is_global(lift, &paired_lifts));
-    let u_q = signed_candidate
+    // Matching only twofold rotations up to sign leaves their axes unoriented.
+    let oriented = setting_xf.map_or(Some([1., 0., 0., 0.]), |xf| {
+        let mut axes = mat_transpose_matrix_d3(&xf.basis);
+        let hand = mat_get_determinant_d3(&xf.basis).signum();
+        for axis in &mut axes {
+            *axis = normalized_vec3(*axis)?.map(|x| hand * x);
+        }
+        if (0..3).any(|i| dot3(axes[i], axes[(i + 1) % 3]).abs() > 1e-8) {
+            return None;
+        }
+        quaternion_from_proper_rotation(&mat_transpose_matrix_d3(&axes))
+    });
+    let u_q = oriented
+        .filter(|lift| spin_frame_candidate_is_global(lift, &paired_lifts))
         .or_else(|| solve_global_spin_frame(&paired_lifts))
         .ok_or("parent and unitary spin tables do not share one global adjoint frame")?;
     let u_q_inverse = quat_conj(&u_q);
@@ -767,13 +646,12 @@ fn quat_conj(v: &[f64; 4]) -> [f64; 4] {
     [v[0], -v[1], -v[2], -v[3]]
 }
 
-/// Antiunitary square for spin-1/2: A = Theta U = J K U, A^2 = (J U)(J U)*.
-/// J = i*sigma_y = [0,0,1,0] in Pauli convention.
+/// ΘU = J U* K = U J K, so (ΘU)² = (U J)(U J)* = −U².
 #[inline]
 fn antiunitary_square_pauli(u: &[f64; 4]) -> [f64; 4] {
     let j = [0.0, 0.0, 1.0, 0.0];
-    let ju = su2_compose(&j, u);
-    su2_compose(&ju, &conj_pauli(&ju))
+    let uj = su2_compose(&j, u);
+    su2_compose(&conj_pauli(&uj), &uj)
 }
 
 /// Kernel for antiunitary square in spinor Wigner test.
@@ -781,7 +659,7 @@ fn antiunitary_square_pauli(u: &[f64; 4]) -> [f64; 4] {
 pub enum SquareKernel {
     /// Old: U^2 (treats antiunitary as ordinary unitary square)
     OldU2,
-    /// J-left: (J U)(J U)* with J = i*sigma_y
+    /// J-left: (J U*)(J U*)* with J = i*sigma_y.
     JLeft,
 }
 
@@ -796,6 +674,7 @@ impl SquareKernel {
 
 /// Find a Seitz operation in a spin database, preferring full Seitz match.
 /// Returns `(index, is_minus_r_fallback)`.
+#[cfg(test)]
 pub(crate) fn find_spin_in_db(op: &SeitzOp, spin_seitz: &[SeitzOp]) -> Option<(usize, bool)> {
     // 1. Full Seitz match
     if let Some(idx) = spin_seitz
@@ -906,9 +785,9 @@ pub struct SpinLiftContext {
 pub struct WignerGroupContext<'a> {
     /// Unitary magnetic-operation indices belonging to the little group.
     pub unitary_indices: &'a [usize],
-    /// Magnetic operations in the magnetic database setting.
+    /// Spinor paths use the raw MSG frame; scalar paths require the same frame as H and k.
     pub magnetic_ops: &'a [SeitzOp],
-    /// Operations of the unitary subgroup in its Hall setting.
+    /// Complete H Hall table; spinor callers may also supply the full raw MSG unitary projection.
     pub unitary_ops: &'a [SeitzOp],
     /// Index of the selected antiunitary coset representative.
     pub antiunitary_representative: usize,
@@ -919,11 +798,11 @@ pub struct WignerGroupContext<'a> {
 pub struct SpinorWignerInput<'a> {
     /// Real character components in little-group order.
     pub characters_real: &'a [f64],
-    /// Imaginary character components in little-group order.
+    /// One imaginary component per index, including explicit zeros for real characters.
     pub characters_imag: &'a [f64],
-    /// Local character position to global spin-operation index.
+    /// One distinct global H spin-operation index per complex little-group character.
     pub operation_indices: &'a [u16],
-    /// Rational reciprocal wave vector.
+    /// Rational reciprocal wave vector in H's Hall setting, with positive denominator.
     pub k_vector: KVector,
 }
 
@@ -934,7 +813,7 @@ macro_rules! debug_log {
     };
 }
 
-pub use crate::seitz::{SeitzOp, compose_seitz};
+pub use crate::seitz::{SeitzOp, checked_compose_seitz, compose_seitz};
 
 /// Common denominator of all translations in the pinned crystallographic
 /// operation tables used by the irrep/corep pipeline.
@@ -1167,7 +1046,8 @@ pub fn compose_and_reduce_exact_double_seitz(
     let canonical_exact = exact_seitz_table(canonical)?;
     let raw = left.compose_raw(&right)?;
     let spatial = reduce_exact_seitz(&raw, &canonical_exact)?;
-    let composed_lift = su2_compose(left_lift, right_lift);
+    // In the +iσ convention Hamilton(b, a) represents U(a) U(b).
+    let composed_lift = su2_compose(right_lift, left_lift);
     let start = spatial.op_index * 4;
     let target_lift: [f64; 4] = canonical_lifts[start..start + 4]
         .try_into()
@@ -1456,6 +1336,9 @@ pub fn find_seitz(rot: &Mat3I, trans: &[f64; 3], ops: &[SeitzOp]) -> Option<Seit
         if (d0 - l0).abs() < SEITZ_TRANS_TOL
             && (d1 - l1).abs() < SEITZ_TRANS_TOL
             && (d2 - l2).abs() < SEITZ_TRANS_TOL
+            && [l0, l1, l2]
+                .iter()
+                .all(|v| (f64::from(i32::MIN)..=f64::from(i32::MAX)).contains(v))
         {
             return Some(SeitzMatch {
                 op_index: idx,
@@ -1499,6 +1382,147 @@ pub fn bloch_phase_f64(kx: i8, ky: i8, kz: i8, kd: i8, translation: &[f64; 3]) -
 }
 
 // ── Wigner test ──────────────────────────────────────────────────────────────
+
+fn check_wigner_selection(
+    characters: &[f64],
+    indices: &[usize],
+    magnetic_ops: &[SeitzOp],
+    unitary_ops: &[SeitzOp],
+    k_vector: KVector,
+    representative: Option<usize>,
+) -> Result<Vec<ExactSeitzOp>, WignerClassificationError> {
+    if k_vector.denominator <= 0 {
+        return Err(WignerClassificationError::new(
+            "Wigner k-vector denominator must be positive",
+        ));
+    }
+    if unitary_ops.is_empty() || characters.iter().any(|x| !x.is_finite()) {
+        return Err(WignerClassificationError::new(
+            "empty H operation table or non-finite Wigner character",
+        ));
+    }
+    if let Some(index) = unitary_ops.iter().position(|op| op.timerev) {
+        return Err(WignerClassificationError::new(format!(
+            "H operation {index} must be unitary"
+        )));
+    }
+    let [kx, ky, kz] = k_vector.numerators;
+    let translations: Vec<_> = unitary_ops
+        .iter()
+        .filter(|op| op.rot == [[1, 0, 0], [0, 1, 0], [0, 0, 1]])
+        .map(|op| op.trans)
+        .collect();
+    let preserves = |op: &SeitzOp| {
+        seitz_preserves_k(
+            &op.rot,
+            op.timerev,
+            &translations,
+            kx,
+            ky,
+            kz,
+            k_vector.denominator,
+        )
+    };
+    // The representative form needs all unitary columns but only one antiunitary column.
+    if let Some(index) = representative {
+        let a0 = magnetic_ops.get(index).ok_or_else(|| {
+            WignerClassificationError::new(format!(
+                "antiunitary representative index {index} is out of range"
+            ))
+        })?;
+        if !a0.timerev || !preserves(a0) {
+            return Err(WignerClassificationError::new(
+                "antiunitary representative must have time reversal and preserve k",
+            ));
+        }
+    }
+    let antiunitary = representative.is_none();
+    let role = if antiunitary {
+        "antiunitary"
+    } else {
+        "unitary"
+    };
+    let mut seen = vec![false; magnetic_ops.len()];
+    for &index in indices {
+        let op = magnetic_ops.get(index).ok_or_else(|| {
+            WignerClassificationError::new(format!(
+                "{role} operation index {index} is out of range"
+            ))
+        })?;
+        if op.timerev != antiunitary {
+            return Err(WignerClassificationError::new(format!(
+                "magnetic operation {index} must be {role}"
+            )));
+        }
+        if seen[index] {
+            return Err(WignerClassificationError::new(format!(
+                "duplicate {role} operation index {index}"
+            )));
+        }
+        seen[index] = true;
+    }
+    if magnetic_ops
+        .iter()
+        .enumerate()
+        .any(|(i, op)| op.timerev == antiunitary && seen[i] != preserves(op))
+    {
+        return Err(WignerClassificationError::new(format!(
+            "{role} indices do not match the supplied little-group operations"
+        )));
+    }
+    let exact_h = exact_seitz_table(unitary_ops).map_err(|error| {
+        WignerClassificationError::new(format!(
+            "unitary Hall table cannot enter exact Seitz arithmetic: {error}"
+        ))
+    })?;
+    let inverse = if antiunitary {
+        Some(
+            ExactSeitzOp::try_from_seitz(&magnetic_ops[indices[0]])
+                .and_then(|b| b.inverse_raw())
+                .map_err(|error| {
+                    WignerClassificationError::new(format!(
+                        "cannot invert the antiunitary coset representative: {error}"
+                    ))
+                })?,
+        )
+    } else {
+        None
+    };
+    // Cell changes may repeat or omit centering copies, but each b₀⁻¹b must be in Hₖ.
+    let mut multiplicities = std::collections::HashMap::new();
+    for op in unitary_ops.iter().filter(|op| preserves(op)) {
+        multiplicities.insert(op.rot, 0usize);
+    }
+    for &index in indices {
+        let member = ExactSeitzOp::try_from_seitz(&magnetic_ops[index])
+            .and_then(|op| match inverse {
+                Some(inv) => inv.compose_raw(&op),
+                None => Ok(op),
+            })
+            .and_then(|op| reduce_exact_seitz(&op, &exact_h))
+            .map_err(|error| {
+                WignerClassificationError::new(format!(
+                    "{role} operation {index} does not belong to the Seitz coset of H: {error}"
+                ))
+            })?;
+        let count = multiplicities
+            .get_mut(&exact_h[member.op_index].rot)
+            .ok_or_else(|| {
+                WignerClassificationError::new(format!(
+                    "{role} operation {index} is outside the rotational coset"
+                ))
+            })?;
+        *count += 1;
+    }
+    let mut counts = multiplicities.into_values();
+    let expected = counts.next().unwrap_or_default();
+    if expected == 0 || counts.any(|n| n != expected) {
+        return Err(WignerClassificationError::new(format!(
+            "incomplete {role} rotational coset"
+        )));
+    }
+    Ok(exact_h)
+}
 
 /// Compute the Wigner test sum and classify the corep type.
 ///
@@ -1557,43 +1581,25 @@ pub fn wigner_classify(
             h_seitz.len()
         )));
     }
-    let a0 = mag_seitz.get(a0_idx).ok_or_else(|| {
-        WignerClassificationError::new(format!(
-            "antiunitary representative index {} is out of range",
-            a0_idx
-        ))
-    })?;
-    if !a0.timerev {
-        return Err(WignerClassificationError::new(
-            "antiunitary representative must have time reversal",
-        ));
-    }
-    let exact_h = exact_seitz_table(h_seitz).map_err(|error| {
-        WignerClassificationError::new(format!(
-            "unitary Hall table cannot enter exact Seitz arithmetic: {error}"
-        ))
-    })?;
+    let exact_h = check_wigner_selection(
+        h_chars,
+        unitary_mag_indices,
+        mag_seitz,
+        h_seitz,
+        k_vector,
+        Some(a0_idx),
+    )?;
+    let a0 = &mag_seitz[a0_idx];
     let exact_a0 = ExactSeitzOp::try_from_seitz(a0).map_err(|error| {
         WignerClassificationError::new(format!(
             "antiunitary representative cannot enter exact Seitz arithmetic: {error}"
         ))
     })?;
 
-    let mut w_sum: f64 = 0.0;
+    let mut w_sum = Complex64::ZERO;
 
     for &h_mag_idx in unitary_mag_indices {
-        let h = mag_seitz.get(h_mag_idx).ok_or_else(|| {
-            WignerClassificationError::new(format!(
-                "unitary operation index {} is out of range",
-                h_mag_idx
-            ))
-        })?;
-        if h.timerev {
-            return Err(WignerClassificationError::new(format!(
-                "operation index {} must be unitary for the Wigner sum",
-                h_mag_idx
-            )));
-        }
+        let h = &mag_seitz[h_mag_idx];
 
         let exact_h_op = ExactSeitzOp::try_from_seitz(h).map_err(|error| {
             WignerClassificationError::new(format!(
@@ -1616,14 +1622,14 @@ pub fn wigner_classify(
         debug_assert!(reduced.op_index < h_chars.len());
 
         let phase = bloch_phase(kx, ky, kz, kd, &reduced.lattice_shift);
-        let contrib = h_chars[reduced.op_index] * phase.re;
+        let contrib = h_chars[reduced.op_index] * phase;
         w_sum += contrib;
         debug_log!(
             "    wigner: h[{}]→H[{}] L={:?} ph={:.2} χ={:.2} → {:.2}",
             h_mag_idx,
             reduced.op_index,
             reduced.lattice_shift,
-            phase.re,
+            phase,
             h_chars[reduced.op_index],
             contrib
         );
@@ -1644,20 +1650,21 @@ pub fn wigner_classify(
         kd
     );
     let tol = 1e-6;
-    if (w - 1.0).abs() < tol {
+    if w.im.abs() >= tol || !w.im.is_finite() {
+        return Err(WignerClassificationError::new(
+            "Wigner indicator has a non-real Bloch phase sum",
+        ));
+    }
+    if (w.re - 1.0).abs() < tol {
         Ok(CorepType::A)
-    } else if (w + 1.0).abs() < tol {
+    } else if (w.re + 1.0).abs() < tol {
         Ok(CorepType::B)
-    } else if w.abs() < tol {
+    } else if w.norm() < tol {
         Ok(CorepType::C)
     } else {
-        debug_log!(
-            "  Non-quantized Wigner indicator W={:.8}; expected 0, +1, or -1.",
-            w
-        );
         Err(WignerClassificationError::with_value(
             "Wigner indicator is non-quantized; expected 0, +1, or -1",
-            w,
+            w.re,
         ))
     }
 }
@@ -1701,29 +1708,23 @@ pub fn wigner_classify_cir(
             "unitary little group is empty; Wigner indicator is undefined",
         ));
     }
-    if cir_chars.len() != 2 * h_seitz.len() {
+    let (pairs, remainder) = cir_chars.as_chunks::<2>();
+    if !remainder.is_empty() || pairs.len() != h_seitz.len() {
         return Err(WignerClassificationError::new(format!(
             "CIR character count {} does not match unitary little-group order {}",
             cir_chars.len() / 2,
             h_seitz.len()
         )));
     }
-    let a0 = mag_seitz.get(a0_idx).ok_or_else(|| {
-        WignerClassificationError::new(format!(
-            "antiunitary representative index {} is out of range",
-            a0_idx
-        ))
-    })?;
-    if !a0.timerev {
-        return Err(WignerClassificationError::new(
-            "antiunitary representative must have time reversal",
-        ));
-    }
-    let exact_h = exact_seitz_table(h_seitz).map_err(|error| {
-        WignerClassificationError::new(format!(
-            "unitary Hall table cannot enter exact Seitz arithmetic: {error}"
-        ))
-    })?;
+    let exact_h = check_wigner_selection(
+        cir_chars,
+        unitary_mag_indices,
+        mag_seitz,
+        h_seitz,
+        k_vector,
+        Some(a0_idx),
+    )?;
+    let a0 = &mag_seitz[a0_idx];
     let exact_a0 = ExactSeitzOp::try_from_seitz(a0).map_err(|error| {
         WignerClassificationError::new(format!(
             "antiunitary representative cannot enter exact Seitz arithmetic: {error}"
@@ -1736,18 +1737,7 @@ pub fn wigner_classify_cir(
     let mut n_minus = 0u32;
 
     for &h_mag_idx in unitary_mag_indices {
-        let h = mag_seitz.get(h_mag_idx).ok_or_else(|| {
-            WignerClassificationError::new(format!(
-                "unitary operation index {} is out of range",
-                h_mag_idx
-            ))
-        })?;
-        if h.timerev {
-            return Err(WignerClassificationError::new(format!(
-                "operation index {} must be unitary for the Wigner sum",
-                h_mag_idx
-            )));
-        }
+        let h = &mag_seitz[h_mag_idx];
         let exact_h_op = ExactSeitzOp::try_from_seitz(h).map_err(|error| {
             WignerClassificationError::new(format!(
                 "unitary operation index {h_mag_idx} cannot enter exact Seitz arithmetic: {error}"
@@ -1767,7 +1757,8 @@ pub fn wigner_classify_cir(
             ))
         })?;
         let phase = bloch_phase(kx, ky, kz, kd, &reduced.lattice_shift);
-        let chi = cir_char_at(cir_chars, reduced.op_index);
+        let [re, im] = pairs[reduced.op_index];
+        let chi = Complex64::new(re, im);
         w_sum += chi * phase;
         // Phase parity stats
         #[cfg(feature = "debug-corep")]
@@ -1821,6 +1812,7 @@ struct DirectCirInput<'a> {
     antiunitary_indices: &'a [usize],
     magnetic_ops: &'a [SeitzOp],
     unitary_ops: &'a [SeitzOp],
+    exact_h: Vec<ExactSeitzOp>,
     k_vector: KVector,
 }
 
@@ -1832,11 +1824,6 @@ impl<'a> DirectCirInput<'a> {
         unitary_ops: &'a [SeitzOp],
         k_vector: KVector,
     ) -> Result<Self, WignerClassificationError> {
-        if k_vector.denominator <= 0 {
-            return Err(WignerClassificationError::new(
-                "Wigner k-vector denominator must be positive",
-            ));
-        }
         if antiunitary_indices.is_empty() {
             return Err(WignerClassificationError::new(
                 "antiunitary little-group coset is empty",
@@ -1849,38 +1836,20 @@ impl<'a> DirectCirInput<'a> {
                 "CIR character pairs must match the nonempty H operation table",
             ));
         }
-        if cir_chars.iter().any(|value| !value.is_finite()) {
-            return Err(WignerClassificationError::new("non-finite CIR character"));
-        }
-        if let Some(index) = unitary_ops.iter().position(|op| op.timerev) {
-            return Err(WignerClassificationError::new(format!(
-                "H operation {index} must be unitary"
-            )));
-        }
-        let mut seen = vec![false; magnetic_ops.len()];
-        for &index in antiunitary_indices {
-            let op = magnetic_ops.get(index).ok_or_else(|| {
-                WignerClassificationError::new(format!(
-                    "antiunitary operation index {index} is out of range"
-                ))
-            })?;
-            if !op.timerev {
-                return Err(WignerClassificationError::new(format!(
-                    "magnetic operation {index} must be antiunitary"
-                )));
-            }
-            if seen[index] {
-                return Err(WignerClassificationError::new(format!(
-                    "duplicate antiunitary operation index {index}"
-                )));
-            }
-            seen[index] = true;
-        }
+        let exact_h = check_wigner_selection(
+            cir_chars,
+            antiunitary_indices,
+            magnetic_ops,
+            unitary_ops,
+            k_vector,
+            None,
+        )?;
         Ok(Self {
             characters,
             antiunitary_indices,
             magnetic_ops,
             unitary_ops,
+            exact_h,
             k_vector,
         })
     }
@@ -1900,16 +1869,15 @@ impl<'a> DirectCirInput<'a> {
 /// Wigner test evaluated directly over the antiunitary little-group coset.
 ///
 /// This is algebraically equivalent to the `a0 * H` form used by
-/// [`wigner_classify_cir`], but it avoids choosing a coset representative and
-/// repeatedly reducing the intermediate product.  That distinction matters
-/// for nonsymmorphic boundary points, where losing an intermediate lattice
-/// translation changes the Bloch phase.
+/// [`wigner_classify_cir`]. The first selected operation checks coset membership
+/// only; each summand uses the supplied representative's unwrapped square.
 ///
 /// The caller supplies the complete antiunitary little-group coset in the
 /// chosen cell convention, with the selected operations, `h_seitz` and `k_vector`
 /// in a common frame. `cir_chars` contains one (real, imaginary) pair per H
-/// operation; H may include operations outside the little group. This checks
-/// roles, distinct indices and square reductions, not membership or completeness.
+/// operation; H may include operations outside the little group. The selection
+/// must cover the supplied k-preserving antiunitary columns and the rotational
+/// coset. This low-level interface cannot authenticate the source UNI.
 pub fn wigner_classify_cir_direct(
     cir_chars: &[f64],
     antiunitary_mag_indices: &[usize],
@@ -1926,11 +1894,6 @@ pub fn wigner_classify_cir_direct(
     )?;
     let [kx, ky, kz] = input.k_vector.numerators;
     let kd = input.k_vector.denominator;
-    let exact_h = exact_seitz_table(input.unitary_ops).map_err(|error| {
-        WignerClassificationError::new(format!(
-            "unitary Hall table cannot enter exact Seitz arithmetic: {error}"
-        ))
-    })?;
 
     let mut sum = Complex64::ZERO;
     for (b_idx, b) in input.antiunitary() {
@@ -1944,7 +1907,7 @@ pub fn wigner_classify_cir_direct(
                 "exact square of antiunitary operation {b_idx} failed: {error}"
             ))
         })?;
-        let reduced = reduce_exact_seitz(&raw_square, &exact_h).map_err(|error| {
+        let reduced = reduce_exact_seitz(&raw_square, &input.exact_h).map_err(|error| {
             WignerClassificationError::new(format!(
                 "exact square of antiunitary operation {b_idx} is absent from the unitary little group or is ambiguous: {error}"
             ))
@@ -2637,6 +2600,11 @@ pub fn debug_unwrapped_square(
     let h_seitz = group.unitary_ops;
     let [kx, ky, kz] = k_vector.numerators;
     let kd = k_vector.denominator;
+    if kd <= 0 {
+        return Err(WignerClassificationError::new(
+            "Wigner k-vector denominator must be positive",
+        ));
+    }
     let a0 = mag_seitz.get(a0_idx).ok_or_else(|| {
         WignerClassificationError::new("diagnostic a0 operation index is out of range")
     })?;
@@ -2650,7 +2618,8 @@ pub fn debug_unwrapped_square(
     }
 
     // Step 1: g₀h raw (no normalization)
-    let rc = mat_multiply_matrix_i3(&a0.rot, &h.rot);
+    let rc = mat_multiply_matrix_i3_checked(&a0.rot, &h.rot)
+        .map_err(|_| WignerClassificationError::new("diagnostic rotation product overflow"))?;
     let r0_th = mat_vec_f64(&a0.rot, &h.trans);
     let tc_raw = [
         a0.trans[0] + r0_th[0],
@@ -2659,7 +2628,8 @@ pub fn debug_unwrapped_square(
     ];
 
     // Step 2: (g₀h)² raw
-    let rsq = mat_multiply_matrix_i3(&rc, &rc);
+    let rsq = mat_multiply_matrix_i3_checked(&rc, &rc)
+        .map_err(|_| WignerClassificationError::new("diagnostic rotation square overflow"))?;
     let rc_tc = mat_vec_f64(&rc, &tc_raw);
     let tsq_raw = [
         tc_raw[0] + rc_tc[0],
@@ -2726,14 +2696,20 @@ pub fn wigner_direct_anti_coset(
     let mut n_minus = 0u32;
 
     for (b_idx, b) in input.antiunitary() {
-        let (sq, lattice_sq) = square_seitz(b);
+        let (sq, mut total_lattice) = checked_compose_seitz(b, b).ok_or_else(|| {
+            WignerClassificationError::new(format!("unrepresentable direct square b[{b_idx}]²"))
+        })?;
         let m = find_seitz(&sq.rot, &sq.trans, input.unitary_ops).ok_or_else(|| {
             WignerClassificationError::new(format!(
                 "direct antiunitary square b[{b_idx}]² was not found in H"
             ))
         })?;
 
-        let total_lattice = add3(&lattice_sq, &m.lattice_shift);
+        for (term, shift) in total_lattice.iter_mut().zip(m.lattice_shift) {
+            *term = term.checked_add(shift).ok_or_else(|| {
+                WignerClassificationError::new(format!("lattice shift overflow in b[{b_idx}]²"))
+            })?;
+        }
         let phase = bloch_phase(kx, ky, kz, kd, &total_lattice);
         let chi = input.character(m.op_index);
         let contrib = chi * phase;
@@ -2761,20 +2737,17 @@ pub fn wigner_direct_anti_coset(
     Ok(w)
 }
 
-/// Spinor version of [`wigner_direct_anti_coset`]: directly iterates over
-/// antiunitary little-group ops b ∈ M_k \ H_k instead of the a₀h construction.
-///
-/// For each antiunitary b, computes b² (guaranteed unitary in H_k by group
-/// theory), looks up the spinor character via SU(2) composition, and sums to
-/// get the Wigner indicator.
-///
-/// This avoids the a₀-selection and a₀h-composition issues that can cause
-/// the main [`wigner_classify_spinor`] path to fail on Type III black-white
-/// groups when (g₀R_h)² maps outside the little co-group lookup table.
+/// Input, frame, or square-reduction failure of the direct spinor Wigner test.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum DirectAntiFailure {
     MissingSpinData,
     OriginSolveFailed,
+    InvalidWaveVector,
+    InvalidOperation,
+    WrongOperationRole,
+    DuplicateOperation,
+    IncompleteLittleGroup,
+    ArithmeticOverflow,
     IndexOutOfRange,
     CharacterTableMismatch,
     SpinTableMismatch,
@@ -2794,6 +2767,12 @@ impl DirectAntiFailure {
         match self {
             Self::MissingSpinData => "missing_spin_data",
             Self::OriginSolveFailed => "origin_solve_failed",
+            Self::InvalidWaveVector => "invalid_wave_vector",
+            Self::InvalidOperation => "invalid_operation",
+            Self::WrongOperationRole => "wrong_operation_role",
+            Self::DuplicateOperation => "duplicate_operation",
+            Self::IncompleteLittleGroup => "incomplete_little_group",
+            Self::ArithmeticOverflow => "arithmetic_overflow",
             Self::IndexOutOfRange => "index_out_of_range",
             Self::CharacterTableMismatch => "character_table_mismatch",
             Self::SpinTableMismatch => "spin_table_mismatch",
@@ -2849,7 +2828,7 @@ pub struct PerTermTrace {
     pub chi0_re: f64,
     /// Spin character χ₀ at sq_local_idx (imag part, 0 if real-only)
     pub chi0_im: f64,
-    /// true = central element (U_b² = -U_{b²}) → character sign flip
+    /// True when −U_b² in H's frame is the negative of the matched H lift.
     pub central: bool,
     /// Bloch phase (real part)
     pub phase_re: f64,
@@ -3091,6 +3070,140 @@ fn translation_delta_in_lattice(delta: &[f64; 3], centering_shifts: &[[f64; 3]])
     })
 }
 
+fn check_spinor_indices(
+    indices: &[usize],
+    expected: &[usize],
+    magnetic_ops: &[SeitzOp],
+    antiunitary: bool,
+) -> Result<(), DirectAntiFailure> {
+    let mut seen = vec![false; magnetic_ops.len()];
+    for &index in indices {
+        let op = magnetic_ops
+            .get(index)
+            .ok_or(DirectAntiFailure::IndexOutOfRange)?;
+        if op.timerev != antiunitary {
+            return Err(DirectAntiFailure::WrongOperationRole);
+        }
+        if seen[index] {
+            return Err(DirectAntiFailure::DuplicateOperation);
+        }
+        seen[index] = true;
+    }
+    if indices.len() != expected.len() || expected.iter().any(|&i| !seen[i]) {
+        return Err(DirectAntiFailure::IncompleteLittleGroup);
+    }
+    Ok(())
+}
+
+fn matches_unitary_table(operations: &[SeitzOp], reference: &[SeitzOp]) -> bool {
+    if operations.len() != reference.iter().filter(|op| !op.timerev).count() {
+        return false;
+    }
+    let mut seen = vec![false; reference.len()];
+    for op in operations {
+        let Some(index) = reference
+            .iter()
+            .position(|other| !other.timerev && same_seitz_mod_lattice(op, other))
+        else {
+            return false;
+        };
+        if seen[index] {
+            return false;
+        }
+        seen[index] = true;
+    }
+    true
+}
+
+struct SpinorLittleGroup {
+    hall: Vec<SeitzOp>,
+    unitary: Vec<usize>,
+    antiunitary: Vec<usize>,
+}
+
+impl SpinorLittleGroup {
+    fn select(
+        magnetic_ops: &[SeitzOp],
+        setting: Option<&SettingTransform>,
+        k: KVector,
+        translations: &[[f64; 3]],
+    ) -> Result<Self, DirectAntiFailure> {
+        let [kx, ky, kz] = k.numerators;
+        let mut hall = Vec::with_capacity(magnetic_ops.len());
+        let mut unitary = Vec::new();
+        let mut antiunitary = Vec::new();
+        for (index, op) in magnetic_ops.iter().enumerate() {
+            if !matches!(mat_get_determinant_i3_wide(&op.rot), -1 | 1)
+                || op.trans.iter().any(|value| !value.is_finite())
+            {
+                return Err(DirectAntiFailure::InvalidOperation);
+            }
+            // A change of cell can collapse distinct raw MSG representatives in the Hall frame.
+            if magnetic_ops[..index]
+                .iter()
+                .any(|other| other.timerev == op.timerev && same_seitz_mod_lattice(other, op))
+            {
+                return Err(DirectAntiFailure::DuplicateOperation);
+            }
+            let (rot, trans) = match setting {
+                Some(xf) => xf
+                    .transform_seitz(&op.rot, &op.trans)
+                    .ok_or(DirectAntiFailure::SettingTransformFailed)?,
+                None => (op.rot, op.trans),
+            };
+            if !matches!(mat_get_determinant_i3_wide(&rot), -1 | 1) {
+                return Err(DirectAntiFailure::SettingTransformFailed);
+            }
+            hall.push(SeitzOp {
+                rot,
+                trans,
+                timerev: op.timerev,
+            });
+            if seitz_preserves_k(&rot, op.timerev, translations, kx, ky, kz, k.denominator) {
+                if op.timerev {
+                    antiunitary.push(index);
+                } else {
+                    unitary.push(index);
+                }
+            }
+        }
+        Ok(Self {
+            hall,
+            unitary,
+            antiunitary,
+        })
+    }
+
+    fn check_coset(&self, magnetic_ops: &[SeitzOp]) -> Result<(), DirectAntiFailure> {
+        let &a0 = self
+            .antiunitary
+            .first()
+            .ok_or(DirectAntiFailure::IncompleteLittleGroup)?;
+        if self.unitary.len() != self.antiunitary.len() {
+            return Err(DirectAntiFailure::IncompleteLittleGroup);
+        }
+        let mut matched = vec![false; magnetic_ops.len()];
+        for &index in &self.unitary {
+            let (product, _) = checked_compose_seitz(&magnetic_ops[a0], &magnetic_ops[index])
+                .ok_or(DirectAntiFailure::ArithmeticOverflow)?;
+            let mut candidates = self
+                .antiunitary
+                .iter()
+                .copied()
+                .filter(|&i| same_seitz_mod_lattice(&magnetic_ops[i], &product));
+            let hit = candidates
+                .next()
+                .ok_or(DirectAntiFailure::IncompleteLittleGroup)?;
+            if matched[hit] || candidates.next().is_some() {
+                return Err(DirectAntiFailure::DuplicateOperation);
+            }
+            matched[hit] = true;
+        }
+        Ok(())
+    }
+}
+
+/// Classify a spinor from the complete magnetic operation table and all antiunitary little-group indices.
 pub fn wigner_classify_spinor_direct_anti(
     ctx: &SpinLiftContext,
     input: SpinorWignerInput<'_>,
@@ -3106,18 +3219,36 @@ pub fn wigner_classify_spinor_direct_anti(
         setting_xf,
         None,
     )
-    .map_err(|e| {
-        WignerClassificationError::with_value(format!("direct anti path failed: {:?}", e), 0.0)
-    })
+    .map_err(|e| WignerClassificationError::new(format!("direct anti path failed: {e:?}")))
 }
 
+/// The same classification with a typed failure and optional trace in the supplied index order.
 pub fn wigner_classify_spinor_direct_anti_diagnostic(
     ctx: &SpinLiftContext,
     input: SpinorWignerInput<'_>,
     anti_lg_indices: &[usize],
     mag_seitz: &[SeitzOp],
     setting_xf: Option<&SettingTransform>,
-    // Optional per-term trace collector (only filled when diagnosing failures)
+    trace: Option<&mut Vec<PerTermTrace>>,
+) -> Result<CorepType, DirectAntiFailure> {
+    classify_spinor_coset(
+        ctx,
+        input,
+        mag_seitz,
+        setting_xf,
+        Some(anti_lg_indices),
+        None,
+        trace,
+    )
+}
+
+fn classify_spinor_coset(
+    ctx: &SpinLiftContext,
+    input: SpinorWignerInput<'_>,
+    mag_seitz: &[SeitzOp],
+    setting_xf: Option<&SettingTransform>,
+    selected_anti: Option<&[usize]>,
+    group: Option<WignerGroupContext<'_>>,
     mut trace: Option<&mut Vec<PerTermTrace>>,
 ) -> Result<CorepType, DirectAntiFailure> {
     let SpinorWignerInput {
@@ -3131,45 +3262,33 @@ pub fn wigner_classify_spinor_direct_anti_diagnostic(
     let (h_spin_rots, h_spin_trans, h_spin_su2) = ctx.h;
     let (g_spin_rots, g_spin_trans, g_spin_su2) = ctx.g;
 
-    if h_spin_rots.is_empty() || h_spin_su2.is_empty() || anti_lg_indices.is_empty() {
+    if kd <= 0 {
+        return Err(DirectAntiFailure::InvalidWaveVector);
+    }
+    if h_spin_rots.is_empty() || g_spin_rots.is_empty() {
         return Err(DirectAntiFailure::MissingSpinData);
     }
-    if h_spin_rots.len() % 9 != 0
-        || h_spin_trans.len() != h_spin_rots.len() / 3
-        || h_spin_su2.len() != (h_spin_rots.len() / 9) * 4
-        || g_spin_rots.len() % 9 != 0
-        || g_spin_trans.len() != g_spin_rots.len() / 3
-        || g_spin_su2.len() != (g_spin_rots.len() / 9) * 4
+    if !spin_table_is_well_formed(h_spin_rots, h_spin_trans, h_spin_su2)
+        || !spin_table_is_well_formed(g_spin_rots, g_spin_trans, g_spin_su2)
     {
         return Err(DirectAntiFailure::SpinTableMismatch);
     }
-    if spin_chars_real.len() < spin_lg_op_indices.len() {
+    if spin_lg_op_indices.is_empty()
+        || spin_chars_real.len() != spin_lg_op_indices.len()
+        || spin_chars_imag.len() != spin_lg_op_indices.len()
+        || spin_chars_real
+            .iter()
+            .chain(spin_chars_imag)
+            .any(|x| !x.is_finite())
+    {
         return Err(DirectAntiFailure::CharacterTableMismatch);
     }
-    if anti_lg_indices
-        .iter()
-        .any(|&index| index >= mag_seitz.len())
-    {
-        return Err(DirectAntiFailure::IndexOutOfRange);
-    }
-
     let h_spin_seitz = build_spin_seitz(h_spin_rots, h_spin_trans);
-    let g_spin_seitz = build_spin_seitz(g_spin_rots, g_spin_trans);
-    if h_spin_seitz.is_empty() {
-        return Err(DirectAntiFailure::MissingSpinData);
-    }
-    if spin_lg_op_indices
-        .iter()
-        .any(|&index| index as usize >= h_spin_seitz.len())
-    {
-        return Err(DirectAntiFailure::IndexOutOfRange);
-    }
-
-    let global_to_local: std::collections::HashMap<usize, usize> = spin_lg_op_indices
-        .iter()
-        .enumerate()
-        .map(|(l, &g)| (g as usize, l))
-        .collect();
+    let global_to_local = validate_spinor_operation_indices(spin_lg_op_indices, h_spin_seitz.len())
+        .map_err(|error| match error {
+            CharacterViewError::DuplicateOperationIndex => DirectAntiFailure::DuplicateOperation,
+            _ => DirectAntiFailure::IndexOutOfRange,
+        })?;
 
     // Data-Hall → spin-table origin shift. Spin ops are rotation-reordered
     // into `SG_DATA_HALL[sg]` order but retain Bilbao/spin translations, so
@@ -3179,36 +3298,89 @@ pub fn wigner_classify_spinor_direct_anti_diagnostic(
     let to_bilbao =
         |rot: Mat3I, trans: [f64; 3]| -> [f64; 3] { apply_spin_origin_shift(rot, trans, origin) };
 
-    let n_anti = anti_lg_indices.len();
-    let mut w_sum = Complex64::ZERO;
-
-    // Centering shifts: fractional translations that together with Z³
-    // span the full translation lattice (Body/I, Face/F, C, A, R, or empty for P).
     let centering_shifts = centering_shifts_for_sg(ctx.sg);
-
+    let little = SpinorLittleGroup::select(mag_seitz, setting_xf, k_vector, centering_shifts)?;
+    if let Some(indices) = selected_anti {
+        check_spinor_indices(indices, &little.antiunitary, mag_seitz, true)?;
+    }
+    if let Some(group) = group {
+        check_spinor_indices(group.unitary_indices, &little.unitary, mag_seitz, false)?;
+        let a0 = group.antiunitary_representative;
+        if !mag_seitz
+            .get(a0)
+            .ok_or(DirectAntiFailure::IndexOutOfRange)?
+            .timerev
+            || group.unitary_ops.iter().any(|op| op.timerev)
+        {
+            return Err(DirectAntiFailure::WrongOperationRole);
+        }
+        if !little.antiunitary.contains(&a0) {
+            return Err(DirectAntiFailure::IncompleteLittleGroup);
+        }
+        if !matches_unitary_table(group.unitary_ops, &h_spin_seitz)
+            && !matches_unitary_table(group.unitary_ops, mag_seitz)
+        {
+            return Err(DirectAntiFailure::SpinTableMismatch);
+        }
+    }
+    little.check_coset(mag_seitz)?;
+    if h_spin_rots.len() != super::types::IrrepRecord::spin_ops_for_sg(ctx.sg).0.len() {
+        return Err(DirectAntiFailure::SpinTableMismatch);
+    }
+    let mut identity = None;
+    for (i, op) in h_spin_seitz.iter().enumerate() {
+        let preserves = seitz_preserves_k(&op.rot, false, centering_shifts, kx, ky, kz, kd);
+        if global_to_local[i].is_some() != preserves {
+            return Err(DirectAntiFailure::IncompleteLittleGroup);
+        }
+        if preserves && !little.unitary.iter().any(|&j| little.hall[j].rot == op.rot) {
+            return Err(DirectAntiFailure::IncompleteLittleGroup);
+        }
+        if op.rot == [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+            && op
+                .trans
+                .iter()
+                .all(|x| (x - x.round()).abs() < SEITZ_TRANS_TOL)
+            && spin_su2_at(h_spin_su2, i).is_some_and(|lift| {
+                su2_lift_relation(&lift, &[1., 0., 0., 0.]) == Some(LiftRelation::Same)
+            })
+        {
+            if identity.is_some() {
+                return Err(DirectAntiFailure::DuplicateOperation);
+            }
+            identity = global_to_local[i];
+        }
+    }
+    let id = identity.ok_or(DirectAntiFailure::SpinTableMismatch)?;
+    let dimension = spin_chars_real[id];
+    if dimension < 1.0
+        || (dimension - dimension.round()).abs() > 1e-8
+        || spin_chars_imag[id].abs() > 1e-8
+    {
+        return Err(DirectAntiFailure::CharacterTableMismatch);
+    }
+    // The raw unitary subgroup and H can have different centering multiplicities.
+    for &i in &little.unitary {
+        let op = &little.hall[i];
+        let h = SeitzOp::new(op.rot, to_bilbao(op.rot, op.trans), false);
+        if !spin_lg_op_indices
+            .iter()
+            .any(|&j| same_seitz_mod_lattice(&h, &h_spin_seitz[usize::from(j)]))
+        {
+            return Err(DirectAntiFailure::IncompleteLittleGroup);
+        }
+    }
+    let anti_lg_indices = selected_anti.unwrap_or(&little.antiunitary);
+    let n_anti = anti_lg_indices.len();
+    let axial_frame = signed_permutation_axial_frame(setting_xf);
+    let mut w_sum = Complex64::ZERO;
     for &b_idx in anti_lg_indices {
         let b = &mag_seitz[b_idx];
-
-        // Apply setting transform if present: x_hall = T·x_msg + s.
-        // This corrects for MSG-embedding basis ≠ canonical Hall basis.
-        let (b_rot, b_trans) = if let Some(xf) = setting_xf {
-            // SAFETY: the caller (via filter_little_group_with_transform)
-            // validated atomically that the setting transform succeeds for
-            // ALL MSG ops, so it must succeed for this antiunitary op too.
-            let rot = xf
-                .transform_rotation(&b.rot)
-                .ok_or(DirectAntiFailure::SettingTransformFailed)?;
-            let trans = xf
-                .transform_translation(&b.rot, &b.trans)
-                .ok_or(DirectAntiFailure::SettingTransformFailed)?;
-            (rot, trans)
-        } else {
-            (b.rot, b.trans)
-        };
-
-        // Convert b to Bilbao setting, then square.
-        let b_bilbao = SeitzOp::new(b_rot, to_bilbao(b_rot, b_trans), false);
-        let (sq, lattice_sq) = square_seitz(&b_bilbao);
+        let b_rot = little.hall[b_idx].rot;
+        let b_trans = little.hall[b_idx].trans;
+        let b_bilbao = SeitzOp::new(b_rot, to_bilbao(b_rot, b_trans), true);
+        let (sq, lattice_sq) = checked_compose_seitz(&b_bilbao, &b_bilbao)
+            .ok_or(DirectAntiFailure::ArithmeticOverflow)?;
 
         // b² ∈ H₀ by group theory: b ∈ M_k ⇒ b² ∈ H_k ⇒ R_{b²} ∈ H₀.
         // Use LG-first matching to avoid picking a non-LG candidate.
@@ -3267,9 +3439,7 @@ pub fn wigner_classify_spinor_direct_anti_diagnostic(
             };
 
         let sq_local_idx = if sq_in_lg {
-            *global_to_local
-                .get(&sq_spin_idx)
-                .ok_or(DirectAntiFailure::SquareOutsideLittleGroup)?
+            global_to_local[sq_spin_idx].ok_or(DirectAntiFailure::SquareOutsideLittleGroup)?
         } else {
             debug_log!(
                 "  SPINOR_DIRECT_ANTI fail: b[{}]² spin[{}] not in LG idxs",
@@ -3296,128 +3466,70 @@ pub fn wigner_classify_spinor_direct_anti_diagnostic(
         // Therefore G lookup must use the UNTRANSFORMED b.rot, NOT the
         // H-Hall-transformed b_rot.  The setting transform maps MSG→H,
         // but G spin is not in H's frame.
-        let b_spin_idx = g_spin_seitz
-            .iter()
-            .position(|s| s.rot == b.rot)
-            .or_else(|| {
-                let neg: Mat3I = [
-                    [-b.rot[0][0], -b.rot[0][1], -b.rot[0][2]],
-                    [-b.rot[1][0], -b.rot[1][1], -b.rot[1][2]],
-                    [-b.rot[2][0], -b.rot[2][1], -b.rot[2][2]],
-                ];
-                g_spin_seitz.iter().position(|s| s.rot == neg)
-            });
-        let Some(b_spin_idx) = b_spin_idx else {
-            debug_log!(
-                "  SPINOR_DIRECT_ANTI AntiunitarySpinLookup: H SG{} b_idx={} b.rot={:?} b_rot(H)={:?} G spin ops={} rotations={:?}",
-                ctx.sg,
-                b_idx,
-                b.rot,
-                b_rot,
-                g_spin_seitz.len(),
-                g_spin_seitz.iter().map(|op| op.rot).collect::<Vec<_>>()
-            );
-            return Err(DirectAntiFailure::AntiunitarySpinLookup);
-        };
-        let u_b =
-            spin_su2_at(g_spin_su2, b_spin_idx).ok_or(DirectAntiFailure::AntiunitarySu2Missing)?;
+        let u_b = spin_lift_for_spatial_rotation(&b.rot, g_spin_rots, g_spin_su2)
+            .ok_or(DirectAntiFailure::AntiunitarySpinLookup)?;
 
-        // SU(2) central detection: U_b² vs canonical U_{b²}.
-        // Compute entirely in G frame to avoid cross-gauge comparison.
-        // b.rot is in G/MSG frame (untransformed), and G spin table is
-        // in G frame.  H spin table may use a different axis convention.
-        // Antiunitary square for spin-1/2:
-        //   b = Θ·g  →  D(b)² = -D(g)²  (since Θ² = -1)
-        // Use neg_pauli(compose(U, U)) = -U² explicitly rather than
-        // relying on the spin-table gauge to detect the Θ² sign.
+        // Θ² = −1; compute the square in G before comparing it with the actual H lift.
         let u_b_sq = neg_pauli(&su2_compose(&u_b, &u_b));
-        let b_sq_rot_ms_g = crate::mathfunc::mat_multiply_matrix_i3(&b.rot, &b.rot);
-        let g_sq_idx = g_spin_seitz
-            .iter()
-            .position(|s| s.rot == b_sq_rot_ms_g)
-            .or_else(|| {
-                let neg: crate::mathfunc::Mat3I = [
-                    [
-                        -b_sq_rot_ms_g[0][0],
-                        -b_sq_rot_ms_g[0][1],
-                        -b_sq_rot_ms_g[0][2],
-                    ],
-                    [
-                        -b_sq_rot_ms_g[1][0],
-                        -b_sq_rot_ms_g[1][1],
-                        -b_sq_rot_ms_g[1][2],
-                    ],
-                    [
-                        -b_sq_rot_ms_g[2][0],
-                        -b_sq_rot_ms_g[2][1],
-                        -b_sq_rot_ms_g[2][2],
-                    ],
-                ];
-                g_spin_seitz.iter().position(|s| s.rot == neg)
-            });
-        let u_sq_g = match g_sq_idx {
-            Some(idx) => spin_su2_at(g_spin_su2, idx).ok_or(DirectAntiFailure::SquareSu2Missing)?,
-            None => return Err(DirectAntiFailure::SquareNotInSpinTable),
-        };
+        let b_sq_rot_ms_g = mat_multiply_matrix_i3_checked(&b.rot, &b.rot)
+            .map_err(|_| DirectAntiFailure::ArithmeticOverflow)?;
+        let u_sq_g = spin_lift_for_spatial_rotation(&b_sq_rot_ms_g, g_spin_rots, g_spin_su2)
+            .ok_or(DirectAntiFailure::SquareNotInSpinTable)?;
         // U_b² vs canonical U_{b²} in the G spin table.
         // Since u_b_sq = -U_b² (neg_pauli at :1842 accounts for Θ²=-1):
         //   LiftRelation::Same: -U_b² = +U_{b²} → U_b² = -U_{b²}
         //     → spatial square IS Ē → Θ² already compensated → central=false
         //   LiftRelation::EBar: -U_b² = -U_{b²} → U_b² = +U_{b²}
         //     → spatial square is NOT Ē → Θ² contributes alone → central=true
-        let spatial_central =
-            su2_lift_relation(&u_b_sq, &u_sq_g).ok_or(DirectAntiFailure::Su2LiftMismatch)?;
-        let mut central = spatial_central == LiftRelation::EBar;
-
-        // ── G→H spin frame parity ────────────────────────────────────────
-        // For G≠H with signed-permutation setting transform, apply the
-        // axial vector transform Q = det(P)·P via spin table comparison.
-        if let Some(xf) = setting_xf {
-            let rows_ok = xf.basis.iter().all(|row| {
-                let nonzeros = row.iter().filter(|&&v| v.abs() > 0.1).count();
-                nonzeros == 1
-                    && row.iter().all(|&v| {
-                        let r = v.round();
-                        r == -1.0 || r == 0.0 || r == 1.0
-                    })
-            });
-            let cols_ok =
-                (0..3).all(|j| (0..3).filter(|&i| xf.basis[i][j].abs() > 0.1).count() == 1);
-            let mut ppt = [[0i32; 3]; 3];
-            let p_i32: [[i32; 3]; 3] = xf.basis.map(|row| row.map(|v| v.round() as i32));
-            for i in 0..3 {
-                for j in 0..3 {
-                    ppt[i][j] = (0..3).map(|k| p_i32[i][k] * p_i32[j][k]).sum();
-                }
+        let mut central = match su2_lift_relation(&u_b_sq, &u_sq_g) {
+            Some(LiftRelation::Same) => {
+                SU2_REL_SAME.fetch_add(1, Ordering::Relaxed);
+                false
             }
-            if rows_ok && cols_ok && ppt == [[1, 0, 0], [0, 1, 0], [0, 0, 1]] {
-                let det_p = p_i32[0][0] * (p_i32[1][1] * p_i32[2][2] - p_i32[1][2] * p_i32[2][1])
-                    - p_i32[0][1] * (p_i32[1][0] * p_i32[2][2] - p_i32[1][2] * p_i32[2][0])
-                    + p_i32[0][2] * (p_i32[1][0] * p_i32[2][1] - p_i32[1][1] * p_i32[2][0]);
-                let q: [[i32; 3]; 3] = if det_p == -1 {
-                    [
-                        [-p_i32[0][0], -p_i32[0][1], -p_i32[0][2]],
-                        [-p_i32[1][0], -p_i32[1][1], -p_i32[1][2]],
-                        [-p_i32[2][0], -p_i32[2][1], -p_i32[2][2]],
-                    ]
-                } else {
-                    p_i32
-                };
-                if q != [[1, 0, 0], [0, 1, 0], [0, 0, 1]] {
-                    // Use b_sq_rot_ms_g (G frame) NOT sq.rot (H frame).
-                    if let Some(parity) = compute_signed_perm_spin_parity(
-                        &q,
-                        &b_sq_rot_ms_g,
-                        g_spin_rots,
-                        g_spin_su2,
-                        h_spin_rots,
-                        h_spin_su2,
-                    ) && (parity - (-1.0)).abs() < 0.1
-                    {
-                        central = !central;
-                    }
-                }
+            Some(LiftRelation::EBar) => {
+                SU2_REL_EBAR.fetch_add(1, Ordering::Relaxed);
+                true
             }
+            None => {
+                SU2_REL_NONE.fetch_add(1, Ordering::Relaxed);
+                return Err(DirectAntiFailure::Su2LiftMismatch);
+            }
+        };
+        // The character uses this H representative, not G's independently signed section.
+        let u_sq_h =
+            spin_su2_at(h_spin_su2, sq_spin_idx).ok_or(DirectAntiFailure::SquareSu2Missing)?;
+        if u_sq_g[0].abs() > 1e-8 {
+            // A nonzero SU(2) trace fixes the relative sign in any Cartesian frame.
+            if (u_sq_g[0].abs() - u_sq_h[0].abs()).abs() > 1e-8 {
+                return Err(DirectAntiFailure::Su2LiftMismatch);
+            }
+            central ^= u_sq_g[0] * u_sq_h[0] < 0.;
+        } else if (143..=194).contains(&ctx.sg) {
+            // A fourfold parent cannot have a trigonal/hexagonal index-two H with its non-Cartesian setting.
+            return Err(DirectAntiFailure::Su2LiftMismatch);
+        } else if let Some((q, _)) = axial_frame {
+            let parity = compute_signed_perm_spin_parity(
+                &q,
+                &b_sq_rot_ms_g,
+                g_spin_rots,
+                g_spin_su2,
+                sq_spin.rot.as_flattened(),
+                &u_sq_h,
+            )
+            .ok_or(DirectAntiFailure::Su2LiftMismatch)?;
+            central ^= parity < 0.0;
+        } else {
+            // Fourfold G and these H use identity spin frames: P maps the axial eigenline, not general spins.
+            let p = &setting_xf
+                .ok_or(DirectAntiFailure::SettingTransformFailed)?
+                .basis;
+            let [_, x, y, z] = u_b_sq;
+            let axis = crate::mathfunc::mat_multiply_matrix_vector_d3(p, &[x, y, z]);
+            let hand = mat_get_determinant_d3(p).signum();
+            let [x, y, z] = normalized_vec3(axis).ok_or(DirectAntiFailure::Su2LiftMismatch)?;
+            central = su2_lift_relation(&[0., hand * x, hand * y, hand * z], &u_sq_h)
+                .ok_or(DirectAntiFailure::Su2LiftMismatch)?
+                == LiftRelation::EBar;
         }
 
         // Bloch phase includes both square reduction and the shift required
@@ -3429,12 +3541,7 @@ pub fn wigner_classify_spinor_direct_anti_diagnostic(
         ];
         let phase = bloch_phase_f64(kx, ky, kz, kd, &total_translation);
 
-        let chi0 = Complex64::new(
-            *spin_chars_real
-                .get(sq_local_idx)
-                .ok_or(DirectAntiFailure::CharacterTableMismatch)?,
-            spin_chars_imag.get(sq_local_idx).copied().unwrap_or(0.0),
-        );
+        let chi0 = Complex64::new(spin_chars_real[sq_local_idx], spin_chars_imag[sq_local_idx]);
         let chi = if central { -chi0 } else { chi0 };
         let contrib = chi * phase;
 
@@ -3478,36 +3585,6 @@ pub fn wigner_classify_spinor_direct_anti_diagnostic(
     }
 
     let w = w_sum / (n_anti as f64);
-
-    // Dimension from identity canonical lift.
-    #[cfg(feature = "debug-corep")]
-    let id_rot: Mat3I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
-    #[cfg(feature = "debug-corep")]
-    let u_id = [1.0, 0.0, 0.0, 0.0];
-    #[cfg(feature = "debug-corep")]
-    let _h_dim = spin_lg_op_indices
-        .iter()
-        .map(|&x| x as usize)
-        .find_map(|si| {
-            let sop = h_spin_seitz.get(si)?;
-            if sop.rot != id_rot {
-                return None;
-            }
-            let u = spin_su2_at(h_spin_su2, si)?;
-            if su2_same_up_to_sign(&u, &u_id) != Some(false) {
-                return None;
-            }
-            let local = *global_to_local.get(&si)?;
-            spin_chars_real
-                .get(local)
-                .map(|&c| c.abs().round().max(1.0))
-        })
-        .unwrap_or_else(|| {
-            spin_chars_real
-                .first()
-                .map(|&c| c.abs().round().max(1.0))
-                .unwrap_or(1.0)
-        });
 
     // Tolerance for Wigner sum quantization checks.
     // 1e-5 is tight enough to reject true non-quantized results (W≥0.167)
@@ -3613,17 +3690,6 @@ pub fn build_h_to_irrep_op_map(
         Some(map)
     } else {
         None
-    }
-}
-
-/// Helper: read a complex character from (re, im) pair array.
-#[inline]
-fn cir_char_at(cir_chars: &[f64], op_idx: usize) -> Complex64 {
-    let i = 2 * op_idx;
-    if i + 1 < cir_chars.len() {
-        Complex64::new(cir_chars[i], cir_chars[i + 1])
-    } else {
-        Complex64::ZERO
     }
 }
 
@@ -3744,12 +3810,12 @@ pub(crate) fn find_sq_spin_lg_first(
 //        [-u₂ + iu₁,    u₀ - iu₃]]
 //
 // For crystallographic point groups the coefficients take values only
-// from {0, ±½, ±1/√2, ±√3/2, ±1} and are stored as exact f64.
+// from {0, ±½, ±1/√2, ±√3/2, ±1}; the irrational coefficients are decimal approximations.
 //
 // Composition follows quaternion multiplication (isomorphic to SU(2)):
 //   (u₀,u)·(v₀,v) = (u₀v₀ − u·v,  u₀v + v₀u + u×v)
 
-/// Compose two SU(2) matrices in Pauli coefficient representation.
+/// Hamilton product: for `U(q) = q₀ I + i q·σ`, `U(su2_compose(a, b)) = U(b) U(a)`.
 pub fn su2_compose(a: &[f64; 4], b: &[f64; 4]) -> [f64; 4] {
     let [u0, u1, u2, u3] = *a;
     let [v0, v1, v2, v3] = *b;
@@ -3873,15 +3939,7 @@ fn spin_seitz_at(idx: usize, spin_op_rots: &[i32], spin_op_trans: &[f64]) -> Opt
 
 /// Extract Pauli coefficients `[u₀,u₁,u₂,u₃]` from the spin-op flat array.
 pub fn spin_su2_at(spin_op_su2: &[f64], idx: usize) -> Option<[f64; 4]> {
-    if 4 * idx + 3 >= spin_op_su2.len() {
-        return None;
-    }
-    Some([
-        spin_op_su2[4 * idx],
-        spin_op_su2[4 * idx + 1],
-        spin_op_su2[4 * idx + 2],
-        spin_op_su2[4 * idx + 3],
-    ])
+    spin_op_su2.as_chunks::<4>().0.get(idx).copied()
 }
 
 /// Check if two Seitz ops match modulo lattice translations.
@@ -3891,7 +3949,7 @@ fn same_seitz_mod_lattice(a: &SeitzOp, b: &SeitzOp) -> bool {
     }
     for i in 0..3 {
         let d = a.trans[i] - b.trans[i];
-        if (d - d.round()).abs() > SEITZ_TRANS_TOL {
+        if !d.is_finite() || (d - d.round()).abs() > SEITZ_TRANS_TOL {
             return false;
         }
     }
@@ -3907,10 +3965,8 @@ fn same_seitz_mod_lattice(a: &SeitzOp, b: &SeitzOp) -> bool {
 ///    `spin_lg_op_indices`.  Multiple candidates with the same rotation but
 ///    different translations are UNRESOLVED → return None (caller skips).
 ///
-/// Uses a `Vec` (not HashSet) for deterministic iteration order.  This helper
-/// remains for Wigner classification and diagnostics only; it must not be
-/// used to pair final spinor character values with Seitz operations.  Final
-/// output uses [`build_h_to_spin_map_exact`].
+/// Test diagnostics only; final characters require [`build_h_to_spin_map_exact`].
+#[cfg(test)]
 pub(crate) fn build_h_to_spin_map(
     h_seitz: &[SeitzOp],
     spin_seitz: &[SeitzOp],
@@ -3955,7 +4011,7 @@ pub(crate) fn build_h_to_spin_map(
 
 /// Build the operation map used by final spinor character output.
 ///
-/// Unlike [`build_h_to_spin_map`], this deliberately accepts only the same
+/// Unlike the diagnostic map, this deliberately accepts only the same
 /// representative: rotations must be equal and every translation component
 /// must agree within [`SEITZ_TRANS_TOL`].  Integer lattice shifts are not
 /// equivalent here because they carry a Bloch phase.  Candidates are limited
@@ -4126,6 +4182,12 @@ fn spin_table_is_well_formed(rotations: &[i32], translations: &[f64], su2: &[f64
     rotations.len().is_multiple_of(9)
         && translations.len() == rotations.len() / 3
         && su2.len() == (rotations.len() / 9) * 4
+        && translations.iter().all(|t| t.is_finite())
+        && su2
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .all(|lift| (lift.iter().map(|x| x * x).sum::<f64>() - 1.0).abs() <= 1e-8)
 }
 
 /// **DIAGNOSTIC ONLY — not an authoritative Wigner test.**
@@ -4143,205 +4205,9 @@ pub fn diagnostic_imag_sum(imag: &[f64]) -> f64 {
     imag.iter().sum()
 }
 
-/// Spinor Wigner test evaluated in the magnetic-group coordinate setting.
-///
-/// The magnetic operation `a0` and every `h` must be composed in one common
-/// setting.  The previous implementation mixed `a0` from the MSG database
-/// with canonical `h` operations from the standalone H spin table.  That
-/// happens to work when the subgroup embedding is standard, but fails for
-/// non-trivial embeddings (most visibly for cubic C2/C3 combinations).
-fn wigner_classify_spinor_msg_gauge(
-    ctx: &SpinLiftContext,
-    input: SpinorWignerInput<'_>,
-    group: WignerGroupContext<'_>,
-) -> Result<CorepType, WignerClassificationError> {
-    let SpinorWignerInput {
-        characters_real: spin_chars_real,
-        characters_imag: spin_chars_imag,
-        operation_indices: spin_lg_op_indices,
-        k_vector,
-    } = input;
-    let n_lg_ops = spin_lg_op_indices.len();
-    let [kx, ky, kz] = k_vector.numerators;
-    let kd = k_vector.denominator;
-    let WignerGroupContext {
-        unitary_indices: unitary_mag_indices,
-        magnetic_ops: mag_seitz,
-        unitary_ops: h_seitz,
-        antiunitary_representative: a0_idx,
-    } = group;
-    let (h_spin_rots, h_spin_trans, h_spin_su2) = ctx.h;
-    let (g_spin_rots, g_spin_trans, g_spin_su2) = ctx.g;
-    let h_spin_seitz = build_spin_seitz(h_spin_rots, h_spin_trans);
-    let g_spin_seitz = build_spin_seitz(g_spin_rots, g_spin_trans);
-    if h_spin_seitz.is_empty() || g_spin_seitz.is_empty() {
-        return Err(WignerClassificationError::new(
-            "msg_gauge: missing spin data",
-        ));
-    }
-
-    let h_to_spin = build_h_to_spin_map(h_seitz, &h_spin_seitz, spin_lg_op_indices);
-    let global_to_local: std::collections::HashMap<usize, usize> = spin_lg_op_indices
-        .iter()
-        .enumerate()
-        .map(|(local, &global)| (global as usize, local))
-        .collect();
-
-    let mut spin_to_mag = std::collections::HashMap::<usize, usize>::new();
-    for &mag_idx in unitary_mag_indices {
-        let h_match = find_seitz(&mag_seitz[mag_idx].rot, &mag_seitz[mag_idx].trans, h_seitz)
-            .ok_or_else(|| {
-                WignerClassificationError::new("msg_gauge: unitary mag op not found in H seitz")
-            })?;
-        if let Some(Some(spin_idx)) = h_to_spin.get(h_match.op_index) {
-            spin_to_mag.entry(*spin_idx).or_insert(mag_idx);
-        }
-    }
-    let has_unmapped = spin_lg_op_indices
-        .iter()
-        .any(|&idx| !spin_to_mag.contains_key(&(idx as usize)));
-    if has_unmapped {
-        MSG_GAUGE_MAP_FAIL.fetch_add(1, Ordering::Relaxed);
-    }
-
-    let a0_spatial = SeitzOp::new(mag_seitz[a0_idx].rot, mag_seitz[a0_idx].trans, false);
-    let (a0_spin_idx, _) = find_spin_in_db(&a0_spatial, &g_spin_seitz)
-        .ok_or_else(|| WignerClassificationError::new("msg_gauge: a0 not found in G spin"))?;
-    let u_a0 = spin_su2_at(g_spin_su2, a0_spin_idx)
-        .ok_or_else(|| WignerClassificationError::new("msg_gauge: a0 SU(2) lift missing"))?;
-    let eta_ebar = -1.0;
-    let mut w_sum = Complex64::ZERO;
-    let mut n_mapped: usize = 0;
-
-    for &global_index in spin_lg_op_indices.iter().take(n_lg_ops) {
-        let global_spin_idx = global_index as usize;
-        let mag_idx = match spin_to_mag.get(&global_spin_idx) {
-            Some(&m) => m,
-            None => continue,
-        };
-        let h_msg = SeitzOp::new(mag_seitz[mag_idx].rot, mag_seitz[mag_idx].trans, false);
-
-        let (g0h, l1) = compose_seitz(&a0_spatial, &h_msg);
-        let (sq, lattice_sq) = square_seitz(&g0h);
-        let sq_h_match = find_seitz(&sq.rot, &sq.trans, h_seitz).ok_or_else(|| {
-            WignerClassificationError::new("msg_gauge: square not found in H seitz")
-        })?;
-        let sq_spin_idx = h_to_spin
-            .get(sq_h_match.op_index)
-            .copied()
-            .flatten()
-            .ok_or_else(|| WignerClassificationError::new("msg_gauge: square not in H→spin map"))?;
-        let sq_local_idx = *global_to_local.get(&sq_spin_idx).ok_or_else(|| {
-            WignerClassificationError::new("msg_gauge: spin→local lookup missing")
-        })?;
-
-        let (h_g_idx, _) = find_spin_in_db(&h_msg, &g_spin_seitz)
-            .ok_or_else(|| WignerClassificationError::new("msg_gauge: h not found in G spin"))?;
-        let u_h_g = spin_su2_at(g_spin_su2, h_g_idx)
-            .ok_or_else(|| WignerClassificationError::new("msg_gauge: h SU(2) lift missing"))?;
-        let u_g0h = su2_compose(&u_a0, &u_h_g);
-        let u_sq_spatial = su2_compose(&u_g0h, &u_g0h);
-        let u_sq_h = spin_su2_at(h_spin_su2, sq_spin_idx)
-            .ok_or_else(|| WignerClassificationError::new("msg_gauge: sq SU(2) lift missing"))?;
-        let spatial_central = su2_same_up_to_sign(&u_sq_spatial, &u_sq_h).ok_or_else(|| {
-            WignerClassificationError::new("msg_gauge: SU(2) sign comparison failed")
-        })?;
-
-        let central = !spatial_central;
-
-        let r_l1 = mat_vec_i32(&g0h.rot, &l1);
-        let total_lattice = add3(
-            &add3(&lattice_sq, &sq_h_match.lattice_shift),
-            &add3(&l1, &r_l1),
-        );
-        let phase = bloch_phase(kx, ky, kz, kd, &total_lattice);
-        let chi0 = Complex64::new(
-            spin_chars_real[sq_local_idx],
-            spin_chars_imag.get(sq_local_idx).copied().unwrap_or(0.0),
-        );
-        let chi = if central { eta_ebar * chi0 } else { chi0 };
-        w_sum += chi * phase;
-        n_mapped += 1;
-    }
-
-    if n_mapped == 0 {
-        return Err(WignerClassificationError::new(
-            "msg_gauge: no spin ops mapped to MSG",
-        ));
-    }
-    let w = w_sum / (n_mapped as f64);
-    let h_dim = spin_lg_op_indices
-        .iter()
-        .enumerate()
-        .find_map(|(local, &global)| {
-            let op = h_spin_seitz.get(global as usize)?;
-            if op.rot == [[1, 0, 0], [0, 1, 0], [0, 0, 1]] {
-                spin_chars_real.get(local).map(|c| c.abs().round().max(1.0))
-            } else {
-                None
-            }
-        })
-        .unwrap_or(1.0);
-
-    let tol = 1e-6;
-    if (w.re - h_dim).abs() < tol && w.im.abs() < tol {
-        MSG_GAUGE_OK.fetch_add(1, Ordering::Relaxed);
-        Ok(CorepType::A)
-    } else if (w.re + h_dim).abs() < tol && w.im.abs() < tol {
-        MSG_GAUGE_OK.fetch_add(1, Ordering::Relaxed);
-        Ok(CorepType::B)
-    } else if (w.re - 1.0).abs() < tol && w.im.abs() < tol {
-        MSG_GAUGE_OK.fetch_add(1, Ordering::Relaxed);
-        Ok(CorepType::A)
-    } else if (w.re + 1.0).abs() < tol && w.im.abs() < tol {
-        MSG_GAUGE_OK.fetch_add(1, Ordering::Relaxed);
-        Ok(CorepType::B)
-    } else if w.norm() < tol {
-        MSG_GAUGE_OK.fetch_add(1, Ordering::Relaxed);
-        Ok(CorepType::C)
-    } else {
-        let count = MSG_GAUGE_W_FAIL.fetch_add(1, Ordering::Relaxed);
-        if count < 3 {
-            eprintln!(
-                "  W_FAIL#{}: sg={} k=({}/{},{}/{},{}/{}) dim={:.0} n_mapped={} w=({:.6},{:.6}) |w|={:.6}",
-                count,
-                ctx.sg,
-                kx,
-                kd,
-                ky,
-                kd,
-                kz,
-                kd,
-                h_dim,
-                n_mapped,
-                w.re,
-                w.im,
-                w.norm()
-            );
-        }
-        Err(WignerClassificationError::with_value(
-            "msg_gauge: non-quantized Wigner indicator for spinor",
-            w.norm(),
-        ))
-    }
-}
-
-/// Wigner test for spinor (double-valued) irreps using SU(2) composition.
-///
-/// Unlike scalar irreps, spinor irreps live in the double group where each
-/// spatial operation {R|t} has two lifts: g and Ēg (Ē = 2π rotation = -1).
-/// The spinor character table from spin.dat assigns characters to specific
-/// double-group elements, indexed by SU(2) lift.
-///
-/// # Arguments
-/// * `ctx` — [`SpinLiftContext`] with H's and G's spin operations.
-///   For black-white MSGs, $$a_0$$'s SU(2) lift is looked up in G's spin ops
-///   because $$g_0 \in G \setminus H$$.
-/// * `spin_chars` — first `n_lg_ops` values are little-group characters
-/// * `spin_lg_op_indices` — local char position → global spin op index
-///
-/// # Returns
-/// `None` if spin ops are unavailable or result is non-quantized.
+/// Test a complete spinor little group. `None` derives the antiunitary indices in H's Hall frame.
+/// Explicit selections must contain every qualifying original MSG index once, in any order.
+/// A missing antiunitary coset is not a Wigner classification.
 pub fn wigner_classify_spinor(
     ctx: &SpinLiftContext,
     input: SpinorWignerInput<'_>,
@@ -4349,504 +4215,16 @@ pub fn wigner_classify_spinor(
     setting_xf: Option<&SettingTransform>,
     anti_lg_indices: Option<&[usize]>,
 ) -> Result<CorepType, WignerClassificationError> {
-    let spin_chars_real = input.characters_real;
-    let spin_chars_imag = input.characters_imag;
-    let spin_lg_op_indices = input.operation_indices;
-    let n_lg_ops = spin_lg_op_indices.len();
-    let [kx, ky, kz] = input.k_vector.numerators;
-    let kd = input.k_vector.denominator;
-    let unitary_mag_indices = group.unitary_indices;
-    let mag_seitz = group.magnetic_ops;
-    let a0_idx = group.antiunitary_representative;
-    let (h_spin_rots, h_spin_trans, h_spin_su2) = ctx.h;
-    let (g_spin_rots, g_spin_trans, g_spin_su2) = ctx.g;
-    if !spin_table_is_well_formed(h_spin_rots, h_spin_trans, h_spin_su2)
-        || !spin_table_is_well_formed(g_spin_rots, g_spin_trans, g_spin_su2)
-    {
-        return Err(WignerClassificationError::new(
-            "spinor operation tables have inconsistent lengths",
-        ));
-    }
-    if n_lg_ops == 0
-        || n_lg_ops != spin_lg_op_indices.len()
-        || spin_chars_real.len() < n_lg_ops
-        || (!spin_chars_imag.is_empty() && spin_chars_imag.len() < n_lg_ops)
-    {
-        return Err(WignerClassificationError::new(
-            "spinor little-group indices and characters have inconsistent lengths",
-        ));
-    }
-    let h_spin_count = h_spin_rots.len() / 9;
-    if spin_lg_op_indices
-        .iter()
-        .any(|&index| index as usize >= h_spin_count)
-    {
-        return Err(WignerClassificationError::new(
-            "spinor little-group operation index is out of range",
-        ));
-    }
-    if a0_idx >= mag_seitz.len()
-        || !mag_seitz[a0_idx].timerev
-        || unitary_mag_indices
-            .iter()
-            .any(|&index| index >= mag_seitz.len() || mag_seitz[index].timerev)
-    {
-        return Err(WignerClassificationError::new(
-            "magnetic operation index is out of range or has the wrong time-reversal role",
-        ));
-    }
-    if let Some(indices) = anti_lg_indices
-        && indices
-            .iter()
-            .any(|&index| index >= mag_seitz.len() || !mag_seitz[index].timerev)
-    {
-        return Err(WignerClassificationError::new(
-            "antiunitary little-group operation index is out of range or unitary",
-        ));
-    }
-
-    // ── Direct anti-coset path (frame-aware, primary) ────────────────────
-    // This path uses setting_xf to transform all operations into the
-    // ISOTROPY data-Hall frame, matching the spin table and character
-    // conventions.  Tried first because the MSG-gauge primary path does
-    // not use the setting transform and can give wrong results when the
-    // MSG frame differs from the data Hall frame.
-    //
-    // Use pre-computed setting-aware indices when available (caller
-    // already filtered with filter_little_group_with_transform).
-    let indices: std::borrow::Cow<[usize]> = if let Some(ix) = anti_lg_indices {
-        std::borrow::Cow::Borrowed(ix)
-    } else {
-        let identity = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
-        let pure_translations: Vec<[f64; 3]> = mag_seitz
-            .iter()
-            .filter(|op| !op.timerev && op.rot == identity)
-            .map(|op| op.trans)
-            .collect();
-        let v: Vec<usize> = mag_seitz
-            .iter()
-            .enumerate()
-            .filter(|(_, op)| {
-                op.timerev && seitz_preserves_k(&op.rot, true, &pure_translations, kx, ky, kz, kd)
-            })
-            .map(|(idx, _)| idx)
-            .collect();
-        std::borrow::Cow::Owned(v)
-    };
-    // ── Direct anti-coset path (primary, frame-aware) ────────────────────
-    // Only MissingSpinData is allowed to fall back to the legacy path.
-    // All other errors must propagate as classification errors.
-    match wigner_classify_spinor_direct_anti_diagnostic(
-        ctx, input, &indices, mag_seitz, setting_xf, None,
-    ) {
-        Ok(result) => return Ok(result),
-        Err(DirectAntiFailure::MissingSpinData) => { /* fall through to legacy */ }
-        Err(e) => {
-            return Err(WignerClassificationError::new(format!(
-                "spinor direct anti path failed: {:?}",
-                e
-            )));
-        }
-    }
-
-    // ── Legacy MSG-gauge primary path (fallback) ─────────────────────────
-    // Used only when the frame-aware direct path lacks spin data.
-    wigner_classify_spinor_primary(ctx, input, group)
-}
-
-fn wigner_classify_spinor_primary(
-    ctx: &SpinLiftContext,
-    input: SpinorWignerInput<'_>,
-    group: WignerGroupContext<'_>,
-) -> Result<CorepType, WignerClassificationError> {
-    let spin_chars_real = input.characters_real;
-    let spin_chars_imag = input.characters_imag;
-    let spin_lg_op_indices = input.operation_indices;
-    let n_lg_ops = spin_lg_op_indices.len();
-    let [kx, ky, kz] = input.k_vector.numerators;
-    let kd = input.k_vector.denominator;
-    let mag_seitz = group.magnetic_ops;
-    let a0_idx = group.antiunitary_representative;
-    // Try MSG-gauge path first (correct coordinate frame).
-    if let Ok(result) = wigner_classify_spinor_msg_gauge(ctx, input, group) {
-        return Ok(result);
-    }
-
-    let (h_spin_rots, h_spin_trans, h_spin_su2) = ctx.h;
-    let (g_spin_rots, g_spin_trans, g_spin_su2) = ctx.g;
-
-    if h_spin_rots.is_empty()
-        || h_spin_trans.is_empty()
-        || h_spin_su2.is_empty()
-        || g_spin_rots.is_empty()
-        || g_spin_trans.is_empty()
-        || g_spin_su2.is_empty()
-        || n_lg_ops == 0
-        || spin_lg_op_indices.is_empty()
-    {
-        return Err(WignerClassificationError::new(
-            "spinor primary: missing spin data",
-        ));
-    }
-
-    // Spin Seitz ops in Bilbao setting — canonical little co-group representatives.
-    let h_spin_seitz = build_spin_seitz(h_spin_rots, h_spin_trans);
-    if h_spin_seitz.is_empty() {
-        return Err(WignerClassificationError::new(
-            "spinor primary: empty spin Seitz ops",
-        ));
-    }
-
-    // H_op → spin global index mapping (for matching (a₀h)² back to spin ops)
-    #[cfg(any(test, feature = "debug-corep"))]
-    let _h_to_spin = build_h_to_spin_map(group.unitary_ops, &h_spin_seitz, spin_lg_op_indices);
-
-    // global spin op index → local character table position
-    let global_to_local: std::collections::HashMap<usize, usize> = spin_lg_op_indices
-        .iter()
-        .enumerate()
-        .map(|(local, &global)| (global as usize, local))
-        .collect();
-
-    // Infer central parity eta_ebar = chi(Ebar)/chi(E) from the character table.
-    // For genuine spinor irreps: -1.0.  For single-valued: +1.0.
-    let eta_ebar = infer_eta_ebar(
-        spin_chars_real,
-        spin_lg_op_indices,
-        &h_spin_seitz,
-        h_spin_su2,
+    classify_spinor_coset(
+        ctx,
+        input,
+        group.magnetic_ops,
+        setting_xf,
+        anti_lg_indices,
+        Some(group),
+        None,
     )
-    .unwrap_or(-1.0);
-
-    let a0 = &mag_seitz[a0_idx];
-
-    // a₀ SU(2) lift: rotation-only lookup in G's spin ops.
-    let g_spin_seitz = build_spin_seitz(g_spin_rots, g_spin_trans);
-    let a0_match = g_spin_seitz
-        .iter()
-        .position(|s| s.rot == a0.rot)
-        .or_else(|| {
-            // For improper rotations (det=-1, e.g. mirrors) that aren't
-            // in the spin database, try the proper rotation counterpart
-            // R_proper = -R (det=+1).  The SU(2) lift of an improper
-            // rotation is ±U(proper_rotation_part), and the ± sign is
-            // handled later by central element detection.
-            let r: Mat3I = [
-                [-a0.rot[0][0], -a0.rot[0][1], -a0.rot[0][2]],
-                [-a0.rot[1][0], -a0.rot[1][1], -a0.rot[1][2]],
-                [-a0.rot[2][0], -a0.rot[2][1], -a0.rot[2][2]],
-            ];
-            g_spin_seitz.iter().position(|s| s.rot == r)
-        })
-        .ok_or_else(|| WignerClassificationError::new("spinor primary: a0 not found in G spin"))?;
-    let u_a0 = spin_su2_at(g_spin_su2, a0_match)
-        .ok_or_else(|| WignerClassificationError::new("spinor primary: a0 SU(2) lift missing"))?;
-
-    // Data-Hall → spin-table origin shift. a₀ comes from MSG/data-Hall and
-    // needs conversion; h is from spin_seitz and is already in spin convention.
-    let origin = hall_to_spin_origin_for_sg(ctx.sg).ok_or_else(|| {
-        WignerClassificationError::new(format!(
-            "spinor primary: Hall-to-spin origin solve failed for SG {}",
-            ctx.sg
-        ))
-    })?;
-    let to_bilbao =
-        |rot: Mat3I, trans: [f64; 3]| -> [f64; 3] { apply_spin_origin_shift(rot, trans, origin) };
-
-    let a0_bilbao = SeitzOp::new(a0.rot, to_bilbao(a0.rot, a0.trans), false);
-
-    // ── Wigner sum over the little co-group ──
-    // W = (1/|H₀|) Σ_{R∈H₀} χ̃(a₀·h_R)
-    //
-    // Co-character:
-    //   χ̃(a₀ h) = ± χ_DG( (a₀h)² ) · exp(2πi k·L)
-    //
-    // Central sign from SU(2):
-    //   (U_a₀·U_h)² ≈ ± U_{(a₀h)²}
-    //   (+) → canonical lift;  (-) → Ē-lift, character flips sign.
-    let mut w_sum = Complex64::ZERO;
-
-    for &global_index in spin_lg_op_indices.iter().take(n_lg_ops) {
-        let global_spin_idx = global_index as usize;
-
-        // Canonical h in Bilbao (already in the correct setting).
-        let h_spin = &h_spin_seitz[global_spin_idx];
-        let u_h = spin_su2_at(h_spin_su2, global_spin_idx).ok_or_else(|| {
-            WignerClassificationError::new("spinor primary: h SU(2) lift missing")
-        })?;
-
-        // Spatial: (a₀ h)² in Bilbao.
-        let (g0h, l1) = compose_seitz(&a0_bilbao, h_spin);
-        let (sq, lattice_sq) = square_seitz(&g0h);
-
-        // Match square's rotation back to spin ops, preferring LG candidates first.
-        // Priority: full Seitz in LG → unique rotation in LG → global rotation.
-        // This avoids position() picking a non-LG candidate when an LG candidate exists.
-        let (sq_spin_idx, sq_in_lg, _match_kind) = match find_sq_spin_lg_first(
-            &sq,
-            &h_spin_seitz,
-            spin_lg_op_indices,
-            centering_shifts_for_sg(ctx.sg),
-        ) {
-            Some(v) => v,
-            None => {
-                eprintln!("  WIGNER_SPINOR: sq_rot not in spin ops, aborting case");
-                return Err(WignerClassificationError::new(
-                    "spinor primary: sq_rot not in spin ops",
-                ));
-            }
-        };
-
-        // SU(2): (U_a₀·U_h)² vs canonical U_{(a₀h)²}.
-        let u_g0h = su2_compose(&u_a0, &u_h);
-        let u_sq = SquareKernel::OldU2.apply(&u_g0h);
-        let u_k = spin_su2_at(h_spin_su2, sq_spin_idx).ok_or_else(|| {
-            WignerClassificationError::new("spinor primary: sq SU(2) lift missing")
-        })?;
-
-        // Central element detection.
-        // central=true: u_sq ≈ -u_k (differs by Ebar)
-        // central=false: u_sq ≈ u_k (same lift)
-        let central = match su2_same_up_to_sign(&u_sq, &u_k) {
-            Some(false) => {
-                SU2_REL_SAME.fetch_add(1, Ordering::Relaxed);
-                false
-            }
-            Some(true) => {
-                SU2_REL_EBAR.fetch_add(1, Ordering::Relaxed);
-                true
-            }
-            None => {
-                SU2_REL_NONE.fetch_add(1, Ordering::Relaxed);
-                // Scan same-rotation candidates
-                let lg_set: std::collections::HashSet<usize> =
-                    spin_lg_op_indices.iter().map(|&x| x as usize).collect();
-                let mut matched_other_lg = false;
-                let mut matched_other_global = false;
-                let mut has_cand = false;
-                for (ci, cs) in h_spin_seitz.iter().enumerate() {
-                    if cs.rot != sq.rot || ci == sq_spin_idx {
-                        continue;
-                    }
-                    has_cand = true;
-                    if let Some(uc) = spin_su2_at(h_spin_su2, ci)
-                        && su2_same_up_to_sign(&u_sq, &uc).is_some()
-                    {
-                        if lg_set.contains(&ci) {
-                            matched_other_lg = true;
-                        } else {
-                            matched_other_global = true;
-                        }
-                    }
-                }
-                if matched_other_lg {
-                    NONE_MATCH_OTHER_LG.fetch_add(1, Ordering::Relaxed);
-                } else if matched_other_global {
-                    NONE_MATCH_OTHER_GLOBAL.fetch_add(1, Ordering::Relaxed);
-                } else if has_cand {
-                    NONE_NO_MATCH_HAS_CAND.fetch_add(1, Ordering::Relaxed);
-                } else {
-                    NONE_NO_CANDIDATE.fetch_add(1, Ordering::Relaxed);
-                }
-                // Det distribution
-                let det_a0 = a0.rot[0][0]
-                    * (a0.rot[1][1] * a0.rot[2][2] - a0.rot[1][2] * a0.rot[2][1])
-                    - a0.rot[0][1] * (a0.rot[1][0] * a0.rot[2][2] - a0.rot[1][2] * a0.rot[2][0])
-                    + a0.rot[0][2] * (a0.rot[1][0] * a0.rot[2][1] - a0.rot[1][1] * a0.rot[2][0]);
-                if det_a0 > 0 {
-                    NONE_DET_A0_P1.fetch_add(1, Ordering::Relaxed);
-                } else {
-                    NONE_DET_A0_M1.fetch_add(1, Ordering::Relaxed);
-                }
-                let det_g0h = g0h.rot[0][0]
-                    * (g0h.rot[1][1] * g0h.rot[2][2] - g0h.rot[1][2] * g0h.rot[2][1])
-                    - g0h.rot[0][1]
-                        * (g0h.rot[1][0] * g0h.rot[2][2] - g0h.rot[1][2] * g0h.rot[2][0])
-                    + g0h.rot[0][2]
-                        * (g0h.rot[1][0] * g0h.rot[2][1] - g0h.rot[1][1] * g0h.rot[2][0]);
-                if det_g0h > 0 {
-                    NONE_DET_G0H_P1.fetch_add(1, Ordering::Relaxed);
-                } else {
-                    NONE_DET_G0H_M1.fetch_add(1, Ordering::Relaxed);
-                }
-                // Test 6 alternative antiunitary square formulas
-                let u_cj = conj_pauli(&u_g0h);
-                let alts = [
-                    su2_compose(&u_g0h, &u_g0h),             // U^2 (raw)
-                    neg_pauli(&su2_compose(&u_g0h, &u_g0h)), // -U^2
-                    su2_compose(&u_g0h, &u_cj),              // U U*
-                    neg_pauli(&su2_compose(&u_g0h, &u_cj)),  // -U U*
-                    su2_compose(&u_cj, &u_g0h),              // U* U
-                    neg_pauli(&su2_compose(&u_cj, &u_g0h)),  // -U* U
-                ];
-                let matches: Vec<bool> = alts
-                    .iter()
-                    .map(|a| su2_same_up_to_sign(a, &u_k).is_some())
-                    .collect();
-                if matches[0] {
-                    NONE_ALT_RAW.fetch_add(1, Ordering::Relaxed);
-                }
-                if matches[1] {
-                    NONE_ALT_NEG_RAW.fetch_add(1, Ordering::Relaxed);
-                }
-                if matches[2] {
-                    NONE_ALT_UUSTAR.fetch_add(1, Ordering::Relaxed);
-                }
-                if matches[3] {
-                    NONE_ALT_NEG_UUSTAR.fetch_add(1, Ordering::Relaxed);
-                }
-                if matches[4] {
-                    NONE_ALT_STARU.fetch_add(1, Ordering::Relaxed);
-                }
-                if matches[5] {
-                    NONE_ALT_NEG_STARU.fetch_add(1, Ordering::Relaxed);
-                }
-                if !matches.iter().any(|&m| m) {
-                    NONE_ALT_NONE.fetch_add(1, Ordering::Relaxed);
-                }
-                // J-insertion antiunitary square: J = i*sigma_y = [0,0,1,0]
-                let j = [0.0, 0.0, 1.0, 0.0];
-                let ju = su2_compose(&j, &u_g0h);
-                let uj = su2_compose(&u_g0h, &j);
-                let sq_ju = su2_compose(&ju, &conj_pauli(&ju));
-                let sq_uj = su2_compose(&uj, &conj_pauli(&uj));
-                let j_matches = [
-                    su2_same_up_to_sign(&sq_ju, &u_k).is_some(),
-                    su2_same_up_to_sign(&neg_pauli(&sq_ju), &u_k).is_some(),
-                    su2_same_up_to_sign(&sq_uj, &u_k).is_some(),
-                    su2_same_up_to_sign(&neg_pauli(&sq_uj), &u_k).is_some(),
-                ];
-                if j_matches[0] {
-                    NONE_JU_JU_STAR.fetch_add(1, Ordering::Relaxed);
-                }
-                if j_matches[1] {
-                    NONE_NEG_JU_JU_STAR.fetch_add(1, Ordering::Relaxed);
-                }
-                if j_matches[2] {
-                    NONE_UJ_UJ_STAR.fetch_add(1, Ordering::Relaxed);
-                }
-                if j_matches[3] {
-                    NONE_NEG_UJ_UJ_STAR.fetch_add(1, Ordering::Relaxed);
-                }
-                if !j_matches.iter().any(|&m| m) {
-                    NONE_J_NONE.fetch_add(1, Ordering::Relaxed);
-                }
-                // G-gauge oracle: all SU(2) in G spin database
-                if let Some((h_g_idx, _)) = find_spin_in_db(h_spin, &g_spin_seitz) {
-                    if let Some((sq_g_idx, _)) = find_spin_in_db(&sq, &g_spin_seitz) {
-                        if let Some(u_h_g_val) = spin_su2_at(g_spin_su2, h_g_idx) {
-                            if let Some(u_sq_g_table_val) = spin_su2_at(g_spin_su2, sq_g_idx) {
-                                let u_g0h_g = su2_compose(&u_a0, &u_h_g_val);
-                                let u_sq_g = su2_compose(&u_g0h_g, &u_g0h_g);
-                                match su2_same_up_to_sign(&u_sq_g, &u_sq_g_table_val) {
-                                    Some(false) => GGAUGE_SAME.fetch_add(1, Ordering::Relaxed),
-                                    Some(true) => GGAUGE_EBAR.fetch_add(1, Ordering::Relaxed),
-                                    None => GGAUGE_NONE.fetch_add(1, Ordering::Relaxed),
-                                };
-                            } else {
-                                GGAUGE_NONE.fetch_add(1, Ordering::Relaxed);
-                            }
-                        } else {
-                            GGAUGE_NONE.fetch_add(1, Ordering::Relaxed);
-                        }
-                    } else {
-                        GGAUGE_SQ_LOOKUP_FAIL.fetch_add(1, Ordering::Relaxed);
-                    }
-                } else {
-                    GGAUGE_H_LOOKUP_FAIL.fetch_add(1, Ordering::Relaxed);
-                }
-                return Err(WignerClassificationError::new(
-                    "spinor primary: SU(2) square not comparable to canonical lift",
-                ));
-            }
-        };
-
-        // Character from LG table (if sq ∈ LG) or from extended table.
-        let sq_local_idx = if sq_in_lg {
-            *global_to_local.get(&sq_spin_idx).ok_or_else(|| {
-                WignerClassificationError::new("spinor primary: spin→local lookup missing")
-            })?
-        } else {
-            // sq outside LG: need extended character, abort case.
-            eprintln!(
-                "  WIGNER_SPINOR: sq[{}] not in LG idxs, aborting case",
-                sq_spin_idx
-            );
-            return Err(WignerClassificationError::new(
-                "spinor primary: square not in LG",
-            ));
-        };
-
-        // Bloch phase from total lattice shift.
-        let r_l1 = mat_vec_i32(&g0h.rot, &l1);
-        let total_l = add3(&lattice_sq, &add3(&l1, &r_l1));
-        let phase = bloch_phase(kx, ky, kz, kd, &total_l);
-
-        let chi0 = Complex64::new(
-            spin_chars_real[sq_local_idx],
-            spin_chars_imag.get(sq_local_idx).copied().unwrap_or(0.0),
-        );
-        let chi = if central { eta_ebar * chi0 } else { chi0 };
-
-        w_sum += chi * phase;
-    }
-
-    // W = w_sum / |H₀|  (little co-group order = n_lg_ops)
-    let w = w_sum / (n_lg_ops as f64);
-
-    // Robust dimension: find the identity canonical lift in spin_lg_op_indices.
-    // spin_chars[0] may NOT be χ(E) — canonical lifts may be reordered.
-    let id_rot: Mat3I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
-    let u_id = [1.0, 0.0, 0.0, 0.0];
-    let h_dim = spin_lg_op_indices
-        .iter()
-        .map(|&x| x as usize)
-        .find_map(|si| {
-            let sop = h_spin_seitz.get(si)?;
-            if sop.rot != id_rot {
-                return None;
-            }
-            let u = spin_su2_at(h_spin_su2, si)?;
-            if su2_same_up_to_sign(&u, &u_id) != Some(false) {
-                return None;
-            }
-            let local = *global_to_local.get(&si)?;
-            spin_chars_real
-                .get(local)
-                .map(|&c| c.abs().round().max(1.0))
-        })
-        .unwrap_or_else(|| {
-            spin_chars_real
-                .first()
-                .map(|&c| c.abs().round().max(1.0))
-                .unwrap_or(1.0)
-        });
-
-    // Classification.  For spinor irreps: W = +dim → Type A, W = -dim → Type B,
-    // W = 0 → Type C.  Also accept W = ±1 for 1D irreps.
-    let tol = 1e-6;
-    if (w.re - h_dim).abs() < tol && w.im.abs() < tol {
-        OLD_PATH_OK.fetch_add(1, Ordering::Relaxed);
-        Ok(CorepType::A)
-    } else if (w.re + h_dim).abs() < tol && w.im.abs() < tol {
-        OLD_PATH_OK.fetch_add(1, Ordering::Relaxed);
-        Ok(CorepType::B)
-    } else if (w.re - 1.0).abs() < tol && w.im.abs() < tol {
-        OLD_PATH_OK.fetch_add(1, Ordering::Relaxed);
-        Ok(CorepType::A)
-    } else if (w.re + 1.0).abs() < tol && w.im.abs() < tol {
-        OLD_PATH_OK.fetch_add(1, Ordering::Relaxed);
-        Ok(CorepType::B)
-    } else if w.norm() < tol {
-        OLD_PATH_OK.fetch_add(1, Ordering::Relaxed);
-        Ok(CorepType::C)
-    } else {
-        OLD_PATH_FAIL.fetch_add(1, Ordering::Relaxed);
-        Err(WignerClassificationError::with_value(
-            "spinor primary: non-quantized Wigner indicator",
-            w.norm(),
-        ))
-    }
+    .map_err(|e| WignerClassificationError::new(format!("spinor direct anti path failed: {e:?}")))
 }
 
 // ── Type A intertwiner + matrix utilities ────────────────────────────────────
@@ -5249,6 +4627,99 @@ mod tests {
     }
 
     #[test]
+    fn exact_double_reduction_respects_order_for_c2z_and_c4z_times_c2x() {
+        for (sg, right, product) in [(16, 2, 3), (89, 4, 7)] {
+            let (rot, trans, lifts) = crate::irrep::types::IrrepRecord::spin_ops_for_sg(sg);
+            let ops = build_spin_seitz(rot, trans);
+            let reduction = compose_and_reduce_exact_double_seitz(
+                &ops[1],
+                &spin_su2_at(lifts, 1).unwrap(),
+                &ops[right],
+                &spin_su2_at(lifts, right).unwrap(),
+                &ops,
+                lifts,
+            )
+            .unwrap();
+            assert_eq!(reduction.spatial.op_index, product, "SG{sg}");
+            assert_eq!(reduction.spatial.lattice_shift, [0; 3]);
+            assert_eq!(reduction.spin_central, LiftRelation::Same);
+        }
+    }
+
+    #[test]
+    fn all_exact_double_products_match_ordered_pauli_matrices() {
+        fn pauli(q: [f64; 4]) -> [[Complex64; 2]; 2] {
+            // Resolve each ten-decimal spin coefficient before multiplying the matrices.
+            let [w, x, y, z] = q.map(|v| match v.abs().to_bits() {
+                0x3fe6_a09e_6681_151e => std::f64::consts::FRAC_1_SQRT_2.copysign(v),
+                0x3feb_b67a_e85a_702f => (3.0_f64.sqrt() / 2.0).copysign(v),
+                _ if matches!(v.abs(), 0.0 | 0.5 | 1.0) => v,
+                _ => panic!("unexpected Pauli coefficient {v}"),
+            });
+            [
+                [Complex64::new(w, z), Complex64::new(y, x)],
+                [Complex64::new(-y, x), Complex64::new(w, -z)],
+            ]
+        }
+        let mut counts = [0usize; 2];
+        for sg in 1..=230 {
+            let (rot, trans, lifts) = crate::irrep::types::IrrepRecord::spin_ops_for_sg(sg);
+            let ops = build_spin_seitz(rot, trans);
+            let numerators: Vec<_> = ops
+                .iter()
+                .map(|op| op.trans.map(|x| (12.0 * x).round() as i32))
+                .collect();
+            let index: std::collections::HashMap<_, _> = ops
+                .iter()
+                .enumerate()
+                .map(|(i, op)| ((op.rot, numerators[i]), i))
+                .collect();
+            assert_eq!(index.len(), ops.len());
+            let q = lifts.as_chunks::<4>().0;
+            let matrices: Vec<_> = q.iter().copied().map(pauli).collect();
+            for (i, left) in ops.iter().enumerate() {
+                for (j, right) in ops.iter().enumerate() {
+                    let rotation: Mat3I = std::array::from_fn(|a| {
+                        std::array::from_fn(|b| {
+                            (0..3).map(|p| left.rot[a][p] * right.rot[p][b]).sum()
+                        })
+                    });
+                    let translation: [i32; 3] = std::array::from_fn(|a| {
+                        numerators[i][a]
+                            + (0..3)
+                                .map(|p| left.rot[a][p] * numerators[j][p])
+                                .sum::<i32>()
+                    });
+                    let target = index[&(rotation, translation.map(|x| x.rem_euclid(12)))];
+                    let product = compose_and_reduce_exact_double_seitz(
+                        left, &q[i], right, &q[j], &ops, lifts,
+                    )
+                    .unwrap_or_else(|error| panic!("SG{sg}: {i} × {j}: {error}"));
+                    assert_eq!(product.spatial.op_index, target);
+                    assert_eq!(
+                        product.spatial.lattice_shift,
+                        translation.map(|x| x.div_euclid(12))
+                    );
+                    let central = product.spin_central == LiftRelation::EBar;
+                    counts[usize::from(central)] += 1;
+                    let sign = if central { -1.0 } else { 1.0 };
+                    for a in 0..2 {
+                        for b in 0..2 {
+                            let actual = matrices[i][a][0] * matrices[j][0][b]
+                                + matrices[i][a][1] * matrices[j][1][b];
+                            assert!(
+                                (actual - sign * matrices[target][a][b]).norm() < 1e-12,
+                                "SG{sg}: {i} × {j} at ({a},{b})"
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        assert_eq!(counts, [176_861, 107_228]);
+    }
+
+    #[test]
     fn conjugated_spin_lift_is_invariant_under_central_sign_of_a0() {
         let half = std::f64::consts::FRAC_1_SQRT_2;
         let a0 = [half, 0.0, 0.0, half];
@@ -5562,6 +5033,51 @@ mod tests {
     }
 
     #[test]
+    fn representative_scalar_and_cir_require_the_complete_finite_unitary_selection() {
+        let (mag, h) = data_hall_seitz(9);
+        let check = |g, k| {
+            assert!(wigner_classify(&[1., 1.], g, k).is_err());
+            assert!(wigner_classify_cir(&[1., 0., 1., 0.], g, k).is_err());
+        };
+        let g = group(&[0, 1], &mag, &h, 2);
+        for d in [0, -1, i8::MIN] {
+            check(g, KVector::new([0; 3], d));
+        }
+        for indices in [&[0][..], &[0, 0], &[0, 2], &[0, usize::MAX]] {
+            check(group(indices, &mag, &h, 2), gamma());
+        }
+        let mut bad_h = h.clone();
+        bad_h[1].timerev = true;
+        check(group(&[0, 1], &mag, &bad_h, 2), gamma());
+        assert!(wigner_classify(&[1., f64::NAN], g, gamma()).is_err());
+        assert!(wigner_classify_cir(&[1., 0., 1., f64::INFINITY], g, gamma()).is_err());
+        assert_eq!(
+            wigner_classify(&[1., 1.], group(&[1, 0], &mag[..3], &h, 2), gamma()),
+            Ok(CorepType::A)
+        );
+        let row = [1., 0., 1., 0.];
+        for ops in [&mag[..3], &mag[..]] {
+            assert!(wigner_classify_cir_direct(&row, &[2], ops, &h, gamma()).is_err());
+            assert!(wigner_direct_anti_coset(&row, &[2], ops, &h, gamma()).is_err());
+        }
+    }
+
+    #[test]
+    fn direct_cir_keeps_centering_multiplicity_and_checks_the_little_group() {
+        let (mag, h) = data_hall_seitz(22);
+        assert_eq!(h.len(), 1);
+        assert_eq!(mag[2].rot, mag[3].rot);
+        assert_eq!(mag[2].trans, mag[3].trans);
+        assert_eq!(
+            wigner_classify_cir_direct(&[1., 0.], &[3, 2], &mag, &h, gamma()),
+            Ok(CorepType::A)
+        );
+        let k = KVector::new([0, 1, 1], 2);
+        assert!(wigner_classify_cir_direct(&[1., 0.], &[2, 3], &mag, &h, k).is_err());
+        assert!(wigner_classify(&[1.], group(&[0, 1], &mag, &h, 2), k).is_err());
+    }
+
+    #[test]
     fn direct_cir_uni3_requires_the_anti_translation_at_z() {
         let (mag, h) = data_hall_seitz(3);
         let e = mag.iter().position(|op| !op.timerev).unwrap();
@@ -5583,6 +5099,23 @@ mod tests {
             assert!(classify(&[b], k).is_err());
             assert!(wigner_direct_anti_coset(&row, &[b], &mag, &h, k).is_err());
         }
+    }
+
+    #[test]
+    fn wigner_rejects_mixed_translation_cosets_even_when_their_squares_quantize() {
+        let (mag, h) = data_hall_seitz(3);
+        let z = KVector::new([0, 0, 1], 2);
+        let row = [1., 0.];
+        let mut mixed = mag;
+        mixed.push(SeitzOp::new(h[0].rot, [0.; 3], true));
+        for indices in [[1, 2], [2, 1]] {
+            assert!(wigner_classify_cir_direct(&row, &indices, &mixed, &h, z).is_err());
+            assert!(wigner_direct_anti_coset(&row, &indices, &mixed, &h, z).is_err());
+        }
+        mixed[1].timerev = false;
+        let g = group(&[0, 1], &mixed, &h, 2);
+        assert!(wigner_classify(&[1.], g, z).is_err());
+        assert!(wigner_classify_cir(&row, g, z).is_err());
     }
 
     #[test]
@@ -5648,6 +5181,385 @@ mod tests {
         assert!(value.im.abs() < 1e-12);
     }
 
+    struct SpinorCase {
+        ctx: SpinLiftContext,
+        input: SpinorWignerInput<'static>,
+        mag: Vec<SeitzOp>,
+        hall: Vec<SeitzOp>,
+        setting: Option<SettingTransform>,
+    }
+
+    impl SpinorCase {
+        fn new(uni: usize, label: &str) -> Self {
+            use crate::irrep::{corep, query::irreps_of, types::IrrepRecord};
+            let info = corep::identify_unitary_subgroup_with_hall(uni).unwrap();
+            let row = irreps_of(info.sg as u8)
+                .iter()
+                .find(|r| r.spinor && r.ml == label)
+                .unwrap();
+            Self {
+                ctx: SpinLiftContext {
+                    sg: row.sg,
+                    h: row.spin_ops(),
+                    g: IrrepRecord::spin_ops_for_sg(corep::parent_spatial_sg(uni).unwrap() as u8),
+                },
+                input: SpinorWignerInput {
+                    characters_real: row.characters(),
+                    characters_imag: row.spin_character_imag(),
+                    operation_indices: row.spin_lg_op_indices(),
+                    k_vector: row.k_vector(),
+                },
+                mag: ops_to_seitz(&corep::get_magnetic_operations(uni).unwrap()),
+                hall: ops_to_seitz(&info.ops_from_hall),
+                setting: info.msg_to_data,
+            }
+        }
+
+        fn reject(
+            &self,
+            input: SpinorWignerInput<'_>,
+            unitary: &[usize],
+            anti: &[usize],
+            a0: usize,
+        ) {
+            let xf = self.setting.as_ref();
+            let mut trace = Vec::new();
+            assert!(
+                wigner_classify_spinor_direct_anti_diagnostic(
+                    &self.ctx,
+                    input,
+                    anti,
+                    &self.mag,
+                    xf,
+                    Some(&mut trace),
+                )
+                .is_err()
+            );
+            assert!(trace.is_empty());
+            let err = wigner_classify_spinor_direct_anti(&self.ctx, input, anti, &self.mag, xf)
+                .unwrap_err();
+            assert_eq!(err.wigner_value, None);
+            let group = group(unitary, &self.mag, &self.hall, a0);
+            assert!(wigner_classify_spinor(&self.ctx, input, group, xf, Some(anti)).is_err());
+        }
+    }
+
+    #[test]
+    fn spinor_uni3_rejects_wrong_role_denominator_and_invalid_hall_context() {
+        let case = SpinorCase::new(3, "Z2");
+        let xf = case.setting.as_ref();
+        let classify = |group| wigner_classify_spinor(&case.ctx, case.input, group, xf, Some(&[1]));
+        let g = group(&[0], &case.mag, &case.hall, 1);
+        assert_eq!(classify(g), Ok(CorepType::A));
+        for indices in [&[0][..], &[], &[1, 1], &[usize::MAX]] {
+            case.reject(case.input, &[0], indices, 1);
+        }
+        for d in [0, -2, i8::MIN] {
+            let bad = SpinorWignerInput {
+                k_vector: KVector::new([0, 0, 1], d),
+                ..case.input
+            };
+            case.reject(bad, &[0], &[1], 1);
+            assert!(wigner_classify_spinor(&case.ctx, bad, g, xf, None).is_err());
+        }
+        for unitary in [&[][..], &[0, 0], &[1], &[usize::MAX]] {
+            assert!(
+                classify(WignerGroupContext {
+                    unitary_indices: unitary,
+                    ..g
+                })
+                .is_err()
+            );
+        }
+        assert!(
+            classify(WignerGroupContext {
+                antiunitary_representative: 0,
+                ..g
+            })
+            .is_err()
+        );
+        assert!(
+            classify(WignerGroupContext {
+                unitary_ops: &case.mag,
+                ..g
+            })
+            .is_err()
+        );
+        assert!(
+            classify(WignerGroupContext {
+                unitary_ops: &[],
+                ..g
+            })
+            .is_err()
+        );
+    }
+
+    #[test]
+    fn spinor_uni9_checks_membership_before_evaluating_the_first_square() {
+        let mut case = SpinorCase::new(9, "A3");
+        let mut trace = Vec::new();
+        let diag = wigner_classify_spinor_direct_anti_diagnostic(
+            &case.ctx,
+            case.input,
+            &[3, 2],
+            &case.mag,
+            case.setting.as_ref(),
+            Some(&mut trace),
+        );
+        assert_eq!(diag, Ok(CorepType::C));
+        assert_eq!(
+            trace
+                .iter()
+                .map(|t| (t.b_idx, t.contrib_re))
+                .collect::<Vec<_>>(),
+            [(3, 1.0), (2, -1.0)]
+        );
+        for indices in [&[2][..], &[3], &[2, 2], &[3, 3], &[2, 1], &[2, 4], &[]] {
+            case.reject(case.input, &[0, 1], indices, 2);
+        }
+        for data in [
+            spinor_input(&[1., 0.], &[0., -1.], &[0, 0]),
+            spinor_input(&[1., 0.], &[0., -1.], &[0, 2]),
+            spinor_input(&[1., 0.], &[0., f64::NAN], &[0, 1]),
+            spinor_input(&[1., f64::INFINITY], &[0., -1.], &[0, 1]),
+            spinor_input(&[1., 0., 0.], &[0., -1.], &[0, 1]),
+            spinor_input(&[1., 0.], &[0., -1., 0.], &[0, 1]),
+            spinor_input(&[0., 0.], &[0., -1.], &[0, 1]),
+            spinor_input(&[1.], &[0.], &[0]),
+        ] {
+            case.reject(
+                SpinorWignerInput {
+                    k_vector: case.input.k_vector,
+                    ..data
+                },
+                &[0, 1],
+                &[2, 3],
+                2,
+            );
+        }
+        let duplicate_h = [case.hall[0].clone(), case.hall[0].clone()];
+        for h in [&case.hall[..1], &duplicate_h] {
+            let g = group(&[0, 1], &case.mag, h, 2);
+            assert!(
+                wigner_classify_spinor(&case.ctx, case.input, g, case.setting.as_ref(), None)
+                    .is_err()
+            );
+        }
+        case.mag[3] = case.mag[2].clone();
+        case.reject(case.input, &[0, 1], &[2, 3], 2);
+        case.mag = vec![case.mag[0].clone(), case.mag[2].clone()];
+        case.reject(case.input, &[0], &[1], 1);
+    }
+
+    #[test]
+    fn spinor_auto_coset_uses_data_hall_translations_and_preserves_raw_indices() {
+        for (uni, label, anti, spin_count) in [
+            (22, "GM2", [2, 3], 1),
+            (41, "R2", [2, 3], 1),
+            (751, "R3", [3, 7], 4),
+        ] {
+            let case = SpinorCase::new(uni, label);
+            let xf = case.setting.as_ref();
+            let g = group(&[0, 1], &case.mag, &case.hall, anti[0]);
+            assert_eq!(case.input.operation_indices.len(), spin_count);
+            for selection in [Some(anti.as_slice()), None] {
+                assert_eq!(
+                    wigner_classify_spinor(&case.ctx, case.input, g, xf, selection),
+                    Ok(CorepType::A),
+                    "UNI{uni}"
+                );
+            }
+            let raw_h: Vec<_> = case.mag.iter().filter(|op| !op.timerev).cloned().collect();
+            let raw = WignerGroupContext {
+                unitary_ops: &raw_h,
+                ..g
+            };
+            assert_eq!(
+                wigner_classify_spinor(&case.ctx, case.input, raw, xf, None),
+                Ok(CorepType::A)
+            );
+            case.reject(case.input, &[0, 1], &[], anti[0]);
+            if uni == 751 {
+                case.reject(case.input, &[0, 1], &[2, 3, 6, 7], 3);
+                let bad = WignerGroupContext {
+                    antiunitary_representative: 2,
+                    ..g
+                };
+                assert!(wigner_classify_spinor(&case.ctx, case.input, bad, xf, None).is_err());
+            }
+        }
+        let case = SpinorCase::new(22, "T2");
+        let g = group(&[0, 1], &case.mag, &case.hall, 2);
+        assert!(
+            wigner_classify_spinor(&case.ctx, case.input, g, case.setting.as_ref(), None).is_err()
+        );
+    }
+
+    #[test]
+    fn time_reversal_square_preserves_the_fourfold_axis_orientation() {
+        let half = std::f64::consts::FRAC_1_SQRT_2;
+        for sign in [1., -1.] {
+            let q = [half, 0., 0., -sign * half];
+            let actual = SquareKernel::JLeft.apply(&q);
+            assert_eq!(
+                su2_lift_relation(&actual, &[0., 0., 0., sign]),
+                Some(LiftRelation::Same)
+            );
+            assert_eq!(actual, neg_pauli(&SquareKernel::OldU2.apply(&q)));
+        }
+    }
+
+    #[test]
+    fn spinor_uni902_parent_square_gauge_cannot_exchange_w3_and_w4() {
+        let first = SpinorCase::new(902, "W3");
+        let (rot, trans, lifts) = first.ctx.g;
+        let mut flipped = lifts.to_vec();
+        let c2z = [-1, 0, 0, 0, -1, 0, 0, 0, 1];
+        for (r, lift) in rot
+            .as_chunks::<9>()
+            .0
+            .iter()
+            .zip(flipped.as_chunks_mut::<4>().0.iter_mut())
+        {
+            if *r == c2z {
+                for x in lift {
+                    *x = -*x;
+                }
+            }
+        }
+        assert_ne!(flipped, lifts);
+        static FLIPPED: OnceLock<Vec<f64>> = OnceLock::new();
+        let changed = SpinLiftContext {
+            g: (rot, trans, FLIPPED.get_or_init(|| flipped)),
+            ..first.ctx.clone()
+        };
+        let turn = SettingTransform {
+            basis: [[1., 0., 0.], [0., -1., 0.], [0., 0., -1.]],
+            origin: [0.; 3],
+        };
+        for (case, expected, turned) in [
+            (first, CorepType::B, CorepType::A),
+            (SpinorCase::new(902, "W4"), CorepType::A, CorepType::B),
+        ] {
+            for (xf, target) in [(None, expected), (Some(&turn), turned)] {
+                for ctx in [&case.ctx, &changed] {
+                    let mut trace = Vec::new();
+                    let result = wigner_classify_spinor_direct_anti_diagnostic(
+                        ctx,
+                        case.input,
+                        &[12, 9, 6, 2],
+                        &case.mag,
+                        xf,
+                        Some(&mut trace),
+                    );
+                    assert_eq!(result, Ok(target), "{xf:?}: {trace:?}");
+                    assert_eq!(trace.len(), 4);
+                    assert!(trace.iter().all(|t| *t.sq_rot.as_flattened() == c2z));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn spinor_uni669_shearing_the_transverse_plane_preserves_the_screw_axis() {
+        use crate::irrep::{corep::get_magnetic_operations, types::IrrepRecord};
+        let mag = ops_to_seitz(&get_magnetic_operations(669).unwrap());
+        let anti = mag
+            .iter()
+            .enumerate()
+            .filter_map(|(i, b)| b.timerev.then_some(i))
+            .collect::<Vec<_>>();
+        let ctx = SpinLiftContext {
+            h: IrrepRecord::spin_ops_for_sg(4),
+            g: IrrepRecord::spin_ops_for_sg(76),
+            sg: 4,
+        };
+        let input = SpinorWignerInput {
+            k_vector: KVector::new([0, 1, 0], 2),
+            ..spinor_input(&[1., 1.], &[0., 0.], &[0, 1])
+        };
+        // At Y the 2₁ screw squares to +1 (EBar times −1), so χ(2₁)=+1 is allowed.
+        for (hand, expected) in [(1., CorepType::B), (-1., CorepType::A)] {
+            for shear in [0., 1., -2.] {
+                let xf = SettingTransform {
+                    basis: [[hand, 0., 0.], [0., 0., 1.], [shear, -1., 0.]],
+                    origin: [0.; 3],
+                };
+                let mut trace = Vec::new();
+                let result = wigner_classify_spinor_direct_anti_diagnostic(
+                    &ctx,
+                    input,
+                    &anti,
+                    &mag,
+                    Some(&xf),
+                    Some(&mut trace),
+                );
+                assert_eq!(result, Ok(expected), "{xf:?}: {trace:?}");
+                assert_eq!(trace.len(), 2);
+                assert!(
+                    trace
+                        .iter()
+                        .all(|term| (term.contrib_re + hand).abs() < 1e-10)
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn spinor_uni902_requires_imaginary_characters_even_when_real_parts_vanish() {
+        for (label, expected) in [("W3", CorepType::B), ("W4", CorepType::A)] {
+            let case = SpinorCase::new(902, label);
+            let a = [2, 6, 9, 12];
+            let u = [0, 1, 3, 10];
+            let g = group(&u, &case.mag, &case.hall, a[0]);
+            let xf = case.setting.as_ref();
+            assert_eq!(
+                wigner_classify_spinor(&case.ctx, case.input, g, xf, None),
+                Ok(expected)
+            );
+            assert_eq!(
+                wigner_classify_spinor_direct_anti(&case.ctx, case.input, &a, &case.mag, xf),
+                Ok(expected)
+            );
+            for imag in [&[][..], &[0.0]] {
+                case.reject(
+                    SpinorWignerInput {
+                        characters_imag: imag,
+                        ..case.input
+                    },
+                    &u,
+                    &a,
+                    a[0],
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn spinor_wide_rotation_and_basis_do_not_overflow() {
+        let mut case = SpinorCase::new(3, "Z2");
+        let shear = SettingTransform {
+            basis: [[1., 46341., 0.], [0., 1., 0.], [0., 0., 1.]],
+            origin: [0.; 3],
+        };
+        let g = group(&[0], &case.mag, &case.hall, 1);
+        assert_eq!(
+            wigner_classify_spinor(&case.ctx, case.input, g, Some(&shear), None),
+            Ok(CorepType::A)
+        );
+        assert_eq!(spin_su2_at(case.ctx.h.2, usize::MAX), None);
+        case.setting = None;
+        case.input.k_vector = gamma();
+        for rot in [
+            [[1300, 1 - 1300 * 1300, 0], [1, -1300, 0], [0, 0, -1]],
+            [[1, i32::MIN, 0], [0, -1, 0], [0, 0, -1]],
+            [[1, i32::MAX, 0], [0, 1, 0], [0, 0, 1]],
+        ] {
+            case.mag[1].rot = rot;
+            case.reject(case.input, &[0], &[1], 1);
+        }
+    }
+
     #[test]
     fn spinor_direct_anti_rejects_index_and_character_mismatches() {
         static ROTATIONS: [i32; 9] = [1, 0, 0, 0, 1, 0, 0, 0, 1];
@@ -5663,7 +5575,7 @@ mod tests {
         assert_eq!(
             wigner_classify_spinor_direct_anti_diagnostic(
                 &ctx,
-                spinor_input(&[1.0], &[], &[0]),
+                spinor_input(&[1.0], &[0.0], &[0]),
                 &[1],
                 std::slice::from_ref(&anti),
                 None,
@@ -5690,7 +5602,7 @@ mod tests {
         assert_eq!(
             wigner_classify_spinor_direct_anti_diagnostic(
                 &ctx,
-                spinor_input(&[1.0], &[], &[0]),
+                spinor_input(&[1.0], &[0.0], &[0]),
                 &[0],
                 &[anti],
                 Some(&singular),
@@ -5701,7 +5613,7 @@ mod tests {
     }
 
     #[test]
-    fn spinor_classifier_rejects_legacy_fallback_index_contract_violations() {
+    fn spinor_classifier_rejects_index_contract_violations() {
         static ROTATIONS: [i32; 9] = [1, 0, 0, 0, 1, 0, 0, 0, 1];
         static TRANSLATIONS: [f64; 3] = [0.0; 3];
         static SU2: [f64; 4] = [1.0, 0.0, 0.0, 0.0];
@@ -5718,7 +5630,7 @@ mod tests {
         let classify = |spin_indices: &[u16], unitary: &[usize], a0_idx| {
             wigner_classify_spinor(
                 &ctx,
-                spinor_input(&[1.0], &[], spin_indices),
+                spinor_input(&[1.0], &[0.0], spin_indices),
                 group(unitary, &mag, &h, a0_idx),
                 None,
                 Some(&[1]),
@@ -6082,7 +5994,15 @@ mod tests {
     fn diagnostic_square_rejects_invalid_indices() {
         let id = SeitzOp::new([[1, 0, 0], [0, 1, 0], [0, 0, 1]], [0.0; 3], false);
         let theta = SeitzOp::new(id.rot, [0.0; 3], true);
-        let magnetic_ops = [id.clone(), theta];
+        let mut magnetic_ops = [id.clone(), theta];
+        let h = std::slice::from_ref(&id);
+        assert!(
+            debug_unwrapped_square(0, group(&[0], &magnetic_ops, h, 1), KVector::new([0; 3], 0))
+                .is_err()
+        );
+        magnetic_ops[1].rot[0][1] = i32::MAX;
+        assert!(debug_unwrapped_square(0, group(&[0], &magnetic_ops, h, 1), gamma()).is_err());
+        assert!(wigner_direct_anti_coset(&[1., 0.], &[1], &magnetic_ops, h, gamma()).is_err());
 
         assert!(
             debug_unwrapped_square(

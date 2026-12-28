@@ -224,3 +224,86 @@ fn exact_bloch_factors_include_full_translations_and_signed_phases()
     assert!(KVector::new([1; 3], -1).exact().is_err());
     Ok(())
 }
+
+#[cfg(feature = "irrep")]
+#[test]
+fn bloch_products_reduce_only_complete_turns() -> Result<(), Box<dyn std::error::Error>> {
+    use cryspglib::irrep::subduction::{Rat, SubductionError, Vec3R, exact_bloch_phase};
+    use cryspglib::irrep::types::KVector;
+
+    let axis = |r| Vec3R::new([r, Rat::ZERO, Rat::ZERO]);
+    let m = i128::MAX;
+    let numerators = [i128::MIN, -m, -3, -1, 0, 1, 2, 3, m - 1, m];
+    for b in 1..=4 {
+        for d in 1..=4 {
+            let period = b * d;
+            for a in numerators {
+                for c in numerators {
+                    let residue = a.rem_euclid(period) * c.rem_euclid(period);
+                    assert_eq!(
+                        exact_bloch_phase(&axis(Rat::new(a, b)?), &axis(Rat::new(c, d)?))?,
+                        Phase::from_turns(residue, period)?,
+                        "{a}/{b} times {c}/{d}"
+                    );
+                }
+            }
+        }
+    }
+    let k = Vec3R::new([Rat::new(m, 2)?, Rat::new(m, 3)?, Rat::new(-m, 4)?]);
+    assert_eq!(
+        exact_bloch_phase(&k, &Vec3R::from_ints([1; 3]))?,
+        Phase::from_turns(1, 12)?
+    );
+    assert_eq!(
+        KVector::new([3, 0, 0], 4).translation_phase(&axis(Rat::from_integer(m)))?,
+        Phase::I
+    );
+    assert_eq!(
+        Rat::new(i128::MIN, 3)?.checked_mul(Rat::from_integer(-1)),
+        Err(SubductionError::RationalOverflow {
+            operation: "multiply"
+        })
+    );
+    Ok(())
+}
+
+#[cfg(feature = "irrep")]
+#[test]
+fn bloch_products_use_the_unsigned_period_and_check_its_limits()
+-> Result<(), Box<dyn std::error::Error>> {
+    use cryspglib::irrep::subduction::{Rat, SubductionError, Vec3R, exact_bloch_phase};
+
+    let axis = |r| Vec3R::new([r, Rat::ZERO, Rat::ZERO]);
+    let m = i128::MAX;
+    let x = 1i128 << 64;
+    // (2^64 - 1)(2^64 + 1) = 2^128 - 1, and 2^254 is congruent to 2^126.
+    let k = axis(Rat::new(i128::MIN, x - 1)?);
+    let t = axis(Rat::new(i128::MIN, x + 1)?);
+    assert_eq!(exact_bloch_phase(&k, &t)?.turns(), (1 << 126, u128::MAX));
+    let k = axis(Rat::new(m, 3)?);
+    let t = axis(Rat::new(2, m)?);
+    for (left, right) in [(&k, &t), (&t, &k)] {
+        assert_eq!(exact_bloch_phase(left, right)?, Phase::from_turns(2, 3)?);
+    }
+    let k = axis(Rat::new(i128::MIN, m)?);
+    let t = axis(Rat::new(m, 1 << 126)?);
+    assert_eq!(exact_bloch_phase(&k, &t)?, Phase::ONE);
+    let tiny = Rat::new(1, m)?;
+    let sum = |r| exact_bloch_phase(&Vec3R::new([tiny, r, Rat::ZERO]), &Vec3R::from_ints([1; 3]));
+    assert_eq!(
+        sum(Rat::new(1, 2)?)?.turns(),
+        (m as u128 + 2, 2 * m as u128)
+    );
+    let third = Rat::new(1, 3)?;
+    assert_eq!(
+        exact_bloch_phase(&axis(tiny), &axis(third)),
+        Err(SubductionError::RationalOverflow {
+            operation: "multiply"
+        })
+    );
+    assert_eq!(
+        sum(third),
+        Err(SubductionError::RationalOverflow { operation: "add" })
+    );
+    Ok(())
+}

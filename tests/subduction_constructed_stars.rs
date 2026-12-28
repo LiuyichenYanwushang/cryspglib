@@ -29,11 +29,15 @@
 use cryspglib::irrep::LabelConvention;
 use cryspglib::irrep::isotropy::{IsotropySubgroup, isotropy_subgroups};
 use cryspglib::irrep::query;
+use cryspglib::irrep::subduction::star::StarError;
 use cryspglib::irrep::subduction::star::decompose::{
-    subduce_full_star_with_embedding, trivial_content_with_embedding,
+    FullStarError, TargetSource, subduce_full_star_with_embedding, trivial_content_with_embedding,
 };
-use cryspglib::irrep::subduction::{SubductionComponent, SubgroupEmbedding};
+use cryspglib::irrep::subduction::{
+    ExactSeitz, Rat, SubductionComponent, SubgroupEmbedding, Vec3R,
+};
 use cryspglib::irrep::types::{IrrepRecord, IrrepSourceIdentity};
+use num_complex::Complex64;
 
 /// The isotropy record with this ordinal, with its validated embedding.
 fn ordinal_context(parent: u8, ordinal: usize) -> (IsotropySubgroup, SubgroupEmbedding) {
@@ -190,6 +194,68 @@ fn a_constructed_target_is_induced_over_the_whole_child_star() {
         two_arm.little_dimension() * u32::try_from(two_arm.star_size()).unwrap(),
         two_arm.block_dimension()
     );
+}
+
+#[test]
+fn scoped_constructed_targets_keep_the_six_centring_phases() {
+    let (subgroup, embedding) = ordinal_context(225, 13345);
+    let result = subduce_full_star_with_embedding(&subgroup, &embedding, probe(225, "W1")).unwrap();
+    let identity = ExactSeitz::identity();
+    let half = Rat::new(1, 2).unwrap();
+    let centred = ExactSeitz::new(identity.rotation(), Vec3R::new([half, half, Rat::ZERO]));
+    let foreign = ExactSeitz::new(
+        identity.rotation(),
+        Vec3R::new([Rat::new(1, 3).unwrap(), Rat::ZERO, Rat::ZERO]),
+    );
+    let rejected = FullStarError::Star(StarError::OperationNotInParentGroup { sg: 8 });
+    let i = Complex64::new(0., 1.);
+    let minus_one = Complex64::new(-1., 0.);
+    // exp(pi i (q_x + q_y)); only the third pair cancels.
+    let phases = [[-i, minus_one], [minus_one, i], [-i, i]];
+    assert_eq!(result.blocks().len(), phases.len());
+    for (block, expected) in result.blocks().iter().zip(phases) {
+        block.with_scope(|star| {
+            assert_eq!((star.targets().len(), star.points().len()), (1, 2));
+            let term = star.targets().next().unwrap();
+            let TargetSource::Constructed { q, index, .. } = term.source() else {
+                panic!("a general point has no stored owner");
+            };
+            assert_eq!((q, *index), (block.stored_k(), 0));
+            assert_eq!(term.source_point(), star.representative());
+            assert_eq!(term.report(), &block.targets()[0]);
+            assert_eq!(term.dimension(), 1);
+            assert_eq!(term.character(&identity).unwrap(), Complex64::new(2., 0.));
+            assert_eq!(term.character(&foreign).unwrap_err(), rejected);
+            let induced = term.character(&centred).unwrap();
+            assert!((induced - expected[0] - expected[1]).norm() < 1e-9);
+            for ((point, raw), phase) in star.points().zip(block.points()).zip(expected) {
+                assert_eq!(point.q(), raw.q());
+                assert_eq!(point.arm_indices(), raw.arm_indices());
+                let value = term.little_character(point, &centred).unwrap();
+                assert!((value - phase).norm() < 1e-9);
+                let legacy = block.target_little_character(0, raw.q(), &centred).unwrap();
+                assert_eq!(value, legacy);
+                assert_eq!(
+                    term.little_character(point, &foreign).unwrap_err(),
+                    rejected
+                );
+            }
+        });
+        assert_eq!(block.multiplicity("GM1"), 0);
+        let outside = Vec3R::zero();
+        assert_eq!(
+            block
+                .target_little_character(0, &outside, &centred)
+                .unwrap(),
+            Complex64::new(0., 0.)
+        );
+        assert_eq!(
+            block
+                .target_little_character(0, &outside, &foreign)
+                .unwrap_err(),
+            rejected
+        );
+    }
 }
 
 /// The parametric `B` line of the same child: its two-fold little co-group has

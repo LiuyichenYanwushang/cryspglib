@@ -1,7 +1,28 @@
 //! 整数算术与晶体学对称操作的组合规则。
 //!
-//! 提供对称操作（3x3 整数矩阵 + 平移向量）的等价性判断，以及
-//! 算术晶体类映射表（将空间群编号映射到点群对称性）。
+//! 按空间群编号而非 Hall 设置查询算术晶体类。
+
+use crate::SpaceGroupNumber;
+
+/// One of the 73 arithmetic crystal classes, shared by all settings of a space group.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct ArithmeticClass(u8);
+
+impl ArithmeticClass {
+    pub const fn number(self) -> u8 {
+        self.0
+    }
+
+    pub fn symbol(self) -> &'static str {
+        ARITHMETIC_CRYSTAL_CLASS_SYMBOLS[usize::from(self.0)].trim_end()
+    }
+}
+
+impl SpaceGroupNumber {
+    pub const fn arithmetic_class(self) -> ArithmeticClass {
+        ArithmeticClass(ARITHMETIC_CRYSTAL_CLASSES[self.get()])
+    }
+}
 
 /// 算术晶体类别映射表 (索引对应空间群编号 0-230)
 /// 优化：使用 u8 节省内存，因为最大值为 73
@@ -106,24 +127,8 @@ static ARITHMETIC_CRYSTAL_CLASS_SYMBOLS: [&str; 74] = [
 /// * `Option<(u8, &'static str)>`: 如果输入有效，返回 (算术类别编号, 符号切片)；否则返回 None。
 ///   使用 Option 是比返回 (0, "") 更 Rust 的做法。
 pub fn arth_get_symbol(spgroup_number: i32) -> Option<(u8, &'static str)> {
-    // 使用 get 进行安全的边界检查
-    // spgroup_number 是 1-based，所以需要减 1 才能对应 0-based 索引吗？
-    // 不，数组大小是 231，索引 0 是占位符，索引 1 对应空间群 1。
-    // 所以直接用 spgroup_number 作为索引。
-    let arth_number = *ARITHMETIC_CRYSTAL_CLASSES.get(spgroup_number as usize)?;
-
-    if arth_number == 0 {
-        return None;
-    }
-
-    // 获取原始字符串
-    let symbol_raw = ARITHMETIC_CRYSTAL_CLASS_SYMBOLS.get(arth_number as usize)?;
-
-    // 使用 trim_end() 返回一个 slice，不进行内存分配
-    // 生命周期为 'static，因为源数据是 static 的
-    let symbol = symbol_raw.trim_end();
-
-    Some((arth_number, symbol))
+    let class = SpaceGroupNumber::new(u8::try_from(spgroup_number).ok()?)?.arithmetic_class();
+    Some((class.number(), class.symbol()))
 }
 
 #[cfg(test)]

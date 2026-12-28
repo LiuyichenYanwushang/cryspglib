@@ -12,7 +12,8 @@ pub(crate) fn type_a_antiunitary_chars(
 ) -> Option<(Vec<f64>, Complex64)> {
     let [kx, ky, kz] = k_vector.numerators;
     let kd = k_vector.denominator;
-    if h_dim != 1
+    if kd <= 0
+        || h_dim != 1
         || h_chars.is_empty()
         || h_chars.len() != h_seitz.len()
         || a0_idx >= mag_seitz.len()
@@ -32,7 +33,7 @@ pub(crate) fn type_a_antiunitary_chars(
         return None;
     }
     let g0 = SeitzOp::new(a0.rot, a0.trans, false);
-    let (g0_sq, lattice_sq) = square_seitz(&g0);
+    let (g0_sq, lattice_sq) = checked_compose_seitz(&g0, &g0)?;
     let m = find_seitz(&g0_sq.rot, &g0_sq.trans, h_seitz)?;
     if m.lattice_shift != [0, 0, 0] {
         return None;

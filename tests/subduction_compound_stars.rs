@@ -5,7 +5,9 @@ use cryspglib::irrep::isotropy::{
     IsotropyDirection, isotropy_subgroup_for_direction, parent_primitive_basis,
 };
 use cryspglib::irrep::query;
-use cryspglib::irrep::subduction::star::decompose::subduce_full_star_with_embedding;
+use cryspglib::irrep::subduction::star::decompose::{
+    TargetSource, subduce_full_star_with_embedding,
+};
 use cryspglib::irrep::subduction::star::scalar_star::ScalarStar;
 use cryspglib::irrep::subduction::{
     ExactSeitz, Lattice, Mat3R, Rat, SubductionComponent, SubgroupEmbedding, Vec3R,
@@ -233,6 +235,83 @@ fn centring_translation_distinguishes_seed_from_conjugate() {
     assert!((star.components()[1].character(&h).unwrap() - Complex64::new(0.0, 1.0)).norm() < 1e-9);
     // Checking only this real sum cannot detect a reversed Bloch sign.
     assert!(star.character(&h).unwrap().norm() < 1e-9);
+}
+
+#[test]
+fn scoped_non_gamma_terms_retain_their_owner_arm_and_complex_action() {
+    let mut observed = Vec::new();
+    for (sg, ml) in [(23, "W1W1"), (45, "W1W1"), (46, "W1W2")] {
+        let subgroup = isotropy_subgroup_for_direction(
+            sg,
+            "GM1",
+            LabelConvention::Cdml,
+            IsotropyDirection::Label("P1"),
+        )
+        .unwrap();
+        let embedding = SubgroupEmbedding::from_isotropy_subgroup(&subgroup).unwrap();
+        let probe = query::irreps_of(sg).iter().find(|r| r.ml == ml).unwrap();
+        let result = subduce_full_star_with_embedding(&subgroup, &embedding, probe).unwrap();
+        let cell = lattice(sg);
+        let reciprocal = cell.reciprocal().unwrap();
+        let hall = strict_sg_hall_ops(sg).unwrap();
+        for block in result.blocks() {
+            block.with_scope(|star| {
+                assert_eq!(star.points().len(), block.star_size());
+                assert_eq!(star.representative().q(), block.q());
+                for term in star.targets() {
+                    let (owner, cir, index, conjugate) = match term.source() {
+                        TargetSource::RealificationSeed { owner, cir, .. } => {
+                            (owner, cir, None, false)
+                        }
+                        TargetSource::RealificationConjugate { owner, cir, .. } => {
+                            (owner, cir, None, true)
+                        }
+                        TargetSource::Constituent {
+                            owner, cir, index, ..
+                        } => (owner, cir, Some(*index), false),
+                        other => panic!("unexpected W source: {other:?}"),
+                    };
+                    assert!(std::ptr::eq(*owner, probe));
+                    let fixture = source(cir.get());
+                    assert_eq!(term.report().ml, Some(fixture.ml));
+                    assert_eq!(term.report().row_ml, Some(owner.ml));
+                    let k = vector(&fixture.arms[0]);
+                    let effective = if conjugate {
+                        k.checked_neg().unwrap()
+                    } else {
+                        k
+                    };
+                    assert!(
+                        reciprocal
+                            .same_mod(term.source_point().q(), &effective)
+                            .unwrap()
+                    );
+                    observed.push((cir.get(), index, conjugate, term.multiplicity()));
+                    for h in &hall.operations {
+                        let value = archived_character(fixture, h, &cell);
+                        let expected = if conjugate { value.conj() } else { value };
+                        let induced = term.character(h).unwrap();
+                        let by_point: Complex64 = star
+                            .points()
+                            .map(|point| term.little_character(point, h).unwrap())
+                            .sum();
+                        assert!((induced - expected).norm() < 1e-7);
+                        assert!((by_point - expected).norm() < 1e-7);
+                    }
+                }
+            });
+        }
+    }
+    assert_eq!(
+        observed,
+        [
+            (716, None, true, 1),
+            (716, None, false, 1),
+            (1805, None, false, 2),
+            (1839, Some(0), false, 1),
+            (1840, Some(1), false, 1),
+        ]
+    );
 }
 
 #[test]

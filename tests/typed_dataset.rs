@@ -249,6 +249,85 @@ fn magnetic_family_is_not_the_structural_group_or_a_missing_moment()
 }
 
 #[test]
+fn type_iv_family_includes_the_anti_translation() -> Result<(), Box<dyn std::error::Error>> {
+    use cryspglib::{
+        MagneticSpaceGroupType, SpaceGroupType, SymmetryOps, ValidatedMagneticOperationSet,
+    };
+
+    let ops = SymmetryOps::from_magnetic_database_with_hall(13, 3)?;
+    let family = SymmetryOps::from_database(9)?;
+    assert_eq!(ops.len(), 4);
+    assert_eq!(ops.len(), family.len());
+    for spatial in family.iter() {
+        assert!(ops.iter().any(|op| {
+            op.rotation == spatial.rotation && op.translation == spatial.translation
+        }));
+    }
+    let id = ValidatedMagneticOperationSet::try_from_symmetry_ops(&ops, 1e-8)?
+        .identify(&CUBIC, None, 1e-5)?;
+    assert_eq!(id.magnetic_type, MagneticType::AntiTranslation);
+    assert_eq!(id.uni_number, 13);
+    assert_eq!(id.bns_number, "3.6");
+    assert_eq!(id.og_number, "5.5.23");
+    assert_eq!(MagneticSpaceGroupType::from_uni(id.uni_number)?.number, 3);
+    assert_eq!(SpaceGroupType::from_hall(id.hall_number)?.number, 3);
+    assert_eq!(SpaceGroupType::from_hall(id.family_hall_number)?.number, 5);
+    assert_eq!(id.spacegroup_number, 5);
+    Ok(())
+}
+
+#[test]
+fn detected_c_centered_antiferromagnet_has_a_primitive_bns_group()
+-> Result<(), Box<dyn std::error::Error>> {
+    let up = [0., 1., 0.];
+    let down = [0., -1., 0.];
+    let crystal = Crystal::new(
+        [[1., 0., 0.25], [0., 1.25, 0.], [0., 0., 1.6]],
+        vec![[0.; 3], [0.5, 0.5, 0.], [0., 0.125, 0.5], [0.5, 0.625, 0.5]],
+        vec![26, 26, 27, 27],
+    )?
+    .with_magnetic(vec![up, down, up, down])?;
+    let detected = crystal.analyze().detected_magnetic(1e-8)?;
+    let magnetic = detected.magnetic().unwrap();
+    assert_eq!(magnetic.uni().get(), 13);
+    assert_eq!(magnetic.family().get(), 5);
+    assert_ne!(magnetic.family_hall(), magnetic.matched_hall());
+    Ok(())
+}
+
+#[test]
+fn magnetic_identification_rejects_malformed_columns_before_matching() {
+    use cryspglib::magnetic_spacegroup::{
+        identify_magnetic_space_group_type, identify_with_parent_hall,
+    };
+    use cryspglib::symmetry::MagneticSymmetry;
+
+    let identity = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+    for [rotations, translations, flags] in [
+        [1, 0, 1],
+        [1, 1, 0],
+        [1, 2, 1],
+        [1, 1, 2],
+        [0, 1, 1],
+        [0; 3],
+    ] {
+        let ops = MagneticSymmetry {
+            rot: vec![identity; rotations],
+            trans: vec![[0.; 3]; translations],
+            timerev: vec![false; flags],
+        };
+        assert!(matches!(
+            identify_with_parent_hall(&CUBIC, &ops, Some(1), 1e-5),
+            Err(SymError::InvalidInput)
+        ));
+        assert!(matches!(
+            identify_magnetic_space_group_type(&CUBIC, &ops, 1e-5),
+            Err(SymError::InvalidInput)
+        ));
+    }
+}
+
+#[test]
 fn reciprocal_pairing_and_affine_inverse_preserve_frame_and_winding()
 -> Result<(), Box<dyn std::error::Error>> {
     let columns = [[2., 1., 0.], [0., 3., 1.], [0., 0., 4.]];

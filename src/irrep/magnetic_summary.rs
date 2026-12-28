@@ -38,6 +38,7 @@ use std::collections::{BTreeSet, HashMap};
 use num_complex::Complex64;
 use rayon::prelude::*;
 
+use crate::irrep::corep::{CorepContext, CorepType};
 use crate::irrep::{IrrepLabels, LabelConvention};
 use crate::{SymmetryOps, UniNumber};
 
@@ -225,8 +226,9 @@ pub struct MagneticCorepSummary {
     pub label: String,
     /// Source H-irreps that compose this corep.
     pub source_irreps: Vec<SourceIrrepSummary>,
-    /// Wigner classification for successful coreps: A, B, or C.
-    pub corep_type: crate::irrep::corep::CorepType,
+    /// Raw compatibility field: A is also used in the absence of an antiunitary
+    /// coset. Use [`MagneticCharacterRow::wigner_type`] for physical classification.
+    pub corep_type: CorepType,
     /// Which computational path produced the classification.
     pub source: crate::irrep::corep::WignerSource,
     /// Dimension of the magnetic irrep.
@@ -331,6 +333,12 @@ impl<'a> MagneticCharacterRow<'a> {
     /// Borrow the original corepresentation without checking its character columns.
     pub fn corep(self) -> &'a MagneticCorepSummary {
         &self.point.coreps[self.index]
+    }
+
+    /// The reported Wigner type, or `None` when no primed operation fixes the point.
+    /// For edited reports this reads the supplied metadata, not a new classification.
+    pub fn wigner_type(self) -> Option<CorepType> {
+        (self.point.antiunitary_order > 0).then(|| self.corep().corep_type)
     }
 
     /// Check this entire row, then pair its characters with the original operation columns.
@@ -567,12 +575,11 @@ fn summary_characters(
 
 fn compound_coreps_for_summary(
     irrep: &crate::irrep::types::IrrepRecord,
-    uni: usize,
-    mag_ops: &SymmetryOps,
+    context: &CorepContext,
     operations: &[MagneticLittleGroupOperation],
 ) -> Result<Vec<MagneticCorepSummary>, crate::irrep::corep::CorepComputationError> {
-    let branches =
-        crate::irrep::corep::compute_compound_corepresentations_complex(irrep, uni, mag_ops)?;
+    let uni = context.uni().get();
+    let branches = crate::irrep::corep::compute_bound_compound(irrep, context)?;
     let mut summaries = Vec::with_capacity(branches.len());
     for branch in branches {
         let corep = branch.corep;
@@ -801,9 +808,9 @@ fn attach_isotropy_candidates(
 
                 let relation = if src.spinor {
                     IsotropyCandidateRelation::SpinorNoIsotropyData
-                } else if multi_source {
+                } else if multi_source && c.corep_type == CorepType::C {
                     IsotropyCandidateRelation::TypeCPairedSource
-                } else if ir.is_some_and(|r| r.cir_component_count() > 0) {
+                } else if multi_source || ir.is_some_and(|r| r.cir_component_count() > 0) {
                     IsotropyCandidateRelation::CompoundSource
                 } else {
                     IsotropyCandidateRelation::DirectSourceIrrep
@@ -1072,8 +1079,10 @@ pub fn magnetic_irrep_summary_by_bns(
 /// Compute magnetic irrep summary using explicit magnetic operations.
 ///
 /// `ops` must be the complete operation set in the UNI database's first-Hall
-/// BNS setting. Operation order and integer lattice shifts of translations are
-/// ignored, while rotations and time-reversal flags must match exactly.
+/// BNS setting. Match as a multiset and retain the input column order.
+/// Integer lattice shifts are discarded in that setting; translations within
+/// `1e-5` of the database grid use the canonical database representatives.
+/// Rotations and time-reversal flags must match exactly.
 /// Setting-equivalent operation sets in another Hall frame are rejected because
 /// the corepresentation pipeline consumes first-Hall coordinates. This strict
 /// frame-specific contract also distinguishes database first-Hall sets that an
@@ -1098,11 +1107,9 @@ fn magnetic_irrep_summary_from_ops_impl(
     mag_ops: &SymmetryOps,
     retain_partial: bool,
 ) -> Result<PartialMagneticIrrepSummary, MagneticIrrepError> {
-    validate_operations_for_uni(uni, mag_ops)?;
-
-    // 1. Identify H (unitary subgroup) with Hall setting information.
-    let h_info = crate::irrep::corep::cached_unitary_subgroup_with_hall(uni)
-        .ok_or(MagneticIrrepError::MissingUnitarySubgroup(uni))?;
+    let context = &CorepContext::bind(uni, mag_ops)?;
+    let mag_ops = context.operations();
+    let h_info = context.subgroup();
 
     // 2. Get MSG metadata.
     let msg = crate::MagneticSpaceGroupType::from_uni(uni)
@@ -1176,7 +1183,7 @@ fn magnetic_irrep_summary_from_ops_impl(
             let mut raw_coreps: Vec<MagneticCorepSummary> = Vec::new();
             for ir in kp.records() {
                 if ir.cir_component_count() > 0 {
-                    match compound_coreps_for_summary(ir, uni, mag_ops, &operations) {
+                    match compound_coreps_for_summary(ir, context, &operations) {
                         Ok(coreps) => raw_coreps.extend(coreps),
                         Err(err) => {
                             let failure = UnresolvedMagneticCorep {
@@ -1208,7 +1215,7 @@ fn magnetic_irrep_summary_from_ops_impl(
                     }
                     continue;
                 }
-                match crate::irrep::corep::compute_corepresentation_complex(ir, uni, mag_ops) {
+                match crate::irrep::corep::compute_bound_complex(ir, context) {
                     Ok(c) => {
                         let aligned = c.characters.len() == operations.len()
                             && c.timerev.len() == operations.len()
@@ -1403,7 +1410,7 @@ fn magnetic_irrep_summary_from_ops_impl(
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 struct MagneticOperationKey {
-    rotation: [i32; 9],
+    rotation: [[i32; 3]; 3],
     translation_twelfths: [i32; 3],
     time_reversal: bool,
 }
@@ -1436,31 +1443,20 @@ fn magnetic_operation_keys(
             translation_twelfths[axis] = (rounded as i32).rem_euclid(12);
         }
         keys.push(MagneticOperationKey {
-            rotation: [
-                operation.rotation[0][0],
-                operation.rotation[0][1],
-                operation.rotation[0][2],
-                operation.rotation[1][0],
-                operation.rotation[1][1],
-                operation.rotation[1][2],
-                operation.rotation[2][0],
-                operation.rotation[2][1],
-                operation.rotation[2][2],
-            ],
+            rotation: operation.rotation,
             translation_twelfths,
             time_reversal: operation.time_reversal,
         });
     }
-    keys.sort_unstable();
     Ok(keys)
 }
 
-fn validate_operations_for_uni(uni: usize, ops: &SymmetryOps) -> Result<(), MagneticIrrepError> {
-    if uni == 0 || uni > 1651 {
-        return Err(MagneticIrrepError::InvalidUni(uni));
-    }
-    let database = SymmetryOps::from_magnetic_database(uni)
-        .map_err(|_| MagneticIrrepError::MissingMagneticOperations(uni))?;
+pub(super) fn validate_operations_for_uni(
+    uni: usize,
+    ops: &SymmetryOps,
+) -> Result<SymmetryOps, MagneticIrrepError> {
+    let number = UniNumber::try_from(uni).map_err(|_| MagneticIrrepError::InvalidUni(uni))?;
+    let database = number.first_setting().operations();
     if ops.len() != database.len() {
         return Err(MagneticIrrepError::OperationsInconsistentWithUni {
             uni,
@@ -1471,14 +1467,33 @@ fn validate_operations_for_uni(uni: usize, ops: &SymmetryOps) -> Result<(), Magn
             ),
         });
     }
-    if magnetic_operation_keys(uni, ops)? != magnetic_operation_keys(uni, &database)? {
+    let mut keys = magnetic_operation_keys(uni, ops)?;
+    let mut expected = database
+        .map(|op| MagneticOperationKey {
+            rotation: op.rotation(),
+            translation_twelfths: op.translation_numerator(),
+            time_reversal: op.kind().is_antiunitary(),
+        })
+        .collect::<Vec<_>>();
+    // Normalize in the first Hall frame before a cell change can make an integer shift fractional.
+    let operations = keys
+        .iter()
+        .map(|key| crate::SymmetryOp {
+            rotation: key.rotation,
+            translation: crate::database::translation_f64(key.translation_twelfths),
+            time_reversal: key.time_reversal,
+        })
+        .collect();
+    keys.sort_unstable();
+    expected.sort_unstable();
+    if keys != expected {
         return Err(MagneticIrrepError::OperationsInconsistentWithUni {
             uni,
             reason: "full magnetic Seitz multiset does not match the UNI first-Hall setting"
                 .to_string(),
         });
     }
-    Ok(())
+    Ok(SymmetryOps { operations })
 }
 
 // ── Formatting ─────────────────────────────────────────────────────────────────
@@ -1695,7 +1710,8 @@ pub fn format_magnetic_character_table_with_columns(
             .collect::<Vec<_>>()
             .join(" | ")
     ));
-    for corep in &kpoint.coreps {
+    for entry in kpoint.rows() {
+        let corep = entry.corep();
         let labels: Vec<_> = corep
             .source_irreps
             .iter()
@@ -1713,7 +1729,9 @@ pub fn format_magnetic_character_table_with_columns(
                 .map(|label| label.bc.as_deref().unwrap_or("unavailable"))
                 .collect::<Vec<_>>()
                 .join(" + "),
-            format!("{:?}", corep.corep_type),
+            entry
+                .wigner_type()
+                .map_or_else(|| "N/A".to_owned(), |kind| format!("{kind:?}")),
             corep.dim.to_string(),
             completeness_label(&corep.completeness),
         ];
@@ -2259,6 +2277,28 @@ mod tests {
         for kpoint in &summary.kpoints {
             for corep in &kpoint.coreps {
                 assert!(!corep.source_irreps.is_empty());
+                if kpoint.antiunitary_order > 0 {
+                    let norm = corep
+                        .characters
+                        .iter()
+                        .zip(&kpoint.operations)
+                        .filter(|(_, op)| !op.time_reversal)
+                        .map(|(z, _)| z.unwrap().norm_sqr())
+                        .sum::<f64>()
+                        / kpoint.unitary_order as f64;
+                    let expected = match corep.corep_type {
+                        CorepType::A => 1.,
+                        CorepType::B => 4.,
+                        CorepType::C => 2.,
+                    };
+                    assert!(
+                        (norm - expected).abs() < 1e-8,
+                        "UNI {} {} {}: restriction norm {norm} != {expected}",
+                        summary.uni,
+                        kpoint.label,
+                        corep.label
+                    );
+                }
                 let source_dim_sum = corep
                     .source_irreps
                     .iter()
@@ -2591,6 +2631,7 @@ mod tests {
         let mut failures = Vec::new();
         let mut kpoint_count = 0usize;
         let mut corep_count = 0usize;
+        let mut by_wigner_type = [0usize; 4];
         let amplified_noise_targets = [
             std::f64::consts::PI / 30.0,
             std::f64::consts::PI / (10.0 * 3.0_f64.sqrt()),
@@ -2609,6 +2650,15 @@ mod tests {
                     assert_eq!(summary.uni, uni);
                     assert_well_formed_summary(&summary);
                     assert_source_dimension_relations(&summary);
+                    for row in summary.kpoints.iter().flat_map(MagneticKPointSummary::rows) {
+                        let index = match row.wigner_type() {
+                            None => 0,
+                            Some(CorepType::A) => 1,
+                            Some(CorepType::B) => 2,
+                            Some(CorepType::C) => 3,
+                        };
+                        by_wigner_type[index] += 1;
+                    }
                     amplified_noise_count += summary
                         .kpoints
                         .iter()
@@ -2692,8 +2742,9 @@ mod tests {
         if selected_uni.is_none() {
             assert_eq!(
                 (unis.len(), kpoint_count, corep_count),
-                (1651, 10390, 52793)
+                (1651, 10390, 52785)
             );
+            assert_eq!(by_wigner_type, [10776, 28962, 3150, 9897]);
         }
         assert_eq!(
             amplified_noise_count, 0,

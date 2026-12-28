@@ -5,8 +5,11 @@
 
 use super::super::fold_wave_vector;
 use super::{Mat3I, Rat, SubductionError, strict_sg_hall_ops};
-use crate::exact::{ExactComplex, Surd};
+use crate::SpaceGroupNumber;
+use crate::exact::{ExactComplex, ExactError, Phase, Surd};
+use crate::irrep::archive::PirNumber;
 use crate::irrep::subduction::exact_bloch_phase;
+use crate::irrep::{BoundEmbedding, Catalog};
 
 #[path = "subduction_parametric_data.rs"]
 mod archive_data;
@@ -211,6 +214,17 @@ pub fn subduce_p1_volume_with_embedding<'a>(
 /// Failure to restrict a continuous native PIR.
 #[derive(Debug, Clone, PartialEq, thiserror::Error)]
 pub enum ParametricSubductionError {
+    #[error("SG {group} has no registered continuous source for {pir:?}")]
+    UnknownSource {
+        group: SpaceGroupNumber,
+        pir: PirNumber,
+    },
+    #[error("{pir:?} has {actual} active native parameters, not {requested}")]
+    ParameterCount {
+        pir: PirNumber,
+        requested: usize,
+        actual: usize,
+    },
     /// Native continuous PIR operation rows do not bind to the parent data Hall frame.
     #[error("SG {sg} PIR {irnumber} is not in the parent data Hall frame")]
     FrameMismatch {
@@ -287,7 +301,128 @@ impl From<&'static ParametricSource> for ArchiveInput<'static> {
     }
 }
 
+/// Native PIR columns, not Cartesian directions of an evaluated momentum.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ParameterSlot {
+    Alpha,
+    Beta,
+    Gamma,
+}
+
+/// A registered continuous family with exactly `N` active parameter slots.
+#[derive(Debug, Clone, Copy)]
+pub struct ParametricFamily<const N: usize> {
+    source: &'static ParametricSource,
+    slots: [ParameterSlot; N],
+}
+
+impl<const N: usize> ParametricFamily<N> {
+    pub const fn source(self) -> &'static ParametricSource {
+        self.source
+    }
+
+    pub const fn slots(self) -> [ParameterSlot; N] {
+        self.slots
+    }
+
+    fn expand(self, values: [Rat; N]) -> Vec3R {
+        let mut parameters = [Rat::ZERO; 3];
+        for (slot, value) in self.slots.into_iter().zip(values) {
+            parameters[slot as usize] = value;
+        }
+        Vec3R::new(parameters)
+    }
+}
+
+impl Catalog {
+    /// Native archive identities do not depend on the catalogue's label convention.
+    pub fn parametric_sources(self) -> &'static [ParametricSource] {
+        let sg = self.group().get() as u8;
+        let sources = archive_data::SOURCES;
+        &sources[sources.partition_point(|s| s.sg < sg)..sources.partition_point(|s| s.sg <= sg)]
+    }
+
+    /// Look up a continuous PIR in this group. SG 1 uses the dedicated volume API.
+    pub fn parametric<const N: usize>(
+        self,
+        pir: PirNumber,
+    ) -> Result<ParametricFamily<N>, ParametricSubductionError> {
+        let group = self.group();
+        let source = parametric_source(group.get() as u8, pir.get())
+            .ok_or(ParametricSubductionError::UnknownSource { group, pir })?;
+        source.family()
+    }
+}
+
+impl BoundEmbedding {
+    /// Restrict a continuous source in native slot order, independently of the condensing row.
+    ///
+    /// ```
+    /// use cryspglib::{SpaceGroupNumber, irrep::{LabelConvention::Cdml, archive::PirNumber,
+    ///     isotropy::IsotropyDirection::Label, subduction::Rat}};
+    /// let db = SpaceGroupNumber::new(3).unwrap().catalog(Cdml);
+    /// let plane = db.parametric::<2>(PirNumber::new(51).unwrap())?;
+    /// let embedding = db.embedding("GM1", Label("P1"))?;
+    /// let (a, c) = (Rat::new(1, 4)?, Rat::new(1, 3)?);
+    /// let report = embedding.subduce_parametric(plane, [a, c])?;
+    /// assert_eq!(*report.parameters().as_array(), [a, Rat::ZERO, c]);
+    /// # Ok::<_, Box<dyn std::error::Error>>(())
+    /// ```
+    ///
+    /// ```compile_fail,E0308
+    /// use cryspglib::irrep::{BoundEmbedding, subduction::{Rat, star::decompose::parametric::ParametricFamily}};
+    /// fn missing_coordinate(e: &BoundEmbedding, plane: ParametricFamily<2>) {
+    ///     let _ = e.subduce_parametric(plane, [Rat::ZERO]);
+    /// }
+    /// ```
+    pub fn subduce_parametric<const N: usize>(
+        &self,
+        family: ParametricFamily<N>,
+        values: [Rat; N],
+    ) -> Result<ParametricSubduction<'_>, ParametricSubductionError> {
+        subduce_parametric_with_embedding(
+            self.subgroup(),
+            self.embedding(),
+            family.source,
+            family.expand(values),
+        )
+    }
+}
+
 impl ParametricSource {
+    pub fn pir_number(&self) -> PirNumber {
+        PirNumber::new(self.pir).expect("registered PIR number")
+    }
+
+    pub fn family<const N: usize>(
+        &'static self,
+    ) -> Result<ParametricFamily<N>, ParametricSubductionError> {
+        use ParameterSlot::{Alpha, Beta, Gamma};
+        let mut slots = [Alpha; 3];
+        let mut count = 0;
+        for slot in [Alpha, Beta, Gamma] {
+            if self.affine[0][1 + slot as usize]
+                .iter()
+                .any(|[n, _]| *n != 0)
+            {
+                slots[count] = slot;
+                count += 1;
+            }
+        }
+        let slots =
+            slots[..count]
+                .try_into()
+                .map_err(|_| ParametricSubductionError::ParameterCount {
+                    pir: self.pir_number(),
+                    requested: N,
+                    actual: count,
+                })?;
+        Ok(ParametricFamily {
+            source: self,
+            slots,
+        })
+    }
+
     /// Parent space-group number.
     pub const fn parent_sg(&self) -> u8 {
         self.sg
@@ -335,19 +470,50 @@ fn archive_trace([re, im]: Trace) -> ExactComplex {
     ExactComplex::new(coeff(re), coeff(im))
 }
 
+/// One nonzero contribution to a parent trace, before any floating evaluation.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CharacterTerm {
+    /// Index into the signed `ParametricSubduction::parent_arms` sequence.
+    pub arm: usize,
+    pub coefficient: ExactComplex,
+    pub phase: Phase,
+}
+
+/// An exact sum of coefficients times rational phases in native arm order.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ParentCharacter(Vec<CharacterTerm>);
+
+impl ParentCharacter {
+    pub fn terms(&self) -> &[CharacterTerm] {
+        &self.0
+    }
+
+    /// `None` if any nonzero summand requires roots outside the 24th roots of unity.
+    pub fn exact_value(&self) -> Result<Option<ExactComplex>, ExactError> {
+        let mut sum = ExactComplex::ZERO;
+        for term in &self.0 {
+            let Some(root) = term.phase.exact_value() else {
+                return Ok(None);
+            };
+            sum = sum.checked_add(term.coefficient.checked_mul(root)?)?;
+        }
+        Ok(Some(sum))
+    }
+}
+
 pub(super) struct ArchiveArmSource<'a> {
     source: ArchiveInput<'a>,
     lattice: &'a Lattice,
     arms: &'a [Vec3R],
-    translations: Vec<(Vec3R, Vec3R)>,
+    translations: &'a [(Vec3R, Vec3R)],
 }
 
-impl<'a> ArchiveArmSource<'a> {
-    fn new(
-        source: ArchiveInput<'a>,
-        lattice: &'a Lattice,
-        arms: &'a [Vec3R],
-    ) -> Result<Self, ParametricSubductionError> {
+impl ArchiveInput<'_> {
+    fn validated_translations(
+        self,
+        lattice: &Lattice,
+    ) -> Result<Vec<(Vec3R, Vec3R)>, ParametricSubductionError> {
+        let source = self;
         let translations = source
             .operations
             .iter()
@@ -376,14 +542,11 @@ impl<'a> ArchiveArmSource<'a> {
         if seen.contains(&false) {
             return Err(mismatch());
         }
-        Ok(Self {
-            source,
-            lattice,
-            arms,
-            translations,
-        })
+        Ok(translations)
     }
+}
 
+impl ArchiveArmSource<'_> {
     pub(super) fn dimension(&self, indices: &[usize]) -> Result<u32, StarError> {
         if let Some(&index) = indices.iter().find(|&&i| i >= self.arms.len()) {
             return Err(StarError::UnknownArmIndex {
@@ -403,6 +566,25 @@ impl<'a> ArchiveArmSource<'a> {
         indices: impl IntoIterator<Item = usize>,
         operation: &ExactSeitz,
     ) -> Result<Complex64, StarError> {
+        let mut exact = ExactComplex::ZERO;
+        let mut numerical = Complex64::ZERO;
+        self.visit_terms(indices, operation, |term| {
+            if let Some(z) = term.phase.exact_value() {
+                exact = term.coefficient.checked_mul(z)?.checked_add(exact)?;
+            } else {
+                numerical += term.coefficient.to_complex() * term.phase.to_complex();
+            }
+            Ok(())
+        })?;
+        Ok(exact.to_complex() + numerical)
+    }
+
+    fn visit_terms(
+        &self,
+        indices: impl IntoIterator<Item = usize>,
+        operation: &ExactSeitz,
+        mut visit: impl FnMut(CharacterTerm) -> Result<(), ExactError>,
+    ) -> Result<(), StarError> {
         let invalid = || StarError::OperationNotInParentGroup { sg: self.source.sg };
         let row = self
             .source
@@ -412,12 +594,11 @@ impl<'a> ArchiveArmSource<'a> {
             .ok_or_else(invalid)?;
         let (tau, irtranslation) = &self.translations[row];
         let dt = operation.translation().checked_sub(tau)?;
-        if !self.lattice.contains(&dt)? {
+        // Every archive cell translation belongs to the parent lattice, even when −dt overflows.
+        if !dt.is_integral() && !self.lattice.contains(&dt)? {
             return Err(invalid());
         }
         let delta = dt.checked_add(irtranslation)?;
-        let mut exact = ExactComplex::ZERO;
-        let mut numerical = Complex64::ZERO;
         for i in indices {
             let k = self.arms.get(i).ok_or(StarError::UnknownArmIndex {
                 index: i,
@@ -433,19 +614,16 @@ impl<'a> ArchiveArmSource<'a> {
             if i % 2 != 0 {
                 c = c.checked_conj().expect("negated i16 eighths fit Surd");
             }
-            let phase = exact_bloch_phase(k, &delta)?;
-            if let Some(z) = phase.exact_value() {
-                exact = c
-                    .checked_mul(z)
-                    .and_then(|v| exact.checked_add(v))
-                    .map_err(|_| SubductionError::RationalOverflow {
-                        operation: "exact archive trace",
-                    })?;
-            } else {
-                numerical += c.to_complex() * phase.to_complex();
-            }
+            visit(CharacterTerm {
+                arm: i,
+                coefficient: c,
+                phase: exact_bloch_phase(k, &delta)?,
+            })
+            .map_err(|_| SubductionError::RationalOverflow {
+                operation: "exact archive trace",
+            })?;
         }
-        Ok(exact.to_complex() + numerical)
+        Ok(())
     }
 }
 
@@ -462,6 +640,7 @@ pub struct ParametricSubduction<'a> {
 #[derive(Debug)]
 struct ArchiveRestriction {
     arms: Vec<Vec3R>,
+    translations: Vec<(Vec3R, Vec3R)>,
     blocks: Vec<FullStarBlock>,
     operations: Vec<ExactSeitz>,
     direct: Vec<Complex64>,
@@ -489,6 +668,22 @@ impl<'a> ParametricSubduction<'a> {
     pub fn parent_arms(&self) -> &[Vec3R] {
         &self.restriction.arms
     }
+    /// Exact signed-arm contributions at a parent operation, including its full translation.
+    pub fn parent_character(&self, operation: &ExactSeitz) -> Result<ParentCharacter, StarError> {
+        let native = ArchiveArmSource {
+            source: self.source.into(),
+            lattice: self.embedding.parent_lattice(),
+            arms: self.parent_arms(),
+            translations: &self.restriction.translations,
+        };
+        let mut terms = Vec::new();
+        native.visit_terms(0..native.arms.len(), operation, |term| {
+            terms.push(term);
+            Ok(())
+        })?;
+        Ok(ParentCharacter(terms))
+    }
+
     /// Solver blocks; their arm indices refer to parent_arms().
     pub fn blocks(&self) -> &[FullStarBlock] {
         &self.restriction.blocks
@@ -543,7 +738,14 @@ fn restrict_archive(
         let k = wave_vector(arm, &parameters)?;
         arms.extend([k, k.checked_neg()?]);
     }
-    let native = ArchiveArmSource::new(source, embedding.parent_lattice(), &arms)?;
+    let lattice = embedding.parent_lattice();
+    let translations = source.validated_translations(lattice)?;
+    let native = ArchiveArmSource {
+        source,
+        lattice,
+        arms: &arms,
+        translations: &translations,
+    };
     let evaluator = ArmCharacterSource::Archive(&native);
     let folded_inputs = arms
         .iter()
@@ -568,6 +770,7 @@ fn restrict_archive(
     let (direct, reconstructed) = reconstruct_on(embedding, &evaluator, &blocks, &operations)?;
     Ok(ArchiveRestriction {
         arms,
+        translations,
         blocks,
         operations,
         direct,
@@ -583,7 +786,14 @@ fn native_sg48_uses_archive_phase_and_both_complex_signs() {
     let p = Vec3R::new([Rat::ZERO, Rat::new(1, 4).unwrap(), Rat::ZERO]);
     let k = wave_vector(&source.affine[0], &p).unwrap();
     let arms = [k, k.checked_neg().unwrap()];
-    let native = ArchiveArmSource::new(source.into(), &parent, &arms).unwrap();
+    let input = ArchiveInput::from(source);
+    let translations = input.validated_translations(&parent).unwrap();
+    let native = ArchiveArmSource {
+        source: input,
+        lattice: &parent,
+        arms: &arms,
+        translations: &translations,
+    };
     let op = &source.operations[2];
     assert_eq!(op.rotation, [[-1, 0, 0], [0, 1, 0], [0, 0, -1]]);
     let tau = vector(&op.tau).unwrap();

@@ -45,8 +45,12 @@
 //! magnetic groups and spinor probes stay out of this stage.  Missing child
 //! `k`/irrep data is a typed error: a partial set of blocks is never returned.
 
+use std::fmt;
+use std::marker::PhantomData;
+
 use num_complex::Complex64;
 
+use crate::irrep::archive::CirNumber;
 use crate::irrep::isotropy::IsotropySubgroup;
 use crate::irrep::line_monodromy;
 use crate::irrep::query;
@@ -57,6 +61,7 @@ use crate::irrep::types::{
 use crate::irrep::w_little_characters_data::LittleCharacterTable;
 use crate::mathfunc::Mat3I;
 
+use super::super::scoped::Brand;
 use super::super::{
     ComplexTarget, ExactSeitz, Lattice, Mat3R, Rat, SUBDUCTION_TOLERANCE, SubductionComponent,
     SubductionError, SubductionTarget, SubgroupEmbedding, Vec3R, bloch_phase, character_of,
@@ -296,11 +301,8 @@ pub enum FullStarError {
     },
     /// A reported constituent does not agree with its stored CIR source.
     ///
-    /// Table-corruption guard, **unreachable through the public API on the pinned
-    /// data**: both readings compared here are derived from the same target list
-    /// (`ml` and `irnumber` come from one `ChildComponent`), so the branch only
-    /// fires if the frozen tables are inconsistent with each other.  No negative
-    /// test can be written against it without fabricating such a table.
+    /// The solver must return the same source number, component and physical
+    /// row as the component whose evaluator will be used for reconstruction.
     #[error("child target {ml} of space group {sg} disagrees with its stored CIR source")]
     TargetSourceMismatch {
         /// Child space group number.
@@ -371,6 +373,59 @@ pub struct FullStarTarget {
     pub irnumber: Option<u32>,
 }
 
+/// Provenance of a solved complex term. `owner` is the actual physical child
+/// row, not a lookup by label. Both realification roles refer to the seed CIR.
+/// A constructed term cannot be assigned a stored source.
+///
+/// ```compile_fail,E0639
+/// use cryspglib::irrep::{archive::CirNumber, types::IrrepRecord};
+/// use cryspglib::irrep::subduction::star::decompose::TargetSource;
+/// fn invented(owner: &'static IrrepRecord, cir: CirNumber) {
+///     let _ = TargetSource::Ordinary { owner, cir };
+/// }
+/// ```
+#[derive(Debug, Clone)]
+pub enum TargetSource {
+    #[non_exhaustive]
+    Ordinary {
+        owner: &'static IrrepRecord,
+        cir: CirNumber,
+    },
+    #[non_exhaustive]
+    Constituent {
+        owner: &'static IrrepRecord,
+        cir: CirNumber,
+        index: u8,
+    },
+    #[non_exhaustive]
+    RealificationSeed {
+        owner: &'static IrrepRecord,
+        cir: CirNumber,
+    },
+    #[non_exhaustive]
+    RealificationConjugate {
+        owner: &'static IrrepRecord,
+        cir: CirNumber,
+    },
+    /// Exact reduced child point and local catalogue position, with no CIR.
+    #[non_exhaustive]
+    Constructed { q: Vec3R, index: u16 },
+}
+
+#[derive(Clone)]
+struct BoundEvaluator {
+    star: ChildStarEvaluator,
+    source: TargetSource,
+    point: usize,
+}
+
+// Existing reports include the evaluator's original Debug representation.
+impl fmt::Debug for BoundEvaluator {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        self.star.fmt(f)
+    }
+}
+
 /// The decomposition of one folded child star.
 #[derive(Debug, Clone)]
 pub struct FullStarBlock {
@@ -383,7 +438,7 @@ pub struct FullStarBlock {
     targets: Vec<FullStarTarget>,
     /// One child full-star character evaluator per target, used by the
     /// independent reconstruction; not part of the reported decomposition.
-    evaluators: Vec<ChildStarEvaluator>,
+    evaluators: Vec<BoundEvaluator>,
     /// The folded points of this child star with the parent arm indices that
     /// land on each, in the star's canonical order.
     ///
@@ -398,7 +453,169 @@ pub struct FullStarBlock {
     representative: usize,
 }
 
+/// A fresh borrow of one child star and its solved terms.
+#[derive(Debug, Clone, Copy)]
+pub struct BlockScope<'star> {
+    block: &'star FullStarBlock,
+    brand: Brand<'star>,
+}
+
+/// One exact folded point in a particular block scope.
+///
+/// ```compile_fail,E0521
+/// use cryspglib::irrep::subduction::{ExactSeitz, star::decompose::FullStarBlock};
+/// fn mixed(a: &FullStarBlock, b: &FullStarBlock, h: &ExactSeitz) {
+///     a.with_scope(|left| {
+///         let point = left.representative();
+///         b.with_scope(|right| {
+///             let _ = right.targets().next().unwrap().little_character(point, h);
+///         });
+///     });
+/// }
+/// ```
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct StarPoint<'star> {
+    point: &'star FoldedPoint,
+    brand: Brand<'star>,
+}
+
+impl<'star> StarPoint<'star> {
+    /// Unreduced child coordinates, not a transferable point identity.
+    pub fn q(self) -> &'star Vec3R {
+        self.point.q()
+    }
+
+    /// Original parent arm positions, including coincident components.
+    pub fn arm_indices(self) -> &'star [usize] {
+        self.point.arm_indices()
+    }
+}
+
+/// A solved term bound to its evaluator. A copy of the raw report is not a term.
+///
+/// ```compile_fail,E0451
+/// use cryspglib::irrep::subduction::star::decompose::{FullStarTarget, StarTarget};
+/// fn forged<'s>(term: StarTarget<'s>, report: &'s FullStarTarget) {
+///     let _ = StarTarget { report, ..term };
+/// }
+/// ```
+#[derive(Debug, Clone, Copy)]
+pub struct StarTarget<'star> {
+    report: &'star FullStarTarget,
+    evaluator: &'star BoundEvaluator,
+    source_point: StarPoint<'star>,
+}
+
+impl<'star> StarTarget<'star> {
+    /// Original report fields, including display labels.
+    pub fn report(self) -> &'star FullStarTarget {
+        self.report
+    }
+
+    /// Identity captured when the solver's component was bound to its evaluator.
+    pub fn source(self) -> &'star TargetSource {
+        &self.evaluator.source
+    }
+
+    /// Folded point matching the effective source arm before transport.
+    pub fn source_point(self) -> StarPoint<'star> {
+        self.source_point
+    }
+
+    /// Dimension of one copy at one arm.
+    pub fn dimension(self) -> u8 {
+        self.report.dimension
+    }
+
+    /// Multiplicity of this complex component alone.
+    pub fn multiplicity(self) -> u32 {
+        self.report.multiplicity
+    }
+
+    /// Induced character of one copy in the child's Hall frame.
+    pub fn character(self, operation: &ExactSeitz) -> Result<Complex64, FullStarError> {
+        self.evaluator.star.character(operation)
+    }
+
+    /// One point's contribution, including its own Bloch phase. A moved point
+    /// contributes zero; an operation outside the child group is an error.
+    ///
+    /// ```compile_fail,E0308
+    /// use cryspglib::irrep::subduction::{ExactSeitz, Vec3R, star::decompose::StarTarget};
+    /// fn raw(term: StarTarget<'_>, q: &Vec3R, h: &ExactSeitz) {
+    ///     let _ = term.little_character(q, h);
+    /// }
+    /// ```
+    pub fn little_character(
+        self,
+        point: StarPoint<'star>,
+        operation: &ExactSeitz,
+    ) -> Result<Complex64, FullStarError> {
+        self.evaluator.star.point_character(point.q(), operation)
+    }
+}
+
+impl<'star> BlockScope<'star> {
+    /// Non-zero terms in report order, each with its own character evaluator.
+    pub fn targets(self) -> impl ExactSizeIterator<Item = StarTarget<'star>> {
+        self.block
+            .targets
+            .iter()
+            .zip(&self.block.evaluators)
+            .map(move |(report, evaluator)| StarTarget {
+                report,
+                evaluator,
+                source_point: self.point(&self.block.points[evaluator.point]),
+            })
+    }
+
+    fn point(self, point: &'star FoldedPoint) -> StarPoint<'star> {
+        StarPoint {
+            point,
+            brand: self.brand,
+        }
+    }
+
+    /// All folded points in the original order.
+    pub fn points(self) -> impl ExactSizeIterator<Item = StarPoint<'star>> {
+        self.block.points.iter().map(move |point| self.point(point))
+    }
+
+    /// The actual point at which the block was solved, not necessarily the first.
+    pub fn representative(self) -> StarPoint<'star> {
+        self.point(&self.block.points[self.block.representative])
+    }
+}
+
 impl FullStarBlock {
+    /// Bind the points and target evaluators to a fresh identity on every call.
+    /// Even two borrows of *this same block* cannot mix a target and a point.
+    ///
+    /// ```compile_fail,E0521
+    /// use cryspglib::irrep::subduction::{ExactSeitz, star::decompose::FullStarBlock};
+    /// fn mixed(block: &FullStarBlock, h: &ExactSeitz) {
+    ///     block.with_scope(|outer| {
+    ///         let target = outer.targets().next().unwrap();
+    ///         block.with_scope(|inner| {
+    ///             let _ = target.little_character(inner.representative(), h);
+    ///         });
+    ///     });
+    /// }
+    /// ```
+    ///
+    /// ```compile_fail
+    /// use cryspglib::irrep::subduction::star::decompose::FullStarBlock;
+    /// fn escape(block: &FullStarBlock) {
+    ///     let _ = block.with_scope(|star| star.targets().next().unwrap());
+    /// }
+    /// ```
+    pub fn with_scope<R>(&self, run: impl for<'star> FnOnce(BlockScope<'star>) -> R) -> R {
+        run(BlockScope {
+            block: self,
+            brand: PhantomData,
+        })
+    }
+
     /// The representative folded point whose class matched stored child data.
     ///
     /// This is the **unreduced** folded coordinate `T^T k`: two parameters that
@@ -529,7 +746,7 @@ impl FullStarBlock {
                 term,
                 targets: self.targets.len(),
             })?;
-        evaluator.character(operation)
+        evaluator.star.character(operation)
     }
 
     /// The **little-group** character of one reported target at one child point
@@ -600,16 +817,18 @@ impl FullStarBlock {
                 term,
                 targets: self.targets.len(),
             })?;
-        evaluator.point_character(point, operation)
+        evaluator.star.point_character(point, operation)
     }
 
-    /// Multiplicity of one sourced target label, or `0` when it does not appear.
-    /// A constructed target has no label and is never matched here.
+    /// Total multiplicity of all terms with this ML label, zero if absent.
+    /// Anonymous targets never match. A label need not identify one complex
+    /// component: use [`StarTarget::multiplicity`] for a specific term.
     pub fn multiplicity(&self, ml: &str) -> u32 {
         self.targets
             .iter()
-            .find(|target| target.ml == Some(ml))
-            .map_or(0, |target| target.multiplicity)
+            .filter(|target| target.ml == Some(ml))
+            .map(|target| target.multiplicity)
+            .sum()
     }
 
     /// Multiplicity of the constructed target with this **exact identity**, or
@@ -1750,6 +1969,8 @@ fn parent_irnumber(record: &'static IrrepRecord) -> Option<u32> {
 /// record, no label and no CIR number at all.
 #[derive(Debug, Clone)]
 struct ChildComponent {
+    /// Folded point at which the component was found, before transport.
+    point: usize,
     /// Pinned child row this component was expanded from.
     record: Option<&'static IrrepRecord>,
     component: SubductionComponent,
@@ -2120,6 +2341,7 @@ fn constructed_child_components_at(
     let exact = child_reciprocal.reduce(q)?.representative;
     let q_key = [exact.get(0), exact.get(1), exact.get(2)];
     Ok(vec![ChildComponent {
+        point: 0,
         record: None,
         component: SubductionComponent::Constructed { q: q_key, index: 0 },
         label: None,
@@ -2201,6 +2423,7 @@ fn constructed_component(
     characters: ConstructedLittleRep,
 ) -> Result<ChildComponent, FullStarError> {
     Ok(ChildComponent {
+        point: 0,
         record: None,
         component: SubductionComponent::Constructed {
             q: q_key,
@@ -2273,6 +2496,7 @@ fn child_components(record: &'static IrrepRecord) -> Result<Vec<ChildComponent>,
             let dimension = component_dimension(row.dimension(), record.sg, record.ml)?;
             let irnumber = ordinary_irnumber(record)?;
             Ok(vec![ChildComponent {
+                point: 0,
                 record: Some(record),
                 component: SubductionComponent::Ordinary,
                 label: Some(record.ml),
@@ -2340,6 +2564,7 @@ fn constituent_component(
         base_k
     };
     Ok(ChildComponent {
+        point: 0,
         record: Some(record),
         component,
         label: Some(constituent.label),
@@ -2400,7 +2625,10 @@ fn select_representative(
                 .iter()
                 .any(|existing| existing.key() == component.key())
             {
-                components.push(component);
+                components.push(ChildComponent {
+                    point: index,
+                    ..component
+                });
             }
         }
     }
@@ -2641,18 +2869,23 @@ fn component_for_target<'a>(
     components: &'a [ChildComponent],
     target: &SubductionTarget,
 ) -> Result<&'a ChildComponent, FullStarError> {
-    let found = components.iter().find(|component| {
-        component.component == target.component
+    let mut matching = components.iter().filter(|component| {
+        target.sg == child_sg
+            && component.component == target.component
+            && component.irnumber == target.irnumber
             && component.label == target.ml
             && component.row_ml() == target.row_ml
+            && component.bc == target.bc
             && component.dimension == target.dimension
     });
-    found.ok_or(FullStarError::TargetSourceMismatch {
-        sg: child_sg,
-        ml: target
-            .ml
-            .unwrap_or("<constructed target with no matching component>"),
-    })
+    let ml = target.ml.unwrap_or("<constructed target>");
+    let found = matching
+        .next()
+        .ok_or(FullStarError::TargetSourceMismatch { sg: child_sg, ml })?;
+    if matching.next().is_some() {
+        return Err(FullStarError::AmbiguousTargetSource { sg: child_sg, ml });
+    }
+    Ok(found)
 }
 
 /// The frozen CIR source number of an ordinary scalar record.
@@ -2676,44 +2909,64 @@ fn ordinary_irnumber(record: &'static IrrepRecord) -> Result<u32, FullStarError>
 fn build_evaluator(
     child_sg: u8,
     component: &ChildComponent,
-) -> Result<ChildStarEvaluator, FullStarError> {
-    match (&component.component, &component.characters) {
-        (SubductionComponent::Ordinary, ComponentCharacters::Stored(_)) => {
-            let record = component
-                .record
-                .ok_or(FullStarError::TargetSourceMismatch {
-                    sg: child_sg,
-                    ml: "stored ordinary component without a row",
-                })?;
-            Ok(ChildStarEvaluator::Ordinary(Box::new(OrdinaryStar::new(
-                record,
-            )?)))
+) -> Result<BoundEvaluator, FullStarError> {
+    let mismatch = || FullStarError::TargetSourceMismatch {
+        sg: child_sg,
+        ml: component.label.unwrap_or("<constructed target>"),
+    };
+    let (star, source) = match (&component.characters, component.record) {
+        (ComponentCharacters::Stored(row), Some(owner)) => {
+            let cir = component
+                .irnumber
+                .and_then(CirNumber::new)
+                .ok_or_else(mismatch)?;
+            let source = match component.component {
+                SubductionComponent::Ordinary => TargetSource::Ordinary { owner, cir },
+                SubductionComponent::Constituent { index, .. } => {
+                    TargetSource::Constituent { owner, cir, index }
+                }
+                SubductionComponent::RealificationSeed { .. } => {
+                    TargetSource::RealificationSeed { owner, cir }
+                }
+                SubductionComponent::RealificationConjugate { .. } => {
+                    TargetSource::RealificationConjugate { owner, cir }
+                }
+                SubductionComponent::Constructed { .. } => return Err(mismatch()),
+            };
+            let star = if component.component == SubductionComponent::Ordinary {
+                ChildStarEvaluator::Ordinary(Box::new(OrdinaryStar::new(owner)?))
+            } else {
+                ChildStarEvaluator::Component(Box::new(ComponentStar::new(
+                    child_sg,
+                    component.label.ok_or_else(mismatch)?,
+                    component.component,
+                    cir.get(),
+                    component.base_k,
+                    row.clone(),
+                    component.conjugate,
+                    None,
+                )?))
+            };
+            (star, source)
         }
-        (
-            SubductionComponent::Constituent { .. }
-            | SubductionComponent::RealificationSeed { .. }
-            | SubductionComponent::RealificationConjugate { .. },
-            ComponentCharacters::Stored(row),
-        ) => Ok(ChildStarEvaluator::Component(Box::new(ComponentStar::new(
-            child_sg,
-            component.label.unwrap_or("stored component"),
-            component.component,
-            component.irnumber.unwrap_or(0),
-            component.base_k,
-            row.clone(),
-            component.conjugate,
-            None,
-        )?))),
-        (SubductionComponent::Constructed { .. }, ComponentCharacters::Constructed(rep)) => {
-            Ok(ChildStarEvaluator::Constructed(Box::new(
-                ConstructedStar::new(child_sg, component.base_k, rep.clone(), component.dimension)?,
-            )))
+        (ComponentCharacters::Constructed(rep), None) => {
+            let SubductionComponent::Constructed { index, .. } = component.component else {
+                return Err(mismatch());
+            };
+            let q = component.base_k;
+            let star = ConstructedStar::new(child_sg, q, rep.clone(), component.dimension)?;
+            (
+                ChildStarEvaluator::Constructed(Box::new(star)),
+                TargetSource::Constructed { q, index },
+            )
         }
-        _ => Err(FullStarError::TargetSourceMismatch {
-            sg: child_sg,
-            ml: "component and character source disagree",
-        }),
-    }
+        _ => return Err(mismatch()),
+    };
+    Ok(BoundEvaluator {
+        star,
+        source,
+        point: component.point,
+    })
 }
 
 // ── Independent full reconstruction ──────────────────────────────────────────
@@ -2760,7 +3013,7 @@ fn reconstruct_on(
         for (target, evaluator) in block.targets.iter().zip(&block.evaluators) {
             let weight = f64::from(target.multiplicity);
             for (index, operation) in pulled_back.iter().enumerate() {
-                reconstructed[index] += evaluator.character(operation)? * weight;
+                reconstructed[index] += evaluator.star.character(operation)? * weight;
             }
         }
     }
@@ -2806,6 +3059,109 @@ mod tests {
         .unwrap_or_else(|error| panic!("SG {parent} {ml} {direction}: {error}"));
         SubgroupEmbedding::from_isotropy_subgroup(&subgroup)
             .unwrap_or_else(|error| panic!("SG {parent} {ml} {direction} embedding: {error}"))
+    }
+
+    #[test]
+    fn provenance_preserves_both_report_debug_formats() {
+        for (sg, label, direction, probe) in [
+            (23, "GM1", "P1", "W1W1"),
+            (45, "GM1", "P1", "W1W1"),
+            (46, "GM1", "P1", "W1W2"),
+            (167, "GM3+", "P1", "F1+"),
+            (45, "S1S2", "C1", "W1W1"),
+        ] {
+            let (_, result) = result_of(sg, label, direction, probe);
+            for block in result.blocks() {
+                let original: Vec<_> = block.evaluators.iter().map(|entry| &entry.star).collect();
+                assert_eq!(format!("{:?}", block.evaluators), format!("{original:?}"));
+                assert_eq!(format!("{:#?}", block.evaluators), format!("{original:#?}"));
+            }
+        }
+    }
+
+    #[test]
+    fn repeated_labels_in_the_pinned_tables_are_split_or_merged() {
+        let (mut total, mut split, mut merged) = (0, 0, 0);
+        for sg in 1..=230 {
+            let cell = Lattice::new(exact_primitive_basis(sg).unwrap()).unwrap();
+            let reciprocal = cell.reciprocal().unwrap();
+            let hall = strict_sg_hall_ops(sg).unwrap();
+            let mut seen = std::collections::BTreeMap::new();
+            for record in query::irreps_of(sg) {
+                for component in child_components(record).unwrap() {
+                    total += 1;
+                    let label = component.label.unwrap();
+                    let Some(seed) = seen.insert(label, component) else {
+                        continue;
+                    };
+                    let conjugate = &seen[label];
+                    assert_eq!(seed.record.unwrap().id(), record.id());
+                    assert!(matches!(
+                        seed.component,
+                        SubductionComponent::RealificationSeed { .. }
+                    ));
+                    assert!(matches!(
+                        conjugate.component,
+                        SubductionComponent::RealificationConjugate { .. }
+                    ));
+                    let q = &seed.effective_k;
+                    let ops: Vec<_> = hall
+                        .operations
+                        .iter()
+                        .copied()
+                        .filter(|op| reciprocal.preserves(op.rotation(), q).unwrap())
+                        .collect();
+                    match transported_values(sg, conjugate, q, &reciprocal, &ops, &cell) {
+                        Err(FullStarError::MissingComponentTransport { .. }) => split += 1,
+                        Ok(b) => {
+                            let a =
+                                transported_values(sg, &seed, q, &reciprocal, &ops, &cell).unwrap();
+                            assert!(matches!(
+                                realification_relation(sg, label, &a, &b),
+                                Ok(RealificationRelation::Equivalent)
+                            ));
+                            merged += 1;
+                        }
+                        Err(error) => panic!("{sg} {label}: {error}"),
+                    }
+                }
+            }
+        }
+        assert_eq!((total, split, merged), (5449, 112, 41));
+    }
+
+    #[test]
+    fn label_totals_include_every_term_even_in_a_synthetic_collision() {
+        let (_, mut report) = result_of(83, "GM1+", "P1", "GM3+GM4+");
+        let block = &mut report.blocks[0];
+        block.targets[1].ml = block.targets[0].ml;
+        assert_eq!(block.multiplicity("GM3+"), 2);
+        assert_eq!(block.multiplicity("GM4+"), 0);
+        block.with_scope(|star| {
+            assert_eq!(star.targets().map(StarTarget::multiplicity).sum::<u32>(), 2);
+            assert!(star.targets().all(|term| term.multiplicity() == 1));
+        });
+    }
+
+    #[test]
+    fn a_target_must_match_one_component_including_its_cir_number() {
+        let subgroup = subgroup_of(1, "GM1", "P1");
+        let built = embedding(1, "GM1", "P1");
+        let probe = probe(1, "GM1");
+        let solved = subduce_irrep_with_embedding(&subgroup, &built, probe).unwrap();
+        let mut target = solved.targets()[0].clone();
+        let mut components = child_components(probe).unwrap();
+        assert!(component_for_target(1, &components, &target).is_ok());
+        components.push(components[0].clone());
+        assert!(matches!(
+            component_for_target(1, &components, &target),
+            Err(FullStarError::AmbiguousTargetSource { .. })
+        ));
+        target.irnumber = Some(target.irnumber.unwrap() + 1);
+        assert!(matches!(
+            component_for_target(1, &components, &target),
+            Err(FullStarError::TargetSourceMismatch { .. })
+        ));
     }
 
     /// Every space group of the pinned table has exactly one trivial Gamma row,
@@ -3469,6 +3825,16 @@ mod tests {
             terms(&result.blocks()[1]),
             [("L1-", 1, 1, SubductionComponent::Ordinary, 362)]
         );
+        result.blocks()[1].with_scope(|star| {
+            let term = star.targets().next().unwrap();
+            let TargetSource::Ordinary { owner, cir } = term.source() else {
+                panic!("expected ordinary L1-");
+            };
+            assert!(std::ptr::eq(*owner, probe(15, "L1-")));
+            assert_eq!(cir.get(), 362);
+            assert_eq!(term.source_point(), star.representative());
+            assert_ne!(term.source_point(), star.points().next().unwrap());
+        });
         assert_invariants(&result, 167, 15);
     }
 

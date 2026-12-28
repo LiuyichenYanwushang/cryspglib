@@ -6,9 +6,9 @@ use crate::SymError;
 use crate::kgrid;
 use crate::mathfunc::{
     Mat3I, mat_get_determinant_d3, mat_get_determinant_i3_wide, mat_multiply_matrix_vector_d3,
-    mat_multiply_matrix_vector_i3, mat_multiply_matrix_vector_id3, mat_norm_squared_d3, mat_rem1,
-    mat_transpose_matrix_i3,
+    mat_multiply_matrix_vector_i3, mat_norm_squared_d3, mat_transpose_matrix_i3,
 };
+use crate::operation_group::TranslationSum;
 
 const KPT_NUM_BZ_SEARCH_SPACE: usize = 125;
 
@@ -330,10 +330,10 @@ pub(crate) fn get_point_group_reciprocal(
 
 fn preserves_qpoints(action: &Mat3I, qpoints: &[[f64; 3]], tolerance: f64) -> bool {
     qpoints.iter().all(|qpoint| {
-        let image = mat_multiply_matrix_vector_id3(action, qpoint);
+        let image = action.map(|row| TranslationSum::periodic_dot(&row, *qpoint));
         qpoints
             .iter()
-            .any(|candidate| (0..3).all(|i| mat_rem1(image[i] - candidate[i]).abs() < tolerance))
+            .any(|candidate| (0..3).all(|i| image[i].matches_mod_one(candidate[i], tolerance)))
     })
 }
 

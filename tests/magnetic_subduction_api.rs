@@ -6,19 +6,22 @@
 //! reports source/condensing/record/target identities with real label sources,
 //! and hands back payloads that reconstruct the operators on complex vectors.
 
-use cryspglib::irrep::magnetic_embedding::{canonical_translation, compose};
+use cryspglib::irrep::isotropy::{IsotropyDirection::Label, IsotropyError};
+use cryspglib::irrep::magnetic_embedding::{GeometryError, canonical_translation, compose};
 use cryspglib::irrep::magnetic_input::{
     EmbeddingEvidence, LatticePolicy, MagneticInputError, RealSign, RecordIdentity,
     ScalarGammaRequest, SourceIdentity, verify_scalar_gamma_input,
 };
-use cryspglib::irrep::magnetic_matrix_subduction::MatrixGammaModel;
+use cryspglib::irrep::magnetic_matrix_subduction::{MatrixGammaModel, MatrixSubductionError};
 use cryspglib::irrep::magnetic_subduction::subduce_scalar_gamma;
 use cryspglib::irrep::magnetic_subduction_api::{
     MagneticOutcome, MagneticRecordSelector, MagneticSubductionApiError, MagneticSubductionReport,
-    MagneticSubductionRequest, subduce,
+    MagneticSubductionRequest, subduce, subduce_compound_type_b,
 };
 use cryspglib::irrep::subduction::{Mat3R, Rat};
+use cryspglib::irrep::types::KVector;
 use cryspglib::irrep::{LabelConvention, query};
+use cryspglib::{SpaceGroupNumber, UniNumber};
 use num_complex::Complex64;
 
 const IDENTITY: [[i32; 3]; 3] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
@@ -270,6 +273,227 @@ impl EmbeddingEvidenceFromIdentity
             lattice_policy: self.lattice_policy,
         }
     }
+}
+
+#[test]
+fn generated_magnetic_ids_issue_local_engine_inputs_and_exact_record_geometry() {
+    let mut rows = 0;
+    let mut requests = 0;
+    for sg in 1..=230 {
+        let single = query::irreps_of(sg)
+            .iter()
+            .filter_map(|r| r.as_single_valued());
+        let gamma = single
+            .clone()
+            .filter(|r| r.record().k_vector() == KVector::new([0; 3], 1));
+        for owner in single {
+            for (local, row) in owner.magnetic_subgroups().iter().enumerate() {
+                let id = owner.magnetic_isotropy_id(local).unwrap();
+                let uni: UniNumber = id.uni();
+                let record = id.record_identity();
+                assert_eq!(uni.get(), row.mag_sg);
+                assert_eq!(record.parent_sg, sg);
+                assert_eq!(record.condensing_label, owner.record().ml);
+                assert_eq!(record.convention, LabelConvention::Cdml);
+                assert_eq!(record.direction_index, local);
+                let selector = id.record_selector();
+                assert_eq!(selector.requested_uni(), Some(row.mag_sg));
+                assert_eq!(selector.resolve().unwrap(), id);
+                let geometry = id.geometry().unwrap();
+                assert_eq!((geometry.parent_sg, geometry.uni), (sg, row.mag_sg));
+                assert_eq!(
+                    geometry.basis,
+                    row.basis
+                        .map(|r| r.map(|v| Rat::from_integer(i128::from(v))))
+                );
+                let [x, y, z, d] = row.origin;
+                assert_eq!(
+                    geometry.origin,
+                    [x, y, z].map(|v| Rat::new(i128::from(v), i128::from(d)).unwrap())
+                );
+                let kind = cryspglib::MagneticSpaceGroupType::from_uni_number(uni).unwrap();
+                assert_eq!(
+                    id.requires_time_reversal_sign(),
+                    kind.type_ != cryspglib::MagneticType::Ordinary
+                );
+                for source in gamma.clone() {
+                    let req = id.gamma_request(source, Some(RealSign::Plus)).unwrap();
+                    assert!(std::ptr::eq(req.source_record().unwrap(), source.record()));
+                    assert_eq!(req.record().resolve().unwrap(), id);
+                    requests += 1;
+                }
+                rows += 1;
+            }
+        }
+    }
+    assert_eq!((rows, requests), (16_721, 120_248));
+}
+
+#[test]
+fn same_bc_spelling_does_not_exchange_gamma_source_and_z_condensing_row() {
+    let db = SpaceGroupNumber::new(1)
+        .unwrap()
+        .catalog(LabelConvention::Bc);
+    let single = |k| {
+        db.at(k)
+            .unwrap()
+            .irrep("Γ1")
+            .unwrap()
+            .as_single_valued()
+            .unwrap()
+    };
+    let gm = single(KVector::new([0; 3], 1));
+    let z = single(KVector::new([0, 0, 1], 2));
+    let row = z.magnetic_direction(p1()).unwrap();
+    assert_eq!(row.uni().get(), 3);
+    assert!(row.requires_time_reversal_sign());
+    assert!(matches!(
+        row.gamma_request(z, None),
+        Err(MagneticInputError::SourceNotGamma {
+            sg: 1,
+            label: "Z1",
+            numerators: [0, 0, 1],
+            denominator: 2
+        })
+    ));
+    let other = SpaceGroupNumber::new(5)
+        .unwrap()
+        .catalog(LabelConvention::Cdml);
+    let foreign = other.irrep("GM1").unwrap().as_single_valued().unwrap();
+    assert!(matches!(
+        row.gamma_request(foreign, None),
+        Err(MagneticInputError::ParentMismatch {
+            source_sg: 5,
+            record_sg: 1
+        })
+    ));
+    let map = embedding(
+        [[1, 0, 0], [0, 1, 0], [0, 0, 2]],
+        LatticePolicy::RequireExact,
+    );
+    let req = row.gamma_request(gm, None).unwrap();
+    assert!(std::ptr::eq(req.source_record().unwrap(), gm.record()));
+    assert_eq!(req.record().resolve().unwrap(), row);
+    assert!(matches!(
+        subduce(&req),
+        Err(MagneticSubductionApiError::ScalarInput(error))
+            if matches!(*error, MagneticInputError::EmbeddingRejected(GeometryError::NotInParent { uni: 3, .. }))
+    ));
+    assert!(matches!(
+        subduce(&req.with_embedding(map)),
+        Err(MagneticSubductionApiError::ScalarInput(error))
+            if matches!(*error, MagneticInputError::MissingTimeReversal { uni: 3 })
+    ));
+    for sign in [RealSign::Plus, RealSign::Minus] {
+        let req = row
+            .gamma_request(gm, Some(sign))
+            .unwrap()
+            .with_embedding(map);
+        let report = subduce(&req).unwrap();
+        assert_eq!(report.source().id, gm.record().id());
+        assert_eq!(report.condensing().id, z.record().id());
+        assert_eq!(report.record().id, row);
+        assert_eq!(report.source().labels.cdml, "GM1");
+        assert_eq!(report.condensing().labels.cdml, "Z1");
+        assert_eq!(report.source().labels.bc, report.condensing().labels.bc);
+        assert!(report.embedding().realises_record_lattice);
+        let model = report.scalar_model().unwrap();
+        assert_eq!(model.time_reversal_square(), Some(RealSign::Plus));
+        let anti = model
+            .actions()
+            .iter()
+            .find(|a| a.class.time_reversal)
+            .unwrap();
+        assert_eq!(anti.value, sign);
+        assert_eq!(
+            anti.class.translation,
+            [Rat::ZERO, Rat::ZERO, Rat::new(1, 2).unwrap()]
+        );
+        assert_scalar_reconstruction(&report);
+    }
+}
+
+#[test]
+fn pinned_direction_cannot_be_replaced_by_a_second_row_of_the_same_uni() {
+    let db = SpaceGroupNumber::new(5)
+        .unwrap()
+        .catalog(LabelConvention::Cdml);
+    let source = db.irrep("GM1").unwrap().as_single_valued().unwrap();
+    let owner = db.irrep("V1").unwrap().as_single_valued().unwrap();
+    let first = owner.magnetic_direction(Label("P3")).unwrap();
+    let second = owner.magnetic_direction(Label("C1")).unwrap();
+    assert_eq!((first.local_index(), second.local_index()), (1, 2));
+    assert_eq!((first.uni().get(), second.uni().get()), (3, 3));
+    assert_ne!(
+        first.geometry().unwrap().basis,
+        second.geometry().unwrap().basis
+    );
+    assert!(matches!(
+        first.record_selector().direction(Label("C1")).resolve(),
+        Err(MagneticSubductionApiError::Isotropy(IsotropyError::StaleIsotropyRecord { ordinal }))
+            if ordinal == first.ordinal()
+    ));
+    for row in [first, second] {
+        assert_ne!(row.local_index(), row.ordinal());
+        let eta = Some(RealSign::Minus);
+        let evidence = embedding(TWO_I, LatticePolicy::ContainmentOnly);
+        let req = row
+            .gamma_request(source, eta)
+            .unwrap()
+            .with_embedding(evidence);
+        let report = subduce(&req).unwrap();
+        let low = ScalarGammaRequest::new(
+            row.gamma_source(source).unwrap(),
+            row.record_identity(),
+            eta,
+        )
+        .with_embedding(evidence);
+        let model = verify_scalar_gamma_input(&low).unwrap();
+        assert_eq!(model.ordinal(), row.ordinal());
+        assert_eq!(model.direction_index(), row.local_index());
+        assert_eq!(report.record().id, row);
+        assert_eq!(report.record().ordinal, model.ordinal());
+        assert_eq!(report.record().basis, row.record().basis);
+        assert_eq!(
+            report.scalar().unwrap().operators,
+            subduce_scalar_gamma(&model).unwrap().operators()
+        );
+    }
+}
+
+#[test]
+fn typed_matrix_requests_keep_eta_and_explicit_engine_boundaries() {
+    let db = SpaceGroupNumber::new(89)
+        .unwrap()
+        .catalog(LabelConvention::Cdml);
+    let gm5 = db.irrep("GM5").unwrap().as_single_valued().unwrap();
+    let gm1 = db.irrep("GM1").unwrap().as_single_valued().unwrap();
+    let unitary = gm1.magnetic_direction(p1()).unwrap();
+    assert!(!unitary.requires_time_reversal_sign());
+    for sign in [None, Some(RealSign::Minus)] {
+        let report = subduce(&unitary.gamma_request(gm5, sign).unwrap()).unwrap();
+        assert_eq!(report.time_reversal(), sign);
+        assert_eq!(report.record().id, unitary);
+        assert_eq!(report.source().id, gm5.record().id());
+        assert!(report.classes().iter().all(|g| !g.time_reversal));
+        assert_matrix_reconstruction(report.matrix_model().unwrap(), &report);
+    }
+    let db = SpaceGroupNumber::new(75)
+        .unwrap()
+        .catalog(LabelConvention::Cdml);
+    let owner = db.irrep("GM2").unwrap().as_single_valued().unwrap();
+    let row = owner.magnetic_direction(p1()).unwrap();
+    let compound = db.irrep("GM3GM4").unwrap().as_single_valued().unwrap();
+    let req = row.gamma_request(compound, Some(RealSign::Plus)).unwrap();
+    assert!(matches!(
+        subduce(&req),
+        Err(MagneticSubductionApiError::Matrix(error))
+            if matches!(*error, MatrixSubductionError::SourceIsCompound { sg: 75, label: "GM3GM4" })
+    ));
+    let report = subduce_compound_type_b(&req).unwrap();
+    assert_eq!(report.record().id, row);
+    assert_eq!(report.source().id, compound.record().id());
+    assert_eq!(report.covered_dimension(), 2);
 }
 
 #[test]

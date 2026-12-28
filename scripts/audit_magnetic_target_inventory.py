@@ -66,7 +66,7 @@ counts={
 assert len(g)==12627 and len(s)==2128 and len(x)==0
 assert counts['Gamma_scope_shape']=={'existing-target-family-shape':8037,'nonspinor-3D-A':320,'nonspinor-B':20,'spinor':4250}
 assert counts['distinct_physical_H_owners']=={'all':2059,'nonspinor':1313,'spinor':746}
-assert counts['denominators']['other_k_summaries']==40166
+assert counts['denominators']['other_k_summaries']==40158
 assert counts['denominators']['isotropy_records']==16721 and counts['denominators']['isotropy_UNIs']==1421
 assert counts['uni_missing_isotropy']=={'Grey':230}
 path('counts.json').write_text(json.dumps(counts,indent=2)+'\n')

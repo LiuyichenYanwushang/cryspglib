@@ -34,6 +34,11 @@ fn the_gm4_plus_p1_golden_case_reports_its_provenance() {
         report.condensing().bc.is_some(),
         "SG 221 GM4+ carries a BC spelling"
     );
+    let id = report.direction().id;
+    assert_eq!(id.owner().id(), report.condensing().id);
+    assert_eq!(id.local_index(), report.direction().index_in_irrep);
+    assert_eq!(id.ordinal(), report.direction().ordinal);
+    assert_eq!(id.embedding(LabelConvention::Cdml).unwrap().id(), id);
     assert_eq!(report.direction().label, "P1");
     assert!(report.direction().subgroup_sg >= 1 && report.direction().subgroup_sg <= 230);
     assert!(report.parameter().is_none());
@@ -581,7 +586,10 @@ fn the_old_gamma_only_entry_refused_what_the_new_entry_answers() {
     )
     .expect("the supported entry answers a non-Γ irrep");
     assert_eq!(report.condensing().cdml, "X2");
-    assert_eq!(report.condensing().k, [[0, 1, 0], [2, 2, 2]]);
+    assert_eq!(
+        report.condensing().k,
+        cryspglib::irrep::types::KVector::new([0, 1, 0], 2)
+    );
     assert_eq!(
         report.covered_dimension(),
         u32::from(report.condensing().dimension)

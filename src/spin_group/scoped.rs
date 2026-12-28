@@ -88,7 +88,7 @@ use super::{
     SpinGroupProduct, SpinOperation,
 };
 use crate::OperationKind;
-use crate::characters::{self, CharacterError, Table};
+use crate::characters::{self, CharacterError, Table, bloch};
 use crate::mathfunc::Vec3;
 
 // Invariance prevents shortening two distinct scope lifetimes to a common one.
@@ -238,6 +238,30 @@ impl<'id, A: SpinAction, O, M, P> Scope<'id, A, O, M, P> {
             self.identity().index(),
             |x| self.operation(x).kind,
             |x, y| self.product(x, y).rep().index(),
+            run,
+        )
+    }
+
+    /// Exact projective characters for integer translations of the full spin
+    /// quotient. Retains the original section and its integer cocycle. This
+    /// uses the discrete shift witnesses, not the floating geometric residuals.
+    pub fn with_bloch_characters<T>(
+        &self,
+        k: bloch::WaveVector,
+        run: impl for<'k> FnOnce(bloch::Table<'k, Elem<'id, Full>>) -> Result<T, CharacterError>,
+    ) -> Result<T, CharacterError> {
+        bloch::open(
+            k,
+            self.elements(),
+            self.identity().index(),
+            |x| {
+                let op = self.operation(x);
+                (op.rotation, op.kind)
+            },
+            |x, y| {
+                let product = self.product(x, y);
+                (product.rep().index(), product.cell_shift())
+            },
             run,
         )
     }

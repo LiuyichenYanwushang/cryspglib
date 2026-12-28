@@ -61,7 +61,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::OnceLock;
 
 use crate::UniNumber;
-use crate::irrep::corep;
+use crate::database::TRANSLATION_DENOMINATOR;
 use crate::irrep::subduction::{Mat3I, Mat3R, Rat, SubductionError, Vec3R};
 
 /// Round 24 (R9 stage 2b, F1): the exact **complete** shift solution set of one
@@ -182,14 +182,6 @@ impl MagneticOperationSet {
 pub enum MagneticContractError {
     /// The UNI number is outside 1–1651 or has no operations.
     UnknownUni { uni: usize },
-    /// A translation is not a fraction with a small denominator, so the exact
-    /// contract cannot represent it (never rounded silently).
-    TranslationOffGrid {
-        uni: usize,
-        index: usize,
-        component: usize,
-        value: String,
-    },
     /// The operations do not generate a set equal to themselves: identity,
     /// closure or inverses fail.
     NotAGroup {
@@ -246,16 +238,6 @@ impl std::fmt::Display for MagneticContractError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::UnknownUni { uni } => write!(f, "no magnetic operations for UNI {uni}"),
-            Self::TranslationOffGrid {
-                uni,
-                index,
-                component,
-                value,
-            } => write!(
-                f,
-                "UNI {uni} operation {index} translation component {component} = {value} is not \
-                 a fraction with denominator <= {MAX_TRANSLATION_DENOMINATOR}"
-            ),
             Self::NotAGroup {
                 uni,
                 generated,
@@ -340,46 +322,21 @@ fn exact_fraction(value: f64) -> Option<Rat> {
     None
 }
 
-/// Exact conversion of one database translation component.
-fn exact_component(
-    uni: usize,
-    index: usize,
-    component: usize,
-    value: f64,
-) -> Result<Rat, MagneticContractError> {
-    exact_fraction(value).ok_or(MagneticContractError::TranslationOffGrid {
-        uni,
-        index,
-        component,
-        value: format!("{value}"),
-    })
-}
-
-/// The exact operations of one magnetic space group (UNI number).
-///
-/// The operations keep the database's order and the time-reversal flag; the
-/// translations are converted to [`Rat`] and refused when off the small grid.
+/// The first magnetic Hall setting, with exact translation digits in database order.
 pub fn magnetic_operations(uni: usize) -> Result<MagneticOperationSet, MagneticContractError> {
-    let ops =
-        corep::get_magnetic_operations(uni).ok_or(MagneticContractError::UnknownUni { uni })?;
-    if ops.is_empty() {
-        return Err(MagneticContractError::Empty { uni });
-    }
+    let number = UniNumber::try_from(uni).map_err(|_| MagneticContractError::UnknownUni { uni })?;
+    let ops = number.first_setting().operations();
     let mut operations = Vec::with_capacity(ops.len());
     let mut unitary_count = 0usize;
-    for (index, op) in ops.iter().enumerate() {
-        let translation = [
-            exact_component(uni, index, 0, op.translation[0])?,
-            exact_component(uni, index, 1, op.translation[1])?,
-            exact_component(uni, index, 2, op.translation[2])?,
-        ];
-        if !op.time_reversal {
-            unitary_count += 1;
-        }
+    for op in ops {
+        let translation = op.translation_numerator().map(|n| {
+            Rat::new(n.into(), TRANSLATION_DENOMINATOR.into()).expect("database twelfths fit Rat")
+        });
+        unitary_count += usize::from(op.kind().is_unitary());
         operations.push(MagneticOperation {
-            rotation: op.rotation,
+            rotation: op.rotation(),
             translation,
-            time_reversal: op.time_reversal,
+            time_reversal: op.kind().time_reversal(),
         });
     }
     let antiunitary_count = operations.len() - unitary_count;
